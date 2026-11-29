@@ -157,6 +157,19 @@ def main():
                 o[k] = e[k]
         n_ex += 1
     print("上書きした場所", n_ex)
+    # ---- 座標の直し（pos.json）：区のオープンデータと国土地理院の住所検索で確かめた位置 ----
+    # 直した場所は「おおよその位置」の印を外す。approx が 2 の場所は、住所の街区（番地）の代表点（f の 1 と 128）
+    pos_p = os.path.join(here, "pos.json")
+    n_pos = 0
+    for iid, e in (load(pos_p).get("items", {}) if os.path.exists(pos_p) else {}).items():
+        o = by_id.get(iid)
+        if not o:
+            print("座標を直す場所が見つかりません", iid)
+            continue
+        o["y"], o["x"] = e["y"], e["x"]
+        o["f"] = ((o.get("f") or 0) & ~(1 | 8 | 32 | 128)) | {1: 1, 2: 1 | 128}.get(e.get("approx"), 0)
+        n_pos += 1
+    print("座標を直した場所", n_pos)
     # ---- 「補足」に紛れている、元データの内部の注記（座標精度）を外す ----
     hs = li.get("補足")
     for o in items:

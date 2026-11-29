@@ -321,7 +321,7 @@
       var it = {
         id: o.i, i: i, cat: o.c, sub: o.s || "", name: o.n, official: o.on || "", aka: o.k || "", town: o.t, area: AREAS[o.a], addr: o.ad || "",
         lat: typeof o.y === "number" ? o.y : null, lng: typeof o.x === "number" ? o.x : null,
-        approx: !!(o.f & 1), thin: !!(o.f & 2), listOnly: !!(o.f & 4), coarse: !!(o.f & 8), filled: !!(o.f & 16), mappos: !!(o.f & 32), nosrc: !!(o.f & 64), lead: o.ld || "",
+        approx: !!(o.f & 1), thin: !!(o.f & 2), listOnly: !!(o.f & 4), coarse: !!(o.f & 8), filled: !!(o.f & 16), mappos: !!(o.f & 32), nosrc: !!(o.f & 64), block: !!(o.f & 128), lead: o.ld || "",
         specs: (o.sp || []).map(function (s) { return [LABELS[s[0]], s[1]]; }), tags: tags, set: set,
         url: o.u || "", sources: o.so || [], phones: o.ph || [], telNote: o.tn || "", status: o.st || "", sameAs: o.sa || "",
         notices: o.no || [], related: o.re || [], unknown: (o.un || []).map(function (k) { return LABELS[k]; }), checked: o.ck || M.date,
@@ -1964,7 +1964,7 @@
         h += srcLinks(it);
       }
       if (it.unknown.length) { h += "確かめられなかった項目：" + it.unknown.map(esc).join("、") + "。"; }
-      if (it.approx && it.pin) { h += it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.mappos ? "地図の位置は区の文化財マップから読み取った、おおよその位置です。" : "地図の位置は町丁目の代表点で、おおよその位置です。"; }
+      if (it.approx && it.pin) { h += it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.mappos ? "地図の位置は区の文化財マップから読み取った、おおよその位置です。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" : "地図の位置は町丁目の代表点で、おおよその位置です。"; }
       return '<div class="c-src">' + icon("info") + "<p>" + h + "</p></div>";
     }
     function actsHTML(it, ctx) {
