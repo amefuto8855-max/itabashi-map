@@ -15,7 +15,8 @@
   var PAL = ['#ff8a3d', '#3ee0a1', '#ff6fb5', '#ffd23f', '#3fd4ff', '#b18cff', '#ff6b6b', '#a3e635'];
   var REC_COLOR = '#ffb020';
   var TOP = 50, BOTTOM = 80;
-  var TILE_SCALE = 0.42;
+  var GSI_URL = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/';
+  var TZ_MIN = 12, TZ_MAX = 18, TZ_BASE = 13, TILE_CACHE = 260, TILE_LOADS = 12;
 
   /* ---------- storage ---------- */
   var KP = 'mapnav:' + AREA_ID + ':';
@@ -46,9 +47,10 @@
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
 
-  /* ---------- data (filled after data.json loads) ---------- */
+  /* ---------- data (filled after data-v2.json loads) ---------- */
   var D = null, ready = false;
-  var G = null, OUT = [], OB = [0, 0, 1, 1], DIST = [], TILES = [], PINS = [], PMIN = 10, PMAX = 1000, OV = null;
+  var G = null, OUT = [], OB = [0, 0, 1, 1], DIST = [], PINS = [], PMIN = 10, PMAX = 1000;
+  var LINES = [], OUT_PATH = null, OXW = 0, OYW = 0;
 
   /* ---------- geo: Web Mercator, world units = zoom-17 pixels ---------- */
   function rawW(lat, lon) {
@@ -197,6 +199,9 @@
     '#itabashi-map.izm-fs .izm-banner{top:calc(10px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-bar{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px))}',
     '#itabashi-map.izm-fs .izm-legend{bottom:calc(78px + env(safe-area-inset-bottom,0px));left:calc(10px + env(safe-area-inset-left,0px))}',
+    '#itabashi-map .izm-attr{position:absolute;right:10px;bottom:74px;z-index:3;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:rgba(255,255,255,.85);font-size:10px;line-height:1.5}',
+    '#itabashi-map .izm-attr a{color:inherit;text-decoration:underline}',
+    '#itabashi-map.izm-fs .izm-attr{bottom:calc(74px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}',
     '#itabashi-map.izm-fs .izm-toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
     '#itabashi-map.izm-fs.izm-sheet-open .izm-toast{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-sheet-body{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}',
@@ -249,6 +254,7 @@
     '<button type="button" class="izm-btn izm-sm" data-act="saveall">まとめて保存</button>' +
     '<label class="izm-btn izm-sm izm-file">GPXから復元<input type="file" class="izm-gpxin" multiple></label>' +
     '<button type="button" class="izm-x" data-act="closelist" aria-label="閉じる">' + ICON.close + '</button></div><div class="izm-sheet-body"></div></div>' +
+    '<div class="izm-attr">出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -264,28 +270,73 @@
     list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]')
   };
 
-  /* ---------- images ---------- */
-  function makeImg(src, onload) {
-    var im = new Image();
-    im.crossOrigin = 'anonymous';
-    im.decoding = 'async';
-    im.onload = function () { im._ok = true; if (onload) onload(); };
-    im.onerror = function () { im._err = true; };
-    im.src = src;
-    return im;
+  /* ---------- aerial photo tiles (地理院タイル・全国最新写真) ---------- */
+  /* world units are zoom-17 pixels of Web Mercator; global zoom-17 pixel = world + (OXW, OYW) */
+  var tileCache = {}, tileCount = 0, tileLoading = 0, tileUse = 0, tileOk = 0, tileErr = 0, exportBusy = 0;
+  function tileKey(z, x, y) { return z + '/' + x + '/' + y; }
+  function tileSpan(z) { return 256 * Math.pow(2, 17 - z); }
+  function tileRect(z, x, y) {
+    var s = tileSpan(z);
+    return [x * s - OXW, y * s - OYW, (x + 1) * s - OXW, (y + 1) * s - OYW];
   }
-  function ensureTile(t) {
-    if (!t.im) t.im = makeImg(BASE + t.file, draw);
+  function tileWanted(z, x, y) {
+    var b = tileRect(z, x, y);
+    if (b[2] < OB[0] || b[0] > OB[2] || b[3] < OB[1] || b[1] > OB[3]) return false;
+    for (var i = 0; i < DIST.length; i++) {
+      var d = DIST[i].b;
+      if (!(b[2] < d[0] || b[0] > d[2] || b[3] < d[1] || b[1] > d[3])) return true;
+    }
+    return false;
   }
-  function loadTilePromise(t) {
-    ensureTile(t);
-    return new Promise(function (res) {
-      if (t.im._ok || t.im._err) return res();
-      var done = false;
-      var tm = setTimeout(function () { if (!done) { done = true; res(); } }, 10000);
-      t.im.addEventListener('load', function () { if (!done) { done = true; clearTimeout(tm); res(); } });
-      t.im.addEventListener('error', function () { if (!done) { done = true; clearTimeout(tm); res(); } });
-    });
+  function tilesIn(z, x0, y0, x1, y1) {
+    var s = tileSpan(z), out = [];
+    var tx0 = Math.floor((x0 + OXW) / s), tx1 = Math.floor((x1 + OXW) / s);
+    var ty0 = Math.floor((y0 + OYW) / s), ty1 = Math.floor((y1 + OYW) / s);
+    for (var ty = ty0; ty <= ty1; ty++) for (var tx = tx0; tx <= tx1; tx++) if (tileWanted(z, tx, ty)) out.push([z, tx, ty]);
+    return out;
+  }
+  function getTile(z, x, y) { return tileCache[tileKey(z, x, y)]; }
+  function loadTile(z, x, y, cb) {
+    var key = tileKey(z, x, y), t = tileCache[key];
+    if (t) {
+      t.used = ++tileUse;
+      if (cb) { if (t.ok || t.err) cb(); else t.cbs.push(cb); }
+      return t;
+    }
+    t = tileCache[key] = { ok: false, err: false, cors: true, base: z === TZ_BASE, used: ++tileUse, cbs: cb ? [cb] : [], im: null };
+    tileCount++; tileLoading++;
+    function start(cors) {
+      var im = new Image();
+      if (cors) im.crossOrigin = 'anonymous';
+      im.onload = function () { t.ok = true; t.cors = cors; done(); };
+      im.onerror = function () { if (cors) start(false); else { t.err = true; done(); } };
+      t.im = im;
+      im.src = GSI_URL + z + '/' + x + '/' + y + '.jpg';
+    }
+    function done() {
+      tileLoading--;
+      if (t.ok) { tileOk++; elLoading.hidden = true; }
+      else {
+        tileErr++;
+        if (!tileOk && tileErr >= 3) { elLoading.hidden = false; elLoading.textContent = '航空写真を読み込めませんでした。通信状態を確認してください。'; }
+      }
+      var list = t.cbs; t.cbs = [];
+      list.forEach(function (f) { f(); });
+      draw();
+    }
+    start(true);
+    return t;
+  }
+  function pruneTiles() {
+    if (tileCount <= TILE_CACHE || exportBusy) return;
+    var list = [], k;
+    for (k in tileCache) { var t = tileCache[k]; if (!t.base && (t.ok || t.err)) list.push([t.used, k]); }
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    for (var i = 0; i < list.length && tileCount > TILE_CACHE * 0.8; i++) { delete tileCache[list[i][1]]; tileCount--; }
+  }
+  function viewZoom(k, dpr) {
+    var z = Math.round(17 + Math.log(k * dpr) / Math.LN2 + 0.2);
+    return Math.max(TZ_MIN, Math.min(TZ_MAX, z));
   }
 
   /* ---------- pins ---------- */
@@ -543,31 +594,87 @@
     }
     return hit;
   }
-  function drawImageM(c, im, m, k, ox, oy, dpr) {
-    c.setTransform(dpr * k * m[0], dpr * k * m[3], dpr * k * m[1], dpr * k * m[4], dpr * (k * m[2] + ox), dpr * (k * m[5] + oy));
-    c.drawImage(im, 0, 0);
+  /* draw a source rect of a tile image onto the device-pixel rect of world rect wr (identity transform) */
+  function drawTileImg(c, im, sx, sy, sw, sh, wr, k, ox, oy, dpr) {
+    var dx0 = Math.round(dpr * (ox + wr[0] * k)), dy0 = Math.round(dpr * (oy + wr[1] * k));
+    var dx1 = Math.round(dpr * (ox + wr[2] * k)), dy1 = Math.round(dpr * (oy + wr[3] * k));
+    if (dx1 <= dx0 || dy1 <= dy0) return;
+    c.drawImage(im, sx, sy, sw, sh, dx0, dy0, dx1 - dx0, dy1 - dy0);
   }
-  function drawMap(c, k, ox, oy, dpr, x0, y0, x1, y1, forceTiles) {
+  function drawAncestor(c, z, tx, ty, r, k, ox, oy, dpr) {
+    for (var dz = 1; dz <= 6 && z - dz >= TZ_MIN - 1; dz++) {
+      var n = 1 << dz, ax = Math.floor(tx / n), ay = Math.floor(ty / n), a = getTile(z - dz, ax, ay);
+      if (a && a.ok) {
+        var sz = 256 / n;
+        a.used = ++tileUse;
+        drawTileImg(c, a.im, (tx - ax * n) * sz, (ty - ay * n) * sz, sz, sz, r, k, ox, oy, dpr);
+        return true;
+      }
+    }
+    return false;
+  }
+  function drawChildren(c, z, tx, ty, k, ox, oy, dpr) {
+    if (z >= TZ_MAX) return;
+    for (var j = 0; j < 4; j++) {
+      var cx = tx * 2 + (j & 1), cy = ty * 2 + (j >> 1), t = getTile(z + 1, cx, cy);
+      if (t && t.ok) { t.used = ++tileUse; drawTileImg(c, t.im, 0, 0, 256, 256, tileRect(z + 1, cx, cy), k, ox, oy, dpr); }
+    }
+  }
+  function drawPhoto(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request) {
+    var list = tilesIn(z, x0, y0, x1, y1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, need = [];
+    for (var i = 0; i < list.length; i++) {
+      var tx = list[i][1], ty = list[i][2], r = tileRect(z, tx, ty), t = getTile(z, tx, ty);
+      if (t && t.ok) { t.used = ++tileUse; drawTileImg(c, t.im, 0, 0, 256, 256, r, k, ox, oy, dpr); continue; }
+      drawAncestor(c, z, tx, ty, r, k, ox, oy, dpr);
+      drawChildren(c, z, tx, ty, k, ox, oy, dpr);
+      if (request && !t) need.push([Math.abs((r[0] + r[2]) / 2 - cx) + Math.abs((r[1] + r[3]) / 2 - cy), tx, ty]);
+    }
+    if (request) {
+      need.sort(function (a, b) { return a[0] - b[0]; });
+      for (var j = 0; j < need.length && tileLoading < TILE_LOADS; j++) loadTile(z, need[j][1], need[j][2]);
+      pruneTiles();
+    }
+  }
+  function clipWard(c, k, ox, oy, dpr) {
+    c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+    if (OUT_PATH) c.clip(OUT_PATH);
+    else {
+      c.beginPath();
+      for (var i = 0; i < OUT.length; i++) { if (i) c.lineTo(OUT[i][0], OUT[i][1]); else c.moveTo(OUT[i][0], OUT[i][1]); }
+      c.closePath();
+      c.clip();
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function drawLines(c, k, ox, oy, dpr, x0, y0, x1, y1) {
+    if (!LINES.length) return;
+    var lw = Math.max(1.1, Math.min(3, 0.9 + k * 2.2));
+    c.save();
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.lineJoin = 'round'; c.lineCap = 'butt'; c.lineWidth = lw;
+    for (var pass = 0; pass < 2; pass++) {
+      c.beginPath();
+      for (var i = 0; i < LINES.length; i++) {
+        var L = LINES[i], b = L.b, p = L.p;
+        if (b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1) continue;
+        c.moveTo(ox + p[0] * k, oy + p[1] * k);
+        for (var j = 2; j < p.length; j += 2) c.lineTo(ox + p[j] * k, oy + p[j + 1] * k);
+      }
+      if (pass === 0) { c.setLineDash([]); c.strokeStyle = 'rgba(255,255,255,.55)'; }
+      else { c.setLineDash([lw * 1.6, lw * 1.6]); c.strokeStyle = 'rgba(236,64,122,.95)'; }
+      c.stroke();
+    }
+    c.setLineDash([]);
+    c.restore();
+  }
+  function drawMap(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request) {
+    c.save();
+    clipWard(c, k, ox, oy, dpr);
     c.imageSmoothingEnabled = true;
     if ('imageSmoothingQuality' in c) c.imageSmoothingQuality = 'high';
-    var useTiles = forceTiles || k * dpr >= TILE_SCALE;
-    var allTiles = true;
-    if (useTiles) {
-      for (var i = 0; i < TILES.length; i++) {
-        var t = TILES[i], b = t.b;
-        if (b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1) continue;
-        ensureTile(t);
-        if (!t.im._ok) allTiles = false;
-      }
-    }
-    if ((!useTiles || !allTiles) && OV && OV.im && OV.im._ok) drawImageM(c, OV.im, OV.m, k, ox, oy, dpr);
-    if (useTiles) {
-      for (var j = 0; j < TILES.length; j++) {
-        var u = TILES[j], ub = u.b;
-        if (ub[2] < x0 || ub[0] > x1 || ub[3] < y0 || ub[1] > y1) continue;
-        if (u.im && u.im._ok) drawImageM(c, u.im, u.m, k, ox, oy, dpr);
-      }
-    }
+    drawPhoto(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request);
+    c.restore();
+    drawLines(c, k, ox, oy, dpr, x0, y0, x1, y1);
   }
   function render() {
     raf = 0;
@@ -577,7 +684,7 @@
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, cv.width, cv.height);
     var x0 = -v.tx / v.s, y0 = -v.ty / v.s, x1 = (S.cw - v.tx) / v.s, y1 = (S.ch - v.ty) / v.s;
-    drawMap(ctx, v.s, v.tx, v.ty, d, x0, y0, x1, y1, false);
+    drawMap(ctx, v.s, v.tx, v.ty, d, x0, y0, x1, y1, viewZoom(v.s, d), true);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     var map = function (x, y) { return [v.tx + x * v.s, v.ty + y * v.s]; };
     for (var i = S.routes.length - 1; i >= 0; i--) {
@@ -953,18 +1060,26 @@
   }
 
   /* ---------- export ---------- */
-  function exportCanvas(r, withMap) {
+  function exportPlan(r) {
     var rb = routeBox(r), pad = 120;
     var x0 = rb[0] - pad, y0 = rb[1] - pad, x1 = rb[2] + pad, y1 = rb[3] + pad;
     var k = Math.min(1.5, 2200 / Math.max(x1 - x0, y1 - y0)), head = 124;
     var W = Math.max(900, Math.round((x1 - x0) * k)), H = Math.round((y1 - y0) * k);
     var ox = (W - (x1 - x0) * k) / 2;
-    var c = document.createElement('canvas'); c.width = W; c.height = H + head;
+    var P = { k: k, head: head, W: W, H: H, oxw: ox - x0 * k, oyw: head - y0 * k };
+    P.vx0 = -P.oxw / k; P.vx1 = (W - P.oxw) / k; P.vy0 = y0; P.vy1 = y1;
+    P.z = viewZoom(k, 1);
+    while ((P.list = tilesIn(P.z, P.vx0, P.vy0, P.vx1, P.vy1)).length > 160 && P.z > TZ_MIN) P.z--;
+    return P;
+  }
+  function exportCanvas(r, withMap, P) {
+    var k = P.k, W = P.W, head = P.head;
+    var c = document.createElement('canvas'); c.width = W; c.height = P.H + head;
     var x = c.getContext('2d');
     x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
-    if (withMap) drawMap(x, k, ox - x0 * k, head - y0 * k, 1, x0, y0, x1, y1, true);
+    if (withMap) drawMap(x, k, P.oxw, P.oyw, 1, P.vx0, P.vy0, P.vx1, P.vy1, P.z, false);
     x.setTransform(1, 0, 0, 1, 0, 0);
-    drawRoute(x, r, PAL[(r.c || 0) % PAL.length], function (ix, iy) { return [ox + (ix - x0) * k, head + (iy - y0) * k]; }, 1.6, false);
+    drawRoute(x, r, PAL[(r.c || 0) % PAL.length], function (ix, iy) { return [P.oxw + ix * k, P.oyw + iy * k]; }, 1.6, false);
     x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, 0, W, head);
     x.textBaseline = 'alphabetic';
     x.fillStyle = '#f3f6fb'; x.font = '700 40px ' + FONT;
@@ -1135,17 +1250,22 @@
   }
   function exportPng(r) {
     if (!ready) return;
-    var rb = routeBox(r), pad = 120;
-    var x0 = rb[0] - pad, y0 = rb[1] - pad, x1 = rb[2] + pad, y1 = rb[3] + pad;
-    var need = TILES.filter(function (t) { var b = t.b; return !(b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1); });
-    toast('画像を作っています…', 8000);
-    Promise.all(need.map(loadTilePromise)).then(function () {
+    var P = exportPlan(r);
+    toast('画像を作っています…', 20000);
+    exportBusy++;
+    Promise.all(P.list.map(function (t) {
+      return new Promise(function (res) {
+        var fin = false, tm = setTimeout(function () { if (!fin) { fin = true; res(); } }, 15000);
+        loadTile(t[0], t[1], t[2], function () { if (!fin) { fin = true; clearTimeout(tm); res(); } });
+      });
+    })).then(function () {
       var name = '板橋区_' + fileStamp(r.start) + '.png', url;
-      try { url = exportCanvas(r, true).toDataURL('image/png'); }
+      try { url = exportCanvas(r, true, P).toDataURL('image/png'); }
       catch (e) {
-        try { url = exportCanvas(r, false).toDataURL('image/png'); toast('地図を入れられなかったため、ルートだけの画像にしました', 4500); }
-        catch (e2) { toast('画像を作れませんでした'); return; }
+        try { url = exportCanvas(r, false, P).toDataURL('image/png'); toast('地図を入れられなかったため、ルートだけの画像にしました', 4500); }
+        catch (e2) { exportBusy--; toast('画像を作れませんでした'); return; }
       }
+      exportBusy--;
       elToast.hidden = true;
       saveFile(dataUrlToBlob(url), name);
     });
@@ -1371,20 +1491,27 @@
     OUT = data.outline;
     OB = bbox(OUT);
     DIST = data.districts.map(function (d) { return { name: d.name, p: d.poly, b: bbox(d.poly) }; });
-    TILES = data.tiles.map(function (t) {
-      var w = t.w, h = t.h, m = t.m;
-      var xs = [m[2], m[0] * w + m[2]], ys = [m[5], m[4] * h + m[5]];
-      return { file: t.file, m: m, b: [Math.min(xs[0], xs[1]), Math.min(ys[0], ys[1]), Math.max(xs[0], xs[1]), Math.max(ys[0], ys[1])], im: null };
+    OXW = (G.X0 + Math.PI * EARTH_R) / G.R0;
+    OYW = (Math.PI * EARTH_R - G.Y0) / G.R0;
+    LINES = (data.lines || []).map(function (p) {
+      var b = [1e18, 1e18, -1e18, -1e18];
+      for (var i = 0; i < p.length; i += 2) {
+        if (p[i] < b[0]) b[0] = p[i]; if (p[i] > b[2]) b[2] = p[i];
+        if (p[i + 1] < b[1]) b[1] = p[i + 1]; if (p[i + 1] > b[3]) b[3] = p[i + 1];
+      }
+      return { p: p, b: b };
     });
+    if (window.Path2D) {
+      try {
+        OUT_PATH = new Path2D();
+        OUT.forEach(function (p, i) { if (i) OUT_PATH.lineTo(p[0], p[1]); else OUT_PATH.moveTo(p[0], p[1]); });
+        OUT_PATH.closePath();
+      } catch (e) { OUT_PATH = null; }
+    }
     PMIN = data.pinRange[0]; PMAX = data.pinRange[1];
     PINS = data.pins.map(function (p) { return { x: p[0], y: p[1], n: p[2], hue: pinHue(p[2]) }; });
     buildLegend();
-    OV = { m: data.overview.m, im: null };
-    OV.im = makeImg(BASE + data.overview.file, function () {
-      elLoading.hidden = true;
-      draw();
-    });
-    OV.im.addEventListener('error', function () { elLoading.textContent = '地図画像を読み込めませんでした。'; });
+    tilesIn(TZ_BASE, OB[0], OB[1], OB[2], OB[3]).forEach(function (t) { loadTile(t[0], t[1], t[2]); });
     ready = true;
     refreshPlace();
     resize(true);
@@ -1399,7 +1526,7 @@
   if (isStandalone()) enterFs();
   resize(true);
   var xhr = new XMLHttpRequest();
-  xhr.open('GET', BASE + 'data.json?v=' + Math.floor(Date.now() / 3600000), true);
+  xhr.open('GET', BASE + 'data-v2.json?v=' + Math.floor(Date.now() / 3600000), true);
   xhr.onload = function () {
     if (xhr.status >= 200 && xhr.status < 300) {
       try { init(JSON.parse(xhr.responseText)); }
