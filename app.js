@@ -3855,6 +3855,191 @@
     document.addEventListener("click", function (e) { if (shareNow && !root.contains(e.target)) { shareClose(); } });
 
     var guide = $(".c-guide"), tut = $(".c-tut"), tagHint = $(".c-taghint"), tagHintTimer = 0, T = null;
+    // ---- ホーム画面に置く（アプリのように使う）案内 ----
+    var A2E = (function () {
+      var ua = navigator.userAgent || "", touch = (navigator.maxTouchPoints || 0) > 1;
+      var standalone = window.navigator.standalone === true;
+      try { standalone = standalone || window.matchMedia("(display-mode: standalone)").matches; } catch (e) {}
+      var ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch), iphone = /iPhone|iPod/.test(ua), android = /Android/.test(ua);
+      var inapp = /Line\/|FBAN|FBAV|Instagram|YJApp|GSA\/|Twitter|MicroMessenger|KAKAOTALK/i.test(ua) || (android && /; wv\)/.test(ua));
+      var br = /CriOS/.test(ua) ? "chrome" : /EdgiOS|EdgA/.test(ua) ? "edge" : /FxiOS|Firefox/.test(ua) ? "firefox" : /SamsungBrowser/.test(ua) ? "samsung"
+        : /OPR\/|OPiOS/.test(ua) ? "opera" : iphone || ipad ? "safari" : android && /Chrome\//.test(ua) ? "chrome" : "other";
+      var sv = +((ua.match(/Version\/(\d+)/) || [])[1] || 0);
+      var dev = iphone ? "iphone" : ipad ? "ipad" : android ? "android" : "";
+      var v = dev === "iphone" ? (br === "safari" ? (sv >= 26 ? "ios26" : "ios18") : br === "chrome" ? "iosc" : "other")
+        : dev === "ipad" ? (br === "safari" ? (sv >= 26 ? "ipad26" : "ipad18") : br === "chrome" ? "iosc" : "other")
+        : dev === "android" ? (br === "chrome" ? "andc" : br === "samsung" ? "sam" : "other") : "ios26";
+      if (inapp) { v = dev === "android" ? "andc" : dev === "ipad" ? "ipad26" : "ios26"; }
+      return { show: !!dev && !standalone, inapp: inapp, v: v };
+    })();
+    var A2V = {
+      ios26: { t: "iPhoneのSafari（iOS 26）", s: [["dots", "画面右下の「…」を押します。「…」がないときは、画面下の共有ボタン（四角から上向きの矢印）を押して、3へ進みます。"],
+        ["menuB:共有", "「共有」を押します。"], ["sheet", "「表示を増やす」を押します。"], ["list", "「ホーム画面に追加」を押します。"], ["dlgI", "「追加」を押します。"]] },
+      ios18: { t: "iPhoneのSafari（iOS 18まで）", s: [["shareB", "画面下の共有ボタン（四角から上向きの矢印）を押します。"],
+        ["list", "「ホーム画面に追加」を押します。見つからないときは、上へずらします。"], ["dlgI", "「追加」を押します。"]] },
+      iosc: { t: "iPhone・iPadのChrome", s: [["shareA", "アドレスバーの右の共有ボタン（四角から上向きの矢印）を押します。"],
+        ["list", "「ホーム画面に追加」を押します。見つからないときは「表示を増やす」を押します。"], ["dlgI", "「追加」を押します。"]] },
+      ipad26: { t: "iPadのSafari（iPadOS 26）", s: [["shareT", "画面上の共有ボタン（四角から上向きの矢印）を押します。"], ["sheet", "「表示を増やす」を押します。"],
+        ["list", "「ホーム画面に追加」を押します。"], ["dlgI", "「追加」を押します。"]] },
+      ipad18: { t: "iPadのSafari（iPadOS 18まで）", s: [["shareT", "画面上の共有ボタン（四角から上向きの矢印）を押します。"],
+        ["list", "「ホーム画面に追加」を押します。見つからないときは、上へずらします。"], ["dlgI", "「追加」を押します。"]] },
+      andc: { t: "AndroidのChrome", s: [["kebab", "画面右上の「︙」を押します。"],
+        ["menuT:ホーム画面に追加", "「ホーム画面に追加」を押します。「アプリをインストール」と出たときは「アプリをインストール」を押します。"], ["dlgA", "「追加」か「インストール」を押します。"]] },
+      sam: { t: "Galaxyのブラウザ（Samsung Internet）", s: [["burger", "画面右下の「≡」を押します。"], ["menuB:ページを追加", "「ページを追加」を押します。"],
+        ["samSheet", "「ホーム画面」を押します。"], ["dlgA", "「追加」を押します。"]] },
+      other: { t: "Edge・Firefoxなど、ほかのブラウザ", s: [["", "ブラウザのメニュー（「︙」「≡」「…」など）か、共有ボタンを開きます。"],
+        ["", "「ホーム画面に追加」「ページを追加」「電話に追加」などを押します。"], ["", "見つからないときは、Safari（AndroidはChrome）で開き直してから追加してください。"]] },
+    };
+    var A2T = [["iphone", "iPhone", ["ios26", "ios18", "iosc"]], ["ipad", "iPad", ["ipad26", "ipad18", "iosc"]], ["android", "Android", ["andc", "sam"]], ["other", "ほか", ["other"]]];
+    // 手順の図（画面の簡単な絵。押す場所をオレンジの輪で囲む）
+    function a2Pic(code) {
+      if (!code) { return ""; }
+      var i = code.indexOf(":"), k = i > 0 ? code.slice(0, i) : code, lab = i > 0 ? code.slice(i + 1) : "";
+      var HL = "#e8590c", F = "#22302a", G = "#d3dcd6", W = "#eef2ef";
+      var tx = function (x, y, s, size, anchor, col) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 8.5) + '" font-weight="700" text-anchor="' + (anchor || "start") + '" fill="' + (col || F) + '">' + esc(s) + "</text>"; };
+      var ring = function (cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + HL + '" stroke-width="2.6"/>'; };
+      var share = function (cx, cy) { return '<path d="M' + (cx - 3.6) + " " + (cy - 1.6) + "v6.2h7.2v-6.2M" + cx + " " + (cy + 1.2) + "v-7.4M" + (cx - 2.6) + " " + (cy - 3.6) + "L" + cx + " " + (cy - 6.2) + "l2.6 2.6" + '" fill="none" stroke="' + F + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      var page = function (y0) { return '<rect x="13" y="' + y0 + '" width="70" height="5" rx="2.5" fill="' + W + '"/><rect x="13" y="' + (y0 + 11) + '" width="56" height="5" rx="2.5" fill="' + W + '"/><rect x="13" y="' + (y0 + 22) + '" width="64" height="5" rx="2.5" fill="' + W + '"/>'; };
+      var rows = function (x, y, w, n, gap) { var o = ""; for (var r = 0; r < n; r++) { o += '<rect x="' + x + '" y="' + (y + r * gap) + '" width="' + (w - (r % 2) * 10) + '" height="4.5" rx="2.2" fill="' + G + '"/>'; } return o; };
+      var hlRow = function (x, y, w, s, plus) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="13" rx="4" fill="#fdebe0" stroke="' + HL + '" stroke-width="1.6"/>' +
+          (plus ? '<rect x="' + (x + 4) + '" y="' + (y + 3) + '" width="7" height="7" rx="1.8" fill="none" stroke="' + F + '" stroke-width="1.1"/><path d="M' + (x + 7.5) + " " + (y + 4.6) + "v3.8M" + (x + 5.6) + " " + (y + 6.5) + 'h3.8" stroke="' + F + '" stroke-width="1.1"/>' : "") +
+          tx(x + (plus ? 14 : 5), y + 9.4, s, s.length > 6 ? 7 : 7.6);
+      };
+      var o = "";
+      if (k === "dots") {
+        o = page(30) + '<rect x="10" y="108" width="58" height="14" rx="7" fill="' + W + '" stroke="' + G + '"/>' + rows(17, 113, 30, 1, 0) +
+          '<circle cx="79" cy="115" r="7.5" fill="' + W + '" stroke="' + G + '"/><path d="M75.6 115h.01M79 115h.01M82.4 115h.01" stroke="' + F + '" stroke-width="2.2" stroke-linecap="round"/>' + ring(79, 115, 10);
+      } else if (k === "shareB") {
+        o = '<rect x="10" y="9" width="76" height="12" rx="6" fill="' + W + '"/>' + page(30) + '<rect x="3" y="104" width="90" height="1" fill="' + G + '"/>' +
+          [18, 33, 63, 78].map(function (x) { return '<rect x="' + (x - 3.5) + '" y="111" width="7" height="7" rx="1.6" fill="none" stroke="' + G + '" stroke-width="1.5"/>'; }).join("") + share(48, 115) + ring(48, 114, 9.5);
+      } else if (k === "shareT") {
+        o = '<rect x="12" y="9" width="52" height="12" rx="6" fill="' + W + '"/>' + share(78, 16) + ring(78, 15, 9.5) + page(34) + page(68);
+      } else if (k === "shareA") {
+        o = '<rect x="8" y="8" width="80" height="16" rx="8" fill="' + W + '" stroke="' + G + '"/>' + rows(14, 14, 40, 1, 0) + share(77, 17) + ring(77, 16, 8.6) + page(34) + page(68);
+      } else if (k === "kebab") {
+        o = '<rect x="8" y="9" width="62" height="14" rx="7" fill="' + W + '" stroke="' + G + '"/>' + '<path d="M80 11.6h.01M80 16h.01M80 20.4h.01" stroke="' + F + '" stroke-width="2.4" stroke-linecap="round"/>' + ring(80, 16, 8.6) + page(34) + page(68);
+      } else if (k === "burger") {
+        o = '<rect x="10" y="9" width="76" height="12" rx="6" fill="' + W + '"/>' + page(30) + '<rect x="3" y="104" width="90" height="1" fill="' + G + '"/>' +
+          [18, 33, 48, 63].map(function (x) { return '<rect x="' + (x - 3.5) + '" y="111" width="7" height="7" rx="1.6" fill="none" stroke="' + G + '" stroke-width="1.5"/>'; }).join("") +
+          '<path d="M74.5 111.6h7M74.5 115h7M74.5 118.4h7" stroke="' + F + '" stroke-width="1.6" stroke-linecap="round"/>' + ring(78, 115, 9.5);
+      } else if (k === "menuB") {
+        o = page(16) + '<rect x="24" y="50" width="64" height="54" rx="9" fill="#fff" stroke="' + G + '"/>' + rows(31, 57, 46, 3, 9) + hlRow(28, 86, 56, lab, false) +
+          '<rect x="10" y="110" width="58" height="12" rx="6" fill="' + W + '"/><circle cx="79" cy="116" r="6.5" fill="' + W + '"/>';
+      } else if (k === "menuT") {
+        o = '<rect x="8" y="9" width="62" height="14" rx="7" fill="' + W + '"/>' + page(36) + '<rect x="18" y="26" width="72" height="58" rx="8" fill="#fff" stroke="' + G + '"/>' + rows(25, 33, 52, 3, 9) + hlRow(21, 64, 66, lab, false);
+      } else if (k === "sheet") {
+        o = '<rect x="3" y="30" width="90" height="100" rx="14" fill="#f7f9f8" stroke="' + G + '"/>' + rows(12, 38, 52, 1, 0) +
+          [16, 37, 58, 79].map(function (x) { return '<rect x="' + (x - 8) + '" y="50" width="16" height="16" rx="4.5" fill="' + G + '"/>'; }).join("") +
+          [16, 37, 58].map(function (x) { return '<circle cx="' + x + '" cy="86" r="8" fill="' + W + '" stroke="' + G + '"/>'; }).join("") +
+          '<circle cx="79" cy="86" r="8" fill="' + W + '" stroke="' + G + '"/><path d="M75.6 84.4l3.4 3.4l3.4-3.4" fill="none" stroke="' + F + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          ring(79, 86, 10.6) + tx(90, 108, "表示を増やす", 7.4, "end");
+      } else if (k === "list") {
+        o = '<rect x="3" y="20" width="90" height="110" rx="14" fill="#f7f9f8" stroke="' + G + '"/>' + rows(12, 32, 60, 5, 10) + hlRow(9, 86, 78, "ホーム画面に追加", true) + rows(12, 108, 50, 2, 10);
+      } else if (k === "dlgI") {
+        o = '<rect x="3" y="18" width="90" height="112" rx="14" fill="#f7f9f8" stroke="' + G + '"/>' + rows(11, 29, 22, 1, 0) +
+          '<rect x="58" y="23" width="28" height="15" rx="7.5" fill="#fdebe0" stroke="' + HL + '" stroke-width="1.6"/>' + tx(72, 33.6, "追加", 8.4, "middle") +
+          '<rect x="12" y="50" width="22" height="22" rx="5.5" fill="' + G + '"/><rect x="40" y="55" width="44" height="12" rx="4" fill="#fff" stroke="' + G + '"/>' + rows(12, 84, 70, 2, 10);
+      } else if (k === "dlgA") {
+        o = page(16) + '<rect x="8" y="40" width="80" height="58" rx="9" fill="#fff" stroke="' + G + '"/>' + rows(15, 48, 46, 1, 0) +
+          '<rect x="15" y="58" width="66" height="12" rx="3" fill="' + W + '" stroke="' + G + '"/>' + rows(28, 84, 18, 1, 0) +
+          '<rect x="54" y="78" width="28" height="15" rx="7.5" fill="#fdebe0" stroke="' + HL + '" stroke-width="1.6"/>' + tx(68, 88.6, "追加", 8.4, "middle");
+      } else if (k === "samSheet") {
+        o = page(16) + '<rect x="3" y="58" width="90" height="72" rx="14" fill="#f7f9f8" stroke="' + G + '"/>' + rows(12, 68, 56, 2, 11) + hlRow(9, 92, 78, "ホーム画面", false) + rows(12, 116, 44, 1, 0);
+      }
+      return '<svg class="c-a2-pic" viewBox="0 0 96 132" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="92" height="129" rx="15" fill="#fff" stroke="#9aa59e" stroke-width="2"/>' + o + "</svg>";
+    }
+    var A2 = { el: null, tab: "", v: "", from: null };
+    function a2Build() {
+      if (A2.el) { return A2.el; }
+      var el = document.createElement("div");
+      el.className = "c-a2";
+      el.hidden = true;
+      el.innerHTML = '<div class="c-a2-scrim" data-a2="close"></div><section class="c-a2-box" role="dialog" aria-modal="true" aria-labelledby="itbM-a2-h">' +
+        '<div class="c-a2-head"><h3 class="c-a2-h" id="itbM-a2-h">ホーム画面に置く</h3><button type="button" class="c-a2-x" data-a2="close" aria-label="閉じる">' + icon("close") + "</button></div>" +
+        '<div class="c-a2-body"><p class="c-a2-lead">ホーム画面にアイコンを置くと、次から1回押すだけで地図が開きます。アプリストアからのダウンロードも、会員登録もいりません。</p>' +
+        '<div class="c-a2-inapp"' + (A2E.inapp ? "" : " hidden") + '><p><b>アプリの中では、ホーム画面に追加できません。</b>LINE・X・Instagram・Yahoo! JAPANアプリなどの中で開いているときは、メニューの「ブラウザで開く」「Safariで開く」などで開き直してから、下の手順に進んでください。</p>' +
+        '<button type="button" class="c-a2-copy" data-a2="copy">' + icon("link") + "地図のURLをコピー</button></div>" +
+        '<div class="c-a2-tabs" role="tablist" aria-label="端末を選ぶ">' + A2T.map(function (t) {
+          return '<button type="button" class="c-a2-tab" role="tab" data-a2="tab" data-k="' + t[0] + '" aria-selected="false">' + esc(t[1]) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="c-a2-pane" role="tabpanel"></div>' +
+        '<p class="c-a2-done">ホーム画面にアイコンが出たら完了です。次からはアイコンを押すだけで、地図が開きます。</p>' +
+        '<p class="c-a2-note">画面の表示は、OSやブラウザの版によって違うことがあります。</p></div></section>';
+      el.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); a2Close(); } });
+      stage.appendChild(el);
+      return (A2.el = el);
+    }
+    function a2Paint() {
+      var el = A2.el, t = A2T.filter(function (x) { return x[0] === A2.tab; })[0] || A2T[0];
+      $$(".c-a2-tab", el).forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-k") === t[0] ? "true" : "false"); });
+      var v = t[2].indexOf(A2.v) !== -1 ? A2.v : t[2][0], d = A2V[v], alt = t[2].filter(function (x) { return x !== v; });
+      $(".c-a2-pane", el).innerHTML = '<p class="c-a2-vt">' + esc(d.t) + '</p><ol class="c-a2-steps">' + d.s.map(function (s, i) {
+        return '<li class="' + (s[0] ? "" : "is-text") + '">' + a2Pic(s[0]) + '<span class="c-a2-n">' + (i + 1) + '</span><span class="c-a2-tx">' + esc(s[1]) + "</span></li>";
+      }).join("") + "</ol>" + (alt.length ? '<p class="c-a2-alt"><span>ほかの場合：</span>' + alt.map(function (x) {
+        return '<button type="button" class="c-a2-altb" data-a2="var" data-v="' + x + '">' + esc(A2V[x].t) + "</button>";
+      }).join("") + "</p>" : "");
+    }
+    function a2Open(from) {
+      if (T) { return; }
+      drawerOpen(false);
+      a2Build();
+      A2.from = from || null;
+      A2.v = A2E.v;
+      A2.tab = (A2T.filter(function (t) { return t[2].indexOf(A2E.v) !== -1; })[0] || A2T[0])[0];
+      a2Paint();
+      A2.el.hidden = false;
+      $(".c-a2-body", A2.el).scrollTop = 0;
+      try { $(".c-a2-x", A2.el).focus({ preventScroll: true }); } catch (e) {}
+    }
+    function a2Close() {
+      if (!A2.el || A2.el.hidden) { return; }
+      A2.el.hidden = true;
+      var f = A2.from;
+      A2.from = null;
+      if (f && document.contains(f) && f.offsetParent) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function a2Copy() {
+      var u = location.href.split("#")[0], ok = function () { toast("URLをコピーしました。Safari（AndroidはChrome）に貼り付けて開いてください"); };
+      var old = function () {
+        var ta = document.createElement("textarea");
+        ta.value = u; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { toast("コピーできませんでした。アドレスを長押ししてコピーしてください"); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(ok, old); } else { old(); }
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-a2]") : null;
+      if (!b || !root.contains(b)) { return; }
+      var a = b.getAttribute("data-a2");
+      if (a === "open") { a2Open(b); }
+      else if (a === "close") { a2Close(); }
+      else if (a === "tab") { A2.tab = b.getAttribute("data-k"); A2.v = ""; a2Paint(); }
+      else if (a === "var") { A2.v = b.getAttribute("data-v"); a2Paint(); }
+      else if (a === "copy") { a2Copy(); }
+    });
+    // 使い方の説明：流れの説明と「30秒で試す」を1行にまとめ、空いた場所に、ホーム画面に置く案内を目立つように入れる
+    (function () {
+      if (!guide) { return; }
+      var steps = $(".c-guide-steps", guide), tryB = $(".c-guide-try", guide);
+      if (!steps || !tryB) { return; }
+      guide.classList.add("is-a2");
+      var tutRow = document.createElement("div");
+      tutRow.className = "c-guide-tut";
+      steps.parentNode.insertBefore(tutRow, steps);
+      tutRow.appendChild(steps);
+      tutRow.appendChild(tryB);
+      var card = document.createElement("div");
+      card.className = "c-a2card";
+      card.hidden = !A2E.show;
+      card.innerHTML = '<span class="c-a2card-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg></span>' +
+        '<span class="c-a2card-tx"><b>この地図を、アプリのように使えます</b><span>ホーム画面に置くと、次から1回押すだけで開けます。</span></span>' +
+        '<button type="button" class="c-a2card-go" data-a2="open">置き方を見る</button>';
+      tutRow.parentNode.insertBefore(card, tutRow);
+    })();
+
     function guideOpen(on) {
       if (!guide) { return; }
       var tg = $('[data-act="guide"]', guide);
