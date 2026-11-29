@@ -239,7 +239,9 @@ def main():
             # 分類に入るか、タグのどれかがある場所（地図の inPurp と同じ）
             want = {ti[t] for t in (p.get("tags") or []) if t in ti}
             cs = set(p.get("cats") or [])
-            pn[p["key"]] = n_of(lambda o: o["c"] in cs or any(t in want for t in o["tg"]))
+            # 地図から外す名前（暮らすの、公衆電話・案内標識のWi-Fiなど）
+            xr = re.compile(p["xname"]) if p.get("xname") else None
+            pn[p["key"]] = n_of(lambda o: (o["c"] in cs or any(t in want for t in o["tg"])) and not (xr and xr.search(o.get("n") or "")))
     meta = {k: v for k, v in M.items() if k not in ("areas", "tags", "labels", "cats", "facets")}
     meta.update({"areas": areas, "tags": tags, "labels": labels, "cats": cats, "facets": facets})
     idx_out = {
