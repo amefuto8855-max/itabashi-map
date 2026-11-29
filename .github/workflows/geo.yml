@@ -19,10 +19,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 住所・名前で座標を引き、今の座標とのずれを測る
+      - name: 前回の結果を取り出す
         run: |
+          git clone -q --depth 1 -b geo-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/geo" || mkdir -p "$RUNNER_TEMP/geo"
+          rm -rf "$RUNNER_TEMP/geo/.git"
           pip install -q pillow
-          python tools/geo/check.py data.json "$RUNNER_TEMP/geo"
+      - name: 住所・名前で座標を引き、今の座標とのずれを測る
+        run: if grep -qx check tools/geo/run.txt; then python tools/geo/check.py data.json "$RUNNER_TEMP/geo"; fi
+      - name: 板橋区のオープンデータから、施設の一覧（緯度・経度つき）を集める
+        run: if grep -qx od tools/geo/run.txt; then python tools/geo/od.py "$RUNNER_TEMP/geo"; fi
+      - name: 頼んだ場所の地図を描く
+        run: if grep -qx maps tools/geo/run.txt; then python tools/geo/maps.py tools/geo/maps_req.json "$RUNNER_TEMP/geo"; fi
       - name: 結果を geo-src ブランチに残す
         if: always()
         run: |
@@ -31,5 +38,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "板橋区のスポットの座標の照らし合わせ（$(TZ=Asia/Tokyo date +%F)）出典：国土地理院"
+          git commit -qm "板橋区のスポットの座標の照らし合わせ（$(TZ=Asia/Tokyo date +%F)）出典：国土地理院、東京都オープンデータカタログ（板橋区）"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:geo-src
