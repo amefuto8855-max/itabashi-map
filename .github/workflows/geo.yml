@@ -1,0 +1,35 @@
+name: 板橋区のスポットの座標を国土地理院の住所検索と照らし合わせる
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/geo.yml', 'tools/geo/**']
+permissions:
+  contents: write
+concurrency:
+  group: geo-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 住所・名前で座標を引き、今の座標とのずれを測る
+        run: |
+          pip install -q pillow
+          python tools/geo/check.py data.json "$RUNNER_TEMP/geo"
+      - name: 結果を geo-src ブランチに残す
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/geo"
+          git init -q -b geo-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "板橋区のスポットの座標の照らし合わせ（$(TZ=Asia/Tokyo date +%F)）出典：国土地理院"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:geo-src
