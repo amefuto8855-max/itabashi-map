@@ -248,6 +248,7 @@ def main():
     kk_tag = {i for i, t in enumerate(tags) if t.startswith("観光:")}
     # 目的ごとの件数（最初の画面のボタンに出す全体の数）。目的の決まりは purposes.json（地図の設定から書き出したもの）
     pn = {"kanko": n_of(lambda o: any(t in kk_tag for t in o["tg"]))}
+    ptests = {}
     pp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "purposes.json")
     if os.path.exists(pp):
         for p in load(pp):
@@ -256,7 +257,13 @@ def main():
             cs = set(p.get("cats") or [])
             # 地図から外す名前（暮らすの、公衆電話・案内標識のWi-Fiなど）
             xr = re.compile(p["xname"]) if p.get("xname") else None
-            pn[p["key"]] = n_of(lambda o: (o["c"] in cs or any(t in want for t in o["tg"])) and not (xr and xr.search(o.get("n") or "")))
+            test = (lambda cs, want, xr: lambda o: (o["c"] in cs or any(t in want for t in o["tg"])) and not (xr and xr.search(o.get("n") or "")))(cs, want, xr)
+            ptests[p["key"]] = test
+            pn[p["key"]] = n_of(test)
+    # 区（市）ごと・目的ごとの件数。一覧の「町から探す」で、目的に合う場所がない区を、読み込まずに外すため
+    for row in area_rows:
+        lst = by_area[row[1]]
+        row.append({k: sum(1 for o in lst if f(o)) for k, f in ptests.items()})
     meta = {k: v for k, v in M.items() if k not in ("areas", "tags", "labels", "cats", "facets")}
     meta.update({"areas": areas, "tags": tags, "labels": labels, "cats": cats, "facets": facets})
     idx_out = {
