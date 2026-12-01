@@ -463,3 +463,16 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-guide-key{margin:12px 0 0}
 #itbM .c-guide-key-h{margin:0 0 4px;font-size:calc(14px*var(--tz,1));font-weight:800}
 #itbM .c-guide-key .c-key{margin:0}
+
+/* ===== 今日のお得（店の詳しい情報） ===== */
+#itbM .c-deal{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--panel)}
+#itbM .c-deal.is-today{background:#fff3e6;box-shadow:inset 4px 0 0 #e8590c}
+#itbM .c-deal-h{display:flex;align-items:center;gap:5px;margin:0;font-size:calc(13px*var(--tz,1));font-weight:800;color:var(--ink2)}
+#itbM .c-deal.is-today .c-deal-h{color:#b8430a}
+#itbM .c-deal-h svg{width:15px;height:15px}
+#itbM .c-deal-h~.c-deal-h{margin-top:12px}
+#itbM .c-deal-n{margin:4px 0 0;font-size:calc(15px*var(--tz,1));font-weight:800;line-height:1.45}
+#itbM .c-deal-t{margin:2px 0 0;font-size:calc(14px*var(--tz,1));line-height:1.6}
+#itbM .c-deal-s{margin:4px 0 0;font-size:calc(12px*var(--tz,1));line-height:1.5;color:var(--ink2)}
+#itbM .c-deal-s a{color:inherit}
+#itbM .c-deal-note{margin:8px 0 0;font-size:calc(11.5px*var(--tz,1));line-height:1.6;color:var(--ink3)}
