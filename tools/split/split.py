@@ -243,6 +243,43 @@ def main():
         tl = sorted(towns.items(), key=lambda kv: (kv[0] == name + "内", kana.get(kv[0], kv[0])))
         area_rows.append([code, name, len(lst), bb, [[t, n] for t, n in tl]])
 
+    # ---- 勉強・PC作業ができる場所（地図の条件「勉強・PC作業」。暮らす・食べる・出かけるのどこから選んでも、全部を出す。f の 256） ----
+    # 1. 学習席・自習スペース、PC席、持ち込みPC席のある場所
+    # 2. Wi-Fiか電源がある飲食店（わかる店だけ）
+    # 3. 無料Wi-Fiが使える屋内の施設：図書館・博物館など・集会や学習の施設・区や市の体育館と、屋内の植物館・区の窓口の施設
+    #    公園・庭園と民間のジムは入れない（ジムは、コワーキングスペースのある店だけ入れる）。説明に「Wi-Fiなし」とある場所も入れない
+    st_seat = {ti[t] for t in ("学習・PC:学習席・自習スペース", "学習・PC:PC席", "学習・PC:持ち込みPC席") if t in ti}
+    st_food = {ti[t] for t in ("条件:Wi-Fiあり", "条件:電源あり") if t in ti}
+    st_wifi = {ti[t] for t in ("設備:TOKYO FREE Wi-Fi", "設備:区の無料Wi-Fi", "学習・PC:Wi-Fi") if t in ti}
+    st_in = ti.get("時間・天候:屋内")
+    st_xn = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
+
+    def study(o):
+        tg = set(o["tg"])
+        if tg & st_seat:
+            return True
+        c = str(o["c"])
+        if int(c) >= 100:
+            return bool(tg & st_food)
+        if not tg & st_wifi or st_xn.search(o.get("n") or ""):
+            return False
+        txt = " ".join(str(s[1]) for s in o.get("sp", []))
+        if "Wi-Fiなし" in txt:
+            return False
+        if c in ("3", "5", "8") or o.get("s") == "2-1":
+            return True
+        if c in ("6", "12"):
+            return st_in in tg
+        return c == "2" and "コワーキング" in txt
+    n_st = 0
+    for o in items:
+        if study(o):
+            o["f"] = (o.get("f") or 0) | 256
+            n_st += 1
+        elif (o.get("f") or 0) & 256:
+            o["f"] &= ~256
+    print("勉強・PC作業ができる場所", n_st)
+
     def n_of(test):
         return sum(1 for o in items if test(o))
     kk_tag = {i for i, t in enumerate(tags) if t.startswith("観光:")}
@@ -260,6 +297,9 @@ def main():
             test = (lambda cs, want, xr: lambda o: (o["c"] in cs or any(t in want for t in o["tg"])) and not (xr and xr.search(o.get("n") or "")))(cs, want, xr)
             ptests[p["key"]] = test
             pn[p["key"]] = n_of(test)
+    # 勉強・PC作業は、3つの地図に共通の条件。区ごとの件数で、当てはまる場所のある区だけを読み込む
+    ptests["study"] = lambda o: bool((o.get("f") or 0) & 256)
+    pn["study"] = n_st
     # 区（市）ごと・目的ごとの件数。一覧の「町から探す」で、目的に合う場所がない区を、読み込まずに外すため
     for row in area_rows:
         lst = by_area[row[1]]
