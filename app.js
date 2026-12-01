@@ -42,10 +42,12 @@
     routes: sget('routes', []),
     shown: sget('shown', {}),
     corrMode: false, sheet: false, fs: false, wake: null,
-    pinsOn: sget('pins', true) !== false, selPin: -1
+    pinsOn: sget('pins', true) !== false, selPin: -1,
+    memos: [], memoMode: false, memoDlg: null
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
+  loadMemos();
 
   /* ---------- data (filled after data-v2.json loads) ---------- */
   var D = null, ready = false;
@@ -59,6 +61,11 @@
     return [(X - G.X0) / G.R0, (G.Y0 - Y) / G.R0];
   }
   function toW(lat, lon) { var p = rawW(lat, lon); p[0] += S.corr.dx; p[1] += S.corr.dy; return p; }
+  /* world units -> lat/lon (inverse of rawW) */
+  function toLL(x, y) {
+    var X = x * G.R0 + G.X0, Y = G.Y0 - y * G.R0;
+    return [r6((2 * Math.atan(Math.exp(Y / EARTH_R)) - Math.PI / 2) / DEG), r6(X / EARTH_R / DEG)];
+  }
   function unitsPerMeter(lat) { return 1 / (G.R0 * Math.cos((lat == null ? G.lat0 : lat) * DEG)); }
   function hdgVec(h) { return [Math.sin(h * DEG), -Math.cos(h * DEG)]; }
   function hav(a1, o1, a2, o2) {
@@ -145,6 +152,7 @@
     rec: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ff5a4f"/></svg>',
     stop: '<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="#ff5a4f"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 2.6c-3.5 0-6.3 2.7-6.3 6.2 0 4.5 6.3 12.4 6.3 12.4s6.3-7.9 6.3-12.4c0-3.5-2.8-6.2-6.3-6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="8.9" r="2.3" fill="currentColor"/></svg>',
+    memo: '<svg viewBox="0 0 24 24"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.6L12 20.4 9.6 16H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.6 8.4h8.8M7.6 11.9h5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     list: '<svg viewBox="0 0 24 24"><path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.3" cy="6.5" r="1.5" fill="currentColor"/><circle cx="4.3" cy="12" r="1.5" fill="currentColor"/><circle cx="4.3" cy="17.5" r="1.5" fill="currentColor"/></svg>',
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     unfull: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -226,6 +234,19 @@
     '#itabashi-map .izm-card{width:100%;max-width:360px;padding:16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}',
     '#itabashi-map .izm-card p{margin:0 0 14px;font-size:14px}',
     '#itabashi-map .izm-card .izm-row{justify-content:flex-end}',
+    '#itabashi-map .izm-dialog.izm-dtop{align-items:flex-start;padding:64px 12px 12px;background:rgba(0,0,0,.45)}',
+    '#itabashi-map.izm-fs .izm-dialog.izm-dtop{padding-top:calc(64px + env(safe-area-inset-top,0px))}',
+    '#itabashi-map .izm-card.izm-mcard{display:flex;flex-direction:column;max-height:100%;border-color:rgba(168,85,247,.6);box-shadow:0 8px 30px rgba(0,0,0,.45)}',
+    '#itabashi-map .izm-mhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 10px}',
+    '#itabashi-map .izm-mhead b{font-size:15px}',
+    '#itabashi-map .izm-ta{display:block;flex:0 1 auto;width:100%;height:132px;min-height:76px;margin:0 0 12px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font:16px/1.5 ' + FONT + ';resize:none;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:pan-y}',
+    '#itabashi-map .izm-ta:focus{border-color:rgba(168,85,247,.8)}',
+    '#itabashi-map .izm-ta::placeholder{color:var(--sub)}',
+    '#itabashi-map .izm-mtext{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0 0 14px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:15px;line-height:1.6;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}',
+    '#itabashi-map .izm-mcard .izm-danger{margin-right:auto}',
+    '#itabashi-map .izm-mgrp{display:flex;gap:8px;margin-left:auto}',
+    '#itabashi-map .izm-dialog.izm-dtop.izm-dbot{align-items:flex-end;padding:12px}',
+    '#itabashi-map.izm-fs .izm-dialog.izm-dtop.izm-dbot{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}',
     '#itabashi-map .izm-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:var(--sub);font-size:13px}',
     '#itabashi-map .izm-err{position:absolute;left:12px;right:12px;top:12px;z-index:10;padding:12px;border-radius:10px;background:#3a1518;color:#ffd6d2;font-size:13px}'
   ].join('');
@@ -240,7 +261,8 @@
     '<div class="izm-top"><div class="izm-pill izm-status"></div><div class="izm-pill izm-hud" hidden><span class="izm-rdot"></span><span class="izm-hudtxt"></span></div></div>' +
     '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div></div>' +
     '<div class="izm-side">' +
-    '<button type="button" class="izm-lay" data-act="pins" aria-label="ピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
+    '<button type="button" class="izm-lay" data-act="pins" aria-label="総戸数のピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
+    '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
     '<button type="button" data-act="zin" aria-label="拡大">' + ICON.plus + '</button><button type="button" data-act="zout" aria-label="縮小">' + ICON.minus + '</button></div>' +
     '<div class="izm-banner" hidden></div>' +
     '<div class="izm-bar">' +
@@ -267,7 +289,7 @@
   var elLegend = q('.izm-legend'), elLoading = q('.izm-loading');
   var btn = {
     locate: q('[data-act=locate]'), rec: q('[data-act=rec]'), fix: q('[data-act=fix]'),
-    list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]')
+    list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]'), memo: q('[data-act=memo]')
   };
 
   /* ---------- aerial photo tiles (地理院タイル・全国最新写真) ---------- */
@@ -389,6 +411,7 @@
     var list = S.routes.filter(function (x) { return S.shown[x.id]; });
     if (S.rec) list.push(S.rec);
     list.forEach(function (x) { var b = routeBox(x); if (b[0] <= b[2]) add(b[0], b[1], b[2], b[3]); });
+    S.memos.forEach(function (m) { var w = memoW(m); add(w[0], w[1], w[0], w[1]); });
     return r;
   }
   function clampView() {
@@ -405,7 +428,7 @@
     v.ty = TOP + (S.ch - TOP - BOTTOM - BH * v.s) / 2 - OB[1] * v.s;
   }
   function resize(refit) {
-    if (ready && !S.fs) {
+    if (ready && !S.fs && !S.memoDlg) {
       var BW = OB[2] - OB[0], BH = OB[3] - OB[1];
       var want = Math.round(Math.min(Math.max(root.clientWidth * BH / BW + TOP + BOTTOM, 380), (window.innerHeight || 800) * 0.82));
       if (Math.abs(root.offsetHeight - want) > 1) root.style.height = want + 'px';
@@ -594,6 +617,56 @@
     }
     return hit;
   }
+  /* memo pins: white note-shaped callouts (総戸数のピンとは形と色を変える) */
+  function memoW(m) { if (!m._w) m._w = rawW(m.lat, m.lon); return m._w; }
+  function memoSmall() { return S.view.s < 0.5; }
+  function drawMemoPin(c, x, y, big, small) {
+    var k = big ? 1.3 : small ? 0.85 : 1, w = 20 * k, h = 15 * k, tip = 7 * k, r = 3.5 * k;
+    var bx = x - w / 2, by = y - tip - h;
+    c.save();
+    c.beginPath(); c.ellipse(x, y, 4 * k, 1.6 * k, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.45)'; c.fill();
+    c.beginPath();
+    c.moveTo(bx + r, by);
+    c.arcTo(bx + w, by, bx + w, by + h, r);
+    c.arcTo(bx + w, by + h, bx, by + h, r);
+    c.lineTo(x + 4.5 * k, by + h);
+    c.lineTo(x, y);
+    c.lineTo(x - 4.5 * k, by + h);
+    c.arcTo(bx, by + h, bx, by, r);
+    c.arcTo(bx, by, bx + w, by, r);
+    c.closePath();
+    c.fillStyle = '#fff'; c.fill();
+    c.lineJoin = 'round';
+    c.lineWidth = big ? 2.6 : 1.5; c.strokeStyle = big ? '#a855f7' : 'rgba(46,16,101,.95)'; c.stroke();
+    c.lineCap = 'round'; c.lineWidth = 1.8 * k; c.strokeStyle = '#7c3aed';
+    c.beginPath();
+    c.moveTo(bx + 5 * k, by + 5 * k); c.lineTo(bx + w - 5 * k, by + 5 * k);
+    c.moveTo(bx + 5 * k, by + 10 * k); c.lineTo(bx + w - 8.5 * k, by + 10 * k);
+    c.stroke();
+    c.restore();
+  }
+  function drawMemos(c) {
+    var v = S.view, small = memoSmall(), d = S.memoDlg, sel = null;
+    for (var i = 0; i < S.memos.length; i++) {
+      var m = S.memos[i];
+      if (d && d.id === m.id) { sel = m; continue; }
+      var w = memoW(m), x = v.tx + w[0] * v.s, y = v.ty + w[1] * v.s;
+      if (x < -30 || y < -10 || x > S.cw + 30 || y > S.ch + 40) continue;
+      drawMemoPin(c, x, y, false, small);
+    }
+    if (d) {
+      var p = d.mode === 'new' ? [d.x, d.y] : sel ? memoW(sel) : null;
+      if (p) drawMemoPin(c, v.tx + p[0] * v.s, v.ty + p[1] * v.s, true, false);
+    }
+  }
+  function pickMemo(pt) {
+    var hit = null, best = 1e9, v = S.view, lift = memoSmall() ? 12.5 : 14.5;
+    for (var i = 0; i < S.memos.length; i++) {
+      var w = memoW(S.memos[i]), d = Math.hypot(pt.x - (v.tx + w[0] * v.s), pt.y - (v.ty + w[1] * v.s - lift));
+      if (d < 20 && d <= best) { best = d; hit = S.memos[i]; }
+    }
+    return hit;
+  }
   /* draw a source rect of a tile image onto the device-pixel rect of world rect wr (identity transform) */
   function drawTileImg(c, im, sx, sy, sw, sh, wr, k, ox, oy, dpr) {
     var dx0 = Math.round(dpr * (ox + wr[0] * k)), dy0 = Math.round(dpr * (oy + wr[1] * k));
@@ -693,6 +766,7 @@
     }
     if (S.rec) drawRoute(ctx, S.rec, REC_COLOR, map, 1, true);
     if (S.pinsOn) drawPins(ctx);
+    drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
   }
@@ -703,7 +777,7 @@
     elStatus.classList.toggle('izm-warn', !!warn);
   }
   function updateStatus() {
-    if (S.corrMode) { elTop.hidden = true; return; }
+    if (S.corrMode || S.memoMode) { elTop.hidden = true; return; }
     elTop.hidden = false;
     if (!ready) return setStatus('地図を読み込み中…', false);
     if (S.gpsErr && !S.fix) return setStatus(esc(S.gpsErr), true);
@@ -722,6 +796,7 @@
     btn.fix.classList.toggle('izm-on', S.corrMode);
     btn.list.classList.toggle('izm-on', S.sheet);
     btn.pins.classList.toggle('izm-on', S.pinsOn);
+    btn.memo.classList.toggle('izm-on', S.memoMode);
     elLegend.hidden = !S.pinsOn || !PINS.length;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
     if (S.rec) { btn.rec.classList.add('izm-recon'); btn.rec.innerHTML = ICON.stop + '<span>停止</span>'; }
@@ -968,6 +1043,7 @@
       toast('現在地を取得してから、もう一度「補正」を押してください', 4500);
       return;
     }
+    closeMemoMode();
     S.corrMode = true; S.follow = false;
     var m = corrMeters();
     elBanner.innerHTML =
@@ -1004,9 +1080,190 @@
     draw();
   }
 
+  /* ---------- memo pins (このブラウザの中だけに保存) ---------- */
+  var SAVE_FULL = '保存領域がいっぱいのため、ブラウザに保存できませんでした。「記録一覧」の「まとめて保存」で書き出してください';
+  function cleanMemos(a) {
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (m) {
+      return m && typeof m.id === 'string' && typeof m.text === 'string' &&
+        typeof m.lat === 'number' && typeof m.lon === 'number' && isFinite(m.lat) && isFinite(m.lon);
+    });
+  }
+  function loadMemos() { S.memos = cleanMemos(sget('memos', [])); }
+  function findMemo(id) { for (var i = 0; i < S.memos.length; i++) if (S.memos[i].id === id) return S.memos[i]; return null; }
+  function newMemoId() {
+    var id;
+    do id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); while (findMemo(id));
+    return id;
+  }
+  function commitMemos(change) {
+    change(S.memos);
+    S.memos.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
+    return sset('memos', S.memos);
+  }
+  function cleanText(s) {
+    return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/^\s+|\s+$/g, '');
+  }
+  function placeName(x, y) { return insideWard(x, y) ? (districtAt(x, y) || AREA_NAME) : AREA_NAME + 'の外'; }
+  function curW() {
+    if (!S.fix || !ready) {
+      onLocate();
+      toast('現在地を取得しています。取得できたら、もう一度「今いる場所に置く」を押してください', 5000);
+      return null;
+    }
+    return toW(S.fix.lat, S.fix.lon);
+  }
+  function openMemoMode() {
+    if (!ready) return;
+    if (S.corrMode) closeCorr();
+    if (S.sheet) closeSheet();
+    S.memoMode = true; S.follow = false; S.selPin = -1;
+    elBanner.innerHTML =
+      '<div><b>メモを置く</b>　メモを置く場所を地図上でタップしてください</div>' +
+      '<div class="izm-row"><button type="button" class="izm-btn" data-act="mcancel">やめる</button>' +
+      '<button type="button" class="izm-btn izm-pri" data-act="mcur">今いる場所に置く</button></div>';
+    elBanner.hidden = false;
+    updateStatus(); updateButtons(); draw();
+  }
+  function closeMemoMode() {
+    if (!S.memoMode) return;
+    S.memoMode = false; elBanner.hidden = true;
+    updateStatus(); updateButtons();
+  }
+  var memoDelT = 0, memoScroll = [0, 0], ghostUntil = 0;
+  function memoHead(title, place) { return '<div class="izm-mhead"><b>' + title + '</b><span class="izm-sub">' + esc(place) + '</span></div>'; }
+  function showMemoCard(html, value) {
+    clearTimeout(memoDelT); memoDelT = 0;
+    elDialog.innerHTML = '<div class="izm-card izm-mcard">' + html + '</div>';
+    elDialog.classList.add('izm-dtop');
+    elDialog.classList.remove('izm-dbot');
+    elDialog.hidden = false;
+    var ta = elDialog.querySelector('.izm-ta');
+    if (ta) {
+      if (value != null) ta.value = value;
+      memoScroll = [window.pageXOffset || 0, window.pageYOffset || 0];
+      ta.addEventListener('blur', function () {
+        if (S.fs) setTimeout(function () { if (S.fs) window.scrollTo(memoScroll[0], memoScroll[1]); }, 80);
+      });
+      try { ta.focus(); var n = ta.value.length; ta.setSelectionRange(n, n); } catch (e) {}
+    }
+    draw();
+  }
+  function closeMemoDlg() {
+    if (!S.memoDlg) return;
+    S.memoDlg = null;
+    clearTimeout(memoDelT); memoDelT = 0;
+    var ta = elDialog.querySelector('.izm-ta');
+    if (ta) { try { ta.blur(); } catch (e) {} }
+    elDialog.hidden = true; elDialog.innerHTML = ''; elDialog.classList.remove('izm-dtop'); elDialog.classList.remove('izm-dbot');
+    resize(false);
+    draw();
+  }
+  function openMemoNew(x, y, cur) {
+    closeMemoMode();
+    S.memoDlg = { mode: 'new', x: x, y: y, cur: !!cur };
+    var place = cur ? '今いる場所（' + placeName(x, y) + '）' : placeName(x, y);
+    showMemoCard(
+      memoHead('メモを置く', place) +
+      '<textarea class="izm-ta" maxlength="2000" placeholder="メモを入力"></textarea>' +
+      '<div class="izm-row">' +
+      (cur ? '' : '<button type="button" class="izm-btn" data-act="mhere">今いる場所に置く</button>') +
+      '<span class="izm-mgrp"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
+      '<button type="button" class="izm-btn izm-pri" data-act="msave">ここに置く</button></span></div>');
+  }
+  /* put the memo card at the bottom when it would hide the tapped pin */
+  function placeMemoCard(p) {
+    var card = elDialog.querySelector('.izm-mcard');
+    elDialog.classList.remove('izm-dbot');
+    if (!card || !p) return;
+    var sy = S.view.ty + p[1] * S.view.s, h = card.offsetHeight;
+    if (sy - 34 < 64 + h && sy < S.ch - 12 - h - 6) elDialog.classList.add('izm-dbot');
+  }
+  function openMemoView(m) {
+    closeMemoMode();
+    S.selPin = -1;
+    S.memoDlg = { mode: 'view', id: m.id };
+    var w = memoW(m), t = m.t || Date.now();
+    showMemoCard(
+      memoHead('メモ', placeName(w[0], w[1]) + '・' + fmtDay(t, new Date(t).getFullYear() !== new Date().getFullYear()) + ' ' + hhmm(t)) +
+      '<div class="izm-mtext">' + esc(m.text) + '</div>' +
+      '<div class="izm-row"><button type="button" class="izm-btn izm-danger" data-act="mdel">削除</button>' +
+      '<button type="button" class="izm-btn" data-act="medit">書き直し</button>' +
+      '<button type="button" class="izm-btn izm-pri" data-act="mclose">閉じる</button></div>');
+    placeMemoCard(w);
+  }
+  function openMemoEdit(m) {
+    S.memoDlg = { mode: 'edit', id: m.id, keep: { id: m.id, lat: m.lat, lon: m.lon, t: m.t } };
+    var w = memoW(m);
+    showMemoCard(
+      memoHead('メモを書き直す', placeName(w[0], w[1])) +
+      '<textarea class="izm-ta" maxlength="2000"></textarea>' +
+      '<div class="izm-row"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
+      '<button type="button" class="izm-btn izm-pri" data-act="msave">保存</button></div>', m.text);
+  }
+  function saveMemo(atCurrent) {
+    var d = S.memoDlg, ta = elDialog.querySelector('.izm-ta');
+    if (!d || !ta) return;
+    var text = cleanText(ta.value);
+    if (!text) { toast('メモを入力してください'); try { ta.focus(); } catch (e) {} return; }
+    var now = Date.now(), ok;
+    if (d.mode === 'new') {
+      var x = d.x, y = d.y;
+      if (atCurrent) { var p = curW(); if (!p) return; x = p[0]; y = p[1]; }
+      var ll = toLL(x, y), m = { id: newMemoId(), lat: ll[0], lon: ll[1], text: text, t: now, u: now };
+      ok = commitMemos(function (list) { list.push(m); });
+      closeMemoDlg();
+      toast(ok ? (atCurrent ? '今いる場所にメモを置きました' : 'メモを置きました') : SAVE_FULL, ok ? 2200 : 7000);
+    } else if (d.mode === 'edit') {
+      var keep = d.keep;
+      ok = commitMemos(function (list) {
+        for (var i = 0; i < list.length; i++) if (list[i].id === keep.id) { list[i].text = text; list[i].u = now; return; }
+        list.push({ id: keep.id, lat: keep.lat, lon: keep.lon, text: text, t: keep.t || now, u: now });
+      });
+      closeMemoDlg();
+      toast(ok ? 'メモを書き直しました' : SAVE_FULL, ok ? 2200 : 7000);
+    }
+  }
+  function askDeleteMemo() {
+    var d = S.memoDlg;
+    if (!d || d.mode !== 'view') return;
+    if (memoDelT) {
+      var id = d.id;
+      commitMemos(function (list) { for (var i = list.length - 1; i >= 0; i--) if (list[i].id === id) list.splice(i, 1); });
+      closeMemoDlg();
+      toast('メモを削除しました');
+      return;
+    }
+    var b = elDialog.querySelector('[data-act=mdel]');
+    if (b) { b.textContent = '削除する？'; b.classList.add('izm-ask'); }
+    memoDelT = setTimeout(function () {
+      memoDelT = 0;
+      var b2 = elDialog.querySelector('[data-act=mdel]');
+      if (b2) { b2.textContent = '削除'; b2.classList.remove('izm-ask'); }
+    }, 3500);
+  }
+  function memoAct(act) {
+    var d = S.memoDlg, m;
+    switch (act) {
+      case 'memo': if (S.memoMode) closeMemoMode(); else openMemoMode(); break;
+      case 'mcancel': closeMemoMode(); break;
+      case 'mcur': m = curW(); if (m) openMemoNew(m[0], m[1], true); break;
+      case 'msave': saveMemo(false); break;
+      case 'mhere': saveMemo(true); break;
+      case 'medit': m = d && findMemo(d.id); if (m) openMemoEdit(m); break;
+      case 'mdel': askDeleteMemo(); break;
+      case 'mclose':
+        m = d && d.mode === 'edit' ? findMemo(d.id) : null;
+        if (m) openMemoView(m); else closeMemoDlg();
+        break;
+      default: return false;
+    }
+    return true;
+  }
+
   /* ---------- route list ---------- */
   function renderList() {
-    if (!S.routes.length) { elList.innerHTML = '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録を戻せます</div>'; return; }
+    if (!S.routes.length) { elList.innerHTML = '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録とメモを戻せます</div>'; return; }
     var yr = new Date().getFullYear(), h = '';
     S.routes.forEach(function (r) {
       var on = !!S.shown[r.id], col = PAL[(r.c || 0) % PAL.length];
@@ -1025,7 +1282,7 @@
     elList.innerHTML = h;
   }
   function findRoute(id) { for (var i = 0; i < S.routes.length; i++) if (S.routes[i].id === id) return S.routes[i]; return null; }
-  function openSheet() { S.sheet = true; renderList(); elSheet.hidden = false; root.classList.add('izm-sheet-open'); updateButtons(); }
+  function openSheet() { closeMemoMode(); S.sheet = true; renderList(); elSheet.hidden = false; root.classList.add('izm-sheet-open'); updateButtons(); }
   function closeSheet() { S.sheet = false; elSheet.hidden = true; root.classList.remove('izm-sheet-open'); updateButtons(); }
   function viewRoute(r) {
     if (!ready) return;
@@ -1109,12 +1366,20 @@
     });
     out.push('</trk>');
   }
-  function buildGpx(list, title) {
+  function wptXml(m, out) {
+    var first = Array.from ? Array.from(m.text.split('\n')[0]) : m.text.split('\n')[0].split('');
+    var name = first.length > 40 ? first.slice(0, 40).join('') + '…' : first.join('');
+    out.push('<wpt lat="' + m.lat.toFixed(6) + '" lon="' + m.lon.toFixed(6) + '"><time>' + iso(m.t || Date.now()) + '</time>' +
+      '<name>' + esc(name) + '</name><desc>' + esc(m.text) + '</desc><type>memo</type>' +
+      '<extensions><izm:id>' + esc(m.id) + '</izm:id><izm:updated>' + iso(m.u || m.t || Date.now()) + '</izm:updated></extensions></wpt>');
+  }
+  function buildGpx(list, title, memos) {
     var out = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<gpx version="1.1" creator="itabashi map" xmlns="http://www.topografix.com/GPX/1/1" xmlns:izm="' + GPX_NS + '">',
       '<metadata><name>' + esc(title) + '</name><time>' + iso(Date.now()) + '</time></metadata>'
     ];
+    (memos || []).forEach(function (m) { wptXml(m, out); });
     list.forEach(function (r) { trkXml(r, out); });
     out.push('</gpx>');
     return out.join('\n');
@@ -1127,10 +1392,26 @@
     return isFinite(t) ? t : null;
   }
   function firstTag(el, name) { var l = el.getElementsByTagName(name); return l.length ? l[0] : null; }
-  function extTime(el, name) {
+  function extEl(el, name) {
     var l = el.getElementsByTagNameNS ? el.getElementsByTagNameNS(GPX_NS, name) : [];
     if (!l.length) l = el.getElementsByTagName('izm:' + name);
-    return l.length ? gpxTime(l[0]) : null;
+    return l.length ? l[0] : null;
+  }
+  function extTime(el, name) { return gpxTime(extEl(el, name)); }
+  function parseWpts(doc) {
+    var list = doc.getElementsByTagName('wpt'), out = [], now = Date.now();
+    for (var i = 0; i < list.length; i++) {
+      var w = list[i], la = parseFloat(w.getAttribute('lat')), lo = parseFloat(w.getAttribute('lon'));
+      if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) continue;
+      var text = '', tags = ['desc', 'cmt', 'name'];
+      for (var j = 0; j < tags.length && !text; j++) { var el = firstTag(w, tags[j]); if (el) text = cleanText(el.textContent); }
+      if (!text) continue;
+      var t = gpxTime(firstTag(w, 'time')), u = extTime(w, 'updated'), idEl = extEl(w, 'id');
+      var id = idEl ? String(idEl.textContent || '').trim() : '';
+      if (t == null) t = now;
+      out.push({ id: /^m[0-9a-z]{1,40}$/.test(id) ? id : '', lat: r6(la), lon: r6(lo), text: text, t: t, u: u != null ? u : t });
+    }
+    return out;
   }
   function parseGpx(text) {
     var doc = new DOMParser().parseFromString(text, 'application/xml');
@@ -1174,7 +1455,11 @@
       });
       out.push({ v: 1, id: 'r' + start, start: start, end: Math.max(end, start), dist: dist, segs: segs });
     });
-    return out;
+    return { routes: out, memos: parseWpts(doc) };
+  }
+  function sameMemo(a, b) {
+    if (b.id && a.id === b.id) return true;
+    return Math.abs(a.lat - b.lat) < 2e-6 && Math.abs(a.lon - b.lon) < 2e-6 && a.text === b.text;
   }
   function edgePoints(r) {
     var f = null, l = null, n = 0;
@@ -1190,7 +1475,7 @@
   function importFiles(files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
-    var added = 0, dup = 0, bad = 0, pending = list.length;
+    var added = 0, dup = 0, bad = 0, madded = 0, mdup = 0, pending = list.length;
     toast('読み込んでいます…', 8000);
     list.forEach(function (f) {
       var fr = new FileReader();
@@ -1199,10 +1484,16 @@
       try { fr.readAsText(f); } catch (e) { bad++; done(); }
     });
     function handle(text) {
-      var recs = null;
-      try { recs = parseGpx(text); } catch (e) { recs = null; }
-      if (!recs || !recs.length) { bad++; return; }
-      recs.forEach(function (r) {
+      var res = null;
+      try { res = parseGpx(text); } catch (e) { res = null; }
+      if (!res || (!res.routes.length && !res.memos.length)) { bad++; return; }
+      res.memos.forEach(function (m) {
+        for (var i = 0; i < S.memos.length; i++) if (sameMemo(S.memos[i], m)) { mdup++; return; }
+        if (!m.id || findMemo(m.id)) m.id = newMemoId();
+        S.memos.push(m);
+        madded++;
+      });
+      res.routes.forEach(function (r) {
         for (var i = 0; i < S.routes.length; i++) if (sameRoute(S.routes[i], r)) { dup++; return; }
         while (findRoute(r.id)) r.id += 'x';
         var ci = sget('cidx', 0);
@@ -1218,12 +1509,18 @@
       S.routes.sort(function (a, b) { return b.start - a.start; });
       var saved = added ? sset('routes', S.routes) : true;
       sset('shown', S.shown);
+      if (madded && !commitMemos(function () {})) saved = false;
       renderList(); draw();
-      var msg;
-      if (added) msg = added + '件の記録を復元しました' + (dup ? '（復元済みの' + dup + '件は飛ばしました）' : '');
+      var msg = '', skip = dup + mdup;
+      if (added && madded) msg = '記録' + added + '件とメモ' + madded + '件を復元しました';
+      else if (added) msg = added + '件の記録を復元しました';
+      else if (madded) msg = madded + '件のメモを復元しました';
+      if (msg) { if (skip) msg += '（復元済みの' + skip + '件は飛ばしました）'; }
+      else if (dup && mdup) msg = 'どの記録もメモも復元済みです';
+      else if (mdup) msg = 'どのメモも復元済みです';
       else if (dup) msg = 'どの記録も復元済みです';
       else msg = 'GPXファイルを読み込めませんでした';
-      if (bad && (added || dup)) msg += '。読めないファイルが' + bad + '件ありました';
+      if (bad && (added || dup || madded || mdup)) msg += '。読めないファイルが' + bad + '件ありました';
       if (!saved) msg = '保存領域がいっぱいのため、ブラウザに保存できませんでした';
       toast(msg, 5000);
     }
@@ -1274,9 +1571,10 @@
     saveFile(new Blob([buildGpx([r], routeName(r))], { type: 'application/gpx+xml' }), '板橋区_' + fileStamp(r.start) + '.gpx');
   }
   function exportAllGpx() {
-    if (!S.routes.length) { toast('保存した記録はありません'); return; }
+    if (!S.routes.length && !S.memos.length) { toast('保存した記録もメモもありません'); return; }
     var list = S.routes.slice().sort(function (a, b) { return a.start - b.start; });
-    saveFile(new Blob([buildGpx(list, AREA_NAME + ' 全記録')], { type: 'application/gpx+xml' }), '板橋区_全記録_' + fileStamp(Date.now()) + '.gpx');
+    var memos = S.memos.slice().sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
+    saveFile(new Blob([buildGpx(list, AREA_NAME + ' 全記録', memos)], { type: 'application/gpx+xml' }), '板橋区_全記録_' + fileStamp(Date.now()) + '.gpx');
   }
 
   /* ---------- fullscreen ---------- */
@@ -1339,10 +1637,15 @@
     if (S.outside) toast(AREA_NAME + 'の外にいます（境界まで' + fmtAway(S.outDist) + '）');
     updateButtons();
   }
+  /* a tap on the map that opens a memo card is followed by a "click" at the same spot; keep it off the card */
+  root.addEventListener('click', function (e) {
+    if (Date.now() < ghostUntil && e.target !== cv) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   root.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b || !root.contains(b)) return;
     var act = b.getAttribute('data-act');
+    if (memoAct(act)) return;
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
       case 'locate': onLocate(); break;
@@ -1354,7 +1657,7 @@
       case 'pins':
         S.pinsOn = !S.pinsOn; S.selPin = -1;
         sset('pins', S.pinsOn); updateButtons(); draw();
-        toast(S.pinsOn ? 'ピンを表示しました' : 'ピンを隠しました', 1400);
+        toast(S.pinsOn ? '総戸数のピンを表示しました' : '総戸数のピンを隠しました', 1400);
         break;
       case 'zin': zoomAt(1.6, S.cw / 2, centerY()); break;
       case 'zout': zoomAt(1 / 1.6, S.cw / 2, centerY()); break;
@@ -1374,6 +1677,10 @@
       case 'saveall': exportAllGpx(); break;
       case 'del': if (r) askDelete(r); break;
     }
+  });
+
+  elDialog.addEventListener('click', function (e) {
+    if (e.target === elDialog && S.memoDlg && S.memoDlg.mode === 'view') closeMemoDlg();
   });
 
   var elGpxIn = q('.izm-gpxin');
@@ -1443,7 +1750,14 @@
   cv.addEventListener('pointercancel', endPointer);
   function onTap(p) {
     if (!ready) return;
+    if (S.memoMode) {
+      lastTap = null; ghostUntil = Date.now() + 600;
+      openMemoNew((p.x - S.view.tx) / S.view.s, (p.y - S.view.ty) / S.view.s, false);
+      return;
+    }
     if (S.corrMode) { lastTap = null; applyCorr(p); return; }
+    var mh = pickMemo(p);
+    if (mh) { lastTap = null; ghostUntil = Date.now() + 600; openMemoView(mh); return; }
     if (S.pinsOn) {
       var hit = pickPin(p);
       if (hit >= 0) { S.selPin = hit === S.selPin ? -1 : hit; lastTap = null; draw(); return; }
@@ -1480,6 +1794,10 @@
     }
   });
   window.addEventListener('pagehide', saveCurrent);
+  window.addEventListener('storage', function (e) {
+    if (e.key !== null && e.key !== KP + 'memos') return;
+    loadMemos(); draw();
+  });
   if (window.ResizeObserver) new ResizeObserver(function () { resize(false); }).observe(root);
   window.addEventListener('resize', function () { resize(false); });
   window.addEventListener('orientationchange', function () { setTimeout(function () { resize(false); }, 300); });
