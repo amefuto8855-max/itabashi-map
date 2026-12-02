@@ -1,0 +1,35 @@
+{
+ "ways": 37311,
+ "skipped": {
+  "footway": 2547,
+  "service": 2353,
+  "steps": 20,
+  "construction": 16,
+  "corridor": 14,
+  "proposed": 7,
+  "path": 6,
+  "unclassified": 5,
+  "residential": 4,
+  "bus_stop": 4,
+  "cycleway": 3,
+  "tertiary": 1,
+  "services": 1
+ },
+ "kept": [
+  481,
+  7853,
+  3412
+ ],
+ "points": [
+  2519,
+  30583,
+  10700
+ ],
+ "km": [
+  129.5,
+  824.7,
+  141.5
+ ],
+ "bytes": 387344,
+ "date": "2026-12-01T20:58:13Z"
+}
