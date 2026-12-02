@@ -1,7 +1,7 @@
 """OpenStreetMap highways (Overpass JSON, out geom) -> roads-v1.json for the 板橋区 map.
 
 level 0 = 主要道路 (国道・都道), 1 = 車が通れる道路, 2 = 人が通れる道路
-usage: python3 tools/roads/build_roads.py osm.json roads-v1.json  (run from anywhere)
+usage: python3 tools/roads/build_roads.py <overpass.json | ways.geojsonseq> roads-v1.json [data-date]
 """
 import json, math, os, sys
 from shapely.geometry import LineString, Polygon
@@ -88,21 +88,45 @@ def encode(line):
     return flat
 
 
-src = json.load(open(SRC, encoding='utf-8'))
-els = [e for e in src.get('elements', []) if e.get('type') == 'way']
+def load_ways(path):
+    """Overpass JSON (out geom) or GeoJSON sequence from `osmium export` -> [(tags, [(lat, lon), ...])]"""
+    text = open(path, encoding='utf-8').read()
+    try:
+        src = json.loads(text)
+    except ValueError:
+        src = None
+    if isinstance(src, dict) and 'elements' in src:
+        out = []
+        for e in src['elements']:
+            if e.get('type') == 'way':
+                out.append((e.get('tags', {}), [(p['lat'], p['lon']) for p in (e.get('geometry') or []) if p]))
+        return out, src.get('osm3s', {}).get('timestamp_osm_base', '')
+    out = []
+    for line in text.split('\n'):
+        line = line.strip().lstrip('\x1e')
+        if not line:
+            continue
+        f = json.loads(line)
+        g = f.get('geometry') or {}
+        if g.get('type') == 'LineString':
+            out.append((f.get('properties') or {}, [(c[1], c[0]) for c in g['coordinates']]))
+    return out, ''
+
+
+els, base_date = load_ways(SRC)
+if len(sys.argv) > 3:
+    base_date = sys.argv[3]
 lv_out = [[], [], []]
 stats = {'ways': len(els), 'skipped': {}, 'kept': [0, 0, 0], 'points': [0, 0, 0], 'km': [0.0, 0.0, 0.0]}
-for e in els:
-    t = e.get('tags', {})
+for t, geo in els:
     lv = level(t)
     if lv is None:
         h = t.get('highway', '?')
         stats['skipped'][h] = stats['skipped'].get(h, 0) + 1
         continue
-    geo = [p for p in (e.get('geometry') or []) if p]
     if len(geo) < 2:
         continue
-    line = LineString([world(p['lat'], p['lon']) for p in geo])
+    line = LineString([world(la, lo) for la, lo in geo])
     if not CLIP_P.intersects(line):
         continue
     for part in parts(line.intersection(CLIP)):
@@ -115,8 +139,7 @@ for e in els:
         stats['points'][lv] += len(enc) // 2
         stats['km'][lv] += part.length * MPU / 1000
 
-meta = src.get('osm3s', {})
-out = {'v': 1, 'q': Q, 'src': '© OpenStreetMap contributors', 'date': meta.get('timestamp_osm_base', ''), 'lv': lv_out}
+out = {'v': 1, 'q': Q, 'src': '© OpenStreetMap contributors', 'date': base_date, 'lv': lv_out}
 txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 open(OUT, 'w', encoding='utf-8').write(txt)
 stats['km'] = [round(k, 1) for k in stats['km']]

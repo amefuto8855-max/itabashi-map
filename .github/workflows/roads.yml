@@ -1,6 +1,7 @@
 name: 道路データの更新
 
-# tools/roads/ を変えて push したときだけ動き、OpenStreetMap の道路を取得して roads-v1.json を作り直す
+# tools/roads/ を変えて push したときだけ動く。
+# Geofabrik の関東の OpenStreetMap データから板橋区まわりの道路を取り出し、roads-v1.json を作り直す
 on:
   push:
     branches: [main]
@@ -29,30 +30,38 @@ jobs:
           python-version: '3.12'
 
       - name: Install
-        run: pip install "shapely>=2,<3" 2>&1 | tee -a run.log
-
-      - name: Fetch OpenStreetMap highways
         run: |
-          ok=0
+          set -o pipefail
+          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install "shapely>=2,<3"; } 2>&1 | tail -n 20 | tee -a run.log
+
+      - name: Download OpenStreetMap (Kanto)
+        run: |
+          set -o pipefail
           for i in 1 2 3; do
-            for host in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter; do
-              echo "try $i $host" | tee -a run.log
-              curl -sS --max-time 420 -A "itabashi-map (https://github.com/amefuto8855-max/itabashi-map)" \
-                --data-urlencode data@tools/roads/query.overpassql "$host" -o osm.json 2>&1 | tee -a run.log
-              if python3 -c "import json,sys; d=json.load(open('osm.json')); n=len(d.get('elements',[])); print('elements', n); sys.exit(0 if n > 1000 else 1)" 2>&1 | tee -a run.log; test ${PIPESTATUS[0]} -eq 0; then
-                ok=1; break 2
-              fi
-              head -c 800 osm.json >> run.log 2>/dev/null || true
-              echo >> run.log
-              sleep 30
-            done
+            if curl -sSfL --retry 3 --max-time 900 -A "itabashi-map (https://github.com/amefuto8855-max/itabashi-map)" \
+                 -o kanto.osm.pbf https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf 2>&1 | tee -a run.log; then
+              break
+            fi
+            sleep 60
           done
-          test $ok = 1
+          ls -l kanto.osm.pbf | tee -a run.log
+          osmium fileinfo -g header.option.osmosis_replication_timestamp kanto.osm.pbf > date.txt 2>>run.log || echo "" > date.txt
+          cat date.txt | tee -a run.log
+
+      - name: Extract highways around the ward
+        run: |
+          set -o pipefail
+          {
+            osmium extract -b 139.6170,35.7300,139.7300,35.8060 -s complete_ways kanto.osm.pbf -o area.osm.pbf --overwrite &&
+            osmium tags-filter area.osm.pbf w/highway -o hw.osm.pbf --overwrite &&
+            osmium export hw.osm.pbf -f geojsonseq --geometry-types=linestring -o hw.geojsonseq --overwrite &&
+            wc -l hw.geojsonseq
+          } 2>&1 | tee -a run.log
 
       - name: Build roads-v1.json
         run: |
           set -o pipefail
-          python3 tools/roads/build_roads.py osm.json roads-v1.json 2>&1 | tee tools/roads/last-build.txt
+          python3 tools/roads/build_roads.py hw.geojsonseq roads-v1.json "$(cat date.txt)" 2>&1 | tee tools/roads/last-build.txt
 
       - name: Commit
         run: |
