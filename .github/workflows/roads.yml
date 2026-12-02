@@ -1,0 +1,74 @@
+name: 道路データの更新
+
+# tools/roads/ を変えて push したときだけ動き、OpenStreetMap の道路を取得して roads-v1.json を作り直す
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/roads/**'
+      - '.github/workflows/roads.yml'
+      - '!tools/roads/last-*.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roads
+  cancel-in-progress: false
+
+jobs:
+  roads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install "shapely>=2,<3" 2>&1 | tee -a run.log
+
+      - name: Fetch OpenStreetMap highways
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            for host in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter; do
+              echo "try $i $host" | tee -a run.log
+              curl -sS --max-time 420 -A "itabashi-map (https://github.com/amefuto8855-max/itabashi-map)" \
+                --data-urlencode data@tools/roads/query.overpassql "$host" -o osm.json 2>&1 | tee -a run.log
+              if python3 -c "import json,sys; d=json.load(open('osm.json')); n=len(d.get('elements',[])); print('elements', n); sys.exit(0 if n > 1000 else 1)" 2>&1 | tee -a run.log; test ${PIPESTATUS[0]} -eq 0; then
+                ok=1; break 2
+              fi
+              head -c 800 osm.json >> run.log 2>/dev/null || true
+              echo >> run.log
+              sleep 30
+            done
+          done
+          test $ok = 1
+
+      - name: Build roads-v1.json
+        run: |
+          set -o pipefail
+          python3 tools/roads/build_roads.py osm.json roads-v1.json 2>&1 | tee tools/roads/last-build.txt
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch tools/roads/last-error.txt
+          git add roads-v1.json tools/roads/last-build.txt
+          git commit -m "道路データ（OpenStreetMap）を更新" || exit 0
+          git push
+
+      - name: Save the log when something failed
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -c 20000 run.log > tools/roads/last-error.txt 2>/dev/null || echo "no log" > tools/roads/last-error.txt
+          git add tools/roads/last-error.txt
+          git commit -m "道路データの更新に失敗（ログ）" || exit 0
+          git push
