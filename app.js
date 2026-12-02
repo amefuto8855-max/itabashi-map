@@ -239,8 +239,13 @@
     '#itabashi-map .izm-card.izm-mcard{display:flex;flex-direction:column;max-height:100%;border-color:rgba(168,85,247,.6);box-shadow:0 8px 30px rgba(0,0,0,.45)}',
     '#itabashi-map .izm-mhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 10px}',
     '#itabashi-map .izm-mhead b{font-size:15px}',
-    '#itabashi-map .izm-ta{display:block;flex:0 1 auto;width:100%;height:132px;min-height:76px;margin:0 0 12px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font:16px/1.5 ' + FONT + ';resize:none;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:pan-y}',
-    '#itabashi-map .izm-ta:focus{border-color:rgba(168,85,247,.8)}',
+    '#itabashi-map .izm-ta{display:block;flex:0 1 auto;width:100%;height:112px;min-height:72px;margin:0 0 12px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font:16px/1.5 ' + FONT + ';resize:none;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:pan-y}',
+    '#itabashi-map .izm-ta:focus{border-color:rgba(255,255,255,.5)}',
+    '#itabashi-map .izm-mcol{display:flex;gap:6px;flex:0 0 auto;margin:0 0 10px}',
+    '#itabashi-map .izm-mcb{flex:1 1 0;min-width:0;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--sub);font-size:11px;font-weight:700}',
+    '#itabashi-map .izm-mcb svg{width:24px;height:24px;flex:none}',
+    '#itabashi-map .izm-mcb span{white-space:nowrap}',
+    '#itabashi-map .izm-mcb.izm-on{border:2px solid #fff;background:rgba(255,255,255,.16);color:var(--tx)}',
     '#itabashi-map .izm-ta::placeholder{color:var(--sub)}',
     '#itabashi-map .izm-mtext{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0 0 14px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:15px;line-height:1.6;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}',
     '#itabashi-map .izm-mcard .izm-danger{margin-right:auto}',
@@ -617,10 +622,21 @@
     }
     return hit;
   }
-  /* memo pins: white note-shaped callouts (総戸数のピンとは形と色を変える) */
+  /* memo pins: note-shaped callouts filled with the memo's color (総戸数のピンとは形を変える) */
+  var MEMO_COLORS = [
+    { k: 'purple', name: '紫', fill: '#7c3aed' },
+    { k: 'blue', name: '青', fill: '#2563eb' },
+    { k: 'red', name: '赤', fill: '#dc2626' },
+    { k: 'green', name: '緑', fill: '#16a34a' },
+    { k: 'orange', name: 'オレンジ', fill: '#f97316' }
+  ];
+  function memoColor(k) {
+    for (var i = 0; i < MEMO_COLORS.length; i++) if (MEMO_COLORS[i].k === k) return MEMO_COLORS[i];
+    return MEMO_COLORS[0];
+  }
   function memoW(m) { if (!m._w) m._w = rawW(m.lat, m.lon); return m._w; }
   function memoSmall() { return S.view.s < 0.5; }
-  function drawMemoPin(c, x, y, big, small) {
+  function drawMemoPin(c, x, y, big, small, fill) {
     var k = big ? 1.3 : small ? 0.85 : 1, w = 20 * k, h = 15 * k, tip = 7 * k, r = 3.5 * k;
     var bx = x - w / 2, by = y - tip - h;
     c.save();
@@ -635,10 +651,11 @@
     c.arcTo(bx, by + h, bx, by, r);
     c.arcTo(bx, by, bx + w, by, r);
     c.closePath();
-    c.fillStyle = '#fff'; c.fill();
     c.lineJoin = 'round';
-    c.lineWidth = big ? 2.6 : 1.5; c.strokeStyle = big ? '#a855f7' : 'rgba(46,16,101,.95)'; c.stroke();
-    c.lineCap = 'round'; c.lineWidth = 1.8 * k; c.strokeStyle = '#7c3aed';
+    if (big) { c.lineWidth = 5.5; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke(); }
+    c.fillStyle = fill; c.fill();
+    c.lineWidth = big ? 2.4 : 1.6; c.strokeStyle = big ? '#fff' : 'rgba(255,255,255,.92)'; c.stroke();
+    c.lineCap = 'round'; c.lineWidth = 1.8 * k; c.strokeStyle = '#fff';
     c.beginPath();
     c.moveTo(bx + 5 * k, by + 5 * k); c.lineTo(bx + w - 5 * k, by + 5 * k);
     c.moveTo(bx + 5 * k, by + 10 * k); c.lineTo(bx + w - 8.5 * k, by + 10 * k);
@@ -652,11 +669,12 @@
       if (d && d.id === m.id) { sel = m; continue; }
       var w = memoW(m), x = v.tx + w[0] * v.s, y = v.ty + w[1] * v.s;
       if (x < -30 || y < -10 || x > S.cw + 30 || y > S.ch + 40) continue;
-      drawMemoPin(c, x, y, false, small);
+      drawMemoPin(c, x, y, false, small, memoColor(m.c).fill);
     }
     if (d) {
       var p = d.mode === 'new' ? [d.x, d.y] : sel ? memoW(sel) : null;
-      if (p) drawMemoPin(c, v.tx + p[0] * v.s, v.ty + p[1] * v.s, true, false);
+      var col = d.mode === 'view' ? (sel && sel.c) : d.color;
+      if (p) drawMemoPin(c, v.tx + p[0] * v.s, v.ty + p[1] * v.s, true, false, memoColor(col).fill);
     }
   }
   function pickMemo(pt) {
@@ -1132,9 +1150,33 @@
   }
   var memoDelT = 0, memoScroll = [0, 0], ghostUntil = 0;
   function memoHead(title, place) { return '<div class="izm-mhead"><b>' + title + '</b><span class="izm-sub">' + esc(place) + '</span></div>'; }
-  function showMemoCard(html, value) {
+  function swatchSvg(fill) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4.4L12 20.6l-2.6-4.1H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="' + fill +
+      '" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.6 8.2h8.8M7.6 12h5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  function colorRow(sel) {
+    return '<div class="izm-mcol" role="radiogroup" aria-label="ピンの色">' + MEMO_COLORS.map(function (o) {
+      return '<button type="button" class="izm-mcb' + (o.k === sel ? ' izm-on' : '') + '" data-act="mcol" data-c="' + o.k + '" role="radio" aria-checked="' + (o.k === sel) + '">' +
+        swatchSvg(o.fill) + '<span>' + o.name + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function pickColor(k) {
+    var d = S.memoDlg;
+    if (!d || (d.mode !== 'new' && d.mode !== 'edit')) return;
+    d.color = memoColor(k).k;
+    var sws = elDialog.querySelectorAll('.izm-mcb');
+    for (var i = 0; i < sws.length; i++) {
+      var on = sws[i].getAttribute('data-c') === d.color;
+      sws[i].classList.toggle('izm-on', on);
+      sws[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    var card = elDialog.querySelector('.izm-mcard');
+    if (card) card.style.borderColor = memoColor(d.color).fill;
+    draw();
+  }
+  function showMemoCard(html, value, color) {
     clearTimeout(memoDelT); memoDelT = 0;
-    elDialog.innerHTML = '<div class="izm-card izm-mcard">' + html + '</div>';
+    elDialog.innerHTML = '<div class="izm-card izm-mcard" style="border-color:' + memoColor(color).fill + '">' + html + '</div>';
     elDialog.classList.add('izm-dtop');
     elDialog.classList.remove('izm-dbot');
     elDialog.hidden = false;
@@ -1161,15 +1203,15 @@
   }
   function openMemoNew(x, y, cur) {
     closeMemoMode();
-    S.memoDlg = { mode: 'new', x: x, y: y, cur: !!cur };
+    S.memoDlg = { mode: 'new', x: x, y: y, cur: !!cur, color: MEMO_COLORS[0].k };
     var place = cur ? '今いる場所（' + placeName(x, y) + '）' : placeName(x, y);
     showMemoCard(
-      memoHead('メモを置く', place) +
+      memoHead('メモを置く', place) + colorRow(S.memoDlg.color) +
       '<textarea class="izm-ta" maxlength="2000" placeholder="メモを入力"></textarea>' +
       '<div class="izm-row">' +
       (cur ? '' : '<button type="button" class="izm-btn" data-act="mhere">今いる場所に置く</button>') +
       '<span class="izm-mgrp"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
-      '<button type="button" class="izm-btn izm-pri" data-act="msave">ここに置く</button></span></div>');
+      '<button type="button" class="izm-btn izm-pri" data-act="msave">ここに置く</button></span></div>', null, S.memoDlg.color);
   }
   /* put the memo card at the bottom when it would hide the tapped pin */
   function placeMemoCard(p) {
@@ -1189,17 +1231,18 @@
       '<div class="izm-mtext">' + esc(m.text) + '</div>' +
       '<div class="izm-row"><button type="button" class="izm-btn izm-danger" data-act="mdel">削除</button>' +
       '<button type="button" class="izm-btn" data-act="medit">書き直し</button>' +
-      '<button type="button" class="izm-btn izm-pri" data-act="mclose">閉じる</button></div>');
+      '<button type="button" class="izm-btn izm-pri" data-act="mclose">閉じる</button></div>', null, m.c);
     placeMemoCard(w);
   }
   function openMemoEdit(m) {
-    S.memoDlg = { mode: 'edit', id: m.id, keep: { id: m.id, lat: m.lat, lon: m.lon, t: m.t } };
+    var col = memoColor(m.c).k;
+    S.memoDlg = { mode: 'edit', id: m.id, color: col, keep: { id: m.id, lat: m.lat, lon: m.lon, t: m.t } };
     var w = memoW(m);
     showMemoCard(
-      memoHead('メモを書き直す', placeName(w[0], w[1])) +
+      memoHead('メモを書き直す', placeName(w[0], w[1])) + colorRow(col) +
       '<textarea class="izm-ta" maxlength="2000"></textarea>' +
       '<div class="izm-row"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
-      '<button type="button" class="izm-btn izm-pri" data-act="msave">保存</button></div>', m.text);
+      '<button type="button" class="izm-btn izm-pri" data-act="msave">保存</button></div>', m.text, col);
   }
   function saveMemo(atCurrent) {
     var d = S.memoDlg, ta = elDialog.querySelector('.izm-ta');
@@ -1210,15 +1253,15 @@
     if (d.mode === 'new') {
       var x = d.x, y = d.y;
       if (atCurrent) { var p = curW(); if (!p) return; x = p[0]; y = p[1]; }
-      var ll = toLL(x, y), m = { id: newMemoId(), lat: ll[0], lon: ll[1], text: text, t: now, u: now };
+      var ll = toLL(x, y), m = { id: newMemoId(), lat: ll[0], lon: ll[1], text: text, t: now, u: now, c: memoColor(d.color).k };
       ok = commitMemos(function (list) { list.push(m); });
       closeMemoDlg();
       toast(ok ? (atCurrent ? '今いる場所にメモを置きました' : 'メモを置きました') : SAVE_FULL, ok ? 2200 : 7000);
     } else if (d.mode === 'edit') {
-      var keep = d.keep;
+      var keep = d.keep, col = memoColor(d.color).k;
       ok = commitMemos(function (list) {
-        for (var i = 0; i < list.length; i++) if (list[i].id === keep.id) { list[i].text = text; list[i].u = now; return; }
-        list.push({ id: keep.id, lat: keep.lat, lon: keep.lon, text: text, t: keep.t || now, u: now });
+        for (var i = 0; i < list.length; i++) if (list[i].id === keep.id) { list[i].text = text; list[i].c = col; list[i].u = now; return; }
+        list.push({ id: keep.id, lat: keep.lat, lon: keep.lon, text: text, t: keep.t || now, u: now, c: col });
       });
       closeMemoDlg();
       toast(ok ? 'メモを書き直しました' : SAVE_FULL, ok ? 2200 : 7000);
@@ -1242,10 +1285,11 @@
       if (b2) { b2.textContent = '削除'; b2.classList.remove('izm-ask'); }
     }, 3500);
   }
-  function memoAct(act) {
+  function memoAct(act, b) {
     var d = S.memoDlg, m;
     switch (act) {
       case 'memo': if (S.memoMode) closeMemoMode(); else openMemoMode(); break;
+      case 'mcol': pickColor(b.getAttribute('data-c')); break;
       case 'mcancel': closeMemoMode(); break;
       case 'mcur': m = curW(); if (m) openMemoNew(m[0], m[1], true); break;
       case 'msave': saveMemo(false); break;
@@ -1371,7 +1415,8 @@
     var name = first.length > 40 ? first.slice(0, 40).join('') + '…' : first.join('');
     out.push('<wpt lat="' + m.lat.toFixed(6) + '" lon="' + m.lon.toFixed(6) + '"><time>' + iso(m.t || Date.now()) + '</time>' +
       '<name>' + esc(name) + '</name><desc>' + esc(m.text) + '</desc><type>memo</type>' +
-      '<extensions><izm:id>' + esc(m.id) + '</izm:id><izm:updated>' + iso(m.u || m.t || Date.now()) + '</izm:updated></extensions></wpt>');
+      '<extensions><izm:id>' + esc(m.id) + '</izm:id><izm:updated>' + iso(m.u || m.t || Date.now()) + '</izm:updated>' +
+      '<izm:color>' + memoColor(m.c).k + '</izm:color></extensions></wpt>');
   }
   function buildGpx(list, title, memos) {
     var out = [
@@ -1406,10 +1451,11 @@
       var text = '', tags = ['desc', 'cmt', 'name'];
       for (var j = 0; j < tags.length && !text; j++) { var el = firstTag(w, tags[j]); if (el) text = cleanText(el.textContent); }
       if (!text) continue;
-      var t = gpxTime(firstTag(w, 'time')), u = extTime(w, 'updated'), idEl = extEl(w, 'id');
+      var t = gpxTime(firstTag(w, 'time')), u = extTime(w, 'updated'), idEl = extEl(w, 'id'), colEl = extEl(w, 'color');
       var id = idEl ? String(idEl.textContent || '').trim() : '';
       if (t == null) t = now;
-      out.push({ id: /^m[0-9a-z]{1,40}$/.test(id) ? id : '', lat: r6(la), lon: r6(lo), text: text, t: t, u: u != null ? u : t });
+      out.push({ id: /^m[0-9a-z]{1,40}$/.test(id) ? id : '', lat: r6(la), lon: r6(lo), text: text, t: t, u: u != null ? u : t,
+        c: memoColor(colEl ? String(colEl.textContent || '').trim() : '').k });
     }
     return out;
   }
@@ -1645,7 +1691,7 @@
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b || !root.contains(b)) return;
     var act = b.getAttribute('data-act');
-    if (memoAct(act)) return;
+    if (memoAct(act, b)) return;
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
       case 'locate': onLocate(); break;
