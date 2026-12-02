@@ -43,7 +43,8 @@
     shown: sget('shown', {}),
     corrMode: false, sheet: false, fs: false, wake: null,
     pinsOn: sget('pins', true) !== false, selPin: -1,
-    memos: [], memoMode: false, memoDlg: null
+    memos: [], memoMode: false, memoDlg: null,
+    roadsOn: sget('roads', true) !== false
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -152,6 +153,7 @@
     rec: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ff5a4f"/></svg>',
     stop: '<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="#ff5a4f"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 2.6c-3.5 0-6.3 2.7-6.3 6.2 0 4.5 6.3 12.4 6.3 12.4s6.3-7.9 6.3-12.4c0-3.5-2.8-6.2-6.3-6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="8.9" r="2.3" fill="currentColor"/></svg>',
+    road: '<svg viewBox="0 0 24 24"><path d="M8.2 3.2 4.6 20.8M15.8 3.2l3.6 17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4v3.2M12 10.4v3.2M12 16.8V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     memo: '<svg viewBox="0 0 24 24"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.6L12 20.4 9.6 16H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.6 8.4h8.8M7.6 11.9h5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     list: '<svg viewBox="0 0 24 24"><path d="M8.5 6.5h11.5M8.5 12h11.5M8.5 17.5h11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.3" cy="6.5" r="1.5" fill="currentColor"/><circle cx="4.3" cy="12" r="1.5" fill="currentColor"/><circle cx="4.3" cy="17.5" r="1.5" fill="currentColor"/></svg>',
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -180,7 +182,7 @@
     '@keyframes izmblink{50%{opacity:.3}}',
     '#itabashi-map .izm-side{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:6px}',
     '#itabashi-map .izm-side button{width:46px;height:44px;border-radius:11px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}',
-    '#itabashi-map .izm-side button.izm-lay{height:56px;flex-direction:column;gap:3px;font-size:10.5px;font-weight:700}',
+    '#itabashi-map .izm-side button.izm-lay{height:50px;flex-direction:column;gap:2px;font-size:10.5px;font-weight:700}',
     '#itabashi-map .izm-side button.izm-on{background:rgba(77,163,255,.24);border-color:rgba(77,163,255,.75);color:#dcedff}',
     '#itabashi-map .izm-legend{position:absolute;left:10px;bottom:78px;z-index:3;width:170px;padding:6px 10px 7px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:11px;pointer-events:none}',
     '#itabashi-map .izm-lg-bar{height:8px;margin:4px 0 3px;border-radius:4px;background:linear-gradient(90deg,hsl(240,95%,52%),hsl(180,95%,52%),hsl(120,95%,52%),hsl(60,95%,52%),hsl(0,95%,52%))}',
@@ -207,7 +209,7 @@
     '#itabashi-map.izm-fs .izm-banner{top:calc(10px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-bar{bottom:calc(8px + env(safe-area-inset-bottom,0px));left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px))}',
     '#itabashi-map.izm-fs .izm-legend{bottom:calc(78px + env(safe-area-inset-bottom,0px));left:calc(10px + env(safe-area-inset-left,0px))}',
-    '#itabashi-map .izm-attr{position:absolute;right:10px;bottom:74px;z-index:3;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:rgba(255,255,255,.85);font-size:10px;line-height:1.5}',
+    '#itabashi-map .izm-attr{position:absolute;right:10px;bottom:74px;z-index:3;max-width:calc(100% - 226px);padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:rgba(255,255,255,.85);font-size:10px;line-height:1.5;text-align:right;word-break:keep-all;overflow-wrap:normal}',
     '#itabashi-map .izm-attr a{color:inherit;text-decoration:underline}',
     '#itabashi-map.izm-fs .izm-attr{bottom:calc(74px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}',
     '#itabashi-map.izm-fs .izm-toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
@@ -268,6 +270,7 @@
     '<div class="izm-side">' +
     '<button type="button" class="izm-lay" data-act="pins" aria-label="総戸数のピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
     '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
+    '<button type="button" class="izm-lay" data-act="roads" aria-label="道路の表示切替">' + ICON.road + '<span>道路</span></button>' +
     '<button type="button" data-act="zin" aria-label="拡大">' + ICON.plus + '</button><button type="button" data-act="zout" aria-label="縮小">' + ICON.minus + '</button></div>' +
     '<div class="izm-banner" hidden></div>' +
     '<div class="izm-bar">' +
@@ -281,7 +284,8 @@
     '<button type="button" class="izm-btn izm-sm" data-act="saveall">まとめて保存</button>' +
     '<label class="izm-btn izm-sm izm-file">GPXから復元<input type="file" class="izm-gpxin" multiple></label>' +
     '<button type="button" class="izm-x" data-act="closelist" aria-label="閉じる">' + ICON.close + '</button></div><div class="izm-sheet-body"></div></div>' +
-    '<div class="izm-attr">出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
+    '<div class="izm-attr"><div>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
+    '<div class="izm-osm">道路：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap contributors</a></div></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -294,8 +298,10 @@
   var elLegend = q('.izm-legend'), elLoading = q('.izm-loading');
   var btn = {
     locate: q('[data-act=locate]'), rec: q('[data-act=rec]'), fix: q('[data-act=fix]'),
-    list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]'), memo: q('[data-act=memo]')
+    list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]'), memo: q('[data-act=memo]'),
+    roads: q('[data-act=roads]')
   };
+  var elOsm = q('.izm-osm');
 
   /* ---------- aerial photo tiles (地理院タイル・全国最新写真) ---------- */
   /* world units are zoom-17 pixels of Web Mercator; global zoom-17 pixel = world + (OXW, OYW) */
@@ -758,12 +764,116 @@
     c.setLineDash([]);
     c.restore();
   }
-  function drawMap(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request) {
+  /* ---------- roads (OpenStreetMap): 0 = 主要道路, 1 = 車が通れる道路, 2 = 人が通れる道路 ---------- */
+  var ROADS = null, roadsLoading = false, roadsWarned = false;
+  var ROAD_K = [0, 0.22, 0.5];          // zoom (px per world unit) from which each level is drawn
+  var ROAD_W = [5, 2.6, 1.4];           // line width (css px) at zoom 0.5
+  var ROAD_CELL = 512;
+  function decodeRoads(d) {
+    var q = d.q || 1, R = { lv: [], mark: [], cells: [], gx0: 1e18, gy0: 1e18, nx: 0, ny: 0 }, gx1 = -1e18, gy1 = -1e18;
+    for (var lv = 0; lv < 3; lv++) {
+      var src = (d.lv && d.lv[lv]) || [], arr = [];
+      for (var i = 0; i < src.length; i++) {
+        var s = src[i], n = s.length - (s.length % 2), p = new Float32Array(n), x = 0, y = 0;
+        var b = [1e18, 1e18, -1e18, -1e18];
+        for (var j = 0; j < n; j += 2) {
+          x += s[j]; y += s[j + 1];
+          var wx = x / q, wy = y / q;
+          p[j] = wx; p[j + 1] = wy;
+          if (wx < b[0]) b[0] = wx; if (wx > b[2]) b[2] = wx;
+          if (wy < b[1]) b[1] = wy; if (wy > b[3]) b[3] = wy;
+        }
+        if (n < 4) continue;
+        arr.push({ p: p, b: b });
+        if (b[0] < R.gx0) R.gx0 = b[0]; if (b[1] < R.gy0) R.gy0 = b[1];
+        if (b[2] > gx1) gx1 = b[2]; if (b[3] > gy1) gy1 = b[3];
+      }
+      R.lv.push(arr);
+    }
+    R.nx = Math.max(1, Math.ceil((gx1 - R.gx0) / ROAD_CELL) + 1);
+    R.ny = Math.max(1, Math.ceil((gy1 - R.gy0) / ROAD_CELL) + 1);
+    for (lv = 0; lv < 3; lv++) {
+      var cells = new Array(R.nx * R.ny), list = R.lv[lv];
+      for (i = 0; i < list.length; i++) {
+        var bb = list[i].b;
+        var cx0 = Math.floor((bb[0] - R.gx0) / ROAD_CELL), cx1 = Math.floor((bb[2] - R.gx0) / ROAD_CELL);
+        var cy0 = Math.floor((bb[1] - R.gy0) / ROAD_CELL), cy1 = Math.floor((bb[3] - R.gy0) / ROAD_CELL);
+        for (var cy = cy0; cy <= cy1; cy++) for (var cx = cx0; cx <= cx1; cx++) {
+          var ci = cy * R.nx + cx;
+          (cells[ci] || (cells[ci] = [])).push(i);
+        }
+      }
+      R.cells.push(cells);
+      R.mark.push(new Int32Array(list.length));
+    }
+    R.stamp = 0;
+    return R;
+  }
+  function loadRoads() {
+    if (ROADS || roadsLoading || !ready) return;
+    roadsLoading = true;
+    var x = new XMLHttpRequest();
+    x.open('GET', BASE + 'roads-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
+    x.onload = function () {
+      roadsLoading = false;
+      if (x.status >= 200 && x.status < 300) {
+        try { ROADS = decodeRoads(JSON.parse(x.responseText)); draw(); return; } catch (e) {}
+      }
+      roadsFailed();
+    };
+    x.onerror = function () { roadsLoading = false; roadsFailed(); };
+    x.send();
+  }
+  function roadsFailed() {
+    if (!S.roadsOn || roadsWarned) return;
+    roadsWarned = true;
+    toast('道路のデータを読み込めませんでした。通信状態を確認してください', 4000);
+  }
+  function roadScale(k) {
+    return k >= 0.5 ? Math.min(1.7, 1 + 0.25 * Math.log2(k / 0.5)) : Math.max(0.6, 1 + 0.2 * Math.log2(k / 0.5));
+  }
+  function drawRoads(c, k, ox, oy, dpr, x0, y0, x1, y1) {
+    if (!S.roadsOn || !ROADS) return;
+    var R = ROADS, f = roadScale(k), m = 8 / k;
+    var cx0 = Math.max(0, Math.floor((x0 - m - R.gx0) / ROAD_CELL)), cx1 = Math.min(R.nx - 1, Math.floor((x1 + m - R.gx0) / ROAD_CELL));
+    var cy0 = Math.max(0, Math.floor((y0 - m - R.gy0) / ROAD_CELL)), cy1 = Math.min(R.ny - 1, Math.floor((y1 + m - R.gy0) / ROAD_CELL));
+    if (cx0 > cx1 || cy0 > cy1) return;
+    c.save();
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    for (var lv = 2; lv >= 0; lv--) {
+      if (k < ROAD_K[lv]) continue;
+      var list = R.lv[lv], cells = R.cells[lv], mark = R.mark[lv], st = ++R.stamp, any = false;
+      c.beginPath();
+      for (var cy = cy0; cy <= cy1; cy++) for (var cx = cx0; cx <= cx1; cx++) {
+        var cell = cells[cy * R.nx + cx];
+        if (!cell) continue;
+        for (var i = 0; i < cell.length; i++) {
+          var id = cell[i];
+          if (mark[id] === st) continue;
+          mark[id] = st;
+          var L = list[id], b = L.b;
+          if (b[2] < x0 - m || b[0] > x1 + m || b[3] < y0 - m || b[1] > y1 + m) continue;
+          var p = L.p;
+          c.moveTo(ox + p[0] * k, oy + p[1] * k);
+          for (var j = 2; j < p.length; j += 2) c.lineTo(ox + p[j] * k, oy + p[j + 1] * k);
+          any = true;
+        }
+      }
+      if (!any) continue;
+      var w = ROAD_W[lv] * f;
+      c.lineWidth = w + 1.8; c.strokeStyle = 'rgba(0,0,0,.4)'; c.stroke();
+      c.lineWidth = w; c.strokeStyle = lv === 2 ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.92)'; c.stroke();
+    }
+    c.restore();
+  }
+  function drawMap(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request, roads) {
     c.save();
     clipWard(c, k, ox, oy, dpr);
     c.imageSmoothingEnabled = true;
     if ('imageSmoothingQuality' in c) c.imageSmoothingQuality = 'high';
     drawPhoto(c, k, ox, oy, dpr, x0, y0, x1, y1, z, request);
+    if (roads) drawRoads(c, k, ox, oy, dpr, x0, y0, x1, y1);
     c.restore();
     drawLines(c, k, ox, oy, dpr, x0, y0, x1, y1);
   }
@@ -775,7 +885,7 @@
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, cv.width, cv.height);
     var x0 = -v.tx / v.s, y0 = -v.ty / v.s, x1 = (S.cw - v.tx) / v.s, y1 = (S.ch - v.ty) / v.s;
-    drawMap(ctx, v.s, v.tx, v.ty, d, x0, y0, x1, y1, viewZoom(v.s, d), true);
+    drawMap(ctx, v.s, v.tx, v.ty, d, x0, y0, x1, y1, viewZoom(v.s, d), true, true);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     var map = function (x, y) { return [v.tx + x * v.s, v.ty + y * v.s]; };
     for (var i = S.routes.length - 1; i >= 0; i--) {
@@ -815,6 +925,8 @@
     btn.list.classList.toggle('izm-on', S.sheet);
     btn.pins.classList.toggle('izm-on', S.pinsOn);
     btn.memo.classList.toggle('izm-on', S.memoMode);
+    btn.roads.classList.toggle('izm-on', S.roadsOn);
+    elOsm.hidden = !S.roadsOn;
     elLegend.hidden = !S.pinsOn || !PINS.length;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
     if (S.rec) { btn.rec.classList.add('izm-recon'); btn.rec.innerHTML = ICON.stop + '<span>停止</span>'; }
@@ -1705,6 +1817,13 @@
         sset('pins', S.pinsOn); updateButtons(); draw();
         toast(S.pinsOn ? '総戸数のピンを表示しました' : '総戸数のピンを隠しました', 1400);
         break;
+      case 'roads':
+        S.roadsOn = !S.roadsOn;
+        sset('roads', S.roadsOn);
+        if (S.roadsOn) { roadsWarned = false; loadRoads(); }
+        updateButtons(); draw();
+        toast(S.roadsOn ? '道路を表示しました' : '道路を隠しました', 1400);
+        break;
       case 'zin': zoomAt(1.6, S.cw / 2, centerY()); break;
       case 'zout': zoomAt(1 / 1.6, S.cw / 2, centerY()); break;
       case 'corrcancel': closeCorr(); break;
@@ -1877,6 +1996,7 @@
     buildLegend();
     tilesIn(TZ_BASE, OB[0], OB[1], OB[2], OB[3]).forEach(function (t) { loadTile(t[0], t[1], t[2]); });
     ready = true;
+    if (S.roadsOn) loadRoads();
     refreshPlace();
     resize(true);
     updateStatus();
