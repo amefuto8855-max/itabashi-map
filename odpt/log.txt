@@ -1,0 +1,13 @@
+robots.txt https://ckan.odpt.org 読めた
+robots.txt https://developer.odpt.org 読めた
+robots.txt https://www.odpt.org 読めた
+robots.txt https://api-public.odpt.org なし 404
+robots.txt で取らない: https://ckan.odpt.org/api/3/action/package_search?rows=1000&start=0
+カタログを取れませんでした 0
+カタログのデータセット 0 / None
+一覧のページから見つけたデータセット 389
+読めたデータセットのページ 389
+robots.txt https://creativecommons.org 読めた
+robots.txt https://d1yl7kw204zjxn.cloudfront.net なし 403
+robots.txt https://www.digital.go.jp 読めた
+ライセンスのページ 5 / 5

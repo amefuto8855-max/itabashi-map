@@ -1,0 +1,854 @@
+[
+{
+"title": "スポーツ施設一覧",
+"name": "t131199d3100000004",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2026-03-30T14:16:56.996327",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d3100000004",
+"files": [
+{
+"file": "t131199d3100000004/c4702477-9084-460f-9663-406ab9dc935d.csv",
+"name": "スポーツ施設一覧",
+"url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_itabashiku_sportsfacilities.csv",
+"bytes": 22189
+}
+]
+},
+{
+"title": "地域のイベント会場（貸出可能施設）一覧",
+"name": "t131199d2025000001",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2026-03-30T14:16:49.193992",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d2025000001",
+"files": [
+{
+"file": "t131199d2025000001/64dd3eae-27af-4b4d-b755-3702a3764648.csv",
+"name": "地域のイベント会場（貸出可能施設）一覧",
+"url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_itabashiku_chiikinoeventspace.csv",
+"bytes": 64269
+}
+]
+},
+{
+"title": "健康・福祉",
+"name": "t131199d0000000154",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2026-02-25T00:41:49.734868",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000154",
+"files": [
+{
+"file": "t131199d0000000154/4dd4bedb-8756-437d-b678-5fe55ea7b6af.csv",
+"name": "健康施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_02.csv",
+"bytes": 1000
+},
+{
+"file": "t131199d0000000154/92defe37-1ca1-4242-b2e1-0c3b1558823b.csv",
+"name": "体育施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_03.csv",
+"bytes": 1000
+},
+{
+"file": "t131199d0000000154/ef51c4ad-fc76-4bc8-8fba-8be8d1285894.csv",
+"name": "サッカー場",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_04.csv",
+"bytes": 618
+},
+{
+"file": "t131199d0000000154/4cb62f23-30ae-48ae-a10a-c136a64c42d7.csv",
+"name": "フットサル場",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_05.csv",
+"bytes": 198
+},
+{
+"file": "t131199d0000000154/046a5664-2c1e-40dc-a695-1e5584ce8039.csv",
+"name": "野球場",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_06.csv",
+"bytes": 3084
+},
+{
+"file": "t131199d0000000154/61e1e9a1-4965-41ae-9cba-381af5bc266c.csv",
+"name": "テニスコート",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_07.csv",
+"bytes": 684
+},
+{
+"file": "t131199d0000000154/c3e0177e-9a95-44e6-8e36-1166edbe9f1f.csv",
+"name": "福祉施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89546_08.csv",
+"bytes": 2627
+}
+]
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（救急医療機関）",
+"name": "t131199d0000000763",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T10:45:47.723540",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000763",
+"files": []
+},
+{
+"title": "公立図書館情報",
+"name": "t131199d3100000005",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:49:16.440250",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d3100000005",
+"files": [
+{
+"file": "t131199d3100000005/19dedabe-0b29-42ee-88a2-7fd1cdeafc26.csv",
+"name": "公立図書館情報",
+"url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_itabashiku_library.csv",
+"bytes": 11550
+}
+]
+},
+{
+"title": "都立浮間公園の桜",
+"name": "t131199d0000006086",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:50.869225",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006086",
+"files": []
+},
+{
+"title": "釣り堀公園の桜",
+"name": "t131199d0000006085",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:49.794799",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006085",
+"files": []
+},
+{
+"title": "都立赤塚公園2",
+"name": "t131199d0000006068",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:31.513119",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006068",
+"files": []
+},
+{
+"title": "都立赤塚公園1",
+"name": "t131199d0000006067",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:30.318326",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006067",
+"files": []
+},
+{
+"title": "赤塚溜池公園",
+"name": "t131199d0000006066",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:29.284602",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006066",
+"files": []
+},
+{
+"title": "浮間公園5",
+"name": "t131199d0000006063",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:25.321054",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006063",
+"files": []
+},
+{
+"title": "浮間公園4",
+"name": "t131199d0000006062",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:24.240927",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006062",
+"files": []
+},
+{
+"title": "浮間公園3",
+"name": "t131199d0000006061",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:23.141133",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006061",
+"files": []
+},
+{
+"title": "浮間公園2",
+"name": "t131199d0000006060",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:21.951899",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006060",
+"files": []
+},
+{
+"title": "浮間公園1",
+"name": "t131199d0000006059",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:20.898901",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006059",
+"files": []
+},
+{
+"title": "竹の子公園5",
+"name": "t131199d0000006058",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:19.912517",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006058",
+"files": []
+},
+{
+"title": "竹の子公園4",
+"name": "t131199d0000006057",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:18.757610",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006057",
+"files": []
+},
+{
+"title": "竹の子公園3",
+"name": "t131199d0000006056",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:17.776228",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006056",
+"files": []
+},
+{
+"title": "竹の子公園2",
+"name": "t131199d0000006055",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:16.538987",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006055",
+"files": []
+},
+{
+"title": "竹の子公園1",
+"name": "t131199d0000006054",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:15.491912",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006054",
+"files": []
+},
+{
+"title": "水車公園4",
+"name": "t131199d0000006053",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:14.442281",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006053",
+"files": []
+},
+{
+"title": "水車公園3",
+"name": "t131199d0000006052",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:13.125544",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006052",
+"files": []
+},
+{
+"title": "水車公園2",
+"name": "t131199d0000006051",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:12.045727",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006051",
+"files": []
+},
+{
+"title": "水車公園1",
+"name": "t131199d0000006050",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:11.049398",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006050",
+"files": []
+},
+{
+"title": "城北交通公園4",
+"name": "t131199d0000006049",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:09.954382",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006049",
+"files": []
+},
+{
+"title": "城北交通公園3",
+"name": "t131199d0000006048",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:08.930039",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006048",
+"files": []
+},
+{
+"title": "城北交通公園2",
+"name": "t131199d0000006047",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:07.936785",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006047",
+"files": []
+},
+{
+"title": "城北交通公園1",
+"name": "t131199d0000006046",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:06.934547",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006046",
+"files": []
+},
+{
+"title": "子ども動物園にいる子ども",
+"name": "t131199d0000006045",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:05.843514",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006045",
+"files": []
+},
+{
+"title": "子ども動物園モルモット",
+"name": "t131199d0000006044",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:04.716442",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006044",
+"files": []
+},
+{
+"title": "子ども動物園ヤギ2",
+"name": "t131199d0000006043",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:03.374885",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006043",
+"files": []
+},
+{
+"title": "子ども動物園ヤギ1",
+"name": "t131199d0000006042",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:02.330709",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006042",
+"files": []
+},
+{
+"title": "子ども動物園ヤギのぼり台",
+"name": "t131199d0000006041",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:48:00.997023",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006041",
+"files": []
+},
+{
+"title": "子ども動物園管理棟休憩スペース4",
+"name": "t131199d0000006040",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:59.930225",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006040",
+"files": []
+},
+{
+"title": "子ども動物園管理棟休憩スペース3",
+"name": "t131199d0000006039",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:58.785762",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006039",
+"files": []
+},
+{
+"title": "子ども動物園管理棟休憩スペース2",
+"name": "t131199d0000006038",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:57.802082",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006038",
+"files": []
+},
+{
+"title": "子ども動物園管理棟休憩スペース1",
+"name": "t131199d0000006037",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:56.730627",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006037",
+"files": []
+},
+{
+"title": "子ども動物園外観４",
+"name": "t131199d0000006036",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:55.717479",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006036",
+"files": []
+},
+{
+"title": "子ども動物園外観３",
+"name": "t131199d0000006035",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:54.679877",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006035",
+"files": []
+},
+{
+"title": "子ども動物園外観２",
+"name": "t131199d0000006034",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:53.557891",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006034",
+"files": []
+},
+{
+"title": "子ども動物園外観１",
+"name": "t131199d0000006033",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:52.566928",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006033",
+"files": []
+},
+{
+"title": "見次公園5",
+"name": "t131199d0000006032",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:51.496982",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006032",
+"files": []
+},
+{
+"title": "見次公園4",
+"name": "t131199d0000006031",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:50.513947",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006031",
+"files": []
+},
+{
+"title": "見次公園3",
+"name": "t131199d0000006030",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:49.432221",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006030",
+"files": []
+},
+{
+"title": "見次公園2",
+"name": "t131199d0000006029",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:48.407895",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006029",
+"files": []
+},
+{
+"title": "見次公園1",
+"name": "t131199d0000006028",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:47.391699",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006028",
+"files": []
+},
+{
+"title": "小豆沢公園メインゲート2",
+"name": "t131199d0000006020",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:38.130648",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006020",
+"files": []
+},
+{
+"title": "小豆沢公園メインゲート1",
+"name": "t131199d0000006019",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:37.043587",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006019",
+"files": []
+},
+{
+"title": "小豆沢公園テニスコート",
+"name": "t131199d0000006018",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:36.033994",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006018",
+"files": []
+},
+{
+"title": "小豆沢公園あずさわループ",
+"name": "t131199d0000006017",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:34.871430",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006017",
+"files": []
+},
+{
+"title": "あずさわスポーツフィールド",
+"name": "t131199d0000006016",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:33.702825",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006016",
+"files": []
+},
+{
+"title": "いたばし観光センター展示室",
+"name": "t131199d0000006015",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:32.563165",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006015",
+"files": []
+},
+{
+"title": "いたばし観光センター外観",
+"name": "t131199d0000006014",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:31.524551",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006014",
+"files": []
+},
+{
+"title": "中央図書館全景5",
+"name": "t131199d0000006013",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:30.295365",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006013",
+"files": []
+},
+{
+"title": "中央図書館全景4",
+"name": "t131199d0000006012",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:28.827720",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006012",
+"files": []
+},
+{
+"title": "中央図書館全景3",
+"name": "t131199d0000006011",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:27.755935",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006011",
+"files": []
+},
+{
+"title": "中央図書館全景2",
+"name": "t131199d0000006010",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:26.364531",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006010",
+"files": []
+},
+{
+"title": "中央図書館全景1",
+"name": "t131199d0000006009",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:25.313063",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006009",
+"files": []
+},
+{
+"title": "中央図書館エンブレム3",
+"name": "t131199d0000006008",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:24.016771",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006008",
+"files": []
+},
+{
+"title": "中央図書館エンブレム2",
+"name": "t131199d0000006007",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:22.748687",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006007",
+"files": []
+},
+{
+"title": "中央図書館エンブレム1",
+"name": "t131199d0000006006",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:21.720342",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006006",
+"files": []
+},
+{
+"title": "植村記念加賀スポーツセンター",
+"name": "t131199d0000006005",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:20.675243",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000006005",
+"files": []
+},
+{
+"title": "板橋区の図書館",
+"name": "t131199d0000001381",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:12.187212",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000001381",
+"files": [
+{
+"file": "t131199d0000001381/81734445-ec05-47c7-9fa4-0495af2d030a.csv",
+"name": "板橋区の図書館",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/224/tosyokan.csv",
+"bytes": 890
+}
+]
+},
+{
+"title": "公園・公衆便所",
+"name": "t131199d0000001151",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:47:10.120460",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000001151",
+"files": []
+},
+{
+"title": "CAP'S(児童館)一覧",
+"name": "t131199d0000000811",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:59.928784",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000811",
+"files": [
+{
+"file": "t131199d0000000811/a2e1fa01-33fb-4bcc-b48e-c669108b8e24.csv",
+"name": "CAP'S(児童館)一覧",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/004/483/capsjidoukan.csv",
+"bytes": 3769
+}
+]
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（駅）",
+"name": "t131199d0000000768",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:58.728668",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000768",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（公園）",
+"name": "t131199d0000000767",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:57.638376",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000767",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（商業施設）",
+"name": "t131199d0000000766",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:56.317532",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000766",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（金融機関）",
+"name": "t131199d0000000765",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:54.668834",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000765",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（郵便局）",
+"name": "t131199d0000000764",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:53.661571",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000764",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（官公署）",
+"name": "t131199d0000000762",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:51.843133",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000762",
+"files": []
+},
+{
+"title": "どこでも誰でもおでかけマップオープンデータ（公共施設）",
+"name": "t131199d0000000761",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:50.601619",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000761",
+"files": []
+},
+{
+"title": "令和3年度　衛生・環境",
+"name": "t131199d0000000254",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:40.426235",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000254",
+"files": []
+},
+{
+"title": "令和2年度　衛生・環境",
+"name": "t131199d0000000237",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:21.861432",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000237",
+"files": []
+},
+{
+"title": "衛生・環境",
+"name": "t131199d0000000220",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:46:03.072412",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000220",
+"files": []
+},
+{
+"title": "観光・文化財",
+"name": "t131199d0000000155",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:48.865934",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000155",
+"files": [
+{
+"file": "t131199d0000000155/33cae6b5-25e3-4e35-93db-5f478d7c9915.csv",
+"name": "観光スポット",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89547_01.csv",
+"bytes": 3711
+},
+{
+"file": "t131199d0000000155/b961d65e-8a88-4da9-bd5d-d22684d70790.csv",
+"name": "文化財",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89547_02.csv",
+"bytes": 4175
+}
+]
+},
+{
+"title": "子ども・子育て・教育",
+"name": "t131199d0000000153",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:46.592053",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000153",
+"files": [
+{
+"file": "t131199d0000000153/1932f711-acc5-4e37-8bef-4594d7fa4304.csv",
+"name": "保育園",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_01.csv",
+"bytes": 15536
+},
+{
+"file": "t131199d0000000153/3b2b3e35-17ca-449a-a09a-b5adbfac7423.csv",
+"name": "認証保育所",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_02.csv",
+"bytes": 2982
+},
+{
+"file": "t131199d0000000153/18e65623-d0d7-4aa8-af60-d70e11a3d3bf.csv",
+"name": "認定こども園",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_03.csv",
+"bytes": 690
+},
+{
+"file": "t131199d0000000153/a15cc388-e7d5-4433-a92d-1714e76d7dca.csv",
+"name": "小学校",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_04.csv",
+"bytes": 4734
+},
+{
+"file": "t131199d0000000153/9e8185c6-6566-43a1-88f3-f8d0cdb598d9.csv",
+"name": "中学校",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_05.csv",
+"bytes": 2107
+},
+{
+"file": "t131199d0000000153/19364e5c-2cbc-417d-a883-3b099fd31b21.csv",
+"name": "教育施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89545_06.csv",
+"bytes": 575
+}
+]
+},
+{
+"title": "環境・防災",
+"name": "t131199d0000000152",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:45.511735",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000152",
+"files": [
+{
+"file": "t131199d0000000152/5bd9a009-bde1-4e19-8c5b-2c678de75f32.csv",
+"name": "環境学習",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_01.csv",
+"bytes": 766
+},
+{
+"file": "t131199d0000000152/38209ef5-8f4b-4ad7-975b-95ffff176d90.csv",
+"name": "植物園",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_02.csv",
+"bytes": 289
+},
+{
+"file": "t131199d0000000152/de9ad925-ec68-41a6-ab39-873f367598ae.csv",
+"name": "清掃・公園事務所",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_03.csv",
+"bytes": 965
+},
+{
+"file": "t131199d0000000152/2f38cdc7-51d2-46e2-908b-b5dd331b94f1.csv",
+"name": "防災避難所",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_04.csv",
+"bytes": 5422
+},
+{
+"file": "t131199d0000000152/194f5f70-f44a-4444-badc-b666c9b07014.csv",
+"name": "帰宅困難者の一時滞在施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_05.csv",
+"bytes": 1933
+},
+{
+"file": "t131199d0000000152/ae405b6a-0882-46e8-a42a-6f97792bd6ed.csv",
+"name": "ＬＥＤ（街灯）",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89544_06.csv",
+"bytes": 511765
+}
+]
+},
+{
+"title": "区民施設",
+"name": "t131199d0000000151",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:44.444485",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000151",
+"files": [
+{
+"file": "t131199d0000000151/bc60e540-4bb7-4939-95cf-52e750330b94.csv",
+"name": "区役所・支所・区民事務所",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_58298_01.csv",
+"bytes": 807
+},
+{
+"file": "t131199d0000000151/b005b929-b147-4e59-be5a-72162ffbe7c6.csv",
+"name": "地域センター",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_58298_02.csv",
+"bytes": 1938
+},
+{
+"file": "t131199d0000000151/b35c8fa6-dbe3-4d19-8a27-11d92bb0c8c1.csv",
+"name": "区の施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_58298_03.csv",
+"bytes": 2119
+},
+{
+"file": "t131199d0000000151/79f276e6-93aa-4563-8971-38d4ff13fb0f.csv",
+"name": "文化教養施設",
+"url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_58298_04.csv",
+"bytes": 637
+}
+]
+},
+{
+"title": "文化財一覧",
+"name": "t131199d0000000002",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:27.546366",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000002",
+"files": [
+{
+"file": "t131199d0000000002/17b606a0-91e6-4327-8c16-44c46fafa198.csv",
+"name": "文化財一覧",
+"url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_cultural_property.csv",
+"bytes": 12687
+}
+]
+},
+{
+"title": "公共施設一覧",
+"name": "t131199d0000000001",
+"license": "クリエイティブ・コモンズ 表示（CC BY）",
+"modified": "2025-12-12T08:45:26.463279",
+"page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000001",
+"files": [
+{
+"file": "t131199d0000000001/f6e664c7-e110-4a0b-abf0-c9107e54663b.csv",
+"name": "公共施設一覧",
+"url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_public_facility.csv",
+"bytes": 35295
+}
+]
+}
+]
