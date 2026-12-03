@@ -32,6 +32,8 @@ jobs:
         run: if grep -qx maps tools/geo/run.txt; then python tools/geo/maps.py tools/geo/maps_req.json "$RUNNER_TEMP/geo"; fi
       - name: 頼んだ場所を住所で引き、まわりの地図を方眼つきで描く
         run: if grep -qx look tools/geo/run.txt; then python tools/geo/look.py tools/geo/look_req.json "$RUNNER_TEMP/geo"; fi
+      - name: 都営以外の鉄道・バスの時刻表データの公開状況を調べる
+        run: if grep -qx odpt tools/geo/run.txt; then python tools/geo/odpt.py "$RUNNER_TEMP/geo"; fi
       - name: 結果を geo-src ブランチに残す
         if: always()
         run: |
