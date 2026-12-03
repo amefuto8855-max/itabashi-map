@@ -65,6 +65,17 @@ def allowed(url):
     return ok
 
 
+def wait_of(url):
+    """robots.txt の Crawl-delay を守る（書かれていなければ1.5秒）"""
+    p = urllib.parse.urlsplit(url)
+    rp = ROBOTS.get(p.scheme + "://" + p.netloc)
+    try:
+        d = rp.crawl_delay(UA) if rp else None
+    except Exception:
+        d = None
+    return max(1.5, float(d or 0))
+
+
 def get(url, tries=3):
     if not allowed(url):
         return None
@@ -73,7 +84,7 @@ def get(url, tries=3):
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, text/html;q=0.9, */*;q=0.5"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 body = r.read()
-            time.sleep(1.5)
+            time.sleep(wait_of(url))
             return body
         except urllib.error.HTTPError as e:
             log("HTTP", e.code, url)
