@@ -30,6 +30,8 @@ jobs:
         run: if grep -qx od tools/geo/run.txt; then python tools/geo/od.py "$RUNNER_TEMP/geo"; fi
       - name: 頼んだ場所の地図を描く
         run: if grep -qx maps tools/geo/run.txt; then python tools/geo/maps.py tools/geo/maps_req.json "$RUNNER_TEMP/geo"; fi
+      - name: 頼んだ場所を住所で引き、まわりの地図を方眼つきで描く
+        run: if grep -qx look tools/geo/run.txt; then python tools/geo/look.py tools/geo/look_req.json "$RUNNER_TEMP/geo"; fi
       - name: 結果を geo-src ブランチに残す
         if: always()
         run: |

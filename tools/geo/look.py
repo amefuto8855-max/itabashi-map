@@ -1,0 +1,131 @@
+"""場所を国土地理院の住所検索で引き、まわりの地図（標準地図）を、位置を読み取れる方眼つきで描く
+
+使い方: python look.py <look_req.json> <出力フォルダ>
+look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768}]}
+  地図の中心は c、なければ住所検索の1件目。住所検索の結果は赤の丸、c は青の十字で描く
+出力: look/<i>.png と look/look.json（住所検索の結果、地図の中心・ズーム・大きさ）
+  画像の (x, y) の位置の緯度・経度は、中心・ズーム・大きさから計算できる（方眼は64ピクセルごと）
+出典：国土地理院（住所検索、地理院タイル 標準地図）
+"""
+import io
+import json
+import math
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+from PIL import Image, ImageDraw
+
+REQ, OUT = sys.argv[1:3]
+UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
+SEARCH = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
+TILE = "https://cyberjapandata.gsi.go.jp/xyz/std/%d/%d/%d.png"
+TCACHE = {}
+
+
+def get(url, timeout=30):
+    err = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(3 + 4 * i)
+    raise err
+
+
+def search(q):
+    try:
+        res = json.loads(get(SEARCH + urllib.parse.quote(q)).decode("utf-8"))
+    except Exception:  # noqa: BLE001
+        res = []
+    time.sleep(0.8)
+    out = []
+    for f in res or []:
+        try:
+            lon, lat = f["geometry"]["coordinates"][:2]
+            out.append([lat, lon, (f.get("properties") or {}).get("title", "")])
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
+def tile_xy(lat, lon, z):
+    n = 2 ** z
+    x = (lon + 180) / 360 * n
+    y = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n
+    return x, y
+
+
+def tile(z, x, y):
+    k = (z, x, y)
+    if k not in TCACHE:
+        img = None
+        try:
+            img = Image.open(io.BytesIO(get(TILE % (z, x, y)))).convert("RGB")
+        except Exception:  # noqa: BLE001
+            pass
+        TCACHE[k] = img or Image.new("RGB", (256, 256), (230, 230, 230))
+        time.sleep(0.1)
+    return TCACHE[k]
+
+
+def draw(path, lat, lon, z, size, marks):
+    cx, cy = tile_xy(lat, lon, z)
+    left, top = cx * 256 - size / 2, cy * 256 - size / 2
+    tx0, ty0 = int(left // 256), int(top // 256)
+    n = size // 256 + 2
+    img = Image.new("RGB", (n * 256, n * 256))
+    for i in range(n):
+        for j in range(n):
+            img.paste(tile(z, tx0 + i, ty0 + j), (i * 256, j * 256))
+    ox, oy = left - tx0 * 256, top - ty0 * 256
+    img = img.crop((int(ox), int(oy), int(ox) + size, int(oy) + size))
+    dr = ImageDraw.Draw(img, "RGBA")
+    for g in range(0, size + 1, 64):
+        dr.line([g, 0, g, size], fill=(0, 120, 255, 70), width=1)
+        dr.line([0, g, size, g], fill=(0, 120, 255, 70), width=1)
+        dr.text((g + 2, 2), str(g), fill=(0, 60, 200, 255))
+        dr.text((2, g + 2), str(g), fill=(0, 60, 200, 255))
+    for m in marks:
+        tx, ty = tile_xy(m[0], m[1], z)
+        x, y = tx * 256 - left, ty * 256 - top
+        if m[2] == "b":
+            dr.line([x - 14, y, x + 14, y], fill=(20, 80, 230, 255), width=3)
+            dr.line([x, y - 14, x, y + 14], fill=(20, 80, 230, 255), width=3)
+        else:
+            dr.ellipse([x - 9, y - 9, x + 9, y + 9], outline=(230, 30, 30, 255), width=3)
+    dr.rectangle([size - 150, size - 14, size, size], fill=(255, 255, 255, 230))
+    dr.text((size - 147, size - 12), "z%d GSI std" % z, fill=(0, 0, 0, 255))
+    img.save(path, optimize=True)
+
+
+def main():
+    req = json.load(open(REQ, encoding="utf-8"))
+    out = os.path.join(OUT, "look")
+    os.makedirs(out, exist_ok=True)
+    res = {}
+    for e in req["items"]:
+        hits = search(e["q"]) if e.get("q") else []
+        c = e.get("c") or (hits[0][:2] if hits else None)
+        r = {"q": e.get("q", ""), "hits": hits[:10]}
+        if c:
+            z, size = e.get("z", 17), e.get("px", 768)
+            marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else [])
+            try:
+                draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks)
+                r.update({"center": c, "z": z, "px": size})
+            except Exception as ex:  # noqa: BLE001
+                r["error"] = repr(ex)[:200]
+        res[e["i"]] = r
+        print(e["i"], json.dumps(r, ensure_ascii=False)[:300], flush=True)
+    with open(os.path.join(out, "look.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
