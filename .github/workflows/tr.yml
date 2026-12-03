@@ -26,6 +26,9 @@ jobs:
       - name: 地図用のデータを作る（tr/）
         if: hashFiles('tools/tr/build.py') != ''
         run: python tools/tr/build.py "$RUNNER_TEMP/raw" tr
+      - name: すべての電車・バスで経路を調べるためのつながりを作る（tr/net.json）
+        if: hashFiles('tools/tr/net.py') != ''
+        run: python tools/tr/net.py "$RUNNER_TEMP/raw" tr
       - name: 元データを tr-src ブランチに残す
         if: always()
         run: |
