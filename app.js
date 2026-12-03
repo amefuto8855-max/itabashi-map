@@ -4286,8 +4286,8 @@
     var GC_CAFE = { cafe: 30, sweets: 25, pan: 20 };
     var GC_MAXG = { see: 2, learn: 2, green: 2, fun: 1, meal: 1, cafe: 1 };
     var GC_DARK = [0, 1015, 1045, 1075, 1100, 1125, 1140, 1140, 1115, 1075, 1035, 1000, 990];
-    var GC_MODE = { walk: ["徒歩だけ", "近くを歩いて回る"], toei: ["都営交通も", "地下鉄・都バスなど"], all: ["電車・バスも", "JR・私鉄も使う"] };
-    var GC_MODE_S = { walk: "歩いて回る", toei: "都営交通も使う", all: "電車・バスも使う" };
+    var GC_MODE = { walk: ["徒歩だけ", "近くを歩いて回る"], toei: ["都営交通のみ", "地下鉄・都バスなど"], all: ["電車・バスも", "JR・私鉄も使う"] };
+    var GC_MODE_S = { walk: "歩いて回る", toei: "都営交通のみ", all: "電車・バスも使う" };
     var GC_WD = "月火水木金土日";
     (function () {
       var sv = store.get(KEY.gacha, null);
@@ -4693,9 +4693,37 @@
       gcOpen();
     }
     // ---- 回す ----
+    function gcShowMsg() {
+      var m = $(".c-gc-form .c-rt-msg", sheet);
+      if (m && m.scrollIntoView) { m.scrollIntoView({ block: "center" }); }
+      if (GC.msg) { toast(GC.msg); }
+    }
     function gcSpin() {
       if (GC.busy) { return; }
-      if (!GC.start) { GC.msg = "出発して帰ってくる場所を、現在地か地図のタップで決めてください。"; gcPaint(); return; }
+      if (!GC.start) {
+        if (!navigator.geolocation) {
+          GC.msg = "出発して帰ってくる場所を、「地図をタップ」で選んでください。";
+          gcPaint();
+          gcShowMsg();
+          return;
+        }
+        GC.busy = "現在地を調べています";
+        GC.msg = "";
+        gcPaint();
+        navigator.geolocation.getCurrentPosition(function (q) {
+          pos = { lat: q.coords.latitude, lng: q.coords.longitude };
+          locateMe(true);
+          GC.start = { lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 };
+          GC.busy = "";
+          gcSpin();
+        }, function () {
+          GC.busy = "";
+          GC.msg = "現在地を取得できませんでした。「地図をタップ」で、出発して帰ってくる場所を選んでください。";
+          gcPaint();
+          gcShowMsg();
+        }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+        return;
+      }
       GC.busy = "ガチャを回しています";
       GC.msg = "";
       GC.phase = "";
@@ -4703,7 +4731,7 @@
       gcPaint();
       if (gcLayer) { gcLayer.clearLayers(); }
       var t0 = Date.now(), S0 = GC.start, tr = GC.mode !== "walk";
-      function fail(msg) { GC.busy = ""; GC.msg = msg; gcPaint(); }
+      function fail(msg) { GC.busy = ""; GC.msg = msg; gcPaint(); gcShowMsg(); }
       (tr ? netLoad() : Promise.resolve()).then(function () {
         gcLoad(S0, tr ? 30000 : 4500, function () {
           setTimeout(function () {
@@ -4723,6 +4751,7 @@
               GC.at = false;
               GC.pop = true;
               gcPaint();
+              sheet.scrollTop = 0;
               gcDraw(true);
             }, Math.max(0, 1100 - (Date.now() - t0)));
           }, 30);
@@ -4816,7 +4845,12 @@
       var P = GC.plan;
       if (act === "gc") {
         menu(legend, false);
-        if (gcIn()) { closePanel(); return; }
+        if (gcIn()) {
+          if (GC.busy) { return; }
+          if (GC.phase === "go" || GC.phase === "done") { closePanel(); return; }
+          gcSpin();
+          return;
+        }
         toStage();
         gcOpen();
       } else if (act === "gcmode") {
@@ -6064,7 +6098,18 @@
       var el = !sheet.hidden ? $(".c-sh-head", sheet) : PS.home ? $(".c-home-h", homeEl) : lhead;
       return Math.max(84, Math.min(24 + (el ? el.offsetHeight : 60) + 4, Math.round(H * 0.45)));
     }
+    function sideFit() {
+      if (!side || typeof fab === "undefined" || !fab) { return; }
+      var on = false;
+      if (narrow() && root.classList.contains("is-app") && side.offsetHeight && fab.offsetHeight) {
+        var fabTop = stage.clientHeight - ((PS.px || 0) + 12) - fab.offsetHeight;
+        on = side.offsetTop + side.offsetHeight + 6 > fabTop;
+      }
+      stage.classList.toggle("is-tight", on);
+    }
+    window.addEventListener("resize", function () { requestAnimationFrame(sideFit); });
     function setSnap(s) {
+      requestAnimationFrame(sideFit);
       ["peek", "half", "full"].forEach(function (k) { stage.classList.toggle("ps-" + k, narrow() && k === s); });
       if (!narrow()) { stage.style.removeProperty("--ph"); PS.px = 0; return; }
       PS.snap = s;
