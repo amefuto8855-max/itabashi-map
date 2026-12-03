@@ -228,16 +228,17 @@ def busroute():
         rows, ver = [], "N07-" + v
         got = False
         for pref in P11_PREFS:
-            zb = None
-            for kind in ("GML", "SHP"):
+            feats, zb = [], None
+            for kind in ("SHP", "GML"):
                 url = DATA + "N07/N07-%s/N07-%s_%s_%s.zip" % (v, v, pref, kind)
                 zb = get(url)
                 if zb:
-                    break
-            if not zb:
+                    feats = read_layers(zb, "N07")
+                    if feats:
+                        break
+            if not feats:
                 continue
             got = True
-            feats = read_layers(zb, "N07")
             if feats:
                 log("  属性の例:", json.dumps(feats[0][0], ensure_ascii=False)[:600])
             n = 0
