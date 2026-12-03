@@ -24,6 +24,7 @@ UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
 OUT = None
 LOG = []
 ROBOTS = {}
+ROBOT_TXT = {}
 
 
 def log(*a):
@@ -51,6 +52,10 @@ def allowed(url):
             ROBOTS[host] = None
             return False
         ROBOTS[host] = rp
+        try:
+            ROBOT_TXT[host] = "\n".join(str(x) for x in (rp.default_entry,) + tuple(rp.entries))
+        except Exception:
+            pass
     rp = ROBOTS[host]
     if rp is None:
         return False
@@ -136,6 +141,50 @@ def ckan():
     return out
 
 
+def ckan_html():
+    """APIが robots.txt で止められているときに、一覧と各データセットのページ（HTML）から読む"""
+    slugs, page = [], 1
+    while page <= 60:
+        body = get("https://ckan.odpt.org/dataset/?page=%d" % page)
+        if body is None:
+            break
+        s = body.decode("utf-8", "replace")
+        found = re.findall(r'href="/dataset/([A-Za-z0-9_\-]+)"', s)
+        new = [x for x in dict.fromkeys(found) if x not in slugs]
+        if not new:
+            break
+        slugs += new
+        page += 1
+    log("一覧のページから見つけたデータセット", len(slugs))
+    out = []
+    for slug in slugs:
+        body = get("https://ckan.odpt.org/dataset/" + slug)
+        if body is None:
+            continue
+        s = body.decode("utf-8", "replace")
+        t = re.search(r"<title>(.*?)</title>", s, re.S)
+        org = re.search(r'href="/organization/([A-Za-z0-9_\-]+)"[^>]*>\s*([^<]+)<', s)
+        lic = re.search(r'(?s)<section class="module module-narrow module-shallow license">(.*?)</section>', s)
+        lic_a = re.search(r'href="(https?://[^"]+)"[^>]*rel="dc:rights"[^>]*>([^<]*)<', s) or \
+            re.search(r'rel="dc:rights"[^>]*href="(https?://[^"]+)"[^>]*>([^<]*)<', s)
+        res = re.findall(r'href="(https?://[^"]+)"[^>]*class="resource-url-analytics"', s)
+        res += re.findall(r'class="resource-url-analytics"[^>]*href="(https?://[^"]+)"', s)
+        fmt = re.findall(r'data-format="([^"]+)"', s)
+        out.append({
+            "name": slug,
+            "title": html.unescape(t.group(1)).strip() if t else None,
+            "org_name": org.group(1) if org else None,
+            "org": html.unescape(org.group(2)).strip() if org else None,
+            "license_url": lic_a.group(1) if lic_a else None,
+            "license_title": html.unescape(lic_a.group(2)).strip() if lic_a else (text_of(lic.group(1).encode())[:200] if lic else None),
+            "res": [{"url": u} for u in dict.fromkeys(res)],
+            "formats": sorted(set(fmt)),
+        })
+    log("読めたデータセットのページ", len(out))
+    save("odpt/ckan.json", out)
+    return out
+
+
 def licenses(items):
     urls = sorted({i["license_url"] for i in items if i.get("license_url")})
     titles = {}
@@ -174,11 +223,17 @@ def main(out):
     OUT = out
     os.makedirs(os.path.join(OUT, "odpt"), exist_ok=True)
     try:
+        for h in ("https://ckan.odpt.org/", "https://developer.odpt.org/", "https://www.odpt.org/", "https://api-public.odpt.org/"):
+            allowed(h)
         items = ckan()
+        if not items:
+            items = ckan_html()
         if items:
             licenses(items)
-        gtfs_jp()
+        if not os.path.exists(os.path.join(OUT, "odpt/gtfs_jp.json")):
+            gtfs_jp()
     finally:
+        save("odpt/robots.json", ROBOT_TXT)
         save("odpt/log.txt", "\n".join(LOG) + "\n")
 
 
