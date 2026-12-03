@@ -219,6 +219,43 @@ def bus():
     return True
 
 
+N07_VERS = ["22", "11"]               # バスルート（新しい版から順に探す）
+
+
+def busroute():
+    """国土数値情報 バスルート（N07）。系統ごとの道筋と運行本数。属性はそのまま残す"""
+    for v in N07_VERS:
+        rows, ver = [], "N07-" + v
+        got = False
+        for pref in P11_PREFS:
+            zb = None
+            for kind in ("GML", "SHP"):
+                url = DATA + "N07/N07-%s/N07-%s_%s_%s.zip" % (v, v, pref, kind)
+                zb = get(url)
+                if zb:
+                    break
+            if not zb:
+                continue
+            got = True
+            feats = read_layers(zb, "N07")
+            if feats:
+                log("  属性の例:", json.dumps(feats[0][0], ensure_ascii=False)[:600])
+            n = 0
+            for props, geom in feats:
+                lines = lines_of(geom)
+                if not any(inside(x, y) for ln in lines for x, y in ln):
+                    continue
+                pr = {k: v2 for k, v2 in props.items() if v2 not in (None, "")}
+                rows.append({"p": pr, "g": [[[r6(x), r6(y)] for x, y in ln] for ln in lines], "pref": pref})
+                n += 1
+            log(ver, pref, "バスルート", n, "本（範囲内）")
+        if got:
+            save("busroute.json", {"ver": ver, "f": rows})
+            return True
+    log("バスルートを取れませんでした")
+    return False
+
+
 def main():
     global OUT
     OUT = sys.argv[1]
@@ -226,6 +263,7 @@ def main():
     robots()
     ok_r = rail()
     ok_b = bus()
+    busroute()
     with open(os.path.join(OUT, "log.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(LOG) + "\n")
     if not (ok_r and ok_b):
