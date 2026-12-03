@@ -121,6 +121,21 @@ def main():
         by_id[x["i"]] = x
 
     here = os.path.dirname(os.path.abspath(__file__))
+    # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----
+    add_p = os.path.join(here, "add.json")
+    n_add = 0
+    for e in (load(add_p).get("items", []) if os.path.exists(add_p) else []):
+        if e["i"] in by_id:
+            print("足す場所が、もうあります", e["i"])
+            continue
+        x = {k: v for k, v in e.items() if k not in ("a", "tg", "sp")}
+        x["a"] = idx(ai, areas, e["a"])
+        x["tg"] = [idx(ti, tags, t) for t in e.get("tg", [])]
+        x["sp"] = [[idx(li, labels, lab), txt] for lab, txt in e.get("sp", [])]
+        items.append(x)
+        by_id[x["i"]] = x
+        n_add += 1
+    print("足した場所", n_add)
     # ---- 上書き（extra.json）：公式ページで調べた時間・休み・料金・最寄駅など。項目名で書く ----
     ex_p = os.path.join(here, "extra.json")
     n_ex = 0

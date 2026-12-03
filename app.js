@@ -435,7 +435,7 @@
       return s ? '<span class="c-stt ' + s[1] + '">' + esc(s[0]) + "</span>" : "";
     }
 
-    var SEASON = { "梅": [2, 3], "桜": [3, 4], "ツツジ": [4, 5], "バラ": [5, 6, 10, 11], "アジサイ": [6, 7], "夏の水遊び": [7, 8], "紅葉": [11, 12], "水鳥": [11, 12, 1, 2] };
+    var SEASON = { "梅": [2, 3], "桜": [3, 4], "ツツジ": [4, 5], "バラ": [5, 6, 10, 11], "アジサイ": [6, 7], "夏の水遊び": [7, 8], "紅葉": [11, 12], "水鳥": [11, 12, 1, 2], "モクレン": [3, 4] };
     var mon = new Date().getMonth() + 1, mon2 = mon % 12 + 1;
     function inSeason(it) {
       return it.tags.some(function (t) {
@@ -2045,9 +2045,11 @@
         h += srcLinks(it);
       }
       if (it.unknown.length) { h += "確かめられなかった項目：" + it.unknown.map(esc).join("、") + "。"; }
-      if (it.approx && it.pin) { h += it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.mappos ? "地図の位置は区の文化財マップから読み取った、おおよその位置です。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" : "地図の位置は町丁目の代表点で、おおよその位置です。"; }
+      if (it.approx && it.pin) { h += it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.mappos ? "地図の位置は区の文化財マップから読み取った、おおよその位置です。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" :
+        it.posSrc === "gsimap" ? '地図の位置は、資料の説明をもとに<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院の地図</a>で決めた、おおよその位置です。' : "地図の位置は町丁目の代表点で、おおよその位置です。"; }
       else if (it.posSrc && it.pin) {
         h += it.posSrc === "gsi" ? "地図の位置は、国土地理院の住所検索で住所から出した位置です。" :
+          it.posSrc === "gsimap" ? '地図の位置は、<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院の地図</a>で場所を確かめた位置です。' :
           '地図の位置は、板橋区のオープンデータ「<a href="https://catalog.data.metro.tokyo.lg.jp/dataset/' + esc(it.posSrc[0]) + '" target="_blank" rel="noopener">' + esc(it.posSrc[1]) +
           '</a>」（東京都オープンデータカタログ、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）の緯度・経度です。';
       }
