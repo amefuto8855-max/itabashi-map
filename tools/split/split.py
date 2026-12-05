@@ -89,8 +89,9 @@ def gone_status(o, d):
         return ""
     if RE_GONE_LD.search(o.get("ld") or "") or RE_GONE_D.search(d):
         return "閉館"
+    # 閉館の話が出ても、ウィキデータの説明が「〜にある」のときは見ない（移って開いている施設があるため）
     m = RE_SHUT.search(d)
-    if m and not RE_BACK.search(d[m.end():]):
+    if m and not RE_BACK.search(d[m.end():]) and "にある" not in (o.get("ld") or ""):
         return "閉館"
     m = RE_REST.search(d)
     if m:
