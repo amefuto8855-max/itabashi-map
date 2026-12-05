@@ -1,7 +1,8 @@
 name: 道路データの更新
 
 # tools/roads/ を変えて push したときだけ動く。
-# Geofabrik の関東の OpenStreetMap データから板橋区まわりの道路を取り出し、roads-v1.json を作り直す
+# Geofabrik の関東の OpenStreetMap データから板橋区まわりの道路を取り出し、roads-v1.json（地図に描く道路）と
+# roads-graph-v1.json（ルート機能で使う道路のつながり）を作り直す
 on:
   push:
     branches: [main]
@@ -32,7 +33,7 @@ jobs:
       - name: Install
         run: |
           set -o pipefail
-          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install "shapely>=2,<3"; } 2>&1 | tail -n 20 | tee -a run.log
+          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install "shapely>=2,<3" "osmium>=3.7"; } 2>&1 | tail -n 20 | tee -a run.log
 
       - name: Download OpenStreetMap (Kanto)
         run: |
@@ -63,12 +64,17 @@ jobs:
           set -o pipefail
           python3 tools/roads/build_roads.py hw.geojsonseq roads-v1.json "$(cat date.txt)" 2>&1 | tee tools/roads/last-build.txt
 
+      - name: Build roads-graph-v1.json
+        run: |
+          set -o pipefail
+          python3 tools/roads/build_graph.py hw.osm.pbf roads-graph-v1.json "$(cat date.txt)" 2>&1 | tee tools/roads/last-graph.txt
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q --ignore-unmatch tools/roads/last-error.txt
-          git add roads-v1.json tools/roads/last-build.txt
+          git add roads-v1.json roads-graph-v1.json tools/roads/last-build.txt tools/roads/last-graph.txt
           git commit -m "道路データ（OpenStreetMap）を更新" || exit 0
           git push
 
