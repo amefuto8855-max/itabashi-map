@@ -73,6 +73,33 @@ def get_json(url, timeout=30):
         return json.loads(r.read().decode("utf-8"))
 
 
+# ---- 説明文から、閉館・休館中の施設を見つける ----
+GONE_CATS = {"5", "6", "23", "24", "26", "27"}
+RE_GONE_LD = re.compile(r"にあった|かつて.{0,30}(あった|存在した)|[（(]\d{4}\s*[-–〜]\s*\d{4}[）)]")
+RE_GONE_D = re.compile(r"^[^。]*(にあった|に所在していた|に存在した|かつて[^。]{0,60}(あった|存在した|設けていた|していた))")
+RE_SHUT = re.compile(r"閉館|閉園|閉店|営業を終了|解体され")
+RE_REST = re.compile(r"(から|より)(臨時)?休館して(いる|おり)")
+RE_BACK = re.compile(r"再開した|再開館した|再開している|リニューアルオープン|再オープン|開館した|新設され|移転し")
+RE_YET = re.compile(r"未定|見通し|予定")
+
+
+def gone_status(o, d):
+    """閉館した施設は「閉館」、休館が続いている施設は「休館中」、それ以外は空の文字列"""
+    if str(o.get("c")) not in GONE_CATS:
+        return ""
+    if RE_GONE_LD.search(o.get("ld") or "") or RE_GONE_D.search(d):
+        return "閉館"
+    m = RE_SHUT.search(d)
+    if m and not RE_BACK.search(d[m.end():]):
+        return "閉館"
+    m = RE_REST.search(d)
+    if m:
+        rest = d[m.end():]
+        if not RE_BACK.search(rest) or RE_YET.search(rest):
+            return "休館中"
+    return ""
+
+
 def main():
     D, K = load(DATA), load(KANKO)
     M = D["meta"]
@@ -167,11 +194,29 @@ def main():
         for k in ("so", "no"):
             if e.get(k):
                 o[k] = e[k] + [x for x in o.get(k, []) if x not in e[k]]
-        for k in ("ck", "ld", "u", "ul"):
+        for k in ("ck", "ld", "u", "ul", "st"):
             if e.get(k):
                 o[k] = e[k]
         n_ex += 1
     print("上書きした場所", n_ex)
+    # ---- 閉館・休館中の施設：ウィキペディアの説明の冒頭とウィキデータの説明から見つけて、状態（st）に書く ----
+    # 博物館・動物園・展望台・遊園地などの施設だけ（寺社・史跡・庭園・名所は、建物が閉まっていても外から見られるので見ない）
+    # 上書き（extra.json）で状態を書いた場所は、そのまま
+    km_g = {}
+    for cand in (os.path.join(OUT, "kanko_more.json"), os.path.join(os.path.dirname(os.path.abspath(KANKO)), "kanko_more.json")):
+        if os.path.exists(cand):
+            km_g = load(cand).get("items", {})
+            break
+    n_gone = 0
+    for o in items:
+        if o.get("st"):
+            continue
+        st = gone_status(o, (km_g.get(o["i"]) or {}).get("d") or "")
+        if st:
+            o["st"] = st
+            n_gone += 1
+            print("閉まっている施設", st, o["i"], o["n"])
+    print("閉まっている施設", n_gone)
     # ---- 座標の直し（pos.json）：区のオープンデータ（CC BY 4.0）と国土地理院の住所検索で確かめた位置 ----
     # 直した場所は「おおよその位置」の印を外す。approx が 2 の場所は、住所の街区（番地）の代表点（f の 1 と 128）
     pos_p = os.path.join(here, "pos.json")
