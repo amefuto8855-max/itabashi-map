@@ -1643,9 +1643,115 @@
       var fill = S0.slice(0, nV), A = new Int32Array(S0[nV]);
       W.e.forEach(function (w, j) { A[fill[w.a]++] = j; A[fill[w.b]++] = j; });
       W.nV = nV; W.deg = deg; W.adjS = S0; W.adj = A;
-      W.reqLen = 0; W.reqN = 0;
-      W.e.forEach(function (w) { if (w.req) { W.reqLen += w.len; W.reqN++; } });
+      streetSides(W);
+      W.reqLen = 0; W.reqN = 0; W.sideLen = 0;
+      W.e.forEach(function (w) {
+        if (!w.req) return;
+        W.reqLen += w.len; W.reqN++;
+        W.sideLen += w.len * ((w.reqF ? 1 : 0) + (w.reqB ? 1 : 0));
+      });
       return W;
+    }
+
+    /* One street can be drawn as several lines in the map data: a road and the walkway beside it, the two halves of a
+       wide road, the same road twice. Walking a road from a to b passes the houses on its right side (reqF), from b
+       to a those on its left side (reqB). A side that faces another road running alongside is not walked: its houses
+       are reached from that other road. A road drawn twice is walked once.
+       "Alongside" = parallel and closer than sideLimit() for most (SIDE_SHARE) of the length. */
+    var DUP_M = 2.5, SIDE_SHARE = 0.7, SIDE_ANG = 30 * Math.PI / 180;
+    function sideLimit(t1, t2) {
+      if (t1 === 0 && t2 === 0) return 35;                       // the two halves of a wide main road
+      if ((t1 === 0 && t2 === 2) || (t1 === 2 && t2 === 0)) return 15;   // a walkway along a main road
+      return 8;                                                  // a walkway along a street, two lines of one street
+    }
+    function streetSides(W) {
+      var mpu = W.mpu, req = [], cells = {}, C = 20 / mpu;
+      W.e.forEach(function (e, i) { e.reqF = e.reqB = e.req; if (e.req) req.push(i); });
+      if (req.length < 2) return;
+      req.forEach(function (ei) {
+        var p = W.e[ei].p;
+        for (var j = 2; j < p.length; j += 2) {
+          var gx0 = Math.floor(Math.min(p[j - 2], p[j]) / C), gx1 = Math.floor(Math.max(p[j - 2], p[j]) / C);
+          var gy0 = Math.floor(Math.min(p[j - 1], p[j + 1]) / C), gy1 = Math.floor(Math.max(p[j - 1], p[j + 1]) / C);
+          for (var gy = gy0; gy <= gy1; gy++) {
+            for (var gx = gx0; gx <= gx1; gx++) {
+              var key = gx + ',' + gy;
+              (cells[key] || (cells[key] = [])).push(ei, j);
+            }
+          }
+        }
+      });
+      var live = new Uint8Array(W.e.length), smp = {};
+      req.forEach(function (ei) { live[ei] = 1; });
+      // points along a road every 3 m, not within 4 m of its ends: [x, y, direction]
+      function samples(ei) {
+        if (smp[ei]) return smp[ei];
+        var p = W.e[ei].p, L = plen(p), out = [], step = 3 / mpu, end = 4 / mpu;
+        for (var d = end; d <= L - end; d += step) {
+          var q = pointAt(p, d), qa = pointAt(p, Math.min(L, d + 1 / mpu)), qb = pointAt(p, Math.max(0, d - 1 / mpu));
+          out.push([q[0], q[1], Math.atan2(qa[1] - qb[1], qa[0] - qb[0])]);
+        }
+        return (smp[ei] = out);
+      }
+      // the roads alongside point q of road ei: f(other road, distance, side) with side 1 = right, -1 = left
+      function beside(ei, q, f) {
+        var e = W.e[ei], far = (e.t === 0 ? 35 : e.t === 2 ? 15 : 8) / mpu, R = Math.ceil(far / C);
+        var gx = Math.floor(q[0] / C), gy = Math.floor(q[1] / C), cq = Math.cos(q[2]), sq = Math.sin(q[2]);
+        for (var yy = gy - R; yy <= gy + R; yy++) {
+          for (var xx = gx - R; xx <= gx + R; xx++) {
+            var list = cells[xx + ',' + yy];
+            if (!list) continue;
+            for (var k = 0; k < list.length; k += 2) {
+              var oi = list[k];
+              if (oi === ei || !live[oi]) continue;
+              var o = W.e[oi], op = o.p, j = list[k + 1], lim = sideLimit(e.t, o.t) / mpu;
+              var ax = op[j - 2], ay = op[j - 1], dx = op[j] - ax, dy = op[j + 1] - ay, L2 = dx * dx + dy * dy;
+              if (!L2) continue;
+              var tt = ((q[0] - ax) * dx + (q[1] - ay) * dy) / L2;
+              // beyond the end of that road (a road going on from a corner is not alongside)
+              if ((tt <= 0 && j === 2) || (tt >= 1 && j === op.length - 2)) continue;
+              tt = Math.max(0, Math.min(1, tt));
+              var ex = ax + dx * tt - q[0], ey = ay + dy * tt - q[1], d2 = ex * ex + ey * ey;
+              if (d2 > lim * lim) continue;
+              var oa = Math.atan2(dy, dx), da = Math.abs(Math.atan2(Math.sin(oa - q[2]), Math.cos(oa - q[2])));
+              if (da >= SIDE_ANG && da <= Math.PI - SIDE_ANG) continue;
+              f(oi, Math.sqrt(d2), cq * ey - sq * ex > 0 ? 1 : -1);
+            }
+          }
+        }
+      }
+      // 1. a road drawn twice: keep the more important kind (主要 > 車 > 人), then the longer one
+      var order = req.slice().sort(function (a, b) { return W.e[b].t - W.e[a].t || W.e[a].len - W.e[b].len || b - a; });
+      var dupLim = DUP_M / mpu;
+      order.forEach(function (ei) {
+        var ss = samples(ei), hit = 0;
+        if (ss.length < 3) return;
+        ss.forEach(function (q) {
+          var h = false;
+          beside(ei, q, function (oi, d) { if (d <= dupLim && W.e[oi].t <= W.e[ei].t) h = true; });
+          if (h) hit++;
+        });
+        if (hit >= SIDE_SHARE * ss.length) {
+          live[ei] = 0;
+          var e = W.e[ei];
+          e.req = e.reqF = e.reqB = false; e.dup = true;
+        }
+      });
+      // 2. sides facing another road
+      req.forEach(function (ei) {
+        if (!live[ei]) return;
+        var e = W.e[ei], ss = samples(ei), r = 0, l = 0;
+        if (ss.length < 3) return;
+        ss.forEach(function (q) {
+          var hr = false, hl = false;
+          beside(ei, q, function (oi, d, side) { if (side > 0) hr = true; else hl = true; });
+          if (hr) r++;
+          if (hl) l++;
+        });
+        if (r >= SIDE_SHARE * ss.length) e.reqF = false;
+        if (l >= SIDE_SHARE * ss.length) e.reqB = false;
+        if (!e.reqF && !e.reqB) e.req = false;
+      });
     }
 
     /* ---- shortest paths ---- */
@@ -1743,10 +1849,10 @@
         if (D[i] < 0) { isSink[i] = 1; sinkN++; }
       }
       if (!src.length) return;
-      var res = {};
+      var res = {}, near = Math.min(sinkN, 12);
       src.forEach(function (v) {
         if (res[v]) return;
-        var left = sinkN;
+        var left = near;
         res[v] = dijkstra(W, [v], function (x) { if (isSink[x]) left--; return left <= 0; });
       });
       var m = src.length, pick;
@@ -1769,7 +1875,9 @@
         }
       }
       for (i = 0; i < m; i++) {
-        pathTo(W, res[src[i]], snk[pick[i]]).forEach(function (st) { arcs.push(arc(W, st[0], st[1], 1)); });
+        var r = res[src[i]], to = snk[pick[i]];
+        if (!isFinite(r.dist[to])) r = dijkstra(W, [src[i]], function (x) { return x === to; });
+        pathTo(W, r, to).forEach(function (st) { arcs.push(arc(W, st[0], st[1], 1)); });
       }
     }
 
@@ -1883,7 +1991,7 @@
       return seq;
     }
 
-    /* ---- plan: cover every required arc not in `done` (both directions of each road), from s to t ---- */
+    /* ---- plan: walk every road side to do (reqF / reqB) not in `done`, from s to t ---- */
     function plan(W, done, s, t, pre, creditPre) {
       var n = W.nV, seen = new Uint8Array(n), queue = [s], i, k;
       seen[s] = 1;
@@ -1897,17 +2005,17 @@
       if (!seen[t]) t = s;
       // when walking along a road side that is still to do (after leaving the route), that side is being done now
       var preId = -1;
-      if (pre && creditPre && W.e[pre.w].req) {
+      if (pre && creditPre && (pre.dir > 0 ? W.e[pre.w].reqF : W.e[pre.w].reqB)) {
         var pid = 2 * pre.w + (pre.dir > 0 ? 0 : 1);
         if (!done || !done[pid]) preId = pid;
       }
-      var arcs = [], lost = 0, left = 0;
+      var arcs = [], lost = 0, lostSide = 0, left = 0;
       for (i = 0; i < W.e.length; i++) {
         var e = W.e[i];
         if (!e.req) continue;
-        if (!seen[e.a]) { lost += e.len; continue; }
-        if ((!done || !done[2 * i]) && preId !== 2 * i) { arcs.push(arc(W, i, 1, 0)); left += e.len; }
-        if ((!done || !done[2 * i + 1]) && preId !== 2 * i + 1) { arcs.push(arc(W, i, -1, 0)); left += e.len; }
+        if (!seen[e.a]) { lost += e.len; lostSide += e.len * ((e.reqF ? 1 : 0) + (e.reqB ? 1 : 0)); continue; }
+        if (e.reqF && (!done || !done[2 * i]) && preId !== 2 * i) { arcs.push(arc(W, i, 1, 0)); left += e.len; }
+        if (e.reqB && (!done || !done[2 * i + 1]) && preId !== 2 * i + 1) { arcs.push(arc(W, i, -1, 0)); left += e.len; }
       }
       balance(W, arcs, s, t);
       connect(W, arcs, s);
@@ -1921,7 +2029,7 @@
       var preBack = null;
       if (pre && plen(pre.p) * W.mpu >= 0.5) { var pp = W.e[pre.w].p; preBack = pre.dir > 0 ? headAngle(reversed(pp), W.mpu) : headAngle(pp, W.mpu); }
       var seq = tour(W, arcs, s, t, pre, preBack);
-      return seq ? { seq: seq, lost: lost, left: left, s: s, t: t, preId: preId } : null;
+      return seq ? { seq: seq, lost: lost, lostSide: lostSide, left: left, s: s, t: t, preId: preId } : null;
     }
 
     /* ---- nearest road of the work graph to (x, y) ---- */
@@ -2042,7 +2150,7 @@
   })();
   /* ROUTER-END */
 
-  /* ---------- 配るルート：円の中の道路を両方向に1回ずつ通るルートと、移動中の案内 ---------- */
+  /* ---------- 配るルート：円の中の道路の両側を1回ずつ通るルートと、移動中の案内 ---------- */
   var RT_MARGIN_M = 500;     // roads this far outside the circle may be used to go round
   var RT_OFF_M = 20;         // farther than this from the route = off the route
   var RT_NEAR_M = 40;        // the route starts from the user's spot when a road is this close
@@ -2050,7 +2158,7 @@
   var DIA_MIN = 100, DIA_MAX = 1500, DIA_STEP = 50;
   var LV_NAME = ['主要道路', '車が通れる道路', '人が通れる道路'];
   var GRAPH = null, graphLoading = false, graphFailed = false, graphWait = [];
-  var RP = { W: null, key: '', done: null, doneLen: 0, postTotal: 0, R: null, T: null, end: -1, endPt: null, lost: 0, restored: false };
+  var RP = { W: null, key: '', done: null, doneLen: 0, postTotal: 0, R: null, T: null, end: -1, endPt: null, lost: 0, lostSide: 0, restored: false };
   var rtSaveT = 0, diaT = 0;
   var TURN = {
     R: ['右に曲がる', '右'], L: ['左に曲がる', '左'], SR: ['斜め右へ', '斜め右'], SL: ['斜め左へ', '斜め左'],
@@ -2149,8 +2257,11 @@
     var W = RP.W, n = 0;
     RP.doneLen = 0;
     if (!W) return;
-    for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) RP.doneLen += W.e[i >> 1].len;
-    RP.postTotal = 2 * (W.reqLen - RP.lost);
+    for (var i = 0; i < RP.done.length; i++) {
+      var e = W.e[i >> 1];
+      if (RP.done[i] && (i & 1 ? e.reqB : e.reqF)) RP.doneLen += e.len;
+    }
+    RP.postTotal = W.sideLen - RP.lostSide;
     return n;
   }
   /* screen angle of the way the user is walking, or null */
@@ -2198,11 +2309,11 @@
     var res = RT.plan(W, RP.done, st.s, end, st.pre, !!replan);
     if (!res) return false;
     if (nav && RP.end < 0) RP.end = res.t;
-    RP.lost = res.lost;
+    RP.lost = res.lost; RP.lostSide = res.lostSide;
     RP.R = RT.route(W, res.seq, st.pre, res.preId);
     RP.T = RT.turns(W, RP.R);
     RP.endPt = [W.vx[res.t], W.vy[res.t]];
-    RP.postTotal = 2 * (W.reqLen - RP.lost);
+    RP.postTotal = W.sideLen - RP.lostSide;
     return RP.R.steps.length > 0;
   }
 
@@ -2295,7 +2406,7 @@
     if (!W || !W.reqN) return '円の中に、選んだ種類の道路がありません';
     if (!RP.R) return 'ルートを作れませんでした';
     var h = '円の中の道路 <b>' + fmtDist(W.reqLen - RP.lost) + '</b>・ルート <b>' + fmtDist(RP.R.total) + '</b><br>' +
-      '<span class="izm-sub">両方向に1回ずつ通る長さ。時速4kmで約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '</span>';
+      '<span class="izm-sub">道路の両側を1回ずつ通る長さ。時速4kmで約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '</span>';
     if (RP.lost >= 1) h += '<br><span class="izm-sub">まわりとつながっていない道 ' + fmtDist(RP.lost) + ' は外しました</span>';
     if (rtHasProgress()) h += '<br>通った道 <b>' + fmtDist(RP.doneLen) + '</b> / ' + fmtDist(RP.postTotal) + '<span class="izm-sub">（円は「やり直す」まで動かせません）</span>';
     return h;
@@ -2455,7 +2566,7 @@
     var N = S.nav, W = RP.W, now = Date.now(), lim = 15 / graphMpu(), mpu = graphMpu();
     for (var i = 0; i < W.e.length; i++) {
       var e = W.e[i];
-      if (!e.req || (RP.done[2 * i] && RP.done[2 * i + 1])) continue;
+      if (!e.req || ((RP.done[2 * i] || !e.reqF) && (RP.done[2 * i + 1] || !e.reqB))) continue;
       var pp = e.p, b0 = 1e18, b1 = 1e18, b2 = -1e18, b3 = -1e18, j;
       for (j = 0; j < pp.length; j += 2) {
         if (pp[j] < b0) b0 = pp[j]; if (pp[j] > b2) b2 = pp[j];
@@ -2472,9 +2583,9 @@
       }
       if (Math.sqrt(best) > lim) continue;
       var Lm = e.len, am = along * mpu;
-      [[2 * i, am], [2 * i + 1, Lm - am]].forEach(function (x) {
+      [[2 * i, am, e.reqF], [2 * i + 1, Lm - am, e.reqB]].forEach(function (x) {
         var id = x[0], pr = x[1];
-        if (RP.done[id]) return;
+        if (RP.done[id] || !x[2]) return;
         var c = N.cred[id];
         if (!c || now - c.t > 120000 || pr < c.m - 8) c = N.cred[id] = { s: pr, m: pr, t: now };
         c.m = Math.max(c.m, pr); c.t = now;
@@ -2525,10 +2636,10 @@
       N.prog = RP.R.total;
       navMarkDone();
       N.allDone = RP.doneLen >= RP.postTotal - 0.5;
-      say(N.allDone ? 'ゴールに着きました。すべての道路を両方向に通りました。お疲れさまでした' : 'ルートの終わりに着きました');
+      say(N.allDone ? 'ゴールに着きました。すべての道路の両側を通りました。お疲れさまでした' : 'ルートの終わりに着きました');
     } else if (!N.allDone && RP.doneLen >= RP.postTotal - 0.5) {
       N.allDone = true;
-      say(RP.R && RP.R.total - N.prog > 30 ? 'すべての道路を両方向に通りました。ゴールへ戻ります' : 'すべての道路を両方向に通りました');
+      say(RP.R && RP.R.total - N.prog > 30 ? 'すべての道路の両側を通りました。ゴールへ戻ります' : 'すべての道路の両側を通りました');
     }
     rtSaveSoon(); rtRender(); draw();
   }
@@ -2562,7 +2673,7 @@
   function rtRenderNav() {
     var N = S.nav, R = RP.R, ic = 'S', dist = '', label = '', sub = '', stale = !S.fix || Date.now() - S.lastFixAt > 30000;
     if (stale) label = S.fix ? '位置情報の更新が止まっています' : '現在地を取得中…';
-    else if (N.arrived) { ic = 'END'; label = N.allDone ? 'ゴールに着きました' : 'ルートの終わりに着きました'; sub = N.allDone ? 'すべての道路を両方向に通りました' : ''; }
+    else if (N.arrived) { ic = 'END'; label = N.allDone ? 'ゴールに着きました' : 'ルートの終わりに着きました'; sub = N.allDone ? 'すべての道路の両側を通りました' : ''; }
     else if (N.approach || !R) { ic = 'GO'; dist = R ? fmtAway(N.appDist) : ''; label = R ? '開始地点へ' : 'ルートを計算中…'; sub = R ? '地図の白い点線の先からルートが始まります' : ''; }
     else {
       var t = navNext();
