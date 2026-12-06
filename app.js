@@ -270,6 +270,11 @@
     '#itabashi-map .izm-rt .izm-row.izm-rt-lv .izm-btn{height:30px;padding:0 6px;font-size:11.5px}',
     '#itabashi-map .izm-rt-dia span{flex:none;white-space:nowrap}',
     '#itabashi-map .izm-rt-sum{font-size:13px;line-height:1.55}',
+    '#itabashi-map .izm-rt-hist{align-items:center;font-size:13px}',
+    '#itabashi-map .izm-rt-hist span{flex:none}',
+    '#itabashi-map .izm-rt-hist select{flex:1 1 150px;min-width:0}',
+    '#itabashi-map .izm-rt select,#itabashi-map .izm-rt input[type=date]{height:34px;max-width:100%;padding:0 8px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-size:16px}',
+    '#itabashi-map .izm-rt select option{color:#111}',
     '#itabashi-map .izm-btn:disabled,#itabashi-map input:disabled{opacity:.42;cursor:default}',
     '#itabashi-map .izm-nv{display:flex;align-items:center;gap:10px}',
     '#itabashi-map .izm-nv-ic{flex:none;width:54px;height:54px;border-radius:12px;background:#22d3ee;color:#04222b;display:flex;align-items:center;justify-content:center}',
@@ -1644,13 +1649,17 @@
       W.e.forEach(function (w, j) { A[fill[w.a]++] = j; A[fill[w.b]++] = j; });
       W.nV = nV; W.deg = deg; W.adjS = S0; W.adj = A;
       streetSides(W);
+      totals(W);
+      return W;
+    }
+    /* lengths of the roads to walk: reqLen = the roads, sideLen = their sides to walk */
+    function totals(W) {
       W.reqLen = 0; W.reqN = 0; W.sideLen = 0;
       W.e.forEach(function (w) {
         if (!w.req) return;
         W.reqLen += w.len; W.reqN++;
         W.sideLen += w.len * ((w.reqF ? 1 : 0) + (w.reqB ? 1 : 0));
       });
-      return W;
     }
 
     /* One street can be drawn as several lines in the map data: a road and the walkway beside it, the two halves of a
@@ -2145,7 +2154,7 @@
 
     return {
       decode: decode, build: build, plan: plan, route: route, turns: turns, locate: locate,
-      nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen
+      nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen, totals: totals
     };
   })();
   /* ROUTER-END */
@@ -2228,6 +2237,8 @@
     }
     c.d = Math.max(DIA_MIN, Math.min(DIA_MAX, Math.round((+c.d || 300) / DIA_STEP) * DIA_STEP));
     if (!((c.lv | 0) & 7)) c.lv = 7;
+    if (c.hist !== 'date' && c.hist !== 'off') c.hist = 'all';
+    if (!ymdStart(c.from)) c.from = ymdToday();
     return c;
   }
   function rtDefaultCenter() {
@@ -2236,22 +2247,117 @@
     return [r1((S.cw / 2 - v.tx) / v.s), r1((centerY() - v.ty) / v.s)];
   }
   function r1(x) { return Math.round(x * 10) / 10; }
-  function rtKey(c) { return (GRAPH ? GRAPH.date : '') + '|' + c.c[0].toFixed(1) + ',' + c.c[1].toFixed(1) + '|' + c.d + '|' + c.lv; }
+  function rtKey(c) {
+    return (GRAPH ? GRAPH.date : '') + '|' + c.c[0].toFixed(1) + ',' + c.c[1].toFixed(1) + '|' + c.d + '|' + c.lv + '|' + c.hist + (c.hist === 'date' ? ':' + c.from : '');
+  }
   function rtHasProgress() { return RP.doneLen > 0.5; }
 
   /* ---- the plan ---- */
   function rtRebuild() {
     if (!GRAPH) return;
-    var c = rtCfg(), key = rtKey(c);
+    var c = rtCfg(), key = rtKey(c), fresh = false;
     if (!RP.W || RP.key !== key) {
       var upm = 1 / GRAPH.mpu;
       RP.W = RT.build(GRAPH, c.c[0], c.c[1], c.d / 2 * upm, RT_MARGIN_M * upm, c.lv);
       RP.key = key;
       RP.done = new Uint8Array(RP.W.e.length * 2);
       RP.end = -1;
-      rtRecount();
+      fresh = true;
     }
+    // roads already walked in the records: looked at again, unless this route is being walked
+    if (fresh || (!S.nav && !rtHasProgress())) rtApplyWalked(rtWalkedIds(RP.W));
+    rtRecount();
     rtPlanFromHere(false);
+  }
+
+  /* ---- roads already walked in the records (記録一覧 and the record being made) ---- */
+  var WALK_NEAR_M = 15, WALK_SHARE = 0.8;
+  function ymdToday() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function ymdStart(t) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : 0;
+  }
+  /* the roads of W that a record went along: within WALK_NEAR_M and in the same direction for WALK_SHARE of the road */
+  function rtWalkedIds(W) {
+    var c = rtCfg(), out = [];
+    if (!W || !GRAPH || c.hist === 'off') return out;
+    var from = c.hist === 'date' ? ymdStart(c.from) : 0, mpu = GRAPH.mpu;
+    var near = WALK_NEAR_M / mpu, C = 20 / mpu, reach = W.rr + 80 / mpu, jump = 80 / mpu;
+    var cdx = S.corr.dx, cdy = S.corr.dy, cells = {}, n = 0;
+    var recs = S.routes.slice();
+    if (S.rec) recs.push(S.rec);
+    recs.forEach(function (r) {
+      if (!r || !Array.isArray(r.segs)) return;
+      var ws = routeW(r);
+      r.segs.forEach(function (sg, si) {
+        var wp = ws[si];
+        if (!wp) return;
+        for (var i = 1; i < sg.length && i < wp.length; i++) {
+          if (from && r.start + (sg[i][2] || 0) * 1000 < from) continue;
+          // the record as it is drawn (with the GPS correction)
+          var x0 = wp[i - 1][0] + cdx, y0 = wp[i - 1][1] + cdy, x1 = wp[i][0] + cdx, y1 = wp[i][1] + cdy;
+          var dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy;
+          if (!L2 || L2 > jump * jump) continue;          // a jump of the GPS, not a walk
+          var mx = (x0 + x1) / 2 - W.cx, my = (y0 + y1) / 2 - W.cy;
+          if (mx * mx + my * my > reach * reach) continue;
+          var seg = [x0, y0, dx, dy, L2, Math.atan2(dy, dx)];
+          for (var gy = Math.floor((Math.min(y0, y1) - near) / C); gy <= Math.floor((Math.max(y0, y1) + near) / C); gy++) {
+            for (var gx = Math.floor((Math.min(x0, x1) - near) / C); gx <= Math.floor((Math.max(x0, x1) + near) / C); gx++) {
+              var k = gx + ',' + gy;
+              (cells[k] || (cells[k] = [])).push(seg);
+            }
+          }
+          n++;
+        }
+      });
+    });
+    if (!n) return out;
+    W.e.forEach(function (e, ei) {
+      if (!(e.req0 !== undefined ? e.req0 : e.req)) return;
+      var p = e.p, L = RT.plen(p);
+      if (!L) return;
+      var step = Math.min(3 / mpu, L / 2), next = step / 2, acc = 0, cnt = 0, hit = 0;
+      for (var j = 2; j < p.length; j += 2) {
+        var x0 = p[j - 2], y0 = p[j - 1], dx = p[j] - x0, dy = p[j + 1] - y0, sl = Math.sqrt(dx * dx + dy * dy);
+        if (!sl) continue;
+        var a = Math.atan2(dy, dx);
+        while (next <= acc + sl) {
+          var t = (next - acc) / sl;
+          cnt++;
+          if (walkedNear(cells, C, x0 + dx * t, y0 + dy * t, a, near)) hit++;
+          next += step;
+        }
+        acc += sl;
+      }
+      if (cnt && hit >= WALK_SHARE * cnt) out.push(ei);
+    });
+    return out;
+  }
+  function walkedNear(cells, C, x, y, a, near) {
+    var list = cells[Math.floor(x / C) + ',' + Math.floor(y / C)];
+    if (!list) return false;
+    for (var k = 0; k < list.length; k++) {
+      var g = list[k], tt = Math.max(0, Math.min(1, ((x - g[0]) * g[2] + (y - g[1]) * g[3]) / g[4]));
+      var ex = g[0] + g[2] * tt - x, ey = g[1] + g[3] * tt - y;
+      if (ex * ex + ey * ey > near * near) continue;
+      var da = Math.abs(Math.atan2(Math.sin(g[5] - a), Math.cos(g[5] - a)));
+      if (da < Math.PI / 4 || da > Math.PI * 3 / 4) return true;
+    }
+    return false;
+  }
+  /* take the roads `ids` out of the roads to walk (and put back the ones taken out before) */
+  function rtApplyWalked(ids) {
+    var W = RP.W, set = {};
+    if (!W) return;
+    (ids || []).forEach(function (i) { set[i] = 1; });
+    W.walkedLen = 0;
+    W.e.forEach(function (e, i) {
+      if (e.req0 === undefined) { e.req0 = e.req; e.reqF0 = e.reqF; e.reqB0 = e.reqB; }
+      e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = false;
+      if (set[i] && e.req) { e.req = e.reqF = e.reqB = false; e.walked = true; W.walkedLen += e.len; }
+    });
+    RP.walked = (ids || []).slice();
+    RT.totals(W);
   }
   function rtRecount() {
     var W = RP.W, n = 0;
@@ -2324,7 +2430,7 @@
     if (!RP.W || !GRAPH || (!S.nav && !rtHasProgress())) { sdel('rtplan'); return; }
     var ids = [];
     for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) ids.push(i);
-    sset('rtplan', { v: 1, key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, end: RP.end, nav: !!S.nav, t: Date.now() });
+    sset('rtplan', { v: 1, key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], end: RP.end, nav: !!S.nav, t: Date.now() });
   }
   function rtSaveSoon() { if (!rtSaveT) rtSaveT = setTimeout(rtSave, 3000); }
   function rtRestore() {
@@ -2335,6 +2441,7 @@
       if (sv.gd && GRAPH && sv.gd !== GRAPH.date) toast('道路のデータが新しくなったため、通った道の記録を消しました', 5000);
       return false;
     }
+    if (Array.isArray(sv.walked)) rtApplyWalked(sv.walked.filter(function (i) { return i >= 0 && i < RP.W.e.length; }));
     (sv.done || []).forEach(function (id) { if (id >= 0 && id < RP.done.length) RP.done[id] = 1; });
     RP.end = typeof sv.end === 'number' && sv.end >= 0 && sv.end < RP.W.nV ? sv.end : -1;
     rtRecount();
@@ -2403,10 +2510,13 @@
   function rtSummary() {
     var W = RP.W;
     if (!GRAPH) return graphFailed ? '道路のつながりのデータを読み込めませんでした' : '道路のつながりのデータを読み込み中…';
+    var hist = rtCfg().hist !== 'off';
+    if (W && !W.reqN && W.walkedLen > 0) return '円の中の道路は、どれも記録で通ったことがあります';
     if (!W || !W.reqN) return '円の中に、選んだ種類の道路がありません';
     if (!RP.R) return 'ルートを作れませんでした';
     var h = '円の中の道路 <b>' + fmtDist(W.reqLen - RP.lost) + '</b>・ルート <b>' + fmtDist(RP.R.total) + '</b><br>' +
-      '<span class="izm-sub">道路の両側を1回ずつ通る長さ。時速4kmで約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '</span>';
+      '<span class="izm-sub">道路の両側を1回ずつ・時速4kmで約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '</span>';
+    if (hist) h += '<br><span class="izm-sub">' + (W.walkedLen >= 1 ? '記録で通った道 ' + fmtDist(W.walkedLen) + ' を外しました' : '記録で通った道はありません') + '</span>';
     if (RP.lost >= 1) h += '<br><span class="izm-sub">まわりとつながっていない道 ' + fmtDist(RP.lost) + ' は外しました</span>';
     if (rtHasProgress()) h += '<br>通った道 <b>' + fmtDist(RP.doneLen) + '</b> / ' + fmtDist(RP.postTotal) + '<span class="izm-sub">（円は「やり直す」まで動かせません）</span>';
     return h;
@@ -2431,6 +2541,11 @@
     var h = '<div class="izm-rt-dia"><span>直径</span><input type="range" class="izm-rt-range" min="' + DIA_MIN + '" max="' + DIA_MAX + '" step="' + DIA_STEP + '" value="' + c.d + '"' + dis + ' aria-label="円の直径">' +
       '<b class="izm-rt-dv">' + c.d + ' m</b>' + close + '</div>';
     h += '<div class="izm-rt-sum">' + rtSummary() + '</div>';
+    h += '<div class="izm-row izm-rt-hist"><span>通った道</span><select class="izm-rt-hs"' + dis + ' aria-label="記録で通ったことのある道の扱い">' +
+      [['all', 'すべての記録で除く'], ['date', '日付から後で除く'], ['off', '除かない']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (c.hist === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+      }).join('') + '</select>' +
+      (c.hist === 'date' ? '<input type="date" class="izm-rt-from" value="' + c.from + '"' + dis + ' aria-label="この日付から後の記録">' : '') + '</div>';
     if (lock) {
       h += '<div class="izm-row"><button type="button" class="izm-btn izm-pri" data-act="rtgo"' + (RP.R ? '' : ' disabled') + '>続きから案内</button>' +
         '<button type="button" class="izm-btn izm-danger" data-act="rtreset">やり直す</button></div>';
@@ -2443,6 +2558,20 @@
       }).join('') + '</div>';
     }
     elRt.innerHTML = h;
+    var hs = elRt.querySelector('.izm-rt-hs'), fr = elRt.querySelector('.izm-rt-from');
+    if (hs) hs.addEventListener('change', function () {
+      var cfg = rtCfg();
+      cfg.hist = hs.value;
+      sset('rtcfg', rtCfg());
+      rtRebuild(); rtRender(); draw();
+    });
+    if (fr) fr.addEventListener('change', function () {
+      if (!ymdStart(fr.value)) return;
+      var cfg = rtCfg();
+      cfg.from = fr.value;
+      sset('rtcfg', cfg);
+      rtRebuild(); rtUpdateSum(); draw();
+    });
     var rg = elRt.querySelector('.izm-rt-range');
     if (rg) {
       rg.addEventListener('input', function () {
@@ -2492,7 +2621,8 @@
       case 'rtreset':
         if (resetAskT) {
           clearTimeout(resetAskT); resetAskT = 0;
-          RP.done = new Uint8Array(RP.done.length); RP.end = -1; rtRecount();
+          RP.done = new Uint8Array(RP.done.length); RP.end = -1;
+          rtApplyWalked(rtWalkedIds(RP.W)); rtRecount();
           rtPlanFromHere(false); rtSave(); rtRender(); draw();
           toast('通った道の記録を消して、ルートを作り直しました');
           break;
@@ -2510,6 +2640,7 @@
     if (!RP.W || !RP.R) return;
     if (!startGPS()) return;
     enableOrientation();
+    if (!rtHasProgress()) { rtApplyWalked(rtWalkedIds(RP.W)); rtPlanFromHere(false); if (!RP.R) { rtRender(); return; } }
     S.nav = { prog: 0, si: 0, ti: 0, off: 0, lastAt: 0, planAt: 0, said: {}, approach: false, appDist: 0, allDone: false, arrived: false, cred: {} };
     var vo = S.voice;
     S.voice = true; say(vo ? '案内を開始します' : ''); S.voice = vo;   // a word inside the tap lets the iPhone speak later
@@ -2738,6 +2869,30 @@
         c.beginPath(); c.moveTo(cx - 7, cy); c.lineTo(cx + 7, cy); c.moveTo(cx, cy - 7); c.lineTo(cx, cy + 7);
         c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke();
       }
+    }
+    var Wk = RP.W;
+    if (Wk && Wk.walkedLen > 0) {
+      c.save();
+      c.beginPath();
+      var anyW = false;
+      Wk.e.forEach(function (e) {
+        if (!e.walked) return;
+        if (!e.bb) {
+          e.bb = [1e18, 1e18, -1e18, -1e18];
+          for (var q = 0; q < e.p.length; q += 2) {
+            e.bb[0] = Math.min(e.bb[0], e.p[q]); e.bb[2] = Math.max(e.bb[2], e.p[q]);
+            e.bb[1] = Math.min(e.bb[1], e.p[q + 1]); e.bb[3] = Math.max(e.bb[3], e.p[q + 1]);
+          }
+        }
+        if (e.bb[2] < x0 || e.bb[0] > x1 || e.bb[3] < y0 || e.bb[1] > y1) return;
+        for (var j = 0; j < e.p.length; j += 2) {
+          var X = v.tx + e.p[j] * v.s, Y = v.ty + e.p[j + 1] * v.s;
+          if (j) c.lineTo(X, Y); else c.moveTo(X, Y);
+        }
+        anyW = true;
+      });
+      if (anyW) { c.lineCap = 'round'; c.setLineDash([1, 6]); c.lineWidth = 3.2; c.strokeStyle = 'rgba(170,180,196,.85)'; c.stroke(); c.setLineDash([]); }
+      c.restore();
     }
     var R = RP.R;
     if (!R || !R.steps.length) return;
