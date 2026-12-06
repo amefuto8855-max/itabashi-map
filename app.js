@@ -2648,7 +2648,9 @@
     else { S.nav.planAt = Date.now(); S.nav.approach = true; S.nav.appDist = 0; }
     S.follow = !!S.fix;
     if (S.fix) followNow(false);
-    if (S.view.s < 1.2) zoomAt(1.2 / S.view.s, S.cw / 2, centerY());
+    if (S.view.s < 2) zoomAt(2 / S.view.s, S.cw / 2, centerY());
+    // the walk is kept as a record (記録一覧); a record already going on just goes on
+    if (!S.rec) { startRec(); if (S.rec) sset('navrec', 1); }
     requestWake();
     rtSave(); rtRender(); updateButtons(); draw();
   }
@@ -2656,11 +2658,15 @@
     if (!S.nav) return;
     S.nav = null;
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+    // the record started with the guidance ends with it and is saved in 記録一覧
+    var saved = false;
+    if (sget('navrec', 0) && S.rec) { var before = S.routes.length; stopRec(); saved = S.routes.length > before; }
+    sdel('navrec');
     if (!S.rec) releaseWake();
     RP.end = rtHasProgress() ? RP.end : -1;
     rtPlanFromHere(false);
     rtSave(); rtRender(); updateButtons(); draw();
-    toast(rtHasProgress() ? '案内を終わりました。通った道は覚えているので、続きから案内できます' : '案内を終わりました', 4500);
+    toast('案内を終わりました。' + (saved ? '歩いた軌跡は記録一覧に保存しました。' : '') + (rtHasProgress() ? '通った道は覚えているので、続きから案内できます' : ''), 5500);
   }
   function navReplan(replan) {
     var N = S.nav;
@@ -2682,6 +2688,12 @@
     if (!T) return null;
     while (N.ti < T.length - 1 && T[N.ti].s <= N.prog + 1.5) N.ti++;
     return T[N.ti] || null;
+  }
+  function navNextTurn() {
+    var N = S.nav, T = RP.T, t0 = navNext();
+    if (!t0) return null;
+    for (var k = N.ti; k < T.length; k++) if (T[k].type) return T[k];
+    return T[T.length - 1];
   }
   function navMarkDone() {
     var N = S.nav, st = RP.R.steps, changed = false;
@@ -2807,16 +2819,22 @@
     else if (N.arrived) { ic = 'END'; label = N.allDone ? 'ゴールに着きました' : 'ルートの終わりに着きました'; sub = N.allDone ? 'すべての道路の両側を通りました' : ''; }
     else if (N.approach || !R) { ic = 'GO'; dist = R ? fmtAway(N.appDist) : ''; label = R ? '開始地点へ' : 'ルートを計算中…'; sub = R ? '地図の白い点線の先からルートが始まります' : ''; }
     else {
-      var t = navNext();
+      var t = navNextTurn(), k0 = navNext();
       if (t) {
-        ic = t.type || t.kc || 'S';
+        ic = t.type || 'S';
         dist = fmtTurnDist(t.s - N.prog);
-        label = (TURN[t.type] || TURN[t.kc] || ['', ''])[0];
-        if (t.type && t.kc === 'P') label += '・ここから配る';
-        var t2 = RP.T[N.ti + 1];
-        if (t2 && t2.type !== 'END') sub = '次：' + (TURN[t2.type] || TURN[t2.kc] || ['', ''])[0] + '（さらに' + fmtTurnDist(t2.s - t.s) + '先）';
-        var cur = R.steps[Math.min(N.si, R.steps.length - 1)];
-        if (cur && cur.kind === 1 && t.kc !== 'P') sub = '移動だけの区間（配らない）' + (sub ? '　' + sub : '');
+        label = TURN[t.type][0];
+        // the turn after this one
+        var t2 = null;
+        for (var k = RP.T.indexOf(t) + 1; k < RP.T.length; k++) if (RP.T[k].type) { t2 = RP.T[k]; break; }
+        if (t2 && t2.type !== 'END') sub = '次：' + TURN[t2.type][0] + '（さらに' + fmtTurnDist(t2.s - t.s) + '先）';
+        // where 配る／移動だけ changes before the turn
+        var cur = R.steps[Math.min(N.si, R.steps.length - 1)], line = '';
+        if (k0 && k0 !== t && k0.kc) line = fmtTurnDist(k0.s - N.prog) + '先から' + (k0.kc === 'P' ? '配る区間' : '移動だけ（配らない）');
+        else if (t.kc === 'P') line = '曲がった先から配る区間';
+        else if (t.kc === 'M') line = '曲がった先は移動だけ（配らない）';
+        else if (cur && cur.kind === 1) line = 'いまは移動だけの区間（配らない）';
+        if (line) sub = line + (sub ? '　' + sub : '');
       }
     }
     if (!elRt.querySelector('.izm-nv')) {
@@ -2914,29 +2932,82 @@
       }
     }
     function isDone(sp, i) { return sp.id >= 0 ? !!RP.done[sp.id] : !!(N && i < N.si); }
+    /* screen points of the route between distances sA and sB (metres), each road side on its own side */
+    function stepPt(sp, d) {
+      for (var j = sp.i0 + 1; j <= sp.i1; j++) {
+        if (R.s[j] >= d || j === sp.i1) {
+          var L = R.s[j] - R.s[j - 1], t = L > 0 ? Math.max(0, Math.min(1, (d - R.s[j - 1]) / L)) : 0;
+          return [R.x[j - 1] + (R.x[j] - R.x[j - 1]) * t, R.y[j - 1] + (R.y[j] - R.y[j - 1]) * t];
+        }
+      }
+      return [R.x[sp.i0], R.y[sp.i0]];
+    }
+    function rangePts(sA, sB, wide) {
+      var out = [];
+      for (var i = 0; i < st.length; i++) {
+        var sp = st[i];
+        if (sp.s1 <= sA) continue;
+        if (sp.s0 >= sB) break;
+        var a0 = Math.max(sA, sp.s0), b0 = Math.min(sB, sp.s1), w = [stepPt(sp, a0)], j;
+        for (j = sp.i0 + 1; j < sp.i1; j++) if (R.s[j] > a0 && R.s[j] < b0) w.push([R.x[j], R.y[j]]);
+        w.push(stepPt(sp, b0));
+        var sc = w.map(function (q) { return [v.tx + q[0] * v.s, v.ty + q[1] * v.s]; }), o = wide || (sp.kind === 0 ? off : 0), n = sc.length;
+        for (j = 0; j < n; j++) {
+          var ax = 0, ay = 0, dx, dy, L;
+          if (j > 0) { dx = sc[j][0] - sc[j - 1][0]; dy = sc[j][1] - sc[j - 1][1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.01) { ax -= dy / L; ay += dx / L; } }
+          if (j < n - 1) { dx = sc[j + 1][0] - sc[j][0]; dy = sc[j + 1][1] - sc[j][1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.01) { ax -= dy / L; ay += dx / L; } }
+          var al = Math.sqrt(ax * ax + ay * ay);
+          out.push(al > 0.01 && o ? [sc[j][0] + ax / al * o, sc[j][1] + ay / al * o] : sc[j]);
+        }
+      }
+      return out;
+    }
+    function polyline(pts) { for (var j = 0; j < pts.length; j++) { if (j) c.lineTo(pts[j][0], pts[j][1]); else c.moveTo(pts[j][0], pts[j][1]); } }
+    /* small arrow heads along a screen polyline, every `gap` px */
+    function chevrons(pts, gap, size) {
+      var carry = gap / 2;
+      for (var j = 1; j < pts.length; j++) {
+        var dx = pts[j][0] - pts[j - 1][0], dy = pts[j][1] - pts[j - 1][1], L = Math.sqrt(dx * dx + dy * dy);
+        if (L < 0.01) continue;
+        var ux = dx / L, uy = dy / L;
+        while (carry <= L) {
+          var px = pts[j - 1][0] + ux * carry, py = pts[j - 1][1] + uy * carry;
+          c.moveTo(px - ux * size - uy * size * 0.8, py - uy * size + ux * size * 0.8);
+          c.lineTo(px + ux * size * 0.5, py + uy * size * 0.5);
+          c.lineTo(px - ux * size + uy * size * 0.8, py - uy * size - ux * size * 0.8);
+          carry += gap;
+        }
+        carry -= L;
+      }
+    }
     c.save();
     c.lineJoin = 'round'; c.lineCap = 'round';
     var i, sp, any;
+    // while guiding: the way ahead is drawn thick, the rest of the route thin
+    var navMode = !!(N && !N.approach && !N.arrived), tn = navMode ? navNextTurn() : null;
+    var aheadEnd = navMode ? Math.min(R.total, Math.max(N.prog + 80, tn ? tn.s + 45 : 0)) : 0;
     // moves (配らない区間): dashed
     c.beginPath(); any = false;
     for (i = 0; i < st.length; i++) { sp = st[i]; if (sp.kind === 1 && !isDone(sp, i) && vis(sp)) { trace(sp.i0, sp.i1, 0); any = true; } }
     if (any) {
+      c.globalAlpha = navMode ? 0.5 : 1;
       c.lineWidth = 4.5; c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke();
-      c.setLineDash([7, 6]); c.lineWidth = 2.4; c.strokeStyle = 'rgba(255,255,255,.88)'; c.stroke(); c.setLineDash([]);
+      c.setLineDash([7, 6]); c.lineWidth = navMode ? 2 : 2.4; c.strokeStyle = 'rgba(255,255,255,.88)'; c.stroke(); c.setLineDash([]);
+      c.globalAlpha = 1;
     }
-    // road sides already walked
+    // road sides already walked: green
     c.beginPath(); any = false;
     for (i = 0; i < st.length; i++) { sp = st[i]; if (sp.kind === 0 && isDone(sp, i) && vis(sp)) { trace(sp.i0, sp.i1, off); any = true; } }
-    if (any) { c.lineWidth = 2.6; c.strokeStyle = 'rgba(150,160,178,.8)'; c.stroke(); }
+    if (any) { c.lineWidth = 5.4; c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.lineWidth = 3; c.strokeStyle = '#4ade80'; c.stroke(); }
     // road sides to do
     c.beginPath(); any = false;
     for (i = 0; i < st.length; i++) { sp = st[i]; if (sp.kind === 0 && !isDone(sp, i) && vis(sp)) { trace(sp.i0, sp.i1, off); any = true; } }
     if (any) {
-      c.lineWidth = 5.6; c.strokeStyle = 'rgba(0,0,0,.5)'; c.stroke();
-      c.lineWidth = 3; c.strokeStyle = '#22d3ee'; c.stroke();
+      if (navMode) { c.globalAlpha = 0.55; c.lineWidth = 2.2; c.strokeStyle = '#22d3ee'; c.stroke(); c.globalAlpha = 1; }
+      else { c.lineWidth = 5.6; c.strokeStyle = 'rgba(0,0,0,.5)'; c.stroke(); c.lineWidth = 3; c.strokeStyle = '#22d3ee'; c.stroke(); }
     }
-    // arrows on the sides to do
-    if (v.s >= 0.45) {
+    // arrows on the sides to do (planning)
+    if (!navMode && v.s >= 0.45) {
       c.beginPath(); any = false;
       for (i = 0; i < st.length; i++) {
         sp = st[i];
@@ -2958,24 +3029,35 @@
       }
       if (any) { c.lineWidth = 1.7; c.strokeStyle = '#05303a'; c.stroke(); }
     }
-    // the part up to the next turn
-    if (N && !N.approach && !N.arrived) {
-      var t = navNext(), sEnd = t ? t.s : R.total;
-      c.beginPath(); any = false;
-      for (i = Math.max(0, N.si - 1); i < st.length; i++) {
-        sp = st[i];
-        if (sp.s0 >= sEnd) break;
-        if (sp.s1 <= N.prog) continue;
-        var a = sp.i0, b = sp.i1;
-        while (a < b && R.s[a + 1] <= N.prog) a++;
-        while (b > a && R.s[b - 1] >= sEnd) b--;
-        if (b > a) { trace(a, b, sp.kind === 0 ? off : 0); any = true; }
+    if (navMode) {
+      // the way ahead: from here through the next turn
+      var ahead = rangePts(N.prog, aheadEnd);
+      if (ahead.length > 1) {
+        c.beginPath(); polyline(ahead);
+        c.lineWidth = 12; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+        c.lineWidth = 8; c.strokeStyle = '#22d3ee'; c.stroke();
+        c.beginPath(); chevrons(ahead, 34, 4.2);
+        c.lineWidth = 2.4; c.strokeStyle = '#06323d'; c.stroke();
       }
-      if (any) { c.lineWidth = 6.4; c.strokeStyle = 'rgba(0,0,0,.5)'; c.stroke(); c.lineWidth = 3.8; c.strokeStyle = '#ffd23f'; c.stroke(); }
-      if (t && t.type !== 'END') {
-        var tx = v.tx + R.x[t.i] * v.s, ty = v.ty + R.y[t.i] * v.s;
-        c.beginPath(); c.arc(tx, ty, 6, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill();
-        c.lineWidth = 2.5; c.strokeStyle = '#111'; c.stroke();
+      // the next turn: a big white arrow through the corner
+      if (tn && tn.type !== 'END') {
+        var isU = tn.type === 'U' || tn.type === 'UD' || tn.type === 'UC';
+        var arr = rangePts(Math.max(N.prog, tn.s - (isU ? 12 : 16)), Math.min(R.total, tn.s + (isU ? 12 : 18)), isU ? 9 : 0);
+        if (arr.length > 1) {
+          var e1 = arr[arr.length - 1], e0 = arr[arr.length - 2];
+          for (var q = arr.length - 2; q >= 0; q--) { e0 = arr[q]; if (Math.abs(e1[0] - e0[0]) + Math.abs(e1[1] - e0[1]) > 2) break; }
+          var hx = e1[0] - e0[0], hy = e1[1] - e0[1], hl = Math.sqrt(hx * hx + hy * hy) || 1;
+          hx /= hl; hy /= hl;
+          var tip = [e1[0] + hx * 9, e1[1] + hy * 9];
+          c.beginPath(); polyline(arr);
+          c.lineWidth = 13; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+          c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * 11, e1[1] + hx * 11); c.lineTo(e1[0] + hy * 11, e1[1] - hx * 11); c.closePath();
+          c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+          c.beginPath(); polyline(arr);
+          c.lineWidth = 7; c.strokeStyle = '#fff'; c.stroke();
+          c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * 11, e1[1] + hx * 11); c.lineTo(e1[0] + hy * 11, e1[1] - hx * 11); c.closePath();
+          c.fillStyle = '#fff'; c.fill();
+        }
       }
     }
     // from the user to the start of the route
