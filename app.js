@@ -538,6 +538,61 @@
   }
   function followNow(zoomIn) { if (S.fix) centerOnW(toW(S.fix.lat, S.fix.lon), zoomIn ? 1.2 : 0); }
 
+  /* ---------- 案内中は、向いている方を画面の上にする ---------- */
+  var ROT = 0, ROT_AIM = 0;   // radians: the bearing (clockwise from north) shown at the top of the screen
+  function turned() { return Math.abs(ROT) > 1e-4; }
+  function pivot() { return [S.cw / 2, centerY()]; }
+  /* transforms for drawing world things on the map canvas: CSS pixels (dpr) or device pixels, turned about the pivot */
+  function turnCss(c, dpr) {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (c === ctx && turned()) { var p = pivot(); c.translate(p[0], p[1]); c.rotate(-ROT); c.translate(-p[0], -p[1]); }
+  }
+  function turnDev(c, dpr) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    if (c === ctx && turned()) { var p = pivot(); c.translate(p[0] * dpr, p[1] * dpr); c.rotate(-ROT); c.translate(-p[0] * dpr, -p[1] * dpr); }
+  }
+  /* a point on the screen -> the same point of the map before turning (the frame of view.tx / ty / s), and back */
+  function unturn(pt) {
+    if (!turned()) return pt;
+    var p = pivot(), dx = pt.x - p[0], dy = pt.y - p[1], cs = Math.cos(ROT), sn = Math.sin(ROT);
+    return { x: p[0] + dx * cs - dy * sn, y: p[1] + dx * sn + dy * cs };
+  }
+  function turnPt(x, y) {
+    if (!turned()) return [x, y];
+    var p = pivot(), dx = x - p[0], dy = y - p[1], cs = Math.cos(ROT), sn = Math.sin(ROT);
+    return [p[0] + dx * cs + dy * sn, p[1] - dx * sn + dy * cs];
+  }
+  /* the world rectangle that covers the screen */
+  function viewBounds() {
+    var v = S.view, b = [1e18, 1e18, -1e18, -1e18];
+    [[0, 0], [S.cw, 0], [0, S.ch], [S.cw, S.ch]].forEach(function (q) {
+      var u = unturn({ x: q[0], y: q[1] }), x = (u.x - v.tx) / v.s, y = (u.y - v.ty) / v.s;
+      if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
+    });
+    return b;
+  }
+  /* while guiding (and following the user): the way the phone faces (or the way of walking) goes to the top */
+  function rotStep() {
+    var N = S.nav, want = 0;
+    if (N && !N.arrived) {
+      if (S.follow) {
+        var h = currentHeading();
+        if (h == null) h = walkHeading();
+        if (h != null) {
+          var hr = h * DEG;
+          if (Math.abs(Math.atan2(Math.sin(hr - ROT_AIM), Math.cos(hr - ROT_AIM))) > 8 * DEG) ROT_AIM = hr;
+        }
+      }
+      want = ROT_AIM;
+    } else ROT_AIM = 0;
+    if (nPtr > 0) return false;
+    var d = Math.atan2(Math.sin(want - ROT), Math.cos(want - ROT));
+    if (Math.abs(d) < 0.004) { ROT = want; return false; }
+    ROT += d * 0.22;
+    ROT = Math.atan2(Math.sin(ROT), Math.cos(ROT));
+    return true;
+  }
+
   /* ---------- drawing ---------- */
   var raf = 0;
   function draw() { if (!raf) raf = (window.requestAnimationFrame || setTimeout)(render); }
@@ -645,6 +700,7 @@
   function drawLocation(c) {
     var d = dotScreen();
     if (!d) return;
+    d = turnPt(d[0], d[1]);
     var sx = d[0], sy = d[1], v = S.view;
     var stale = Date.now() - S.lastFixAt > 30000;
     var col = stale ? '#8a94a6' : '#3d9bff';
@@ -655,6 +711,7 @@
       c.lineWidth = 1.2; c.strokeStyle = stale ? 'rgba(138,148,166,.55)' : 'rgba(77,163,255,.6)'; c.stroke();
     }
     var h = stale ? null : currentHeading();
+    if (h != null) h -= ROT / DEG;   // the map is turned
     if (h != null) {
       var hv = hdgVec(h), ang = Math.atan2(hv[1], hv[0]), sp = 27 * DEG, L = 70;
       var g = c.createRadialGradient(sx, sy, 6, sx, sy, L);
@@ -678,7 +735,7 @@
     }
   }
   function pinMode() { return S.view.s >= 0.5 ? 'pin' : 'dot'; }
-  function pinScreen(p) { var v = S.view; return [v.tx + p.x * v.s, v.ty + p.y * v.s]; }
+  function pinScreen(p) { var v = S.view; return turnPt(v.tx + p.x * v.s, v.ty + p.y * v.s); }
   function drawPin(c, x, y, hue, big) {
     var k = big ? 1.3 : 1, r = 7.5 * k, h = 21 * k;
     c.save();
@@ -784,20 +841,20 @@
     for (var i = 0; i < S.memos.length; i++) {
       var m = S.memos[i];
       if (d && d.id === m.id) { sel = m; continue; }
-      var w = memoW(m), x = v.tx + w[0] * v.s, y = v.ty + w[1] * v.s;
+      var w = memoW(m), sp = turnPt(v.tx + w[0] * v.s, v.ty + w[1] * v.s), x = sp[0], y = sp[1];
       if (x < -30 || y < -10 || x > S.cw + 30 || y > S.ch + 40) continue;
       drawMemoPin(c, x, y, false, small, memoColor(m.c).fill);
     }
     if (d) {
       var p = d.mode === 'new' ? [d.x, d.y] : sel ? memoW(sel) : null;
       var col = d.mode === 'view' ? (sel && sel.c) : d.color;
-      if (p) drawMemoPin(c, v.tx + p[0] * v.s, v.ty + p[1] * v.s, true, false, memoColor(col).fill);
+      if (p) { var dp = turnPt(v.tx + p[0] * v.s, v.ty + p[1] * v.s); drawMemoPin(c, dp[0], dp[1], true, false, memoColor(col).fill); }
     }
   }
   function pickMemo(pt) {
     var hit = null, best = 1e9, v = S.view, lift = memoSmall() ? 12.5 : 14.5;
     for (var i = 0; i < S.memos.length; i++) {
-      var w = memoW(S.memos[i]), d = Math.hypot(pt.x - (v.tx + w[0] * v.s), pt.y - (v.ty + w[1] * v.s - lift));
+      var w = memoW(S.memos[i]), mp = turnPt(v.tx + w[0] * v.s, v.ty + w[1] * v.s), d = Math.hypot(pt.x - mp[0], pt.y - (mp[1] - lift));
       if (d < 20 && d <= best) { best = d; hit = S.memos[i]; }
     }
     return hit;
@@ -807,7 +864,8 @@
     var dx0 = Math.round(dpr * (ox + wr[0] * k)), dy0 = Math.round(dpr * (oy + wr[1] * k));
     var dx1 = Math.round(dpr * (ox + wr[2] * k)), dy1 = Math.round(dpr * (oy + wr[3] * k));
     if (dx1 <= dx0 || dy1 <= dy0) return;
-    c.drawImage(im, sx, sy, sw, sh, dx0, dy0, dx1 - dx0, dy1 - dy0);
+    var e = c === ctx && turned() ? 0.6 : 0;   // turned tiles overlap a little so that no seams show
+    c.drawImage(im, sx, sy, sw, sh, dx0 - e, dy0 - e, dx1 - dx0 + 2 * e, dy1 - dy0 + 2 * e);
   }
   function drawAncestor(c, z, tx, ty, r, k, ox, oy, dpr) {
     for (var dz = 1; dz <= 6 && z - dz >= TZ_MIN - 1; dz++) {
@@ -844,7 +902,8 @@
     }
   }
   function clipWard(c, k, ox, oy, dpr) {
-    c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+    turnCss(c, dpr);
+    c.transform(k, 0, 0, k, ox, oy);
     if (OUT_PATH) c.clip(OUT_PATH);
     else {
       c.beginPath();
@@ -852,13 +911,13 @@
       c.closePath();
       c.clip();
     }
-    c.setTransform(1, 0, 0, 1, 0, 0);
+    turnDev(c, dpr);
   }
   function drawLines(c, k, ox, oy, dpr, x0, y0, x1, y1) {
     if (!LINES.length) return;
     var lw = Math.max(1.1, Math.min(3, 0.9 + k * 2.2));
     c.save();
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    turnCss(c, dpr);
     c.lineJoin = 'round'; c.lineCap = 'butt'; c.lineWidth = lw;
     for (var pass = 0; pass < 2; pass++) {
       c.beginPath();
@@ -950,7 +1009,7 @@
     var cy0 = Math.max(0, Math.floor((y0 - m - R.gy0) / ROAD_CELL)), cy1 = Math.min(R.ny - 1, Math.floor((y1 + m - R.gy0) / ROAD_CELL));
     if (cx0 > cx1 || cy0 > cy1) return;
     c.save();
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    turnCss(c, dpr);
     c.lineJoin = 'round'; c.lineCap = 'round';
     for (var lv = 2; lv >= 0; lv--) {
       if (k < ROAD_K[lv]) continue;
@@ -991,13 +1050,14 @@
   function render() {
     raf = 0;
     if (!ready) return;
+    var again = rotStep();
     var v = S.view, d = S.dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, cv.width, cv.height);
-    var x0 = -v.tx / v.s, y0 = -v.ty / v.s, x1 = (S.cw - v.tx) / v.s, y1 = (S.ch - v.ty) / v.s;
+    var vb = viewBounds(), x0 = vb[0], y0 = vb[1], x1 = vb[2], y1 = vb[3];
     drawMap(ctx, v.s, v.tx, v.ty, d, x0, y0, x1, y1, viewZoom(v.s, d), true, true);
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    turnCss(ctx, d);
     var map = function (x, y) { return [v.tx + x * v.s, v.ty + y * v.s]; };
     for (var i = S.routes.length - 1; i >= 0; i--) {
       var r = S.routes[i];
@@ -1006,10 +1066,13 @@
     if (S.rec) drawRoute(ctx, S.rec, REC_COLOR, map, 1, true);
     if (S.rt || S.nav) drawRt(ctx, x0, y0, x1, y1);
     if (S.hand && HAND) drawHandDraft(ctx, map);
+    // pins, memos, the user's dot and labels stand upright at their (turned) places
+    ctx.setTransform(d, 0, 0, d, 0, 0);
     if (S.pinsOn) drawPins(ctx);
     drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
+    if (again) draw();
   }
 
   /* ---------- status ---------- */
@@ -1470,7 +1533,7 @@
     var card = elDialog.querySelector('.izm-mcard');
     elDialog.classList.remove('izm-dbot');
     if (!card || !p) return;
-    var sy = S.view.ty + p[1] * S.view.s, h = card.offsetHeight;
+    var sy = turnPt(S.view.tx + p[0] * S.view.s, S.view.ty + p[1] * S.view.s)[1], h = card.offsetHeight;
     if (sy - 34 < 64 + h && sy < S.ch - 12 - h - 6) elDialog.classList.add('izm-dbot');
   }
   function openMemoView(m) {
@@ -3615,12 +3678,14 @@
   }
   function handStrokeStart(p) {
     var v = S.view;
+    p = unturn(p);
     HAND.cur = [(p.x - v.tx) / v.s, (p.y - v.ty) / v.s];
     HAND.t0 = Date.now();
   }
   function handStrokeMove(p) {
     var v = S.view, c = HAND.cur;
     if (!c) return;
+    p = unturn(p);
     var x = (p.x - v.tx) / v.s, y = (p.y - v.ty) / v.s;
     if (Math.abs(x - c[c.length - 2]) * v.s + Math.abs(y - c[c.length - 1]) * v.s < 2) return;
     c.push(x, y);
@@ -4119,8 +4184,8 @@
   function beginGesture() {
     var a = ptrList(), v = S.view;
     if (a.length >= 2) {
-      var p = a[0], q2 = a[1];
-      gest = { type: 'pinch', d0: Math.max(10, Math.hypot(p.x - q2.x, p.y - q2.y)), mx: (p.x + q2.x) / 2, my: (p.y + q2.y) / 2, s0: v.s, tx0: v.tx, ty0: v.ty, moved: true };
+      var p = a[0], q2 = a[1], um = unturn({ x: (p.x + q2.x) / 2, y: (p.y + q2.y) / 2 });
+      gest = { type: 'pinch', d0: Math.max(10, Math.hypot(p.x - q2.x, p.y - q2.y)), mx: um.x, my: um.y, s0: v.s, tx0: v.tx, ty0: v.ty, moved: true };
     } else if (a.length === 1) {
       gest = { type: 'pan', sx: a[0].x, sy: a[0].y, tx0: v.tx, ty0: v.ty, moved: gest ? gest.moved : false, t0: Date.now() };
     } else gest = null;
@@ -4150,8 +4215,8 @@
         if (!gest || gest.type !== 'pan' || gest.moved || nPtr !== 1) return;
         gest.moved = true; gest.held = true;   // the map does not follow the finger after a long press
         if (S.nav) { toast('案内中は円を動かせません。動かすときは「終了」を押してから長押ししてください', 4500); return; }
-        var had = rtHasProgress();
-        rtSetCenter([(lp.x - S.view.tx) / S.view.s, (lp.y - S.view.ty) / S.view.s]);
+        var had = rtHasProgress(), ul = unturn(lp);
+        rtSetCenter([(ul.x - S.view.tx) / S.view.s, (ul.y - S.view.ty) / S.view.s]);
         if (!had) toast('円の中心をここに動かしました', 1800);
       }, LONG_MS);
     }
@@ -4165,10 +4230,13 @@
       var dx = a[0].x - gest.sx, dy = a[0].y - gest.sy;
       var far = S.rt ? Math.sqrt(dx * dx + dy * dy) > HOLD_SLOP : Math.abs(dx) + Math.abs(dy) > 7;
       if (!gest.moved && far) { lpClear(); gest.moved = true; if (S.follow) { S.follow = false; updateButtons(); } }
-      if (gest.moved && !gest.held) { v.tx = gest.tx0 + dx; v.ty = gest.ty0 + dy; v.touched = true; clampView(); draw(); }
+      if (gest.moved && !gest.held) {
+        var cs = Math.cos(ROT), sn = Math.sin(ROT);
+        v.tx = gest.tx0 + dx * cs - dy * sn; v.ty = gest.ty0 + dx * sn + dy * cs; v.touched = true; clampView(); draw();
+      }
     } else if (gest.type === 'pinch' && a.length >= 2) {
       var d = Math.max(10, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y));
-      var mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
+      var um2 = unturn({ x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }), mx = um2.x, my = um2.y;
       var lim = scaleLimits(), s1 = Math.min(Math.max(gest.s0 * d / gest.d0, lim[0]), lim[1]), k = s1 / gest.s0;
       var dot = S.follow ? dotScreen() : null;
       if (dot) {
@@ -4198,12 +4266,13 @@
   cv.addEventListener('pointercancel', endPointer);
   function onTap(p) {
     if (!ready) return;
+    var u = unturn(p);
     if (S.memoMode) {
       lastTap = null; ghostUntil = Date.now() + 600;
-      openMemoNew((p.x - S.view.tx) / S.view.s, (p.y - S.view.ty) / S.view.s, false);
+      openMemoNew((u.x - S.view.tx) / S.view.s, (u.y - S.view.ty) / S.view.s, false);
       return;
     }
-    if (S.corrMode) { lastTap = null; applyCorr(p); return; }
+    if (S.corrMode) { lastTap = null; applyCorr(u); return; }
     var mh = pickMemo(p);
     if (mh) { lastTap = null; ghostUntil = Date.now() + 600; openMemoView(mh); return; }
     if (S.pinsOn) {
@@ -4214,7 +4283,7 @@
     var now = Date.now();
     if (lastTap && now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 32) {
       lastTap = null;
-      zoomAt(2, p.x, p.y);
+      zoomAt(2, u.x, u.y);
     } else lastTap = { t: now, x: p.x, y: p.y };
   }
   cv.addEventListener('wheel', function (e) {
@@ -4225,7 +4294,7 @@
       return;
     }
     e.preventDefault();
-    var p = local(e), dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    var p = unturn(local(e)), dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
     var k = Math.abs(dy) >= 40 ? (dy < 0 ? 1.25 : 0.8) : Math.exp(-dy * 0.01);
     zoomAt(k, p.x, p.y);
   }, { passive: false });
