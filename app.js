@@ -3170,6 +3170,9 @@
 
   /* ---------- gestures ---------- */
   var ptrs = {}, nPtr = 0, gest = null, lastTap = null, lpT = 0;
+  // with the route panel open, a finger may wobble this much (px) while holding before the map starts to move
+  // (iPhone's own long press allows 10 pt); a hold of LONG_MS without moving more is a long press
+  var HOLD_SLOP = 12, LONG_MS = 500;
   function lpClear() { if (lpT) { clearTimeout(lpT); lpT = 0; } }
   function local(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
   function ptrList() { var a = []; for (var k in ptrs) a.push(ptrs[k]); return a; }
@@ -3192,16 +3195,17 @@
     beginGesture();
     S.lastGesture = Date.now();
     lpClear();
-    if (nPtr === 1 && S.rt && !S.nav && ready) {
+    if (nPtr === 1 && S.rt && ready) {
       var lp = ptrs[e.pointerId];
       lpT = setTimeout(function () {
         lpT = 0;
         if (!gest || gest.type !== 'pan' || gest.moved || nPtr !== 1) return;
-        gest.moved = true;
+        gest.moved = true; gest.held = true;   // the map does not follow the finger after a long press
+        if (S.nav) { toast('案内中は円を動かせません。動かすときは「終了」を押してから長押ししてください', 4500); return; }
         var had = rtHasProgress();
         rtSetCenter([(lp.x - S.view.tx) / S.view.s, (lp.y - S.view.ty) / S.view.s]);
         if (!had) toast('円の中心をここに動かしました', 1800);
-      }, 550);
+      }, LONG_MS);
     }
   });
   cv.addEventListener('pointermove', function (e) {
@@ -3210,8 +3214,9 @@
     var v = S.view, a = ptrList();
     if (gest.type === 'pan' && a.length === 1) {
       var dx = a[0].x - gest.sx, dy = a[0].y - gest.sy;
-      if (!gest.moved && Math.abs(dx) + Math.abs(dy) > 7) { lpClear(); gest.moved = true; if (S.follow) { S.follow = false; updateButtons(); } }
-      if (gest.moved) { v.tx = gest.tx0 + dx; v.ty = gest.ty0 + dy; v.touched = true; clampView(); draw(); }
+      var far = S.rt ? Math.sqrt(dx * dx + dy * dy) > HOLD_SLOP : Math.abs(dx) + Math.abs(dy) > 7;
+      if (!gest.moved && far) { lpClear(); gest.moved = true; if (S.follow) { S.follow = false; updateButtons(); } }
+      if (gest.moved && !gest.held) { v.tx = gest.tx0 + dx; v.ty = gest.ty0 + dy; v.touched = true; clampView(); draw(); }
     } else if (gest.type === 'pinch' && a.length >= 2) {
       var d = Math.max(10, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y));
       var mx = (a[0].x + a[1].x) / 2, my = (a[0].y + a[1].y) / 2;
