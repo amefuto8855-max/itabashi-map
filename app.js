@@ -45,7 +45,7 @@
     pinsOn: sget('pins', true) !== false, selPin: -1,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false,
-    rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantCenter: false, nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
+    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantCenter: false, nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -162,7 +162,8 @@
     unfull: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    hand: '<svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-4.4L15.7 5a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.9 18.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 7.1l3.3 3.3" stroke="currentColor" stroke-width="2"/></svg>'
   };
 
   var CSS = [
@@ -286,7 +287,13 @@
     '#itabashi-map .izm-nv-btns{flex:none;display:flex;flex-direction:column;gap:6px}',
     '#itabashi-map .izm-nv-p{display:flex;flex-direction:column;gap:4px}',
     '#itabashi-map .izm-nv-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}',
-    '#itabashi-map .izm-nv-bar i{display:block;height:100%;width:0;background:#22d3ee}'
+    '#itabashi-map .izm-nv-bar i{display:block;height:100%;width:0;background:#22d3ee}',
+    '#itabashi-map .izm-addrow{margin-top:8px}',
+    '#itabashi-map .izm-addrow .izm-btn{width:100%;height:42px;gap:7px;font-size:13.5px}',
+    '#itabashi-map .izm-addrow svg{width:19px;height:19px}',
+    '#itabashi-map .izm-hand-row{align-items:center;gap:6px}',
+    '#itabashi-map .izm-hand-row .izm-btn{height:36px;padding:0 10px}',
+    '#itabashi-map .izm-banner input[type=date]{height:36px;max-width:150px;padding:0 8px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-size:16px}'
   ].join('');
 
   var st = document.createElement('style');
@@ -442,7 +449,7 @@
       });
       r._b = b; r._bn = n;
     }
-    var c = S.corr;
+    var c = r.hand ? { dx: 0, dy: 0 } : S.corr;
     return [r._b[0] + c.dx, r._b[1] + c.dy, r._b[2] + c.dx, r._b[3] + c.dy];
   }
   function region() {
@@ -539,6 +546,7 @@
     return r._w;
   }
   function drawRoute(c, r, color, map, k, isRec) {
+    if (r.hand) { drawHand(c, handPieces(r), color, map, k); return; }
     var segs = routeW(r), dx = S.corr.dx, dy = S.corr.dy, i, j, sg, pt;
     c.lineJoin = 'round'; c.lineCap = 'round';
     for (var pass = 0; pass < 2; pass++) {
@@ -560,6 +568,49 @@
     for (i = segs.length - 1; i >= 0; i--) if (segs[i].length) { last = segs[i][segs[i].length - 1]; break; }
     if (first) marker(c, map(first[0] + dx, first[1] + dy), color, k, true);
     if (last && !isRec && last !== first) marker(c, map(last[0] + dx, last[1] + dy), color, k, false);
+  }
+  /* a record typed by hand: each road piece is in it once per time it was walked (the second time the other way round).
+     Drawn as one line on the right of the way it was walked, or two lines (both sides) */
+  function handPieces(r) {
+    if (r._hp && r._hpn === r.segs.length) return r._hp;
+    var ws = routeW(r), map = {}, out = [];
+    r.segs.forEach(function (sg, i) {
+      if (sg.length < 2) return;
+      var f = sg.map(function (p) { return p[0] + ',' + p[1]; }), k1 = f.join(';'), k2 = f.slice().reverse().join(';'), key = k1 < k2 ? k1 : k2;
+      var g = map[key];
+      if (g) { g.n = Math.min(2, g.n + 1); return; }
+      g = map[key] = { n: 1, w: ws[i] };
+      out.push(g);
+    });
+    r._hp = out; r._hpn = r.segs.length;
+    return out;
+  }
+  /* a screen line moved o px to its right (o < 0: to its left) */
+  function offLine(c, sc, o) {
+    var n = sc.length;
+    for (var j = 0; j < n; j++) {
+      var ax = 0, ay = 0, dx, dy, L, x = sc[j][0], y = sc[j][1];
+      if (o) {
+        if (j > 0) { dx = sc[j][0] - sc[j - 1][0]; dy = sc[j][1] - sc[j - 1][1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.01) { ax -= dy / L; ay += dx / L; } }
+        if (j < n - 1) { dx = sc[j + 1][0] - sc[j][0]; dy = sc[j + 1][1] - sc[j][1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.01) { ax -= dy / L; ay += dx / L; } }
+        var al = Math.sqrt(ax * ax + ay * ay);
+        if (al > 0.01) { x += ax / al * o; y += ay / al * o; }
+      }
+      if (j) c.lineTo(x, y); else c.moveTo(x, y);
+    }
+  }
+  function drawHand(c, gs, color, map, k) {
+    if (!gs.length) return;
+    var off = 3.4 * k;
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath();
+    gs.forEach(function (g) {
+      var sc = g.w.map(function (q) { return map(q[0], q[1]); });
+      offLine(c, sc, off);
+      if (g.n >= 2) offLine(c, sc, -off);
+    });
+    c.lineWidth = 5.6 * k; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+    c.lineWidth = 3 * k; c.strokeStyle = color; c.stroke();
   }
   function marker(c, p, color, k, isStart) {
     c.beginPath(); c.arc(p[0], p[1], 6.5 * k, 0, Math.PI * 2);
@@ -935,6 +986,7 @@
     }
     if (S.rec) drawRoute(ctx, S.rec, REC_COLOR, map, 1, true);
     if (S.rt || S.nav) drawRt(ctx, x0, y0, x1, y1);
+    if (S.hand && HAND) drawHandDraft(ctx, map);
     if (S.pinsOn) drawPins(ctx);
     drawMemos(ctx);
     drawLocation(ctx);
@@ -947,8 +999,8 @@
     elStatus.classList.toggle('izm-warn', !!warn);
   }
   function updateStatus() {
-    if (elRt) elRt.hidden = !S.rt || S.corrMode || S.memoMode;
-    if (S.corrMode || S.memoMode || S.rt) { elTop.hidden = true; return; }
+    if (elRt) elRt.hidden = !S.rt || S.corrMode || S.memoMode || S.hand;
+    if (S.corrMode || S.memoMode || S.rt || S.hand) { elTop.hidden = true; return; }
     elTop.hidden = false;
     if (!ready) return setStatus('地図を読み込み中…', false);
     if (S.gpsErr && !S.fix) return setStatus(esc(S.gpsErr), true);
@@ -2152,9 +2204,267 @@
       return best;
     }
 
+    /* ---- a line drawn with a finger, put onto the roads ----
+       The roads it may go along are the ones shown on the map (not sidewalks or crossings, which are drawn beside them).
+       A walk is a list of moves {e, d0, d1}: along road e (an edge of the whole graph) from d0 to d1 (world units from
+       the road's first point). */
+    function traceable(Gd, e) { return (Gd.ef[e] & 3) !== 3; }
+    function prepTrace(Gd) {
+      if (Gd.tAdjS) return;
+      var N = Gd.N, E = Gd.E, deg = new Int32Array(N), S0 = new Int32Array(N + 1), len = new Float64Array(E), i, e, k;
+      for (e = 0; e < E; e++) {
+        var L = 0;
+        for (k = Gd.eo[e] + 1; k < Gd.eo[e + 1]; k++) L += Math.sqrt((Gd.px[k] - Gd.px[k - 1]) * (Gd.px[k] - Gd.px[k - 1]) + (Gd.py[k] - Gd.py[k - 1]) * (Gd.py[k] - Gd.py[k - 1]));
+        len[e] = L;
+        if (!traceable(Gd, e)) continue;
+        deg[Gd.ea[e]]++;
+        if (Gd.eb[e] !== Gd.ea[e]) deg[Gd.eb[e]]++;
+      }
+      for (i = 0; i < N; i++) S0[i + 1] = S0[i] + deg[i];
+      var fill = S0.slice(0, N), A = new Int32Array(S0[N]);
+      for (e = 0; e < E; e++) {
+        if (!traceable(Gd, e)) continue;
+        A[fill[Gd.ea[e]]++] = e;
+        if (Gd.eb[e] !== Gd.ea[e]) A[fill[Gd.eb[e]]++] = e;
+      }
+      Gd.tAdjS = S0; Gd.tAdj = A; Gd.tDeg = deg; Gd.elen = len;
+    }
+    function edgeLine(Gd, e) {
+      var p = [];
+      for (var k = Gd.eo[e]; k < Gd.eo[e + 1]; k++) p.push(Gd.px[k], Gd.py[k]);
+      return p;
+    }
+    /* the point of road e nearest to (x, y): distance d and position s along the road (world units) */
+    function project(Gd, e, x, y) {
+      var best = Infinity, along = 0, acc = 0;
+      for (var k = Gd.eo[e] + 1; k < Gd.eo[e + 1]; k++) {
+        var ax = Gd.px[k - 1], ay = Gd.py[k - 1], dx = Gd.px[k] - ax, dy = Gd.py[k] - ay, L2 = dx * dx + dy * dy, L = Math.sqrt(L2);
+        var t = L2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L2)) : 0;
+        var ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
+        if (d2 < best) { best = d2; along = acc + L * t; }
+        acc += L;
+      }
+      return { e: e, s: Math.min(along, Gd.elen[e]), d: Math.sqrt(best) };
+    }
+    /* points every h along the line p (flat array), with its first and last point */
+    function resample(p, h) {
+      var out = [[p[0], p[1]]], rem = 0;
+      for (var j = 2; j < p.length; j += 2) {
+        var x0 = p[j - 2], y0 = p[j - 1], dx = p[j] - x0, dy = p[j + 1] - y0, L = Math.sqrt(dx * dx + dy * dy);
+        if (!L) continue;
+        var pos = h - rem;
+        while (pos <= L) { out.push([x0 + dx * pos / L, y0 + dy * pos / L]); pos += h; }
+        rem = L - (pos - h);
+      }
+      var lx = p[p.length - 2], ly = p[p.length - 1], q = out[out.length - 1];
+      if (out.length > 1 && Math.sqrt((lx - q[0]) * (lx - q[0]) + (ly - q[1]) * (ly - q[1])) < h * 0.3) out[out.length - 1] = [lx, ly];
+      else if (lx !== q[0] || ly !== q[1]) out.push([lx, ly]);
+      return out;
+    }
+    /* o: {tol: how far from a road the finger may be, step: spacing of the points looked at,
+           spur: shorter turns back than this are a slip of the finger, snap: ends this close to a corner go to the corner}
+       returns the walks (more than one where the line leaves the roads) */
+    function snapTrace(Gd, pts, o) {
+      prepTrace(Gd);
+      if (pts.length < 4) return [];
+      var z = resample(pts, o.step), n = z.length, K = 8, tol = o.tol, sig = tol / 2, beta = o.step, B = 3 * o.step + 2 * tol, i, j, k;
+      // the roads near each point
+      var C = z.map(function (q) {
+        var ids = edgesIn(Gd, q[0] - tol, q[1] - tol, q[0] + tol, q[1] + tol), list = [];
+        for (var a = 0; a < ids.length; a++) {
+          var e = ids[a];
+          if (!traceable(Gd, e) || Gd.bx0[e] > q[0] + tol || Gd.bx1[e] < q[0] - tol || Gd.by0[e] > q[1] + tol || Gd.by1[e] < q[1] - tol) continue;
+          var c = project(Gd, e, q[0], q[1]);
+          if (c.d <= tol) list.push(c);
+        }
+        list.sort(function (a, b) { return a.d - b.d; });
+        if (list.length > K) list.length = K;
+        return list;
+      });
+      // shortest ways from a corner to the corners nearby
+      var dc = {};
+      function from(v) {
+        var r = dc[v];
+        if (r) return r;
+        var dist = {}, pe = {}, h = new Heap();
+        dist[v] = 0; pe[v] = -1; h.push(0, v);
+        while (h.k.length) {
+          var d = h.k[0], u = h.pop();
+          if (d > dist[u]) continue;
+          for (var q = Gd.tAdjS[u]; q < Gd.tAdjS[u + 1]; q++) {
+            var e = Gd.tAdj[q], w = Gd.ea[e] === u ? Gd.eb[e] : Gd.ea[e], nd = d + Gd.elen[e];
+            if (nd > B) continue;
+            if (dist[w] === undefined || nd < dist[w]) { dist[w] = nd; pe[w] = e; h.push(nd, w); }
+          }
+        }
+        return (dc[v] = { dist: dist, pe: pe });
+      }
+      // the way along the roads from a to b: {d: length, how: 0 (along one road) or [corner left from, corner arrived at]}
+      function link(a, b) {
+        var best = Infinity, how = null;
+        if (a.e === b.e) { best = Math.abs(a.s - b.s); how = 0; }
+        var A = [[Gd.ea[a.e], a.s], [Gd.eb[a.e], Gd.elen[a.e] - a.s]], Bv = [[Gd.ea[b.e], b.s], [Gd.eb[b.e], Gd.elen[b.e] - b.s]];
+        for (var x = 0; x < 2; x++) {
+          if (A[x][1] >= best) continue;
+          var D = from(A[x][0]);
+          for (var y = 0; y < 2; y++) {
+            var dd = D.dist[Bv[y][0]];
+            if (dd === undefined) continue;
+            var tot = A[x][1] + dd + Bv[y][1];
+            if (tot < best - 1e-9) { best = tot; how = [A[x][0], Bv[y][0]]; }
+          }
+        }
+        return { d: best, how: how };
+      }
+      function em(c) { return 0.5 * (c.d / sig) * (c.d / sig); }
+      // most likely roads (Viterbi); the line is cut where no road is near or no way joins the points
+      var walks = [], st = [], start = -1;
+      function finish(end) {
+        if (start < 0 || end <= start) { start = -1; return; }
+        var cs = st[end].cost, kb = -1, bc = Infinity, x;
+        for (x = 0; x < cs.length; x++) if (cs[x] < bc) { bc = cs[x]; kb = x; }
+        if (kb < 0) { start = -1; return; }
+        var pick = [];
+        for (x = end; x >= start; x--) { pick.push({ c: C[x][kb], lk: st[x].lk[kb] }); kb = st[x].bk[kb]; }
+        pick.reverse();
+        var M = [];
+        for (x = 1; x < pick.length; x++) linkMoves(M, pick[x - 1].c, pick[x].c, pick[x].lk);
+        tidy(M);
+        if (M.length) walks.push(M);
+        start = -1;
+      }
+      function addMove(M, e, d0, d1) {
+        if (Math.abs(d1 - d0) < 1e-6) return;
+        var m = M[M.length - 1];
+        if (m && m.e === e && (m.d1 > m.d0) === (d1 > d0) && Math.abs(m.d1 - d0) < 1e-6) { m.d1 = d1; return; }
+        M.push({ e: e, d0: d0, d1: d1 });
+      }
+      function linkMoves(M, a, b, lk) {
+        if (lk.how === 0) { addMove(M, a.e, a.s, b.s); return; }
+        var va = lk.how[0], vb = lk.how[1], D = from(va), path = [], v = vb, guard = Gd.N;
+        addMove(M, a.e, a.s, va === Gd.ea[a.e] ? 0 : Gd.elen[a.e]);
+        while (v !== va && guard-- > 0) { var e = D.pe[v]; path.push(e); v = Gd.ea[e] === v ? Gd.eb[e] : Gd.ea[e]; }
+        var u = va;
+        for (var q = path.length - 1; q >= 0; q--) {
+          var pe = path[q];
+          if (Gd.ea[pe] === u) { addMove(M, pe, 0, Gd.elen[pe]); u = Gd.eb[pe]; } else { addMove(M, pe, Gd.elen[pe], 0); u = Gd.ea[pe]; }
+        }
+        addMove(M, b.e, vb === Gd.ea[b.e] ? 0 : Gd.elen[b.e], b.s);
+      }
+      for (i = 0; i < n; i++) {
+        var Ci = C[i], cost = [], bk = [], lk = [], any = false;
+        if (Ci.length && start >= 0) {
+          var g = Math.sqrt((z[i][0] - z[i - 1][0]) * (z[i][0] - z[i - 1][0]) + (z[i][1] - z[i - 1][1]) * (z[i][1] - z[i - 1][1]));
+          for (k = 0; k < Ci.length; k++) {
+            var best = Infinity, bj = -1, bl = null;
+            for (j = 0; j < C[i - 1].length; j++) {
+              var pc = st[i - 1].cost[j];
+              if (!(pc < Infinity)) continue;
+              var L = link(C[i - 1][j], Ci[k]);
+              if (!(L.d < Infinity)) continue;
+              var cc = pc + Math.abs(L.d - g) / beta;
+              if (cc < best) { best = cc; bj = j; bl = L; }
+            }
+            cost.push(best + em(Ci[k])); bk.push(bj); lk.push(bl);
+            if (best < Infinity) any = true;
+          }
+          if (!any) { finish(i - 1); cost = []; bk = []; lk = []; }
+        }
+        if (Ci.length && start < 0) {
+          start = i;
+          for (k = 0; k < Ci.length; k++) { cost.push(em(Ci[k])); bk.push(-1); lk.push(null); }
+        }
+        st.push({ cost: cost, bk: bk, lk: lk });
+        if (!Ci.length) finish(i - 1);
+      }
+      finish(n - 1);
+      return walks;
+
+      /* slips of the finger: short turns back; ends near a corner go to the corner */
+      function tidy(M) {
+        var changed = true, guard = 0, m, m2, x;
+        while (changed && guard++ < 10000) {
+          changed = false;
+          for (x = 0; x + 1 < M.length; x++) {
+            m = M[x]; m2 = M[x + 1];
+            if (m.e !== m2.e) continue;
+            if ((m.d1 > m.d0) === (m2.d1 > m2.d0)) { m.d1 = m2.d1; M.splice(x + 1, 1); changed = true; break; }
+            var back = Math.min(Math.abs(m.d1 - m.d0), Math.abs(m2.d1 - m2.d0)), P = m.d1, Le = Gd.elen[m.e];
+            var corner = P < 1e-6 ? Gd.ea[m.e] : P > Le - 1e-6 ? Gd.eb[m.e] : -1;
+            if (back < o.spur && !(corner >= 0 && Gd.tDeg[corner] <= 1)) {
+              if (Math.abs(m2.d1 - m.d0) < 1e-6) M.splice(x, 2); else { m.d1 = m2.d1; M.splice(x + 1, 1); }
+              changed = true; break;
+            }
+          }
+        }
+        // a turn back just before a corner or the end of a road: to the corner
+        for (x = 0; x + 1 < M.length; x++) {
+          m = M[x]; m2 = M[x + 1];
+          if (m.e !== m2.e) continue;
+          var to = m.d1 > m.d0 ? Gd.elen[m.e] : 0, gap = Math.abs(to - m.d1);
+          if (gap > 1e-6 && gap <= o.snap) { m.d1 = to; m2.d0 = to; }
+        }
+        if (!M.length) return;
+        // the start: back to the corner behind it, or (a bit of the road before the first corner) left out
+        m = M[0];
+        var Ls = Gd.elen[m.e], fw = m.d1 > m.d0, behind = fw ? m.d0 : Ls - m.d0, first = Math.abs(m.d1 - m.d0);
+        var reach = fw ? m.d1 >= Ls - 1e-6 : m.d1 <= 1e-6;
+        if (behind > 1e-6) {
+          if (behind <= first || !reach || M.length === 1) { if (behind <= o.snap) m.d0 = fw ? 0 : Ls; }
+          else if (first <= o.snap) M.shift();
+        }
+        if (!M.length) return;
+        // the end, the same way round
+        m = M[M.length - 1];
+        var Le2 = Gd.elen[m.e], fw2 = m.d1 > m.d0, ahead = fw2 ? Le2 - m.d1 : m.d1, last = Math.abs(m.d1 - m.d0);
+        var came = fw2 ? m.d0 <= 1e-6 : m.d0 >= Le2 - 1e-6;
+        if (ahead > 1e-6) {
+          if (ahead <= last || !came || M.length === 1) { if (ahead <= o.snap) m.d1 = fw2 ? Le2 : 0; }
+          else if (last <= o.snap) M.pop();
+        }
+      }
+    }
+    /* the roads of the walks, cut where the number of times they were walked changes:
+       {e, lo, hi (world units along road e), n: 1 or 2 (2 = two times or more), dir: 1 = from the road's first point
+       (only for n = 1), p: the line in that direction, len (m)} */
+    function tracePieces(Gd, walks, minLen) {
+      prepTrace(Gd);
+      var per = {}, keys = [], out = [];
+      walks.forEach(function (M) {
+        M.forEach(function (m) {
+          var lo = Math.min(m.d0, m.d1), hi = Math.max(m.d0, m.d1);
+          if (hi - lo < 1e-6) return;
+          if (!per[m.e]) { per[m.e] = []; keys.push(m.e); }
+          per[m.e].push([lo, hi, m.d1 > m.d0 ? 1 : -1]);
+        });
+      });
+      keys.forEach(function (e) {
+        var iv = per[e], cuts = [], u = [], cur = null, k;
+        iv.forEach(function (a) { cuts.push(a[0], a[1]); });
+        cuts.sort(function (a, b) { return a - b; });
+        cuts.forEach(function (c) { if (!u.length || c - u[u.length - 1] > 1e-6) u.push(c); });
+        for (k = 0; k + 1 < u.length; k++) {
+          var lo = u[k], hi = u[k + 1], mid = (lo + hi) / 2, n = 0, dir = 0;
+          iv.forEach(function (a) { if (a[0] <= mid && a[1] >= mid) { n++; if (!dir) dir = a[2]; } });
+          if (!n) { cur = null; continue; }
+          var nn = Math.min(n, 2), dd = nn === 1 ? dir : 1;
+          if (cur && cur.n === nn && cur.dir === dd && Math.abs(cur.hi - lo) < 1e-6) cur.hi = hi;
+          else { cur = { e: e, lo: lo, hi: hi, n: nn, dir: dd }; out.push(cur); }
+        }
+      });
+      out = out.filter(function (pc) { return (pc.hi - pc.lo) * Gd.mpu >= (minLen || 0); });
+      out.forEach(function (pc) {
+        var p = subLine(edgeLine(Gd, pc.e), pc.lo, pc.hi);
+        pc.p = pc.dir < 0 ? reversed(p) : p;
+        pc.len = (pc.hi - pc.lo) * Gd.mpu;
+      });
+      return out;
+    }
+
     return {
       decode: decode, build: build, plan: plan, route: route, turns: turns, locate: locate,
-      nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen, totals: totals
+      nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen, totals: totals,
+      snapTrace: snapTrace, tracePieces: tracePieces
     };
   })();
   /* ROUTER-END */
@@ -2271,7 +2581,7 @@
   }
 
   /* ---- roads already walked in the records (記録一覧 and the record being made) ---- */
-  var WALK_NEAR_M = 15, WALK_SHARE = 0.8;
+  var WALK_NEAR_M = 15, WALK_SHARE = 0.8, HAND_NEAR_M = 8;
   function ymdToday() { var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
   function ymdStart(t) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || '');
@@ -2283,11 +2593,36 @@
     if (!W || !GRAPH || c.hist === 'off') return out;
     var from = c.hist === 'date' ? ymdStart(c.from) : 0, mpu = GRAPH.mpu;
     var near = WALK_NEAR_M / mpu, C = 20 / mpu, reach = W.rr + 80 / mpu, jump = 80 / mpu;
-    var cdx = S.corr.dx, cdy = S.corr.dy, cells = {}, n = 0;
+    var cdx = S.corr.dx, cdy = S.corr.dy, cells = {}, n = 0, hcells = {}, hn = 0, pid = 0, hnear = HAND_NEAR_M / mpu;
     var recs = S.routes.slice();
     if (S.rec) recs.push(S.rec);
     recs.forEach(function (r) {
       if (!r || !Array.isArray(r.segs)) return;
+      if (r.hand) {
+        // typed by hand: each time a road was walked, the side on the right of the way it was walked
+        if (from && r.start < from) return;
+        handPieces(r).forEach(function (g) {
+          for (var pass = 0; pass < g.n; pass++) {
+            pid++;
+            for (var i = 1; i < g.w.length; i++) {
+              var a = pass ? g.w[g.w.length - i] : g.w[i - 1], b = pass ? g.w[g.w.length - 1 - i] : g.w[i];
+              var dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+              if (!L2) continue;
+              var mx = (a[0] + b[0]) / 2 - W.cx, my = (a[1] + b[1]) / 2 - W.cy;
+              if (mx * mx + my * my > reach * reach) continue;
+              var seg = [a[0], a[1], dx, dy, L2, Math.atan2(dy, dx), pid];
+              for (var gy = Math.floor((Math.min(a[1], b[1]) - hnear) / C); gy <= Math.floor((Math.max(a[1], b[1]) + hnear) / C); gy++) {
+                for (var gx = Math.floor((Math.min(a[0], b[0]) - hnear) / C); gx <= Math.floor((Math.max(a[0], b[0]) + hnear) / C); gx++) {
+                  var hk = gx + ',' + gy;
+                  (hcells[hk] || (hcells[hk] = [])).push(seg);
+                }
+              }
+              hn++;
+            }
+          }
+        });
+        return;
+      }
       var ws = routeW(r);
       r.segs.forEach(function (sg, si) {
         var wp = ws[si];
@@ -2311,27 +2646,51 @@
         }
       });
     });
-    if (!n) return out;
+    if (!n && !hn) return out;
+    // [road, sides walked: 1 = the right side going from a to b (reqF), 2 = the other side (reqB), 3 = both]
     W.e.forEach(function (e, ei) {
-      if (!(e.req0 !== undefined ? e.req0 : e.req)) return;
+      var F0 = e.req0 !== undefined ? e.reqF0 : e.reqF, B0 = e.req0 !== undefined ? e.reqB0 : e.reqB;
+      if (!F0 && !B0) return;
       var p = e.p, L = RT.plen(p);
       if (!L) return;
-      var step = Math.min(3 / mpu, L / 2), next = step / 2, acc = 0, cnt = 0, hit = 0;
+      var step = Math.min(3 / mpu, L / 2), next = step / 2, acc = 0, cnt = 0, hf = 0, hb = 0;
       for (var j = 2; j < p.length; j += 2) {
         var x0 = p[j - 2], y0 = p[j - 1], dx = p[j] - x0, dy = p[j + 1] - y0, sl = Math.sqrt(dx * dx + dy * dy);
         if (!sl) continue;
         var a = Math.atan2(dy, dx);
         while (next <= acc + sl) {
-          var t = (next - acc) / sl;
+          var t = (next - acc) / sl, x = x0 + dx * t, y = y0 + dy * t;
           cnt++;
-          if (walkedNear(cells, C, x0 + dx * t, y0 + dy * t, a, near)) hit++;
+          var sides = n && walkedNear(cells, C, x, y, a, near) ? 3 : hn ? handSides(hcells, C, x, y, a, hnear, 1.5 / mpu) : 0;
+          if (sides & 1) hf++;
+          if (sides & 2) hb++;
           next += step;
         }
         acc += sl;
       }
-      if (cnt && hit >= WALK_SHARE * cnt) out.push(ei);
+      var mask = (F0 && cnt && hf >= WALK_SHARE * cnt ? 1 : 0) | (B0 && cnt && hb >= WALK_SHARE * cnt ? 2 : 0);
+      if (mask) out.push([ei, mask]);
     });
     return out;
+  }
+  /* the sides of a road at (x, y), direction a, walked in the records typed by hand: once = the side on the right of
+     the way it was walked, twice or more = both */
+  function handSides(cells, C, x, y, a, near, over) {
+    var list = cells[Math.floor(x / C) + ',' + Math.floor(y / C)];
+    if (!list) return 0;
+    var seen = {}, same = 0, opp = 0;
+    for (var k = 0; k < list.length; k++) {
+      var g = list[k];
+      if (seen[g[6]]) continue;
+      var Ls = Math.sqrt(g[4]), al = ((x - g[0]) * g[2] + (y - g[1]) * g[3]) / Ls;
+      if (al < -over || al > Ls + over) continue;
+      var tt = Math.max(0, Math.min(1, al / Ls)), ex = g[0] + g[2] * tt - x, ey = g[1] + g[3] * tt - y;
+      if (ex * ex + ey * ey > near * near) continue;
+      var da = Math.abs(Math.atan2(Math.sin(g[5] - a), Math.cos(g[5] - a)));
+      if (da < Math.PI / 4) { seen[g[6]] = 1; same++; }
+      else if (da > Math.PI * 3 / 4) { seen[g[6]] = 1; opp++; }
+    }
+    return same + opp >= 2 ? 3 : same ? 1 : opp ? 2 : 0;
   }
   function walkedNear(cells, C, x, y, a, near) {
     var list = cells[Math.floor(x / C) + ',' + Math.floor(y / C)];
@@ -2347,16 +2706,28 @@
   }
   /* take the roads `ids` out of the roads to walk (and put back the ones taken out before) */
   function rtApplyWalked(ids) {
-    var W = RP.W, set = {};
+    var W = RP.W, set = {}, list = [];
     if (!W) return;
-    (ids || []).forEach(function (i) { set[i] = 1; });
+    (ids || []).forEach(function (x) {
+      // [road, sides]; a plain number (saved before sides were kept) = both sides
+      var i = typeof x === 'number' ? x : x && x[0], m = typeof x === 'number' ? 3 : x && x[1] & 3;
+      if (typeof i === 'number' && m) set[i] = (set[i] || 0) | m;
+    });
     W.walkedLen = 0;
     W.e.forEach(function (e, i) {
       if (e.req0 === undefined) { e.req0 = e.req; e.reqF0 = e.reqF; e.reqB0 = e.reqB; }
-      e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = false;
-      if (set[i] && e.req) { e.req = e.reqF = e.reqB = false; e.walked = true; W.walkedLen += e.len; }
+      e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = 0;
+      var m = set[i] || 0;
+      if (!m || !e.req) return;
+      list.push([i, m]);
+      var n0 = (e.reqF ? 1 : 0) + (e.reqB ? 1 : 0), w = 0;
+      if ((m & 1) && e.reqF) { e.reqF = false; w |= 1; }
+      if ((m & 2) && e.reqB) { e.reqB = false; w |= 2; }
+      e.req = e.reqF || e.reqB;
+      e.walked = w;
+      W.walkedLen += e.len * ((w & 1 ? 1 : 0) + (w & 2 ? 1 : 0)) / n0;
     });
-    RP.walked = (ids || []).slice();
+    RP.walked = list;
     RT.totals(W);
   }
   function rtRecount() {
@@ -2441,7 +2812,7 @@
       if (sv.gd && GRAPH && sv.gd !== GRAPH.date) toast('道路のデータが新しくなったため、通った道の記録を消しました', 5000);
       return false;
     }
-    if (Array.isArray(sv.walked)) rtApplyWalked(sv.walked.filter(function (i) { return i >= 0 && i < RP.W.e.length; }));
+    if (Array.isArray(sv.walked)) rtApplyWalked(sv.walked.filter(function (x) { var i = typeof x === 'number' ? x : x && x[0]; return i >= 0 && i < RP.W.e.length; }));
     (sv.done || []).forEach(function (id) { if (id >= 0 && id < RP.done.length) RP.done[id] = 1; });
     RP.end = typeof sv.end === 'number' && sv.end >= 0 && sv.end < RP.W.nV ? sv.end : -1;
     rtRecount();
@@ -2529,7 +2900,7 @@
   }
   function rtRender() {
     if (!S.rt) { elRt.hidden = true; elRt.innerHTML = ''; return; }
-    elRt.hidden = S.corrMode || S.memoMode;
+    elRt.hidden = S.corrMode || S.memoMode || S.hand;
     if (S.nav) { rtRenderNav(); return; }
     var c = rtCfg(), lock = rtHasProgress(), dis = lock ? ' disabled' : '';
     var close = '<button type="button" class="izm-x" data-act="rtclose" aria-label="閉じる">' + ICON.close + '</button>';
@@ -2903,10 +3274,10 @@
           }
         }
         if (e.bb[2] < x0 || e.bb[0] > x1 || e.bb[3] < y0 || e.bb[1] > y1) return;
-        for (var j = 0; j < e.p.length; j += 2) {
-          var X = v.tx + e.p[j] * v.s, Y = v.ty + e.p[j + 1] * v.s;
-          if (j) c.lineTo(X, Y); else c.moveTo(X, Y);
-        }
+        var sc = [];
+        for (var j = 0; j < e.p.length; j += 2) sc.push([v.tx + e.p[j] * v.s, v.ty + e.p[j + 1] * v.s]);
+        // only one side walked: on that side
+        offLine(c, sc, e.walked === 1 ? 3.2 : e.walked === 2 ? -3.2 : 0);
         anyW = true;
       });
       if (anyW) { c.lineCap = 'round'; c.setLineDash([1, 6]); c.lineWidth = 3.2; c.strokeStyle = 'rgba(170,180,196,.85)'; c.stroke(); c.setLineDash([]); }
@@ -3078,16 +3449,195 @@
     c.restore();
   }
 
+  /* ---------- 手で入力：通った道を指でなぞって記録にする ---------- */
+  var HAND = null, handAskT = 0;
+  function handColor() { return PAL[sget('cidx', 0) % PAL.length]; }
+  function drawHandDraft(c, map) {
+    if (HAND.view.length) drawHand(c, HAND.view, handColor(), map, 1);
+    var p = HAND.cur;
+    if (p && p.length >= 4) {
+      c.beginPath();
+      for (var j = 0; j < p.length; j += 2) { var q = map(p[j], p[j + 1]); if (j) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }
+      c.lineJoin = 'round'; c.lineCap = 'round';
+      c.lineWidth = 7; c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke();
+      c.lineWidth = 3.5; c.strokeStyle = '#fff'; c.stroke();
+    }
+  }
+  function handSaveDraft() {
+    if (!HAND) return;
+    if (!HAND.strokes.length) { sdel('handdraft'); return; }
+    sset('handdraft', { v: 1, gd: GRAPH ? GRAPH.date : '', date: HAND.date, s: HAND.strokes });
+  }
+  function handClean(list) {
+    var E = GRAPH ? GRAPH.E : 0;
+    if (!Array.isArray(list)) return [];
+    return list.map(function (st) {
+      return (Array.isArray(st) ? st : []).map(function (w) {
+        return (Array.isArray(w) ? w : []).filter(function (m) {
+          return m && typeof m.e === 'number' && m.e >= 0 && m.e < E && isFinite(m.d0) && isFinite(m.d1);
+        });
+      }).filter(function (w) { return w.length; });
+    }).filter(function (st) { return st.length; });
+  }
+  function handUpdate(noSave) {
+    var walks = [];
+    HAND.strokes.forEach(function (st) { st.forEach(function (w) { walks.push(w); }); });
+    HAND.pieces = GRAPH && walks.length ? RT.tracePieces(GRAPH, walks, 0.5) : [];
+    HAND.len = 0;
+    HAND.view = HAND.pieces.map(function (pc) {
+      HAND.len += pc.len * pc.n;
+      var w = [];
+      for (var j = 0; j < pc.p.length; j += 2) w.push([pc.p[j], pc.p[j + 1]]);
+      return { n: pc.n, w: w };
+    });
+    if (!noSave) handSaveDraft();
+    handRender(); draw();
+  }
+  function handRender() {
+    if (!S.hand || !HAND) return;
+    var n = HAND.strokes.length;
+    var msg = !GRAPH ? (graphFailed ? '道路のデータを読み込めませんでした' : '道路のデータを読み込み中…') : n ? 'なぞった道 <b>' + fmtDist(HAND.len) + '</b>' : '通った道を指でなぞってください';
+    elBanner.innerHTML =
+      '<div><b>手で入力</b>　' + msg + '</div>' +
+      '<div class="izm-sub">1回なぞった道は線1本（なぞった向きの右側）、2回なぞった道は線2本（両側）。地図は2本指で動かします</div>' +
+      '<div class="izm-row izm-hand-row"><input type="date" class="izm-hand-date" value="' + esc(HAND.date) + '" max="' + ymdToday() + '" aria-label="通った日">' +
+      '<button type="button" class="izm-btn" data-act="hundo"' + (n ? '' : ' disabled') + '>1つ戻す</button>' +
+      '<button type="button" class="izm-btn" data-act="hcancel">やめる</button>' +
+      '<button type="button" class="izm-btn izm-pri" data-act="hsave"' + (n ? '' : ' disabled') + '>保存</button></div>';
+    elBanner.hidden = false;
+    var di = elBanner.querySelector('.izm-hand-date');
+    if (di) di.addEventListener('change', function () { if (ymdStart(di.value)) { HAND.date = di.value; handSaveDraft(); } });
+  }
+  function handOpen() {
+    if (!ready) return;
+    if (S.nav) { toast('案内中は手で入力できません。案内を終えてから使ってください', 4000); return; }
+    closeMemoMode();
+    if (S.corrMode) closeCorr();
+    if (S.sheet) closeSheet();
+    var sv = sget('handdraft', null);
+    S.hand = true; S.follow = false; S.selPin = -1;
+    HAND = { date: sv && ymdStart(sv.date) ? sv.date : ymdToday(), strokes: [], pieces: [], view: [], len: 0, cur: null };
+    handRender(); updateStatus(); updateButtons(); draw();
+    loadGraph(function (ok) {
+      if (!S.hand || !HAND) return;
+      if (ok && sv && Array.isArray(sv.s) && sv.s.length) {
+        if (sv.gd === GRAPH.date) { HAND.strokes = handClean(sv.s); if (HAND.strokes.length) toast('前回の入力の続きです', 2500); }
+        else { sdel('handdraft'); toast('道路のデータが新しくなったため、前回の入力は消しました', 4500); }
+      }
+      handUpdate(true);
+    });
+  }
+  function handClose() {
+    S.hand = false; HAND = null;
+    clearTimeout(handAskT); handAskT = 0;
+    elBanner.hidden = true; elBanner.innerHTML = '';
+    updateStatus(); updateButtons();
+    if (S.rt) rtRender();
+    draw();
+  }
+  function handCancel(b) {
+    if (!HAND || !HAND.strokes.length || handAskT) { sdel('handdraft'); handClose(); return; }
+    b.textContent = '入力を消す？'; b.classList.add('izm-ask');
+    handAskT = setTimeout(function () { handAskT = 0; handRender(); }, 3500);
+  }
+  function handSave() {
+    if (!HAND || !HAND.pieces.length) return;
+    var segs = [], dist = 0;
+    HAND.pieces.forEach(function (pc) {
+      var ll = [], k;
+      for (var j = 0; j < pc.p.length; j += 2) {
+        var q = toLL(pc.p[j], pc.p[j + 1]), last = ll[ll.length - 1];
+        if (!last || last[0] !== q[0] || last[1] !== q[1]) ll.push([q[0], q[1], 0, 0]);
+      }
+      if (ll.length < 2) return;
+      for (k = 1; k < ll.length; k++) dist += hav(ll[k - 1][0], ll[k - 1][1], ll[k][0], ll[k][1]) * pc.n;
+      segs.push(ll);
+      if (pc.n >= 2) segs.push(ll.slice().reverse().map(function (p) { return p.slice(); }));
+    });
+    if (!segs.length) return;
+    var now = Date.now(), start = HAND.date === ymdToday() ? now : ymdStart(HAND.date) + 12 * 3600000, ci = sget('cidx', 0), id = 'h' + now;
+    while (findRoute(id)) id += 'x';
+    var r = { v: 1, id: id, hand: 1, start: start, end: start, dist: Math.round(dist), segs: segs, c: ci % PAL.length };
+    sset('cidx', ci + 1);
+    var i = 0;
+    while (i < S.routes.length && S.routes[i].start > start) i++;
+    S.routes.splice(i, 0, r);
+    S.shown[r.id] = true;
+    var ok = sset('routes', S.routes);
+    sset('shown', S.shown);
+    sdel('handdraft');
+    handClose();
+    renderList();
+    if (S.rt && GRAPH && !S.nav) { rtRebuild(); rtRender(); }
+    if (ok) toast('手で入力した記録を保存しました（なぞった道 ' + fmtDist(r.dist) + '）');
+    else toast('保存領域がいっぱいのため、ブラウザに保存できませんでした。記録一覧から画像かGPXで書き出してください', 7000);
+    draw();
+  }
+  function handStrokeStart(p) {
+    var v = S.view;
+    HAND.cur = [(p.x - v.tx) / v.s, (p.y - v.ty) / v.s];
+    HAND.t0 = Date.now();
+  }
+  function handStrokeMove(p) {
+    var v = S.view, c = HAND.cur;
+    if (!c) return;
+    var x = (p.x - v.tx) / v.s, y = (p.y - v.ty) / v.s;
+    if (Math.abs(x - c[c.length - 2]) * v.s + Math.abs(y - c[c.length - 1]) * v.s < 2) return;
+    c.push(x, y);
+    draw();
+  }
+  function handStrokeLen() {
+    var c = HAND && HAND.cur, L = 0;
+    if (!c) return 0;
+    for (var j = 2; j < c.length; j += 2) L += Math.sqrt((c[j] - c[j - 2]) * (c[j] - c[j - 2]) + (c[j + 1] - c[j - 1]) * (c[j + 1] - c[j - 1]));
+    return L * S.view.s;
+  }
+  /* a second finger while drawing: a long line is kept, a short one was the start of moving the map */
+  function handStrokeCut() {
+    if (!HAND || !HAND.cur) return;
+    if (handStrokeLen() >= 60 && Date.now() - HAND.t0 >= 300) handStrokeEnd(); else { HAND.cur = null; draw(); }
+  }
+  function handStrokeEnd() {
+    if (!HAND) return;
+    var pts = HAND.cur, px = handStrokeLen();
+    HAND.cur = null;
+    if (!pts || pts.length < 4 || px < 10) { draw(); return; }
+    if (!GRAPH) { toast(graphFailed ? '道路のデータを読み込めなかったため、なぞった線を道に合わせられません' : '道路のデータを読み込み中です。読み込めてから、もう一度なぞってください', 4000); draw(); return; }
+    var mpu = GRAPH.mpu, sc = S.view.s;
+    function cl(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    var o = { tol: cl(30 / sc, 20 / mpu, 80 / mpu), step: cl(8 / sc, 3 / mpu, 20 / mpu), spur: cl(12 / sc, 4 / mpu, 25 / mpu), snap: cl(20 / sc, 6 / mpu, 40 / mpu) };
+    var walks = RT.snapTrace(GRAPH, pts, o);
+    if (!walks.length) { toast('なぞった所の近くに道路が見つかりませんでした'); draw(); return; }
+    HAND.strokes.push(walks);
+    handUpdate();
+  }
+  function handAct(act, b) {
+    if (act === 'hand') { handOpen(); return true; }
+    if (!S.hand) return false;
+    switch (act) {
+      case 'hundo': if (HAND && HAND.strokes.length) { HAND.strokes.pop(); handUpdate(); } return true;
+      case 'hsave': handSave(); return true;
+      case 'hcancel': handCancel(b); return true;
+      case 'fix': case 'list': case 'memo': case 'route':
+        toast('手で入力中です。「保存」か「やめる」を押してから使ってください', 3500);
+        return true;
+    }
+    return false;
+  }
+
   /* ---------- route list ---------- */
   function renderList() {
-    if (!S.routes.length) { elList.innerHTML = '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録とメモを戻せます</div>'; return; }
-    var yr = new Date().getFullYear(), h = '';
+    var add = '<div class="izm-addrow"><button type="button" class="izm-btn" data-act="hand">' + ICON.hand + '<span>通った道を指でなぞって入力</span></button></div>';
+    if (!S.routes.length) { elList.innerHTML = add + '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録とメモを戻せます</div>'; return; }
+    var yr = new Date().getFullYear(), h = add;
     S.routes.forEach(function (r) {
       var on = !!S.shown[r.id], col = PAL[(r.c || 0) % PAL.length];
-      var title = fmtDay(r.start, new Date(r.start).getFullYear() !== yr) + ' ' + hhmm(r.start) + '〜' + hhmm(r.end || r.start);
+      var day = fmtDay(r.start, new Date(r.start).getFullYear() !== yr);
+      var title = r.hand ? day + '（手で入力）' : day + ' ' + hhmm(r.start) + '〜' + hhmm(r.end || r.start);
+      var sub = r.hand ? 'なぞった道 ' + fmtDist(r.dist || 0) : fmtDist(r.dist || 0) + '・' + fmtDurJa((r.end || r.start) - r.start);
       h += '<div class="izm-item" data-id="' + esc(r.id) + '">' +
         '<button type="button" class="izm-item-head" data-act="view"><span class="izm-sw" style="background:' + col + '"></span>' +
-        '<span><span class="izm-ttl">' + esc(title) + '</span><br><span class="izm-sub">' + fmtDist(r.dist || 0) + '・' + fmtDurJa((r.end || r.start) - r.start) + '</span></span>' +
+        '<span><span class="izm-ttl">' + esc(title) + '</span><br><span class="izm-sub">' + sub + '</span></span>' +
         '<span class="izm-go">地図で見る ›</span></button>' +
         '<div class="izm-acts">' +
         '<button type="button" class="izm-btn' + (on ? ' izm-sel' : '') + '" data-act="toggle">' + (on ? '表示中' : '表示') + '</button>' +
@@ -3159,7 +3709,7 @@
     x.fillStyle = '#f3f6fb'; x.font = '700 40px ' + FONT;
     x.fillText(AREA_NAME + '　' + fmtDay(r.start, true), 36, 58);
     x.fillStyle = '#a9b4c8'; x.font = '500 30px ' + FONT;
-    x.fillText(hhmm(r.start) + '〜' + hhmm(r.end || r.start) + '　' + fmtDist(r.dist || 0) + '　' + fmtDurJa((r.end || r.start) - r.start), 36, 102);
+    x.fillText(r.hand ? '手で入力　なぞった道 ' + fmtDist(r.dist || 0) : hhmm(r.start) + '〜' + hhmm(r.end || r.start) + '　' + fmtDist(r.dist || 0) + '　' + fmtDurJa((r.end || r.start) - r.start), 36, 102);
     return c;
   }
   function dataUrlToBlob(u) {
@@ -3169,10 +3719,10 @@
   }
   function iso(ms) { return new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z'); }
   var GPX_NS = 'https://amefuto8855-max.github.io/itabashi-map/gpx/1';
-  function routeName(r) { return AREA_NAME + ' ' + fmtDay(r.start, true) + ' ' + hhmm(r.start); }
+  function routeName(r) { return AREA_NAME + ' ' + fmtDay(r.start, true) + ' ' + (r.hand ? '手で入力' : hhmm(r.start)); }
   function trkXml(r, out) {
     out.push('<trk><name>' + esc(routeName(r)) + '</name>');
-    out.push('<extensions><izm:start>' + iso(r.start) + '</izm:start><izm:end>' + iso(r.end || r.start) + '</izm:end></extensions>');
+    out.push('<extensions><izm:start>' + iso(r.start) + '</izm:start><izm:end>' + iso(r.end || r.start) + '</izm:end>' + (r.hand ? '<izm:kind>hand</izm:kind>' : '') + '</extensions>');
     r.segs.forEach(function (sg) {
       if (!sg.length) return;
       out.push('<trkseg>');
@@ -3272,7 +3822,9 @@
           return [r6(p[0]), r6(p[1]), p[2] != null ? Math.max(0, Math.round((p[2] - start) / 1000)) : 0, 0];
         });
       });
-      out.push({ v: 1, id: 'r' + start, start: start, end: Math.max(end, start), dist: dist, segs: segs });
+      var kind = extEl(g.el, 'kind'), rec = { v: 1, id: 'r' + start, start: start, end: Math.max(end, start), dist: dist, segs: segs };
+      if (kind && String(kind.textContent || '').trim() === 'hand') { rec.hand = 1; rec.id = 'h' + start; rec.dist = Math.round(dist); }
+      out.push(rec);
     });
     return { routes: out, memos: parseWpts(doc) };
   }
@@ -3464,7 +4016,7 @@
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b || !root.contains(b)) return;
     var act = b.getAttribute('data-act');
-    if (memoAct(act, b) || rtAct(act, b)) return;
+    if (handAct(act, b) || memoAct(act, b) || rtAct(act, b)) return;
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
       case 'locate': onLocate(); break;
@@ -3540,9 +4092,17 @@
     if (!ptrs[e.pointerId]) nPtr++;
     ptrs[e.pointerId] = local(e);
     if (nPtr === 1) gest = null;
-    beginGesture();
     S.lastGesture = Date.now();
     lpClear();
+    // typing a record by hand: one finger draws (a mouse with shift / option moves the map)
+    if (S.hand && HAND && ready && nPtr === 1 && !(e.pointerType === 'mouse' && (e.shiftKey || e.altKey))) {
+      gest = { type: 'draw', moved: true, t0: Date.now() };
+      if (S.follow) { S.follow = false; updateButtons(); }
+      handStrokeStart(ptrs[e.pointerId]);
+      return;
+    }
+    if (gest && gest.type === 'draw') handStrokeCut();
+    beginGesture();
     if (nPtr === 1 && S.rt && ready) {
       var lp = ptrs[e.pointerId];
       lpT = setTimeout(function () {
@@ -3559,6 +4119,7 @@
   cv.addEventListener('pointermove', function (e) {
     if (!ptrs[e.pointerId] || !gest || !ready) return;
     ptrs[e.pointerId] = local(e);
+    if (gest.type === 'draw') { if (nPtr === 1 && HAND) handStrokeMove(ptrs[e.pointerId]); return; }
     var v = S.view, a = ptrList();
     if (gest.type === 'pan' && a.length === 1) {
       var dx = a[0].x - gest.sx, dy = a[0].y - gest.sy;
@@ -3588,7 +4149,8 @@
     var p = local(e), g = gest;
     delete ptrs[e.pointerId]; nPtr = Math.max(0, nPtr - 1);
     if (nPtr === 0) {
-      if (g && g.type === 'pan' && !g.moved && e.type === 'pointerup' && Date.now() - g.t0 < 500) onTap(p);
+      if (g && g.type === 'draw') { if (e.type === 'pointerup') handStrokeEnd(); else if (HAND) { HAND.cur = null; draw(); } }
+      else if (g && g.type === 'pan' && !g.moved && e.type === 'pointerup' && Date.now() - g.t0 < 500) onTap(p);
       gest = null;
     } else beginGesture();
   }
