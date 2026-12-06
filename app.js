@@ -439,7 +439,8 @@
   function scaleLimits() { var v = S.view; return [v.fit * 0.6, Math.max(v.fit * 3, 4)]; }
   function routeBox(r) {
     var segs = routeW(r), n = 0;
-    segs.forEach(function (sg) { n += sg.length; });
+    segs.forEach(function (sg) { n += sg.length + 1; });
+    r.segs.forEach(function (sg) { n += sg.length * 1000; });
     if (!r._b || r._bn !== n) {
       var b = [1e18, 1e18, -1e18, -1e18];
       segs.forEach(function (sg) {
@@ -542,8 +543,26 @@
   function draw() { if (!raf) raf = (window.requestAnimationFrame || setTimeout)(render); }
 
   function routeW(r) {
-    if (!r._w) r._w = r.segs.map(function (sg) { return sg.map(function (p) { return rawW(p[0], p[1]); }); });
+    if (!r._w) r._w = r.segs.map(function (sg) { return r.hand ? sg.map(function (p) { return rawW(p[0], p[1]); }) : cleanSeg(sg); });
     return r._w;
+  }
+  /* a GPS track in world units [x, y, seconds], without the slips: points that go more than 12 m away and come back
+     within 40 s faster than a walk (3 m/s) */
+  function cleanSeg(sg) {
+    var upm = unitsPerMeter(), P = sg.map(function (p) { var w = rawW(p[0], p[1]); return [w[0], w[1], p[2] || 0]; });
+    var n = P.length, keep = [], i, j, k;
+    function dm(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])) / upm; }
+    for (i = 0; i < n; i++) keep.push(1);
+    for (i = 0; i < n; i++) {
+      if (!keep[i]) continue;
+      for (j = Math.min(n - 1, i + 12); j > i + 1; j--) {
+        if (P[j][2] - P[i][2] > 40 || dm(P[i], P[j]) > 10) continue;
+        var far = 0, len = 0;
+        for (k = i + 1; k <= j; k++) { len += dm(P[k - 1], P[k]); if (k < j) far = Math.max(far, dm(P[i], P[k])); }
+        if (far > 12 && len / Math.max(1, P[j][2] - P[i][2]) > 3) { for (k = i + 1; k < j; k++) keep[k] = 0; break; }
+      }
+    }
+    return P.filter(function (q, x) { return keep[x]; });
   }
   function drawRoute(c, r, color, map, k, isRec) {
     if (r.hand) { drawHand(c, handPieces(r), color, map, k); return; }
@@ -1075,6 +1094,7 @@
       t: now
     };
     if (!ready) return;
+    S.fix.q = fixCheck(S.fix);
     refreshPlace();
     if (S.rec) addPoint(S.fix, gap);
     if (S.rtWantCenter) { S.rtWantCenter = false; var rcp = toW(S.fix.lat, S.fix.lon); rtSetCenter(rcp); centerOnW(rcp); }
@@ -1089,6 +1109,28 @@
     if (S.nav) navOnFix();
     updateStatus();
     draw();
+  }
+  /* GPS slips: a fix farther from the last good one than a walk could go is not used until the next fix agrees with it;
+     standing still (speed about 0), the wobble of the fixes is not a move */
+  var GOOD = null, PEND = null;
+  function fixCheck(f) {
+    if (f.acc > 60) return 'bad';
+    var p = rawW(f.lat, f.lon), upm = unitsPerMeter(), now = f.t;
+    if (!GOOD || now - GOOD.t > 60000) { GOOD = { x: p[0], y: p[1], t: now }; PEND = null; return 'ok'; }
+    var d = Math.sqrt((p[0] - GOOD.x) * (p[0] - GOOD.x) + (p[1] - GOOD.y) * (p[1] - GOOD.y)) / upm;
+    var dt = Math.max(1, (now - GOOD.t) / 1000);
+    if (d > 3 * dt + 8 + Math.min(f.acc, 30)) {
+      // the next fix agrees (no farther than a walk from it): the user really is there
+      if (PEND && Math.sqrt((p[0] - PEND.x) * (p[0] - PEND.x) + (p[1] - PEND.y) * (p[1] - PEND.y)) / upm <= Math.max(12, f.acc) + 3 * Math.max(1, (now - PEND.t) / 1000)) {
+        GOOD = { x: p[0], y: p[1], t: now }; PEND = null; return 'ok';
+      }
+      PEND = { x: p[0], y: p[1], t: now };
+      return 'jump';
+    }
+    PEND = null;
+    if (f.speed != null && f.speed < 0.4 && d < Math.max(10, f.acc)) return 'still';
+    GOOD = { x: p[0], y: p[1], t: now };
+    return 'ok';
   }
   function onPosErr(err) {
     if (err.code === 1) {
@@ -1171,22 +1213,22 @@
   }
   function addPoint(f, gap) {
     var r = S.rec;
-    if (!r || f.acc > 60) return;
+    if (!r || f.acc > 60 || (f.q && f.q !== 'ok')) return;
     var t = Math.max(0, Math.round((f.t - r.start) / 1000));
     var segs = r.segs, sg = segs[segs.length - 1];
     if (!sg || ((S.newSeg || gap > 60000) && sg.length)) {
       sg = []; segs.push(sg);
-      if (r._w) r._w.push([]);
+      r._w = null;
     }
     S.newSeg = false;
     var last = sg[sg.length - 1];
     if (last) {
       var dd = hav(last[0], last[1], f.lat, f.lon);
-      if (dd < Math.max(3, f.acc * 0.5)) return;
+      if (dd < Math.max(4, f.acc * 0.6)) return;
       r.dist += dd;
     }
     sg.push([r6(f.lat), r6(f.lon), t, Math.round(f.acc)]);
-    if (r._w) r._w[r._w.length - 1].push(rawW(f.lat, f.lon));
+    r._w = null;
     saveCurrentSoon();
     updateHud();
   }
@@ -2624,11 +2666,10 @@
         return;
       }
       var ws = routeW(r);
-      r.segs.forEach(function (sg, si) {
-        var wp = ws[si];
+      ws.forEach(function (wp) {
         if (!wp) return;
-        for (var i = 1; i < sg.length && i < wp.length; i++) {
-          if (from && r.start + (sg[i][2] || 0) * 1000 < from) continue;
+        for (var i = 1; i < wp.length; i++) {
+          if (from && r.start + (wp[i][2] || 0) * 1000 < from) continue;
           // the record as it is drawn (with the GPS correction)
           var x0 = wp[i - 1][0] + cdx, y0 = wp[i - 1][1] + cdy, x1 = wp[i][0] + cdx, y1 = wp[i][1] + cdy;
           var dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy;
@@ -3112,10 +3153,9 @@
   function navOnFix() {
     var N = S.nav, f = S.fix;
     if (!N || !f || !RP.W) return;
-    var p = toW(f.lat, f.lon), now = Date.now();
+    var p = toW(f.lat, f.lon), now = Date.now(), q = f.q || 'ok';
     S.walk = (S.walk || []).filter(function (w) { return now - w[2] < 20000; });
-    S.walk.push([p[0], p[1], now]);
-    if (S.walk.length > 8) S.walk.shift();
+    if (q === 'ok') { S.walk.push([p[0], p[1], now]); if (S.walk.length > 8) S.walk.shift(); }
     if (!S.follow && now - (S.lastGesture || 0) > 20000) { S.follow = true; followNow(false); updateButtons(); }
     if (N.approach || !RP.R) {
       var near = RT.nearest(RP.W, p[0], p[1]);
@@ -3127,16 +3167,16 @@
       rtRender(); draw();
       return;
     }
-    if (f.acc > 40) { rtRender(); return; }
+    if (f.acc > 40 || q === 'jump' || q === 'bad') { rtRender(); draw(); return; }
     var R = RP.R, dt = N.lastAt ? (now - N.lastAt) / 1000 : 5;
     var m = RT.locate(R, p[0], p[1], Math.max(0, N.prog - 30), N.prog + Math.min(200, 15 + 6 * dt), walkHeading(), N.prog);
     var thr = RT_OFF_M + Math.max(0, Math.min(15, f.acc - 15));
     if (m && m.d <= thr) {
       N.off = 0; N.lastAt = now;
-      if (m.s > N.prog) N.prog = m.s;
+      if (q === 'ok' && m.s > N.prog) N.prog = m.s;
       navMarkDone();
       navSpeak();
-    } else {
+    } else if (q === 'ok') {
       navCreditOff(p);
       if (f.acc <= 30) N.off++;
       if (N.off >= 2 && now - N.planAt > 5000) {
