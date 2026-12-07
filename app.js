@@ -44,7 +44,7 @@
     corrMode: false, sheet: false, fs: false, wake: null,
     pinsOn: sget('pins', true) !== false, selPin: -1,
     memos: [], memoMode: false, memoDlg: null,
-    roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, rtMode: sget('rtmode', 'right') === 'zig' ? 'zig' : 'right',
+    roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: sget('rtmode', 'right') === 'zig' ? 'zig' : 'right',
     hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantCenter: false, nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
@@ -294,6 +294,9 @@
     '#itabashi-map .izm-nv-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}',
     '#itabashi-map .izm-nv-bar i{display:block;height:100%;width:0;background:#22d3ee}',
     '#itabashi-map .izm-addrow{margin-top:8px}',
+    '#itabashi-map .izm-nv-va{align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--mut)}',
+    '#itabashi-map .izm-rt .izm-nv-va .izm-btn{flex:none;width:40px;height:32px;padding:0;font-size:18px;font-weight:700}',
+    '#itabashi-map .izm-nv-vat{min-width:118px;text-align:center;color:var(--tx);font-size:14px}',
     '#itabashi-map .izm-addrow .izm-btn{width:100%;height:42px;gap:7px;font-size:13.5px}',
     '#itabashi-map .izm-addrow svg{width:19px;height:19px}',
     '#itabashi-map .izm-hand-row{align-items:center;gap:6px}',
@@ -527,7 +530,8 @@
   function centerY() {
     var top = TOP;
     if (S.rt && elRt && !elRt.hidden) top = Math.max(TOP, Math.min(S.ch - BOTTOM - 60, elRt.offsetTop + elRt.offsetHeight + 8));
-    return top + (S.ch - top - BOTTOM) / 2;
+    // while guiding, the user is low on the screen so that more of the way ahead shows
+    return top + (S.ch - top - BOTTOM) * (S.nav && !S.nav.arrived ? 0.76 : 0.5);
   }
   function centerOnW(p, minScale) {
     var v = S.view;
@@ -3430,6 +3434,8 @@
       case 'rtgo': navStart(); break;
       case 'rtnew': rtNewRoute(); break;
       case 'rtmode': rtSetMode(S.rtMode === 'zig' ? 'right' : 'zig'); break;
+      case 'rtvatm': setVoiceAt(S.voiceAt - 10); break;
+      case 'rtvatp': setVoiceAt(S.voiceAt + 10); break;
       case 'rtmodeR': rtSetMode('right'); break;
       case 'rtmodeZ': rtSetMode('zig'); break;
       case 'rtkept': S.rtKeptOpen = !S.rtKeptOpen; rtRender(); break;
@@ -3619,30 +3625,34 @@
     rtSaveSoon(); rtRender(); draw();
   }
   function turnWord(t) { return t ? (TURN[t.type] || TURN[t.kc] || ['', ''])[1] : ''; }
+  /* the voice: each turn once, S.voiceAt metres before it (set in 10 m steps), with the turn after it;
+     where 配る／移動だけ changes, when it is reached */
+  function turnSay(t) { return (TURN[t.type] ? TURN[t.type][1] : '') + 'です'; }
   function navSpeak() {
-    var N = S.nav, t = navNext();
-    if (!t || N.arrived) return;
-    var d = t.s - N.prog, key = N.planAt + ':' + N.ti, T = RP.T;
-    var prevS = N.ti > 0 ? T[N.ti - 1].s : 0, leg = t.s - prevS;
-    if (t.type === 'END') return;
-    var word = turnWord(t), kcText = t.kc === 'P' ? 'ここから配る区間です' : t.kc === 'M' ? 'ここから先は移動だけです' : '';
-    if (t.type === 'UD' || t.type === 'UC') {
-      if (d <= 10 && !N.said[key + 'n']) { N.said[key + 'n'] = 1; say((t.type === 'UD' ? '行き止まりです' : '円の端です') + '。Uターンしてください'); }
-      return;
+    var N = S.nav, T = RP.T, t0 = navNext();
+    if (!t0 || N.arrived) return;
+    if (t0.kc && t0.s - N.prog <= 10 && !N.said[N.planAt + ':' + N.ti + 'k']) {
+      N.said[N.planAt + ':' + N.ti + 'k'] = 1;
+      say(t0.kc === 'P' ? 'ここから配る区間です' : 'ここから先は移動だけです');
     }
-    if (!word) {
-      if (d <= 10 && kcText && !N.said[key + 'n']) { N.said[key + 'n'] = 1; say(kcText); }
-      return;
+    var t = navNextTurn();
+    if (!t || t.type === 'END') return;
+    var ki = T.indexOf(t), key = N.planAt + ':' + ki + 't', d = t.s - N.prog;
+    if (d > S.voiceAt + 3 || N.said[key]) return;
+    N.said[key] = 1;
+    var text = (d < 8 ? 'ここで' : Math.max(10, Math.round(d / 10) * 10) + 'メートル先、') + turnSay(t), t2 = null;
+    for (var k = ki + 1; k < T.length; k++) if (T[k].type) { t2 = T[k]; break; }
+    if (t2) {
+      var g = t2.s - t.s, gm = Math.round(g / 10) * 10;
+      text += '。その先、' + (t2.type === 'END' ? (g < 10 ? 'すぐゴールです' : gm + 'メートルでゴールです') : (g < 10 ? 'すぐ' : gm + 'メートル進んで') + turnSay(t2));
     }
-    if (leg > 90 && d <= 60 && d > 25 && !N.said[key + 'f']) {
-      N.said[key + 'f'] = 1;
-      say(Math.round(d / 10) * 10 + 'メートル先、' + word + 'です');
-    }
-    if (d <= 15 && !N.said[key + 'n']) {
-      N.said[key + 'n'] = 1;
-      var t2 = T[N.ti + 1], more = t2 && t2.type && t2.type !== 'END' && t2.s - t.s < 25 ? '、すぐ' + turnWord(t2) : '';
-      say(word + more + 'です' + (kcText ? '。' + kcText : ''));
-    }
+    say(text);
+  }
+  function setVoiceAt(m) {
+    S.voiceAt = Math.max(10, Math.min(300, m));
+    sset('voiceat', S.voiceAt);
+    if (S.nav) rtRenderNav();
+    toast('曲がる ' + S.voiceAt + ' m 手前で音声で案内します', 1800);
   }
   function fmtTurnDist(m) { return m < 1000 ? Math.max(0, Math.round(m / 5) * 5) + ' m' : (m / 1000).toFixed(1) + ' km'; }
   function rtRenderNav() {
@@ -3675,6 +3685,8 @@
         '<button type="button" class="izm-btn izm-sm" data-act="rtmode"></button>' +
         '<button type="button" class="izm-btn izm-sm izm-danger" data-act="rtstop"></button></div></div>' +
         '<div class="izm-sub izm-nv-sub"></div>' +
+        '<div class="izm-row izm-nv-va"><span>音声の案内</span><button type="button" class="izm-btn" data-act="rtvatm" aria-label="10 m 近くで案内">−</button>' +
+        '<b class="izm-nv-vat"></b><button type="button" class="izm-btn" data-act="rtvatp" aria-label="10 m 遠くで案内">＋</button></div>' +
         '<div class="izm-nv-p"><div class="izm-nv-bar"><i></i></div><div class="izm-sub izm-nv-pt"></div></div>';
       elRt._ic = '';
     }
@@ -3689,6 +3701,8 @@
     vb.textContent = S.voice ? '音声あり' : '音声なし'; vb.classList.toggle('izm-sel', !!S.voice);
     var mb = elRt.querySelector('[data-act=rtmode]');
     if (mb) mb.textContent = S.rtMode === 'zig' ? 'ジグザグ' : '右側だけ';
+    var va = elRt.querySelector('.izm-nv-vat');
+    if (va) va.textContent = '曲がる ' + S.voiceAt + ' m 手前';
     var sb = elRt.querySelector('[data-act=rtstop]');
     sb.textContent = stopAskT ? '終了する？' : '終了'; sb.classList.toggle('izm-ask', !!stopAskT);
     var pct = RP.postTotal > 0 ? Math.min(100, RP.doneLen / RP.postTotal * 100) : 0;
@@ -3821,8 +3835,9 @@
     c.lineJoin = 'round'; c.lineCap = 'round';
     var i, sp, any;
     // while guiding: the way ahead is drawn thick, the rest of the route thin
-    var navMode = !!(N && !N.approach && !N.arrived), tn = navMode ? navNextTurn() : null;
-    var aheadEnd = navMode ? Math.min(R.total, Math.max(N.prog + 80, tn ? tn.s + 45 : 0)) : 0;
+    var navMode = !!(N && !N.approach && !N.arrived), tn = navMode ? navNextTurn() : null, tn2 = null;
+    if (tn) for (var kk = RP.T.indexOf(tn) + 1; kk < RP.T.length; kk++) if (RP.T[kk].type) { tn2 = RP.T[kk]; break; }
+    var aheadEnd = navMode ? Math.min(R.total, N.prog + 1000, Math.max(N.prog + 250, (tn2 ? tn2.s : tn ? tn.s : 0) + 45)) : 0;
     // moves (配らない区間): dashed
     c.beginPath(); any = false;
     for (i = 0; i < st.length; i++) { sp = st[i]; if (sp.kind === 1 && !isDone(sp, i) && vis(sp)) { trace(sp.i0, sp.i1, 0); any = true; } }
@@ -3897,26 +3912,28 @@
         c.beginPath(); chevrons(ahead, 34, 4.2);
         c.lineWidth = 2.4; c.strokeStyle = '#06323d'; c.stroke();
       }
-      // the next turn: a big white arrow through the corner
-      if (tn && tn.type !== 'END') {
-        var isU = tn.type === 'U' || tn.type === 'UD' || tn.type === 'UC';
-        var arr = rangePts(Math.max(N.prog, tn.s - (isU ? 12 : 16)), Math.min(R.total, tn.s + (isU ? 12 : 18)), isU ? 9 : 0);
-        if (arr.length > 1) {
-          var e1 = arr[arr.length - 1], e0 = arr[arr.length - 2];
-          for (var q = arr.length - 2; q >= 0; q--) { e0 = arr[q]; if (Math.abs(e1[0] - e0[0]) + Math.abs(e1[1] - e0[1]) > 2) break; }
-          var hx = e1[0] - e0[0], hy = e1[1] - e0[1], hl = Math.sqrt(hx * hx + hy * hy) || 1;
-          hx /= hl; hy /= hl;
-          var tip = [e1[0] + hx * 9, e1[1] + hy * 9];
-          c.beginPath(); polyline(arr);
-          c.lineWidth = 13; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
-          c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * 11, e1[1] + hx * 11); c.lineTo(e1[0] + hy * 11, e1[1] - hx * 11); c.closePath();
-          c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
-          c.beginPath(); polyline(arr);
-          c.lineWidth = 7; c.strokeStyle = '#fff'; c.stroke();
-          c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * 11, e1[1] + hx * 11); c.lineTo(e1[0] + hy * 11, e1[1] - hx * 11); c.closePath();
-          c.fillStyle = '#fff'; c.fill();
-        }
-      }
+      // the next turn: a big white arrow through the corner; the turn after it: a smaller one
+      var turnArrow = function (t, k) {
+        if (!t || t.type === 'END' || t.s > aheadEnd + 1) return;
+        var isU = t.type === 'U' || t.type === 'UD' || t.type === 'UC';
+        var arr = rangePts(Math.max(N.prog, t.s - (isU ? 12 : 16) * k), Math.min(R.total, t.s + (isU ? 12 : 18) * k), isU ? 9 * k : 0);
+        if (arr.length < 2) return;
+        var e1 = arr[arr.length - 1], e0 = arr[arr.length - 2];
+        for (var q = arr.length - 2; q >= 0; q--) { e0 = arr[q]; if (Math.abs(e1[0] - e0[0]) + Math.abs(e1[1] - e0[1]) > 2) break; }
+        var hx = e1[0] - e0[0], hy = e1[1] - e0[1], hl = Math.sqrt(hx * hx + hy * hy) || 1, hw = 11 * k;
+        hx /= hl; hy /= hl;
+        var tip = [e1[0] + hx * 9 * k, e1[1] + hy * 9 * k];
+        c.beginPath(); polyline(arr);
+        c.lineWidth = 13 * k; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+        c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * hw, e1[1] + hx * hw); c.lineTo(e1[0] + hy * hw, e1[1] - hx * hw); c.closePath();
+        c.lineWidth = 4 * k; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+        c.beginPath(); polyline(arr);
+        c.lineWidth = 7 * k; c.strokeStyle = '#fff'; c.stroke();
+        c.beginPath(); c.moveTo(tip[0], tip[1]); c.lineTo(e1[0] - hy * hw, e1[1] + hx * hw); c.lineTo(e1[0] + hy * hw, e1[1] - hx * hw); c.closePath();
+        c.fillStyle = '#fff'; c.fill();
+      };
+      turnArrow(tn2, 0.72);
+      turnArrow(tn, 1);
     }
     // from the user to the start of the route
     if (N && N.approach && S.fix) {
