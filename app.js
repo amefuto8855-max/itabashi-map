@@ -336,8 +336,8 @@
     '<label class="izm-btn izm-sm izm-file">GPXから復元<input type="file" class="izm-gpxin" multiple></label>' +
     '<button type="button" class="izm-x" data-act="closelist" aria-label="閉じる">' + ICON.close + '</button></div><div class="izm-sheet-body"></div></div>' +
     '<div class="izm-attr"><div>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
-    '<div class="izm-osm"><span class="izm-osm-t">道路</span>：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap contributors</a></div>' +
-    '<div class="izm-plt">建物：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAU</a>を加工</div></div>' +
+    '<div class="izm-osm"><span class="izm-osm-t">道路</span>：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap</a></div>' +
+    '<div class="izm-plt">建物：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国交省&nbsp;PLATEAU</a>を加工</div></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -1026,6 +1026,7 @@
     return land ? 2 : 0;
   }
   var LU_FILL = ['rgba(37,99,235,.48)', 'rgba(220,38,38,.5)', 'rgba(220,38,38,.26)'];
+  var LU_BOX_PX = 20;     // a building smaller than this on the screen (device px) is drawn as its box: much faster when zoomed out
   function drawLU(c, k, ox, oy, dpr, x0, y0, x1, y1) {
     if (!S.luOn || !LU || k < LU_MIN_K) return;
     var L = LU, cx0 = Math.max(0, Math.floor((x0 - L.gx0) / LU_CELL)), cx1 = Math.min(L.nx - 1, Math.floor((x1 - L.gx0) / LU_CELL));
@@ -1044,12 +1045,17 @@
     }
     c.save();
     turnCss(c, dpr);
+    var bb = L.bb, box = k * dpr;
     [2, 0, 1].forEach(function (kd) {
       var ids = paths[kd];
       if (!ids.length) return;
       c.beginPath();
       for (var m = 0; m < ids.length; m++) {
         var i = ids[m], a = L.off[i], b = L.off[i + 1];
+        if (kd !== 2) {
+          var bw = bb[4 * i + 2] - bb[4 * i], bh = bb[4 * i + 3] - bb[4 * i + 1];
+          if ((bw > bh ? bw : bh) * box < LU_BOX_PX) { c.rect(ox + bb[4 * i] * k, oy + bb[4 * i + 1] * k, bw * k, bh * k); continue; }
+        }
         c.moveTo(ox + L.P[a] * k, oy + L.P[a + 1] * k);
         for (var j = a + 2; j < b; j += 2) c.lineTo(ox + L.P[j] * k, oy + L.P[j + 1] * k);
         c.closePath();
