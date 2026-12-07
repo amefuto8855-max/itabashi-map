@@ -8,7 +8,8 @@
   datasets.json           使うデータセット（区・市、名前、ライセンス、ページ、ファイル）
   packages.json           カタログの検索で見つかったデータセットの情報（そのまま）
   log.txt                 取得の記録
-取る前に各サイトの robots.txt を読み、止められているものは取りません。
+取る前に各サイトの robots.txt を読み、止められているものは取りません
+（robots.txt がない・4xx で断られたときは RFC 9309 に従い制限なし、読めないときはそのサイトから取らない）。
 """
 import json
 import os
@@ -39,6 +40,12 @@ LAST = {}
 
 class NotFound(Exception):
     pass
+
+
+class Refused(Exception):
+    def __init__(self, code, url):
+        super().__init__("HTTP %s %s" % (code, url[:160]))
+        self.code = code
 
 
 def log(*a):
@@ -81,9 +88,9 @@ def fetch(url, tries=4, timeout=90):
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 raise NotFound(url) from None
-            err = "%s" % e
             if e.code in (400, 401, 403):
-                break
+                raise Refused(e.code, url) from None
+            err = "%s" % e
             wait = 5 * (k + 1)
             if e.code == 429:
                 ra = e.headers.get("Retry-After")
@@ -110,6 +117,11 @@ def robots(host):
             rp.parse([])
             rp.allow_all = True
             log("robots.txt", host, "なし（制限なし）")
+        except Refused as e:
+            # robots.txt の取得が 4xx で断られたときは、RFC 9309（2.3.1.3）に従い「robots.txt なし」と同じに扱う
+            rp.parse([])
+            rp.allow_all = True
+            log("robots.txt", host, "取得が HTTP %s で断られたため、RFC 9309 に従い制限なしとして扱う" % e.code)
         except Exception as e:  # noqa: BLE001
             rp = None
             log("robots.txt", host, "読めないため、このサイトからは取りません", repr(e)[:200])
