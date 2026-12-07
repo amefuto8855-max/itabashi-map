@@ -3220,15 +3220,33 @@
     return true;
   }
   /* keep this route, and make a new one (the circle can be moved again) */
-  function rtNewRoute() {
-    if (S.nav || !RP.W) return;
+  function rtKeepAndReset() {
     var list = rtKept();
     rtKeepCurrent(list);
-    if (!sset('rtsaved', list)) { toast('保存領域がいっぱいのため、ルートを残せませんでした', 5000); return; }
+    if (!sset('rtsaved', list)) { toast('保存領域がいっぱいのため、ルートを残せませんでした', 5000); return false; }
     RP.done = new Uint8Array(RP.done.length); RP.end = -1; RP.skip = [];
     rtApplyWalked(rtWalkedIds(RP.W)); rtRecount(); rtPlanFromHere(false);
-    rtSave(); rtRender(); draw();
+    rtSave();
+    return true;
+  }
+  function rtNewRoute() {
+    if (S.nav || !RP.W) return;
+    if (!rtKeepAndReset()) return;
+    rtRender(); draw();
     toast('今のルートを「保存したルート」に残しました。円を動かして、新しいルートを作れます', 5000);
+  }
+  /* a long press on the map: the circle there. The route panel opens if it was closed; a route with walked roads is
+     kept in 保存したルート first */
+  function rtPlaceAt(p) {
+    if (S.nav) { toast('案内中は円を動かせません。動かすときは「終了」を押してから長押ししてください', 4500); return; }
+    if (!S.rt) { S.rtWantAt = p; rtOpen(); return; }
+    if (!GRAPH || !RP.W) { S.rtWantAt = p; return; }
+    var kept = false;
+    if (rtHasProgress()) { if (!rtKeepAndReset()) return; kept = true; }
+    rtSetCenter(p);
+    rtShowCircle();
+    rtRender();
+    toast(kept ? '今のルートは「保存したルート」に残して、ここに円を作りました' : 'ここに円を作りました', kept ? 4000 : 1800);
   }
   /* open a kept route: the route on the map is kept in its place */
   function rtOpenKept(i) {
@@ -3283,6 +3301,8 @@
         if (ok) {
           rtRebuild();
           if (!RP.restored) { RP.restored = true; var wasNav = rtRestore(); if (after) after(wasNav); }
+          // a long press opened the panel: the circle goes there now
+          if (S.rtWantAt && S.rt && !S.nav) { var w = S.rtWantAt; S.rtWantAt = null; rtPlaceAt(w); }
         }
         rtRender(); draw();
       });
@@ -3299,13 +3319,14 @@
     S.rt = true; S.selPin = -1;
     rtCfg(); sset('rtcfg', S.rtCfg);
     updateStatus(); updateButtons();
+    var want = !!S.rtWantAt;
     rtEnsure();
-    rtShowCircle();
-    if (!rtHasProgress() && !S.rtHinted) { S.rtHinted = true; toast('円は「円を現在地へ」か、地図の長押しで動かせます', 3500); }
+    if (!want) rtShowCircle();
+    if (!want && !rtHasProgress() && !S.rtHinted) { S.rtHinted = true; toast('円は「円を現在地へ」か、地図を1秒長押しした所に作れます', 3500); }
   }
   function rtClose() {
     if (S.nav) return;
-    S.rt = false;
+    S.rt = false; S.rtWantAt = null;
     rtRender(); updateStatus(); updateButtons(); draw();
   }
   function rtShowCircle() {
@@ -4819,9 +4840,9 @@
 
   /* ---------- gestures ---------- */
   var ptrs = {}, nPtr = 0, gest = null, lastTap = null, lpT = 0;
-  // with the route panel open, a finger may wobble this much (px) while holding before the map starts to move
-  // (iPhone's own long press allows 10 pt); a hold of LONG_MS without moving more is a long press
-  var HOLD_SLOP = 12, LONG_MS = 500;
+  // a finger may wobble this much (px) while holding before the map starts to move (iPhone's own long press allows
+  // 10 pt); a hold of LONG_MS without moving more is a long press: the route circle goes there
+  var HOLD_SLOP = 12, LONG_MS = 1000;
   function lpClear() { if (lpT) { clearTimeout(lpT); lpT = 0; } }
   function local(e) { var b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
   function ptrList() { var a = []; for (var k in ptrs) a.push(ptrs[k]); return a; }
@@ -4852,16 +4873,15 @@
     }
     if (gest && gest.type === 'draw') handStrokeCut();
     beginGesture();
-    if (nPtr === 1 && S.rt && ready) {
+    if (nPtr === 1 && ready && !S.memoMode && !S.corrMode && !S.hand) {
       var lp = ptrs[e.pointerId];
       lpT = setTimeout(function () {
         lpT = 0;
         if (!gest || gest.type !== 'pan' || gest.moved || nPtr !== 1) return;
         gest.moved = true; gest.held = true;   // the map does not follow the finger after a long press
-        if (S.nav) { toast('案内中は円を動かせません。動かすときは「終了」を押してから長押ししてください', 4500); return; }
-        var had = rtHasProgress(), ul = unturn(lp);
-        rtSetCenter([(ul.x - S.view.tx) / S.view.s, (ul.y - S.view.ty) / S.view.s]);
-        if (!had) toast('円の中心をここに動かしました', 1800);
+        if (navigator.vibrate) { try { navigator.vibrate(30); } catch (er) {} }
+        var ul = unturn(lp);
+        rtPlaceAt([(ul.x - S.view.tx) / S.view.s, (ul.y - S.view.ty) / S.view.s]);
       }, LONG_MS);
     }
   });
@@ -4872,7 +4892,7 @@
     var v = S.view, a = ptrList();
     if (gest.type === 'pan' && a.length === 1) {
       var dx = a[0].x - gest.sx, dy = a[0].y - gest.sy;
-      var far = S.rt ? Math.sqrt(dx * dx + dy * dy) > HOLD_SLOP : Math.abs(dx) + Math.abs(dy) > 7;
+      var far = Math.sqrt(dx * dx + dy * dy) > HOLD_SLOP;
       if (!gest.moved && far) { lpClear(); gest.moved = true; if (S.follow) { S.follow = false; updateButtons(); } }
       if (gest.moved && !gest.held) {
         var cs = Math.cos(ROT), sn = Math.sin(ROT);
