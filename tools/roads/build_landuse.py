@@ -181,7 +181,7 @@ pb, p_land, p_work = [], [], []
 ptag, pinfo = Counter(), {}
 if PLATEAU_JSON:
     P = json.load(open(PLATEAU_JSON, encoding='utf-8'))
-    pinfo = {'city': P.get('city'), 'year': P.get('year'), 'spec': P.get('spec')}
+    pinfo = {'city': P.get('city'), 'year': P.get('year'), 'spec': P.get('spec'), 'extra': P.get('extra', [])}
     for r in P['b']:
         poly = make_polygon([ring_world(r[1:])])
         if poly is None:

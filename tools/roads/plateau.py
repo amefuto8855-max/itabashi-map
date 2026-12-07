@@ -5,20 +5,25 @@
   用途不明 = 461 不明、または用途なし
   それ以外 = 住居ではない（業務・商業・宿泊・官公庁・文教厚生・運輸倉庫・工場など）
 土地利用：luse:class（都市計画基礎調査の土地利用現況）の区分ごとの形
+板橋区のデータに無い1 kmメッシュ（板橋区の一部が入るメッシュ）の建物は、となりの区（豊島区・北区・練馬区）のデータから取る。
+2025年度のデータでは、大山・幸町・中丸町・熊野町のあたり（53394595, 53394596）が豊島区のデータにだけある
 
   b: [[種類, lat0, lon0, lat1, lon1, ...], ...]       種類 0 = 住居, 1 = 住居ではない, 3 = 用途不明
   l: [[区分コード, [lat0, lon0, ...], [穴の lat0, lon0, ...], ...], ...]
 
 usage: python3 tools/roads/plateau.py plateau.json [cache-dir]
 """
-import hashlib, json, os, shutil, sys, time, urllib.request, zipfile
+import hashlib, json, math, os, shutil, sys, time, urllib.request, zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from lxml import etree
+from shapely.geometry import Polygon, box
 
 CACHE = 'plateau-cache'
 CODE = '13119'                                    # 板橋区
-API = 'https://api.plateauview.mlit.go.jp/datacatalog/citygml/' + CODE
+NEIGHBORS = ('13116', '13117', '13120')           # 豊島区, 北区, 練馬区
+API = 'https://api.plateauview.mlit.go.jp/datacatalog/citygml/'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = {'411', '412', '413', '414', '415'}
 UNKNOWN = {'461', ''}
 UA = {'User-Agent': 'itabashi-map (https://github.com/amefuto8855-max/itabashi-map)'}
@@ -47,6 +52,33 @@ def fetch(url):
     if not (os.path.exists(path) and os.path.getsize(path) > 0):
         get(url, path)
     return path
+
+
+def catalog(code):
+    """the newest data of the city: {cityCode, cityName, year, spec, files: {bldg: [{code, url, ...}], luse: [...]}}"""
+    cat = json.loads(get(API + code).decode('utf-8'))
+    cities = [c for c in cat.get('cities', []) if str(c.get('cityCode')) == code] or cat.get('cities', [])
+    return max(cities, key=lambda c: int(c.get('year') or 0)) if cities else None
+
+
+def ward_area():
+    """板橋区 (data-v2.json outline) in lon / lat, 100 m wider"""
+    D = json.load(open(os.path.join(ROOT, 'data-v2.json'), encoding='utf-8'))
+    G, o, R = D['geo'], D['outline'], 6378137.0
+    pts = [(o[i], o[i + 1]) for i in range(0, len(o), 2)] if not isinstance(o[0], list) else [tuple(p) for p in o]
+    ll = [(math.degrees((x * G['R0'] + G['X0']) / R),
+           math.degrees(2 * math.atan(math.exp((G['Y0'] - y * G['R0']) / R)) - math.pi / 2)) for x, y in pts]
+    return Polygon(ll).buffer(0.001)
+
+
+def mesh_box(code):
+    """the 1 km mesh (3次メッシュ) of an 8 digit code, as a lon / lat box"""
+    c = str(code)
+    if len(c) != 8 or not c.isdigit():
+        return None
+    p, u, q, v, r, w = int(c[0:2]), int(c[2:4]), int(c[4]), int(c[5]), int(c[6]), int(c[7])
+    lat0, lon0 = p / 1.5 + q / 12 + r / 120, 100 + u + v / 8 + w / 80
+    return box(lon0, lat0, lon0 + 1 / 80, lat0 + 1 / 120)
 
 
 def documents(path):
@@ -201,17 +233,36 @@ def main():
     if len(sys.argv) > 2:
         CACHE = sys.argv[2]
     os.makedirs(CACHE, exist_ok=True)
-    cat = json.loads(get(API).decode('utf-8'))
-    cities = [c for c in cat.get('cities', []) if str(c.get('cityCode')) == CODE] or cat.get('cities', [])
-    city = max(cities, key=lambda c: int(c.get('year') or 0))
+    city = catalog(CODE)
     files = city.get('files', {})
-    bl = [f['url'] for f in files.get('bldg', [])]
+    taken = {str(f['code']): f['url'] for f in files.get('bldg', [])}
     lu = [f['url'] for f in files.get('luse', [])]
     stats = Counter()
     print('PLATEAU', city.get('cityName'), city.get('year'), 'spec', city.get('spec'),
-          'bldg files', len(bl), 'luse files', len(lu), flush=True)
-    if not bl:
+          'bldg files', len(taken), 'luse files', len(lu), flush=True)
+    if not taken:
         sys.exit('no building files')
+
+    # the meshes of the ward that only a neighbouring city has
+    ward, extra = ward_area(), []
+    for nc in NEIGHBORS:
+        try:
+            nb = catalog(nc)
+        except Exception as e:
+            print('neighbour', nc, 'not read:', e, flush=True)
+            continue
+        if not nb:
+            continue
+        for f in nb.get('files', {}).get('bldg', []):
+            code = str(f.get('code'))
+            mb = mesh_box(code)
+            if code in taken or mb is None or not ward.intersects(mb):
+                continue
+            taken[code] = f['url']
+            part = ward.intersection(mb).area / mb.area
+            extra.append({'mesh': code, 'city': nb.get('cityName'), 'year': nb.get('year'), 'ward_share': round(part, 2)})
+            print('mesh', code, 'from', nb.get('cityName'), nb.get('year'), 'ward share %.2f' % part, flush=True)
+    bl = [taken[c] for c in sorted(taken)]
 
     t0 = time.time()
     with ThreadPoolExecutor(6) as ex:
@@ -229,7 +280,7 @@ def main():
     print('parsed in %.0f s' % (time.time() - t0), flush=True)
 
     with open(out, 'w', encoding='utf-8') as f:
-        json.dump({'city': city.get('cityName'), 'year': city.get('year'), 'spec': city.get('spec'),
+        json.dump({'city': city.get('cityName'), 'year': city.get('year'), 'spec': city.get('spec'), 'extra': extra,
                    'b': b_rows, 'l': l_rows}, f, ensure_ascii=False, separators=(',', ':'))
     print(json.dumps({'building_shapes': len(b_rows), 'landuse_shapes': len(l_rows), 'bytes': os.path.getsize(out),
                       'counts': dict(sorted(stats.items()))}, ensure_ascii=False, indent=1))
