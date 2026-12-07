@@ -1,5 +1,5 @@
 {
- "ways": 34710,
+ "ways": 34716,
  "skipped": {
   "service": 2366,
   "motorway_link": 73,
@@ -23,8 +23,8 @@
   "platform": 1,
   "services": 1
  },
- "vertices": 25504,
- "edges": 35804,
+ "vertices": 25508,
+ "edges": 35808,
  "km": [
   108.4,
   989.3,
@@ -39,6 +39,6 @@
  ],
  "split_at_boundary": 543,
  "split_failed": 0,
- "bytes": 614430,
- "date": "2026-12-04T21:21:30Z"
+ "bytes": 614483,
+ "date": "2026-12-06T21:21:20Z"
 }
