@@ -11,7 +11,7 @@ toilet.json
         同じ位置に並ぶトイレ（座標が同じもの）は1つにまとめ、名前をつなげる
 
 座標が小数3桁まで（約100m単位に丸めてある）の行は、fetch.py が国土地理院の住所検索で調べた位置（geo.json）を、
-住所の街区まで一致し、丸める前の位置の範囲（±0.0006度）に入るときだけ使う。
+検索で住所が号まで（「43番1号」＝「43-1」）そのまま一致し、元の座標から±0.0006度（丸めの幅とほぼ同じ）に入るときだけ使う。
 """
 import csv
 import datetime
@@ -164,8 +164,8 @@ def refine(geo, addr, lat, lng):
     g = geo.get(addr)
     if not g:
         return None
-    t, a = key(g[2]), key(addr)
-    if not (t and a.startswith(t) and re.search(r"\d$", t)):
+    m = re.match(r"^(.*?)(\d+)番(\d+)号$", key(g[2]))
+    if not m or m.group(1) + m.group(2) + "-" + m.group(3) != key(addr):
         return None
     if abs(g[0] - lat) > 0.0006 or abs(g[1] - lng) > 0.0006:
         return None

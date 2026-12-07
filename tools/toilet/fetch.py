@@ -310,8 +310,17 @@ def geocode(keep):
                     a = build.cell(r, ai)
                     if a:
                         geo.setdefault(a, None)
-    log("住所から位置を調べる（座標が小数3桁までの行）", len(geo), "件")
-    for a in list(geo):
+    old = {}
+    if len(sys.argv) > 2:
+        try:
+            old = json.load(open(os.path.join(sys.argv[2], "geo.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            old = {}
+    for a in geo:
+        if old.get(a):
+            geo[a] = old[a]
+    log("住所から位置を調べる（座標が小数3桁までの行）", len(geo), "件（前回の結果を使う", sum(1 for v in geo.values() if v), "件）")
+    for a in [a for a, v in geo.items() if not v]:
         try:
             j = json.loads(get(GSI + urllib.parse.quote(a), timeout=30))
         except Exception as e:  # noqa: BLE001
