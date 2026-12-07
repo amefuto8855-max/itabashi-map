@@ -294,6 +294,8 @@
     '#itabashi-map .izm-nv-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}',
     '#itabashi-map .izm-nv-bar i{display:block;height:100%;width:0;background:#22d3ee}',
     '#itabashi-map .izm-addrow{margin-top:8px}',
+    '#itabashi-map .izm-nv-more{margin-top:6px;gap:6px}',
+    '#itabashi-map .izm-rt .izm-nv-more .izm-btn{flex:none;height:32px;padding:0 10px}',
     '#itabashi-map .izm-nv-va{align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--mut)}',
     '#itabashi-map .izm-rt .izm-nv-va .izm-btn{flex:none;width:40px;height:32px;padding:0;font-size:18px;font-weight:700}',
     '#itabashi-map .izm-nv-vat{min-width:118px;text-align:center;color:var(--tx);font-size:14px}',
@@ -2126,7 +2128,8 @@
         if (d > dist[v]) continue;
         if (stop && stop(v)) { hit = v; break; }
         for (var k = W.adjS[v]; k < W.adjS[v + 1]; k++) {
-          var ei = W.adj[k], w = W.e[ei], u = w.a === v ? w.b : w.a, nd = d + w.len;
+          // a road taken out of the route by hand is walked only when there is no other way
+          var ei = W.adj[k], w = W.e[ei], u = w.a === v ? w.b : w.a, nd = d + (w.avoid ? w.len * 20 + 300 : w.len);
           if (nd < dist[u]) { dist[u] = nd; pe[u] = ei; h.push(nd, u); }
         }
       }
@@ -2905,6 +2908,7 @@
       RP.key = key;
       RP.done = new Uint8Array(RP.W.e.length * 2);
       RP.end = -1;
+      RP.skip = [];
       fresh = true;
     }
     rtApplyMode();
@@ -3072,7 +3076,7 @@
     W.walkedLen = 0;
     W.e.forEach(function (e, i) {
       if (e.req0 === undefined) { e.req0 = e.req; e.reqF0 = e.reqF; e.reqB0 = e.reqB; }
-      e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = 0;
+      e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = 0; e.skipped = false; e.avoid = false;
       var m = set[i] || 0;
       if (!m || !e.req) return;
       list.push([i, m]);
@@ -3085,6 +3089,14 @@
       W.walkedLen += e.len * ((w & 1 ? 1 : 0) + (w & 2 ? 1 : 0)) / n0;
     });
     RP.walked = list;
+    // roads taken out of the route by hand
+    W.skipLen = 0;
+    (RP.skip || []).forEach(function (i) {
+      var e = W.e[i];
+      if (!e || e.skipped) return;
+      if (e.req) W.skipLen += e.len;
+      e.req = e.reqF = e.reqB = false; e.skipped = true; e.avoid = true;
+    });
     RT.totals(W);
   }
   function rtRecount() {
@@ -3158,10 +3170,10 @@
   function rtSave() {
     clearTimeout(rtSaveT); rtSaveT = 0;
     if (S.rtCfg) sset('rtcfg', S.rtCfg);
-    if (!RP.W || !GRAPH || (!S.nav && !rtHasProgress())) { sdel('rtplan'); return; }
+    if (!RP.W || !GRAPH || (!S.nav && !rtHasProgress() && !(RP.skip && RP.skip.length))) { sdel('rtplan'); return; }
     var ids = [];
     for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) ids.push(i);
-    sset('rtplan', { v: 1, key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], end: RP.end, nav: !!S.nav, t: Date.now() });
+    sset('rtplan', { v: 1, key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], skip: RP.skip || [], end: RP.end, nav: !!S.nav, t: Date.now() });
   }
   function rtSaveSoon() { if (!rtSaveT) rtSaveT = setTimeout(rtSave, 3000); }
   function rtRestore() {
@@ -3176,6 +3188,8 @@
     return !!sv.nav;
   }
   function rtApplyProgress(sv) {
+    RP.skip = (Array.isArray(sv.skip) ? sv.skip : []).filter(function (i) { return typeof i === 'number' && i >= 0 && i < RP.W.e.length; });
+    if (!Array.isArray(sv.walked)) rtApplyWalked(RP.walked || []);
     if (Array.isArray(sv.walked)) rtApplyWalked(sv.walked.filter(function (x) { var i = typeof x === 'number' ? x : x && x[0]; return i >= 0 && i < RP.W.e.length; }));
     (sv.done || []).forEach(function (id) { if (id >= 0 && id < RP.done.length) RP.done[id] = 1; });
     RP.end = typeof sv.end === 'number' && sv.end >= 0 && sv.end < RP.W.nV ? sv.end : -1;
@@ -3194,7 +3208,7 @@
     for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) ids.push(i);
     return {
       id: 'k' + Date.now(), cfg: { c: c.c.slice(), d: c.d, lv: c.lv, hist: c.hist, from: c.from },
-      key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], end: RP.end,
+      key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], skip: RP.skip || [], end: RP.end,
       doneLen: Math.round(RP.doneLen), all: Math.round(RP.postTotal), place: districtAt(c.c[0], c.c[1]) || '', t: Date.now()
     };
   }
@@ -3211,7 +3225,7 @@
     var list = rtKept();
     rtKeepCurrent(list);
     if (!sset('rtsaved', list)) { toast('保存領域がいっぱいのため、ルートを残せませんでした', 5000); return; }
-    RP.done = new Uint8Array(RP.done.length); RP.end = -1;
+    RP.done = new Uint8Array(RP.done.length); RP.end = -1; RP.skip = [];
     rtApplyWalked(rtWalkedIds(RP.W)); rtRecount(); rtPlanFromHere(false);
     rtSave(); rtRender(); draw();
     toast('今のルートを「保存したルート」に残しました。円を動かして、新しいルートを作れます', 5000);
@@ -3381,6 +3395,10 @@
         return '<button type="button" class="izm-btn izm-sm' + ((c.lv >> i) & 1 ? ' izm-sel' : '') + '" data-act="rtlv" data-lv="' + i + '">' + nm + '</button>';
       }).join('') + '</div>';
     }
+    if (RP.R || (RP.skip && RP.skip.length)) {
+      h += '<div class="izm-row"><button type="button" class="izm-btn izm-sm" data-act="rtskip">道をなぞって外す</button>' +
+        (RP.skip && RP.skip.length ? '<button type="button" class="izm-btn izm-sm" data-act="rtunskip">外した道を戻す（' + RP.skip.length + '本）</button>' : '') + '</div>';
+    }
     h += rtKeptHtml();
     elRt.innerHTML = h;
     var hs = elRt.querySelector('.izm-rt-hs'), fr = elRt.querySelector('.izm-rt-from');
@@ -3455,7 +3473,7 @@
       case 'rtreset':
         if (resetAskT) {
           clearTimeout(resetAskT); resetAskT = 0;
-          RP.done = new Uint8Array(RP.done.length); RP.end = -1;
+          RP.done = new Uint8Array(RP.done.length); RP.end = -1; RP.skip = [];
           rtApplyWalked(rtWalkedIds(RP.W)); rtRecount();
           rtPlanFromHere(false); rtSave(); rtRender(); draw();
           toast('通った道の記録を消して、ルートを作り直しました');
@@ -3487,10 +3505,12 @@
     if (!S.rec) { startRec(); if (S.rec) sset('navrec', 1); }
     requestWake();
     rtSave(); rtRender(); updateButtons(); draw();
+    watchKick();
   }
   function navStop() {
     if (!S.nav) return;
     S.nav = null;
+    watchStop();
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
     // the record started with the guidance ends with it and is saved in 記録一覧
     var saved = false;
@@ -3687,6 +3707,9 @@
         '<div class="izm-sub izm-nv-sub"></div>' +
         '<div class="izm-row izm-nv-va"><span>音声の案内</span><button type="button" class="izm-btn" data-act="rtvatm" aria-label="10 m 近くで案内">−</button>' +
         '<b class="izm-nv-vat"></b><button type="button" class="izm-btn" data-act="rtvatp" aria-label="10 m 遠くで案内">＋</button></div>' +
+        '<div class="izm-row izm-nv-more"><button type="button" class="izm-btn izm-sm" data-act="rtskip">道を外す</button>' +
+        '<button type="button" class="izm-btn izm-sm" data-act="rtunskip"></button>' +
+        '<button type="button" class="izm-btn izm-sm" data-act="rtwatch"></button></div>' +
         '<div class="izm-nv-p"><div class="izm-nv-bar"><i></i></div><div class="izm-sub izm-nv-pt"></div></div>';
       elRt._ic = '';
     }
@@ -3703,6 +3726,11 @@
     if (mb) mb.textContent = S.rtMode === 'zig' ? 'ジグザグ' : '右側だけ';
     var va = elRt.querySelector('.izm-nv-vat');
     if (va) va.textContent = '曲がる ' + S.voiceAt + ' m 手前';
+    var ub = elRt.querySelector('[data-act=rtunskip]');
+    if (ub) { var ns = RP.skip ? RP.skip.length : 0; ub.hidden = !ns; ub.textContent = '外した道を戻す'; }
+    var wb = elRt.querySelector('[data-act=rtwatch]');
+    if (wb) { var wp = WATCH.on && (!WATCH.audio || WATCH.audio.paused); wb.textContent = WATCH.on ? (wp ? '時計（押して再開）' : '時計に表示中') : '時計に表示'; wb.classList.toggle('izm-sel', WATCH.on && !wp); }
+    watchUpdate();
     var sb = elRt.querySelector('[data-act=rtstop]');
     sb.textContent = stopAskT ? '終了する？' : '終了'; sb.classList.toggle('izm-ask', !!stopAskT);
     var pct = RP.postTotal > 0 ? Math.min(100, RP.doneLen / RP.postTotal * 100) : 0;
@@ -3759,6 +3787,26 @@
         anyW = true;
       });
       if (anyW) { c.lineCap = 'round'; c.setLineDash([1, 6]); c.lineWidth = 3.2; c.strokeStyle = 'rgba(170,180,196,.85)'; c.stroke(); c.setLineDash([]); }
+      c.restore();
+    }
+    // roads taken out of the route by hand: pink dashes
+    if (Wk && RP.skip && RP.skip.length) {
+      c.save();
+      c.beginPath();
+      var anyS = false;
+      RP.skip.forEach(function (i) {
+        var e = Wk.e[i];
+        if (!e) return;
+        var sc = [];
+        for (var j = 0; j < e.p.length; j += 2) sc.push([v.tx + e.p[j] * v.s, v.ty + e.p[j + 1] * v.s]);
+        offLine(c, sc, 0);
+        anyS = true;
+      });
+      if (anyS) {
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        c.lineWidth = 5; c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke();
+        c.setLineDash([6, 5]); c.lineWidth = 3; c.strokeStyle = '#f472b6'; c.stroke(); c.setLineDash([]);
+      }
       c.restore();
     }
     var R = RP.R;
@@ -3957,7 +4005,16 @@
   var HAND = null, handAskT = 0;
   function handColor() { return PAL[sget('cidx', 0) % PAL.length]; }
   function drawHandDraft(c, map) {
-    if (HAND.view.length) drawHand(c, HAND.view, handColor(), map, 1);
+    if (HAND.kind === 'skip') {
+      // roads to take out of the route: pink, on the middle of the road
+      if (HAND.view.length) {
+        c.beginPath();
+        HAND.view.forEach(function (g) { offLine(c, g.w.map(function (q) { return map(q[0], q[1]); }), 0); });
+        c.lineJoin = 'round'; c.lineCap = 'round';
+        c.lineWidth = 11; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke();
+        c.lineWidth = 7; c.strokeStyle = '#f472b6'; c.stroke();
+      }
+    } else if (HAND.view.length) drawHand(c, HAND.view, handColor(), map, 1);
     var p = HAND.cur;
     if (p && p.length >= 4) {
       c.beginPath();
@@ -3989,17 +4046,28 @@
     HAND.pieces = GRAPH && walks.length ? RT.tracePieces(GRAPH, walks, 0.5) : [];
     HAND.len = 0;
     HAND.view = HAND.pieces.map(function (pc) {
-      HAND.len += pc.len * pc.n;
+      HAND.len += pc.len * (HAND.kind === 'skip' ? 1 : pc.n);
       var w = [];
       for (var j = 0; j < pc.p.length; j += 2) w.push([pc.p[j], pc.p[j + 1]]);
       return { n: pc.n, w: w };
     });
-    if (!noSave) handSaveDraft();
+    if (!noSave && HAND.kind !== 'skip') handSaveDraft();
     handRender(); draw();
   }
   function handRender() {
     if (!S.hand || !HAND) return;
     var n = HAND.strokes.length;
+    if (HAND.kind === 'skip') {
+      elBanner.innerHTML =
+        '<div><b>道を外す</b>　' + (n ? 'なぞった道 <b>' + fmtDist(HAND.len) + '</b>' : 'ルートから外す道を指でなぞってください') + '</div>' +
+        '<div class="izm-sub">なぞった道は両側とも配らず、ルートを作り直します。地図は2本指で動かします</div>' +
+        '<div class="izm-row izm-hand-row">' +
+        '<button type="button" class="izm-btn" data-act="hundo"' + (n ? '' : ' disabled') + '>1つ戻す</button>' +
+        '<button type="button" class="izm-btn" data-act="hcancel">やめる</button>' +
+        '<button type="button" class="izm-btn izm-pri" data-act="hsave"' + (n ? '' : ' disabled') + '>外す</button></div>';
+      elBanner.hidden = false;
+      return;
+    }
     var msg = !GRAPH ? (graphFailed ? '道路のデータを読み込めませんでした' : '道路のデータを読み込み中…') : n ? 'なぞった道 <b>' + fmtDist(HAND.len) + '</b>' : '通った道を指でなぞってください';
     elBanner.innerHTML =
       '<div><b>手で入力</b>　' + msg + '</div>' +
@@ -4040,11 +4108,13 @@
     draw();
   }
   function handCancel(b) {
+    if (HAND && HAND.kind === 'skip') { handClose(); return; }
     if (!HAND || !HAND.strokes.length || handAskT) { sdel('handdraft'); handClose(); return; }
     b.textContent = '入力を消す？'; b.classList.add('izm-ask');
     handAskT = setTimeout(function () { handAskT = 0; handRender(); }, 3500);
   }
   function handSave() {
+    if (HAND && HAND.kind === 'skip') { skipApply(); return; }
     if (!HAND || !HAND.pieces.length) return;
     var segs = [], dist = 0;
     HAND.pieces.forEach(function (pc) {
@@ -4119,16 +4189,182 @@
   }
   function handAct(act, b) {
     if (act === 'hand') { handOpen(); return true; }
+    if (act === 'rtskip') { skipOpen(); return true; }
+    if (act === 'rtunskip') { skipClear(); return true; }
+    if (act === 'rtwatch') { watchToggle(); return true; }
     if (!S.hand) return false;
     switch (act) {
       case 'hundo': if (HAND && HAND.strokes.length) { HAND.strokes.pop(); handUpdate(); } return true;
       case 'hsave': handSave(); return true;
       case 'hcancel': handCancel(b); return true;
       case 'fix': case 'list': case 'memo': case 'route':
-        toast('手で入力中です。「保存」か「やめる」を押してから使ってください', 3500);
+        toast(HAND && HAND.kind === 'skip' ? '道を外している途中です。「外す」か「やめる」を押してから使ってください' : '手で入力中です。「保存」か「やめる」を押してから使ってください', 3500);
         return true;
     }
     return false;
+  }
+
+  /* ---------- 時計に表示：次の曲がり角を、iPhone の「再生中」の表示（Apple Watch の「再生中」）に出す ----------
+     A web page cannot send notifications to the watch while it is open on the phone; the watch does show what the
+     phone is playing. A silent sound is played and its title is the next turn ("30 m 右"), its picture an arrow. */
+  var WATCH = { on: !!sget('watch', false), audio: null, url: '', key: '' };
+  function silentWav() {
+    var n = 8000, buf = new ArrayBuffer(44 + n), d = new DataView(buf), i;
+    function str(o, t) { for (var k = 0; k < t.length; k++) d.setUint8(o + k, t.charCodeAt(k)); }
+    str(0, 'RIFF'); d.setUint32(4, 36 + n, true); str(8, 'WAVE'); str(12, 'fmt ');
+    d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true);
+    d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); str(36, 'data'); d.setUint32(40, n, true);
+    for (i = 0; i < n; i++) d.setUint8(44 + i, 128);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  /* must be called inside a tap (the iPhone plays sound only after one) */
+  function watchKick() {
+    if (!WATCH.on || !S.nav) return;
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') { toast('このブラウザでは時計に表示できません', 3500); return; }
+    try {
+      if (!WATCH.audio) {
+        WATCH.audio = new Audio(silentWav());
+        WATCH.audio.loop = true;
+        WATCH.audio.setAttribute('playsinline', '');
+        var keep = function () { if (WATCH.on && S.nav && WATCH.audio) WATCH.audio.play().catch(function () {}); };
+        ['play', 'pause', 'stop'].forEach(function (a) { try { navigator.mediaSession.setActionHandler(a, keep); } catch (e) {} });
+      }
+      var pr = WATCH.audio.play();
+      if (pr && pr.catch) pr.catch(function () { toast('時計に出すには「時計に表示」を押してください', 4000); });
+      WATCH.key = '';
+      watchUpdate();
+    } catch (e) {}
+  }
+  function watchStop() {
+    if (WATCH.audio) { try { WATCH.audio.pause(); } catch (e) {} }
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } catch (e) {} }
+    WATCH.key = '';
+  }
+  function watchToggle() {
+    // on, but the sound was stopped (the page was opened again): start it again
+    if (WATCH.on && S.nav && (!WATCH.audio || WATCH.audio.paused)) { watchKick(); rtRenderNav(); return; }
+    WATCH.on = !WATCH.on;
+    sset('watch', WATCH.on);
+    if (WATCH.on) {
+      watchKick();
+      toast('次の曲がり角を、iPhoneとApple Watchの「再生中」に出します。音楽を聴いているときは、音楽が止まります', 6000);
+    } else { watchStop(); toast('時計への表示をやめました', 2500); }
+    rtRenderNav();
+  }
+  var WATCH_ARROW = { R: '→', L: '←', SR: '↗', SL: '↖', BR: '↪', BL: '↩', U: '↩', UD: '↩', UC: '↩', END: '◎', S: '↑' };
+  function watchDist(m) { return m < 1000 ? Math.max(0, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1) + ' km'; }
+  function watchPicture(type, dist) {
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = c.height = 300;
+    x.fillStyle = '#0b1220'; x.fillRect(0, 0, 300, 300);
+    x.fillStyle = '#22d3ee'; x.beginPath(); x.arc(150, 112, 92, 0, Math.PI * 2); x.fill();
+    var p = TICON[type] || (type === 'UD' || type === 'UC' ? TICON.U : TICON.S), re = /d="([^"]+)"/g, m;
+    x.save(); x.translate(150 - 66, 112 - 66); x.scale(5.5, 5.5);
+    x.strokeStyle = '#06323d'; x.lineWidth = 2.6; x.lineCap = 'round'; x.lineJoin = 'round';
+    while ((m = re.exec(p))) { try { x.stroke(new Path2D(m[1])); } catch (e) {} }
+    x.restore();
+    x.fillStyle = '#fff'; x.font = 'bold 62px -apple-system, "Hiragino Sans", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(dist, 150, 250);
+    return c.toDataURL('image/png');
+  }
+  function watchUpdate() {
+    var N = S.nav;
+    if (!WATCH.on || !N || !WATCH.audio || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    var title, artist = '', type = 'S', dist = '';
+    if (N.arrived) { title = 'ゴールに着きました'; type = 'END'; }
+    else if (N.approach || !RP.R) { dist = RP.R ? watchDist(N.appDist) : ''; title = RP.R ? '開始地点へ ' + dist : 'ルートを計算中'; }
+    else {
+      var t = navNextTurn();
+      if (!t) return;
+      type = t.type || 'S';
+      dist = watchDist(t.s - N.prog);
+      title = (WATCH_ARROW[type] || '') + ' ' + dist + ' ' + ((TURN[type] || ['', ''])[1] || '');
+      for (var k = RP.T.indexOf(t) + 1; k < RP.T.length; k++) if (RP.T[k].type) {
+        var t2 = RP.T[k];
+        artist = '次：' + (WATCH_ARROW[t2.type] || '') + ' ' + ((TURN[t2.type] || ['', ''])[1] || '') + '（さらに' + watchDist(t2.s - t.s) + '）';
+        break;
+      }
+    }
+    var key = title + '|' + artist;
+    if (key === WATCH.key) return;
+    WATCH.key = key;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title, artist: artist, album: '板橋区マップの案内',
+        artwork: [{ src: watchPicture(type, dist), sizes: '300x300', type: 'image/png' }]
+      });
+      navigator.mediaSession.playbackState = 'playing';
+    } catch (e) {}
+  }
+
+  /* ---------- 道を外す：ルートの道を指でなぞって、ルートから外す ---------- */
+  function skipOpen() {
+    if (!ready || !RP.W || !GRAPH) { toast('ルートを作ってから使ってください', 3000); return; }
+    closeMemoMode();
+    if (S.corrMode) closeCorr();
+    if (S.sheet) closeSheet();
+    S.hand = true; S.follow = false; S.selPin = -1;
+    HAND = { kind: 'skip', strokes: [], pieces: [], view: [], len: 0, cur: null };
+    handRender(); updateStatus(); updateButtons(); draw();
+  }
+  /* the roads of the route under the traced lines (half of the road or more) */
+  function skipApply() {
+    var W = RP.W, mpu = GRAPH.mpu, near = 5 / mpu, C = 20 / mpu, cells = {}, found = [], len = 0;
+    if (!W || !HAND.pieces.length) { handClose(); return; }
+    HAND.pieces.forEach(function (pc) {
+      for (var j = 2; j < pc.p.length; j += 2) {
+        var x0 = pc.p[j - 2], y0 = pc.p[j - 1], dx = pc.p[j] - x0, dy = pc.p[j + 1] - y0, L2 = dx * dx + dy * dy;
+        if (!L2) continue;
+        var seg = [x0, y0, dx, dy, L2];
+        for (var gy = Math.floor((Math.min(y0, y0 + dy) - near) / C); gy <= Math.floor((Math.max(y0, y0 + dy) + near) / C); gy++)
+          for (var gx = Math.floor((Math.min(x0, x0 + dx) - near) / C); gx <= Math.floor((Math.max(x0, x0 + dx) + near) / C); gx++)
+            (cells[gx + ',' + gy] || (cells[gx + ',' + gy] = [])).push(seg);
+      }
+    });
+    function hit(x, y) {
+      var list = cells[Math.floor(x / C) + ',' + Math.floor(y / C)];
+      if (!list) return false;
+      for (var k = 0; k < list.length; k++) {
+        var g = list[k], t = ((x - g[0]) * g[2] + (y - g[1]) * g[3]) / g[4];
+        if (t < -0.02 || t > 1.02) continue;
+        t = Math.max(0, Math.min(1, t));
+        var ex = g[0] + g[2] * t - x, ey = g[1] + g[3] * t - y;
+        if (ex * ex + ey * ey <= near * near) return true;
+      }
+      return false;
+    }
+    var have = {};
+    (RP.skip || []).forEach(function (i) { have[i] = 1; });
+    W.e.forEach(function (e, ei) {
+      if (have[ei]) return;
+      var p = e.p, L = RT.plen(p), cnt = 0, got = 0;
+      if (!L) return;
+      var step = Math.min(3 / mpu, L / 3), next = step / 2, acc = 0;
+      for (var j = 2; j < p.length; j += 2) {
+        var x0 = p[j - 2], y0 = p[j - 1], dx = p[j] - x0, dy = p[j + 1] - y0, sl = Math.sqrt(dx * dx + dy * dy);
+        if (!sl) continue;
+        while (next <= acc + sl) { var t = (next - acc) / sl; cnt++; if (hit(x0 + dx * t, y0 + dy * t)) got++; next += step; }
+        acc += sl;
+      }
+      if (cnt && got >= 0.5 * cnt) { found.push(ei); len += e.len; }
+    });
+    handClose();
+    if (!found.length) { toast('なぞった所に、ルートの道がありませんでした', 3500); return; }
+    RP.skip = (RP.skip || []).concat(found);
+    skipReplan();
+    toast('なぞった道 ' + fmtDist(len) + ' をルートから外しました', 3500);
+  }
+  function skipClear() {
+    if (!RP.skip || !RP.skip.length) return;
+    RP.skip = [];
+    skipReplan();
+    toast('外した道をルートに戻しました', 3000);
+  }
+  function skipReplan() {
+    rtApplyWalked(RP.walked || []);
+    rtRecount();
+    if (S.nav) navReplan(true); else rtPlanFromHere(false);
+    rtSave(); rtRender(); draw();
   }
 
   /* ---------- route list ---------- */
