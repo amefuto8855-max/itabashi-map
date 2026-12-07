@@ -1,10 +1,13 @@
 PLATEAU 板橋区 2025 spec 5.0 bldg files 43 luse files 3
-downloaded 2945 MB in 61 s
-parsed in 98 s
+mesh 53394595 from 豊島区 2025 ward share 0.99
+mesh 53394596 from 豊島区 2025 ward share 0.92
+mesh 53395510 from 練馬区 2025 ward share 0.00
+downloaded 3169 MB in 64 s
+parsed in 111 s
 {
- "building_shapes": 144932,
+ "building_shapes": 156980,
  "landuse_shapes": 268422,
- "bytes": 141563652,
+ "bytes": 143671862,
  "counts": {
   "luse_202": 2647,
   "luse_203": 411,
@@ -24,21 +27,21 @@ parsed in 98 s
   "luse_223": 1037,
   "luse_224": 10624,
   "luse_231": 199,
-  "shape_lod0RoofEdge": 144932,
-  "usage_401": 1938,
-  "usage_402": 1384,
-  "usage_403": 92,
-  "usage_411": 76264,
-  "usage_412": 29468,
-  "usage_413": 10275,
-  "usage_415": 2497,
-  "usage_421": 292,
-  "usage_422": 3622,
-  "usage_431": 1442,
-  "usage_441": 2281,
+  "shape_lod0RoofEdge": 156980,
+  "usage_401": 2083,
+  "usage_402": 1493,
+  "usage_403": 95,
+  "usage_411": 82304,
+  "usage_412": 31940,
+  "usage_413": 11409,
+  "usage_415": 2754,
+  "usage_421": 315,
+  "usage_422": 3892,
+  "usage_431": 1510,
+  "usage_441": 2350,
   "usage_451": 13,
-  "usage_452": 431,
-  "usage_454": 1103,
-  "usage_461": 13830
+  "usage_452": 467,
+  "usage_454": 1166,
+  "usage_461": 15189
  }
 }

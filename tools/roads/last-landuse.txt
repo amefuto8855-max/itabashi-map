@@ -6,13 +6,33 @@
   "city": "板橋区",
   "year": 2025,
   "spec": "5.0",
-  "buildings": 104124,
+  "extra": [
+   {
+    "mesh": "53394595",
+    "city": "豊島区",
+    "year": 2025,
+    "ward_share": 0.99
+   },
+   {
+    "mesh": "53394596",
+    "city": "豊島区",
+    "year": 2025,
+    "ward_share": 0.92
+   },
+   {
+    "mesh": "53395510",
+    "city": "練馬区",
+    "year": 2025,
+    "ward_share": 0.0
+   }
+  ],
+  "buildings": 113623,
   "land": 9937,
   "industrial_land": 771,
   "counts": {
-   "building_0": 84863,
-   "building_1": 9691,
-   "building_3": 9570,
+   "building_0": 92996,
+   "building_1": 10282,
+   "building_3": 10345,
    "luse_202": 258,
    "luse_203": 18,
    "luse_204": 136,
@@ -30,19 +50,19 @@
  },
  "osm_buildings_use": {
   "in_ward_not_used": 38593,
-  "near_ward_same_as_plateau": 5782,
-  "outside_ward_used": 1097,
-  "in_ward_not_in_plateau": 9054
+  "near_ward_same_as_plateau": 6718,
+  "outside_ward_used": 161,
+  "in_ward_not_in_plateau": 641
  },
- "unknown_use": 9760,
- "unknown_use_in_land": 3423,
+ "unknown_use": 10479,
+ "unknown_use_in_land": 3608,
  "land_with_holes": 47,
  "shapes": {
-  "住居の建物": 92067,
-  "住居ではない建物": 13154,
+  "住居の建物": 99881,
+  "住居ではない建物": 13903,
   "住居ではない土地": 12612
  },
- "bytes": 5321199,
+ "bytes": 5686127,
  "building_tags": {
   "yes": 26013,
   "house": 10590,
