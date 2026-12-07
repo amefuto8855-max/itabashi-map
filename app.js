@@ -336,7 +336,8 @@
     '<label class="izm-btn izm-sm izm-file">GPXから復元<input type="file" class="izm-gpxin" multiple></label>' +
     '<button type="button" class="izm-x" data-act="closelist" aria-label="閉じる">' + ICON.close + '</button></div><div class="izm-sheet-body"></div></div>' +
     '<div class="izm-attr"><div>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
-    '<div class="izm-osm">道路：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap contributors</a></div></div>' +
+    '<div class="izm-osm"><span class="izm-osm-t">道路</span>：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap contributors</a></div>' +
+    '<div class="izm-plt">建物：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAU</a>を加工</div></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -352,7 +353,7 @@
     list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]'), memo: q('[data-act=memo]'),
     roads: q('[data-act=roads]'), lu: q('[data-act=lu]'), route: q('[data-act=route]')
   };
-  var elOsm = q('.izm-osm'), elRt = q('.izm-rt');
+  var elOsm = q('.izm-osm'), elOsmT = q('.izm-osm-t'), elPlt = q('.izm-plt'), elRt = q('.izm-rt');
 
   /* ---------- aerial photo tiles (地理院タイル・全国最新写真) ---------- */
   /* world units are zoom-17 pixels of Web Mercator; global zoom-17 pixel = world + (OXW, OYW) */
@@ -946,7 +947,7 @@
     c.setLineDash([]);
     c.restore();
   }
-  /* ---------- 住居（青）と住居ではない所（赤）: OpenStreetMap の建物と土地 (landuse-v1.json) ----------
+  /* ---------- 住居（青）と住居ではない所（赤）: landuse-v1.json（板橋区の建物は PLATEAU、土地は OpenStreetMap と PLATEAU）
      kind 0 = a house, 1 = a building not lived in (shop, school, temple...), 2 = land not lived in (park, parking...) */
   var LU = null, luLoading = false, luFailed = false, luWait = [], LU_MIN_K = 0.45, LU_CELL = 48;
   function loadLU(cb) {
@@ -1236,7 +1237,9 @@
     btn.roads.classList.toggle('izm-on', S.roadsOn);
     btn.lu.classList.toggle('izm-on', S.luOn);
     btn.route.classList.toggle('izm-on', S.rt);
-    elOsm.hidden = !S.roadsOn;
+    elOsm.hidden = !S.roadsOn && !S.luOn;
+    elOsmT.textContent = S.roadsOn && S.luOn ? '道路・土地' : S.roadsOn ? '道路' : '土地';
+    elPlt.hidden = !S.luOn;
     elLegend.hidden = !S.pinsOn || !PINS.length;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
     if (S.rec) { btn.rec.classList.add('izm-recon'); btn.rec.innerHTML = ICON.stop + '<span>停止</span>'; }

@@ -1,24 +1,34 @@
-"""OpenStreetMap buildings and land use (.osm.pbf with areas) -> landuse-v1.json for the 板橋区 map.
+"""建物と土地の使われ方 -> landuse-v1.json for the 板橋区 map.
 
 地図に「住居」（青）と「住居ではない所」（赤：公園・駐車場・駐輪場・学校・寺社・店や工場の建物など）を塗るためのデータ。
 ルート機能は、道路の両側のどちらに住居があるかをこのデータで調べる。
 
+  板橋区の中の建物：PLATEAU（国土交通省の3D都市モデル。plateau.py が作る plateau.json）のすべての建物と用途
+  板橋区の外の建物：OpenStreetMap（PLATEAU の建物と重なるものは使わない）
+  住居ではない土地：OpenStreetMap（公園・駐車場・駐輪場・学校・寺社など）と、
+                    PLATEAU の土地利用（公共空地・平面駐車場・公益施設用地・交通施設用地・水面など）
+
   b: 形の一覧。[種類, x0, y0, dx1, dy1, dx2, dy2, ...]  座標は world units x q、2つ目からはひとつ前の点との差
      種類 0 = 住居の建物、1 = 住居ではない建物、2 = 住居ではない土地（公園・駐車場・駐輪場・学校の敷地など）
-  種類のわからない建物（building=yes）は住居とする。ただし、住居ではない土地の中にある建物は住居ではないとする
+     形はどれも同じ向きに回る（重なっても塗りが抜けない）。土地の穴は、穴を通る線で切って穴のない形にする
+  用途のわからない建物（PLATEAU の「不明」、OpenStreetMap の building=yes）は住居とする。
+  ただし、住居ではない土地や工業用地の中にある建物は住居ではないとする
 
-usage: python3 tools/roads/build_landuse.py <areas.osm.pbf> landuse-v1.json [data-date]
+usage: python3 tools/roads/build_landuse.py <areas.osm.pbf> landuse-v1.json [data-date] [plateau.json]
 """
 import json, math, os, sys
 from collections import Counter
 
 import osmium
-from shapely.geometry import Polygon, Point
+from shapely.geometry import Polygon, LineString
+from shapely.geometry.polygon import orient
+from shapely.ops import split
 from shapely.strtree import STRtree
 from shapely.prepared import prep
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 BASE_DATE = sys.argv[3] if len(sys.argv) > 3 else ''
+PLATEAU_JSON = sys.argv[4] if len(sys.argv) > 4 else ''
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = json.load(open(os.path.join(ROOT, 'data-v2.json'), encoding='utf-8'))
 G = DATA['geo']
@@ -27,6 +37,7 @@ Q = 4
 SIMPLIFY = 0.4                                        # world units (about 0.4 m)
 MPU = G['R0'] * math.cos(math.radians(G['lat0']))     # metres per world unit
 NEAR_M = 60                                           # keep shapes this far outside the ward
+CORE_M = 30                                           # OpenStreetMap buildings this far inside the ward are not used
 
 o = DATA['outline']
 pts = [(o[i], o[i + 1]) for i in range(0, len(o), 2)] if not isinstance(o[0], list) else [tuple(p) for p in o]
@@ -68,6 +79,14 @@ NONRES_LAND = {
     'aeroway': None,
     'power': {'substation', 'plant'},
 }
+
+
+# PLATEAU の土地利用（luse:class）のうち、住居ではない土地
+LUSE_NONRES = {201: '田', 202: '畑', 203: '山林', 204: '水面', 205: 'その他の自然地', 214: '公益施設用地',
+               216: '交通施設用地', 217: '公共空地（公園・緑地・広場・運動場・墓園）', 218: 'その他の公的施設用地',
+               219: '農林漁業施設用地', 220: 'ゴルフ場', 221: '太陽光発電', 222: '平面駐車場', 223: 'その他の空地',
+               224: '低未利用土地', 252: '非可住地', 260: '農地'}
+LUSE_WORK = {213: '工業用地'}       # 塗らない。用途のわからない建物は住居ではないとする
 
 
 def world(lat, lon):
@@ -139,25 +158,94 @@ class Areas(osmium.SimpleHandler):
 h = Areas()
 h.apply_file(SRC, locations=True)
 
-stats = {'buildings': len(h.buildings), 'land': len(h.land), 'bad_area': h.stats.get('bad_area', 0)}
+stats = {'osm_buildings': len(h.buildings), 'osm_land': len(h.land), 'bad_area': h.stats.get('bad_area', 0)}
 
-# buildings of unknown kind inside land that is not lived in (a school, a park, a temple, a factory): not lived in
-land_polys = [p for p, k in h.land]
-tree = STRtree(land_polys) if land_polys else None
-moved = 0
+
+def make_polygon(rings):
+    """rings = [exterior, hole, ...] in world units -> a valid polygon, or None"""
+    try:
+        p = Polygon(rings[0], rings[1:])
+        if not p.is_valid:
+            p = p.buffer(0)
+        return None if p.is_empty or p.area <= 0 else p
+    except Exception:
+        return None
+
+
+def ring_world(flat):
+    return [world(flat[i], flat[i + 1]) for i in range(0, len(flat) - 1, 2)]
+
+
+# ---- PLATEAU ----
+pb, p_land, p_work = [], [], []
+ptag, pinfo = Counter(), {}
+if PLATEAU_JSON:
+    P = json.load(open(PLATEAU_JSON, encoding='utf-8'))
+    pinfo = {'city': P.get('city'), 'year': P.get('year'), 'spec': P.get('spec')}
+    for r in P['b']:
+        poly = make_polygon([ring_world(r[1:])])
+        if poly is None:
+            ptag['bad_building'] += 1
+        elif NEAR_P.intersects(poly):
+            pb.append((r[0], poly))
+            ptag['building_' + str(r[0])] += 1
+    for r in P['l']:
+        code = r[0]
+        if code not in LUSE_NONRES and code not in LUSE_WORK:
+            continue
+        poly = make_polygon([ring_world(x) for x in r[1:]])
+        if poly is None or not NEAR_P.intersects(poly):
+            continue
+        if code in LUSE_NONRES:
+            p_land.append((poly, 'PLATEAU %d %s' % (code, LUSE_NONRES[code])))
+        else:
+            p_work.append(poly)
+        ptag['luse_%d' % code] += 1
+    stats['plateau'] = dict(pinfo, **{'buildings': len(pb), 'land': len(p_land), 'industrial_land': len(p_work),
+                                      'counts': dict(sorted(ptag.items()))})
+
+# ---- buildings: PLATEAU in the ward, OpenStreetMap outside it (not where PLATEAU has a building) ----
+buildings = [(c, p) for c, p in pb]
+if pb:
+    ptree = STRtree([p for c, p in pb])
+    core = prep(WARD.buffer(-CORE_M / MPU))
+    osm = Counter()
+    for cls, poly, tag in h.buildings:
+        hit = any(pb[j][1].intersects(poly) for j in ptree.query(poly))
+        if core.contains(poly.representative_point()):
+            osm['in_ward_not_used'] += 1
+            if not hit:
+                osm['in_ward_not_in_plateau'] += 1
+            continue
+        if hit:
+            osm['near_ward_same_as_plateau'] += 1
+            continue
+        buildings.append((cls, poly))
+        osm['outside_ward_used'] += 1
+    stats['osm_buildings_use'] = dict(osm)
+else:
+    buildings += [(cls, poly) for cls, poly, tag in h.buildings]
+
+# buildings of unknown use inside land that is not lived in (a school, a park, a temple, a factory): not lived in
+land = h.land + p_land
+nonres = [p for p, k in land] + p_work
+tree = STRtree(nonres) if nonres else None
+moved = unknown = 0
 out_b = []
-for cls, poly, tag in h.buildings:
+for cls, poly in buildings:
     if cls == 3:
+        unknown += 1
         cls = 0
         if tree is not None:
             c = poly.representative_point()
             for j in tree.query(c):
-                if land_polys[j].contains(c):
+                if nonres[j].contains(c):
                     cls = 1
                     moved += 1
                     break
     out_b.append((cls, poly))
-stats['unknown_kind_in_land'] = moved
+stats['unknown_use'] = unknown
+stats['unknown_use_in_land'] = moved
 
 
 def rings(poly):
@@ -169,21 +257,50 @@ def rings(poly):
                 yield g
 
 
+def no_holes(poly):
+    """a polygon with holes -> polygons without holes that cover the same ground: cut through each hole"""
+    out, stack, cuts = [], [poly], 0
+    while stack:
+        g = stack.pop()
+        if not g.interiors:
+            out.append(g)
+            continue
+        cuts += 1
+        parts = []
+        if cuts <= 500:
+            x = Polygon(g.interiors[0]).representative_point().x
+            try:
+                parts = [p for p in split(g, LineString([(x, g.bounds[1] - 1), (x, g.bounds[3] + 1)])).geoms
+                         if p.geom_type == 'Polygon' and p.area > 0]
+            except Exception:
+                parts = []
+        if len(parts) < 2:
+            out.append(Polygon(g.exterior))
+            continue
+        stack.extend(parts)
+    return out
+
+
 shapes = []
 count = Counter()
-for poly, kind in h.land:
+holes = 0
+for poly, kind in land:
     for g in rings(poly):
-        shapes.append((2, g))
+        if g.interiors:
+            holes += 1
+        for part in no_holes(g):
+            shapes.append((2, part))
 for cls, poly in out_b:
     for g in rings(poly):
-        shapes.append((cls, g))
+        shapes.append((cls, Polygon(g.exterior)))
+stats['land_with_holes'] = holes
 
 enc = []
 for cls, g in shapes:
     s = g.simplify(SIMPLIFY, preserve_topology=True)
     if s.is_empty or s.geom_type != 'Polygon':
         s = g
-    coords = list(s.exterior.coords)[:-1]
+    coords = list(orient(Polygon(s.exterior), 1.0).exterior.coords)[:-1]
     if len(coords) < 3:
         continue
     row = [cls]
@@ -204,12 +321,14 @@ for cls, g in shapes:
 
 # land first (drawn under the buildings)
 enc.sort(key=lambda r: 0 if r[0] == 2 else 1)
-out = {'v': 1, 'q': Q, 'src': 'OpenStreetMap', 'date': BASE_DATE, 'b': enc}
+out = {'v': 1, 'q': Q, 'src': 'PLATEAU, OpenStreetMap' if pb else 'OpenStreetMap', 'date': BASE_DATE, 'b': enc}
+if pinfo:
+    out['plateau'] = pinfo
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
 
 stats['shapes'] = {'住居の建物': count[0], '住居ではない建物': count[1], '住居ではない土地': count[2]}
 stats['bytes'] = os.path.getsize(OUT)
 stats['building_tags'] = dict(h.btag.most_common(40))
-stats['land_kinds'] = dict(h.ltag.most_common(60))
+stats['land_kinds'] = dict(Counter(k for p, k in land).most_common(80))
 print(json.dumps(stats, ensure_ascii=False, indent=1))
