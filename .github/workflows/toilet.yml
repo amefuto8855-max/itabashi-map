@@ -20,10 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 前回の元データ（toilet-src ブランチ）を用意する
+        run: git clone -q --depth 1 -b toilet-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/prev" || echo "前回の元データはありません"
       - name: 各区・市のオープンデータから公衆トイレの一覧を取る
         run: |
           pip install -q openpyxl xlrd
-          python tools/toilet/fetch.py "$RUNNER_TEMP/raw"
+          python tools/toilet/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev"
       - name: 地図用のデータを作る（toilet.json）
         run: python tools/toilet/build.py "$RUNNER_TEMP/raw" toilet.json
       - name: 元データを toilet-src ブランチに残す

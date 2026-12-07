@@ -1,6 +1,6 @@
 """板橋区と隣の区・市の公衆トイレの元データを集める（GitHub Actions で動かす）。
 
-  python fetch.py <出力フォルダ>
+  python fetch.py <出力フォルダ> [前回の元データのフォルダ]
 
 集めるもの
   tokyo/<データセット>/    東京都オープンデータカタログにある、板橋区・練馬区・北区・豊島区のトイレの一覧
@@ -10,6 +10,7 @@
   geo.json                座標が小数3桁まで（約100m単位）の行の住所を、国土地理院の住所検索で調べた結果
   scan.json               トイレの一覧が見つからない区・市の、データセットの一覧（調べる用）
   log.txt                 取得の記録
+区・市のデータが取れなかったとき（サイトに断られたときなど）は、前回の元データ（toilet-src ブランチ）を引き継ぎます。
 取る前に各サイトの robots.txt を読み、止められているものは取りません
 （robots.txt がない・4xx で断られたときは RFC 9309 に従い制限なし、読めないときはそのサイトから取らない）。
 """
@@ -324,6 +325,33 @@ def geocode(keep):
         json.dump(geo, f, ensure_ascii=False, indent=0)
 
 
+def carry(keep, prev):
+    # 取れなかった区・市は、前回の元データを引き継ぐ
+    try:
+        old = json.load(open(os.path.join(prev, "datasets.json"), encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        log("前回の元データを読めません", repr(e)[:160])
+        return
+    for muni in list(TOKYO_ORGS) + SAITAMA_CITIES:
+        if any(d["muni"] == muni and d["use"] and d["files"] for d in keep):
+            continue
+        for d in old:
+            if d.get("muni") != muni or not d.get("use"):
+                continue
+            files = [f for f in d.get("files", []) if os.path.exists(os.path.join(prev, f["file"]))]
+            if not files:
+                continue
+            for f in files:
+                dst = os.path.join(OUT, f["file"])
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(os.path.join(prev, f["file"]), "rb") as a, open(dst, "wb") as b:
+                    b.write(a.read())
+            keep[:] = [x for x in keep if not (x["muni"] == muni and x.get("id") == d.get("id"))]
+            d = dict(d, files=files, carried=d.get("carried") or d.get("modified") or "前回")
+            keep.append(d)
+            log("前回の元データを引き継ぐ", muni, d.get("title"), len(files), "ファイル")
+
+
 def main():
     global OUT
     OUT = sys.argv[1]
@@ -335,6 +363,8 @@ def main():
             keep += fn(found)
         except Exception:  # noqa: BLE001
             log(name + "の取得でエラー\n" + traceback.format_exc())
+    if len(sys.argv) > 2 and os.path.isdir(sys.argv[2]):
+        carry(keep, sys.argv[2])
     for name, fn in (("書き出し", scan), ("住所検索", geocode)):
         try:
             fn(keep)

@@ -5,6 +5,7 @@
 toilet.json
   date  作った日
   src   [[区・市, データセットの名前, ページ, ライセンス], ...]
+  fix   位置を住所で細かくしたトイレの数（国土地理院の住所検索を使った数）
   p     [[緯度×1e5, 経度×1e5, 名前, 設備, 使える時間, 出典の番号, 設置位置], ...]
         設備：1 車いすで使えるトイレ、2 乳幼児用の設備（おむつ替えなど）、4 オストメイト対応
         同じ位置に並ぶトイレ（座標が同じもの）は1つにまとめ、名前をつなげる
@@ -75,6 +76,7 @@ def read_rows(path):
 
 
 def col(h, *names):
+    names = [key(n) for n in names]
     for n in names:
         if n in h:
             return h.index(n)
@@ -266,7 +268,7 @@ def main():
         sys.exit("公衆トイレのデータが1件も作れませんでした")
     pts.sort(key=lambda p: (-p[0], p[1]))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
-    obj = {"date": today, "src": src,
+    obj = {"date": today, "src": src, "fix": fixed[0],
            "p": [[int(round(p[0] * 1e5)), int(round(p[1] * 1e5)), label(p[2]), p[3], p[4], p[5], "・".join(p[6])[:40]] for p in pts]}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
