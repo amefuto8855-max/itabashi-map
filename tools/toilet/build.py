@@ -7,6 +7,10 @@ toilet.json
   src   [[区・市, データセットの名前, ページ, ライセンス], ...]
   p     [[緯度×1e5, 経度×1e5, 名前, 設備, 使える時間, 出典の番号, 設置位置], ...]
         設備：1 車いすで使えるトイレ、2 乳幼児用の設備（おむつ替えなど）、4 オストメイト対応
+        同じ位置に並ぶトイレ（座標が同じもの）は1つにまとめ、名前をつなげる
+
+座標が小数3桁まで（約100m単位に丸めてある）の行は、fetch.py が国土地理院の住所検索で調べた位置（geo.json）を、
+住所の街区まで一致し、丸める前の位置の範囲（±0.0006度）に入るときだけ使う。
 """
 import csv
 import datetime
@@ -141,18 +145,54 @@ def dist(a, b):
 def lic(d):
     t = d.get("license") or ""
     i = (d.get("license_id") or "").lower()
+    rl = (d.get("resource_license") or "").lower()
     if "CC BY" in t.upper() or "cc-by" in i or "表示" in t:
-        return "CC BY 4.0" if "4.0" in t else "CC BY"
-    if "PDL" in t.upper():
+        return "CC BY 4.0" if "4.0" in t + i else "CC BY"
+    if "PDL" in t.upper() or rl == "pdl":
         return "PDL1.0"
-    return t
+    return t or rl
+
+
+def coarse(v):
+    s = norm(v)
+    return "." not in s or len(s.split(".")[1].rstrip("0")) <= 3
+
+
+def refine(geo, addr, lat, lng):
+    g = geo.get(addr)
+    if not g:
+        return None
+    t, a = key(g[2]), key(addr)
+    if not (t and a.startswith(t) and re.search(r"\d$", t)):
+        return None
+    if abs(g[0] - lat) > 0.0006 or abs(g[1] - lng) > 0.0006:
+        return None
+    return g[0], g[1]
+
+
+def label(names):
+    u = []
+    for n in names:
+        if n not in u:
+            u.append(n)
+    if len(u) == 1:
+        return u[0] + ("（%dか所）" % len(names) if len(names) > 1 else "")
+    parts = [re.match(r"^(.+?)[（(](.+)[）)]$", n) for n in u]
+    if all(parts) and len({m.group(1) for m in parts}) == 1:
+        return parts[0].group(1) + "（" + "・".join(m.group(2) for m in parts) + "）"
+    return "、".join(u)
 
 
 def main():
     src_dir, out = sys.argv[1], sys.argv[2]
     ds = json.load(open(os.path.join(src_dir, "datasets.json"), encoding="utf-8"))
-    pts, src, report = [], [], []
+    gp = os.path.join(src_dir, "geo.json")
+    geo = json.load(open(gp, encoding="utf-8")) if os.path.exists(gp) else {}
+    pts, src, report, fixed = [], [], [], [0, 0]
     for d in ds:
+        if not d.get("use"):
+            report.append("%s「%s」: 地図には使わない（中身を確かめる用）" % (d["muni"], d["title"]))
+            continue
         files = [f for f in d["files"] if f["format"] == "csv"] or [f for f in d["files"] if f["format"] != "csv"]
         got, bad = [], {"座標なし": 0, "範囲外": 0, "名前なし": 0}
         for f in files:
@@ -162,6 +202,7 @@ def main():
                 continue
             ci = {
                 "name": col(h, "名称"),
+                "addr": col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地"),
                 "lat": col(h, "緯度"), "lng": col(h, "経度"),
                 "pos": col(h, "設置位置"),
                 "wheel": col(h, "車椅子使用者用トイレ有無", "車いす使用者用トイレ有無"),
@@ -182,6 +223,12 @@ def main():
                     continue
                 if lat > 90 and lng < 90:
                     lat, lng = lng, lat
+                if coarse(cell(r, ci["lat"])) and coarse(cell(r, ci["lng"])):
+                    fixed[1] += 1
+                    ll = refine(geo, cell(r, ci["addr"]), lat, lng)
+                    if ll:
+                        lat, lng = ll
+                        fixed[0] += 1
                 if not (BOX[0] <= lat <= BOX[1] and BOX[2] <= lng <= BOX[3]):
                     bad["範囲外"] += 1
                     continue
@@ -203,13 +250,16 @@ def main():
         src.append([d["muni"], d["title"], d["page"], lic(d)])
         n0 = len(pts)
         for g in got:
-            same = next((p for p in pts if dist(p, g) < 8 or (p[2] == g[2] and dist(p, g) < 60)), None)
+            same = next((p for p in pts if dist(p, g) < 3), None)
             if same:
+                same[2].append(g[2])
                 same[3] |= g[3]
                 if not same[4] and g[4]:
                     same[4] = g[4]
+                if g[5] and g[5] not in same[6]:
+                    same[6].append(g[5])
                 continue
-            pts.append([g[0], g[1], g[2], g[3], g[4], k, g[5]])
+            pts.append([g[0], g[1], [g[2]], g[3], g[4], k, [g[5]] if g[5] else []])
         report.append("%s「%s」: %d か所（読んだ行 %d、外した行 %s、ライセンス %s）" % (d["muni"], d["title"], len(pts) - n0, len(got), bad, lic(d)))
     if not pts:
         print("\n".join(report))
@@ -217,10 +267,11 @@ def main():
     pts.sort(key=lambda p: (-p[0], p[1]))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
     obj = {"date": today, "src": src,
-           "p": [[int(round(p[0] * 1e5)), int(round(p[1] * 1e5)), p[2], p[3], p[4], p[5], p[6]] for p in pts]}
+           "p": [[int(round(p[0] * 1e5)), int(round(p[1] * 1e5)), label(p[2]), p[3], p[4], p[5], "・".join(p[6])[:40]] for p in pts]}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     print("\n".join(report))
+    print("座標が約100m単位の行", fixed[1], "のうち、住所で位置を細かくした行", fixed[0])
     print("全部で", len(pts), "か所。車いす", sum(1 for p in pts if p[3] & 1), "乳幼児", sum(1 for p in pts if p[3] & 2),
           "オストメイト", sum(1 for p in pts if p[3] & 4), "時間あり", sum(1 for p in pts if p[4]))
 

@@ -5,8 +5,10 @@
 集めるもの
   tokyo/<データセット>/    東京都オープンデータカタログにある、板橋区・練馬区・北区・豊島区のトイレの一覧
   saitama/<データセット>/  埼玉県オープンデータポータルサイトにある、和光市・戸田市・朝霞市のトイレの一覧
-  datasets.json           使うデータセット（区・市、名前、ライセンス、ページ、ファイル）
+  datasets.json           取ったデータセット（区・市、名前、ライセンス、ページ、ファイル、use＝地図に使うか）
   packages.json           カタログの検索で見つかったデータセットの情報（そのまま）
+  geo.json                座標が小数3桁まで（約100m単位）の行の住所を、国土地理院の住所検索で調べた結果
+  scan.json               トイレの一覧が見つからない区・市の、データセットの一覧（調べる用）
   log.txt                 取得の記録
 取る前に各サイトの robots.txt を読み、止められているものは取りません
 （robots.txt がない・4xx で断られたときは RFC 9309 に従い制限なし、読めないときはそのサイトから取らない）。
@@ -29,9 +31,12 @@ SAITAMA = "https://opendata.pref.saitama.lg.jp/ckan_api/"
 TOKYO_ORGS = {"板橋区": "t131199", "練馬区": "t131202", "北区": "t131172", "豊島区": "t131164"}
 SAITAMA_CITIES = ["和光市", "戸田市", "朝霞市"]
 WORDS = ("トイレ", "便所")
-# 使うデータセットの名前（公衆トイレ・公園トイレの一覧）と、使わないもの（災害用・計画など）
+# 取るデータセットの名前（公衆トイレ・公園トイレの一覧）と、取らないもの（災害用・計画など）
 TAKE = re.compile(r"(公衆|公園|公共).*(トイレ|便所)|(トイレ|便所).*(一覧|情報)")
 SKIP = re.compile(r"災害|マンホール|仮設|防災|携帯|改修|計画|診断|清掃|利用状況|アンケート|調査")
+# 地図に使うのは、自治体標準オープンデータセットの「公衆トイレ一覧」「公園トイレ一覧」だけ（ほかは中身を確かめる用に取るだけ）
+STANDARD = re.compile(r"(公衆|公園)(トイレ|便所)一覧")
+GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
 OUT = None
 LOG = []
 ROBOTS = {}
@@ -149,6 +154,11 @@ def take(muni, pref, p, page):
     for r in p.get("resources") or []:
         url = (r.get("url") or r.get("download_url") or "").strip()
         fmt = (r.get("format") or "").lower().strip(". ")
+        if "view.officeapps.live.com" in url:
+            # Office の表示ページに包まれているときは、中のファイルを直接取る
+            src = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get("src")
+            url = src[0] if src else ""
+            fmt = ""
         low = url.lower().split("?")[0]
         ext = next((e for e in ("csv", "xlsx", "xls") if fmt == e or low.endswith("." + e)), None)
         if not url or not ext:
@@ -169,9 +179,12 @@ def take(muni, pref, p, page):
                       "modified": r.get("last_modified") or r.get("metadata_modified") or ""})
         log("    取った", rel, len(data), "バイト")
     org = p.get("organization") or {}
+    rl = sorted({str(r.get("resource_license_id")) for r in p.get("resources") or [] if r.get("resource_license_id")})
     return {"muni": muni, "pref": pref, "title": p.get("title") or "", "name": p.get("name") or "", "id": p.get("id"),
+            "use": bool(STANDARD.search(p.get("title") or "")),
             "org": org.get("title") or "", "license": p.get("license_title") or "", "license_id": p.get("license_id") or "",
-            "license_url": p.get("license_url") or "", "page": page, "modified": p.get("metadata_modified") or "", "files": files}
+            "resource_license": ",".join(rl), "license_url": p.get("license_url") or "",
+            "page": page or p.get("package_url") or "", "modified": p.get("metadata_modified") or "", "files": files}
 
 
 def tokyo(found):
@@ -194,7 +207,7 @@ def tokyo(found):
             if not usable(title):
                 log("  使わない", muni, title)
                 continue
-            log("  使う", muni, title, p.get("license_title"))
+            log("  取る", muni, title, p.get("license_title"))
             keep.append(take(muni, "tokyo", p, "https://catalog.data.metro.tokyo.lg.jp/dataset/" + p["name"]))
     return keep
 
@@ -226,12 +239,89 @@ def saitama(found):
         if not usable(title):
             log("  使わない", muni, title)
             continue
-        log("  使う", muni, title, p.get("license_title"))
+        log("  取る", muni, title, p.get("license_title"))
         keep.append(take(muni, "saitama", p, ""))
     for c in SAITAMA_CITIES:
-        if not any(d["muni"] == c for d in keep):
+        if not any(d["muni"] == c and d["use"] for d in keep):
             log("埼玉県のポータルに使えるデータセットがありません:", c)
     return keep
+
+
+def brief(p):
+    return {"title": p.get("title"), "notes": (p.get("notes") or "")[:160], "org": (p.get("organization") or {}).get("title"),
+            "page": p.get("package_url") or p.get("name"),
+            "resources": [{"name": r.get("name"), "format": r.get("format"), "url": r.get("url")} for r in p.get("resources") or []]}
+
+
+def scan(keep):
+    # トイレの一覧が見つからない区・市は、公開しているデータセットを全部書き出して、あとで中身を確かめる
+    out = {}
+    for muni, org in TOKYO_ORGS.items():
+        if any(d["muni"] == muni and d["use"] for d in keep):
+            continue
+        url = TOKYO + "package_search?" + urllib.parse.urlencode({"fq": "organization:" + org, "rows": 1000})
+        try:
+            res = json.loads(get(url)).get("result", {}).get("results", [])
+            out[muni] = [brief(p) for p in res]
+            log("書き出した", muni, len(res), "データセット")
+        except Exception as e:  # noqa: BLE001
+            log("書き出しに失敗", muni, repr(e)[:200])
+    for muni in SAITAMA_CITIES:
+        if any(d["muni"] == muni and d["use"] for d in keep):
+            continue
+        url = SAITAMA + "package_search?" + urllib.parse.urlencode({"q": muni, "rows": 1000})
+        try:
+            res = (json.loads(get(url)).get("result") or {}).get("results") or []
+            res = [p for p in res if muni in ((p.get("organization") or {}).get("title") or "")]
+            out[muni] = [brief(p) for p in res]
+            log("書き出した", muni, len(res), "データセット")
+        except Exception as e:  # noqa: BLE001
+            log("書き出しに失敗", muni, repr(e)[:200])
+    with open(os.path.join(OUT, "scan.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
+def coarse(v):
+    s = str(v or "").strip()
+    return "." not in s or len(s.split(".")[1].rstrip("0")) <= 3
+
+
+def geocode(keep):
+    # 座標が小数3桁まで（約100m単位に丸めてある）の行は、住所を国土地理院の住所検索で調べておく。
+    # 使うかどうかは build.py が決める（丸める前の位置の範囲に入るときだけ使う）
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build
+    geo = {}
+    for d in keep:
+        if not d["use"]:
+            continue
+        files = [f for f in d["files"] if f["format"] == "csv"] or d["files"]
+        for f in files:
+            h, rows = build.read_rows(os.path.join(OUT, f["file"]))
+            if not h:
+                continue
+            ai = build.col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地")
+            la, lo = build.col(h, "緯度"), build.col(h, "経度")
+            if ai is None or la is None or lo is None:
+                continue
+            for r in rows:
+                if coarse(build.cell(r, la)) and coarse(build.cell(r, lo)):
+                    a = build.cell(r, ai)
+                    if a:
+                        geo.setdefault(a, None)
+    log("住所から位置を調べる（座標が小数3桁までの行）", len(geo), "件")
+    for a in list(geo):
+        try:
+            j = json.loads(get(GSI + urllib.parse.quote(a), timeout=30))
+        except Exception as e:  # noqa: BLE001
+            log("  住所検索に失敗", a, repr(e)[:160])
+            continue
+        if j:
+            c = j[0]["geometry"]["coordinates"]
+            geo[a] = [c[1], c[0], (j[0].get("properties") or {}).get("title", "")]
+    log("  位置が分かった住所", sum(1 for v in geo.values() if v))
+    with open(os.path.join(OUT, "geo.json"), "w", encoding="utf-8") as f:
+        json.dump(geo, f, ensure_ascii=False, indent=0)
 
 
 def main():
@@ -245,11 +335,17 @@ def main():
             keep += fn(found)
         except Exception:  # noqa: BLE001
             log(name + "の取得でエラー\n" + traceback.format_exc())
+    for name, fn in (("書き出し", scan), ("住所検索", geocode)):
+        try:
+            fn(keep)
+        except Exception:  # noqa: BLE001
+            log(name + "でエラー\n" + traceback.format_exc())
     with open(os.path.join(OUT, "datasets.json"), "w", encoding="utf-8") as f:
         json.dump(keep, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "packages.json"), "w", encoding="utf-8") as f:
         json.dump(found, f, ensure_ascii=False, indent=1)
-    log("使うデータセット", len(keep), "ファイル", sum(len(d["files"]) for d in keep), "かかった時間", int(time.time() - t0), "秒")
+    log("取ったデータセット", len(keep), "（地図に使う", sum(1 for d in keep if d["use"]), "）ファイル", sum(len(d["files"]) for d in keep),
+        "かかった時間", int(time.time() - t0), "秒")
     with open(os.path.join(OUT, "log.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(LOG) + "\n")
 
