@@ -1,14 +1,48 @@
 {
- "buildings": 45472,
- "land": 2616,
+ "osm_buildings": 45472,
+ "osm_land": 2616,
  "bad_area": 0,
- "unknown_kind_in_land": 768,
- "shapes": {
-  "住居の建物": 43139,
-  "住居ではない建物": 2333,
-  "住居ではない土地": 2616
+ "plateau": {
+  "city": "板橋区",
+  "year": 2025,
+  "spec": "5.0",
+  "buildings": 104124,
+  "land": 9937,
+  "industrial_land": 771,
+  "counts": {
+   "building_0": 84863,
+   "building_1": 9691,
+   "building_3": 9570,
+   "luse_202": 258,
+   "luse_203": 18,
+   "luse_204": 136,
+   "luse_205": 103,
+   "luse_213": 771,
+   "luse_214": 1502,
+   "luse_216": 1033,
+   "luse_217": 831,
+   "luse_219": 4,
+   "luse_221": 1,
+   "luse_222": 4542,
+   "luse_223": 193,
+   "luse_224": 1316
+  }
  },
- "bytes": 2151747,
+ "osm_buildings_use": {
+  "in_ward_not_used": 38593,
+  "near_ward_same_as_plateau": 5782,
+  "outside_ward_used": 1097,
+  "in_ward_not_in_plateau": 9054
+ },
+ "unknown_use": 9760,
+ "unknown_use_in_land": 3423,
+ "land_with_holes": 47,
+ "shapes": {
+  "住居の建物": 92067,
+  "住居ではない建物": 13154,
+  "住居ではない土地": 12612
+ },
+ "bytes": 5321199,
  "building_tags": {
   "yes": 26013,
   "house": 10590,
@@ -49,11 +83,20 @@
   "pavilion": 1
  },
  "land_kinds": {
+  "PLATEAU 222 平面駐車場": 4542,
+  "PLATEAU 214 公益施設用地": 1502,
+  "PLATEAU 224 低未利用土地": 1316,
+  "PLATEAU 216 交通施設用地": 1033,
+  "PLATEAU 217 公共空地（公園・緑地・広場・運動場・墓園）": 831,
   "amenity=parking": 817,
   "leisure=park": 347,
   "landuse=forest": 264,
+  "PLATEAU 202 畑": 258,
   "leisure=pitch": 239,
+  "PLATEAU 223 その他の空地": 193,
+  "PLATEAU 204 水面": 136,
   "natural=water": 107,
+  "PLATEAU 205 その他の自然地": 103,
   "amenity=school": 102,
   "leisure=swimming_pool": 92,
   "landuse=grass": 88,
@@ -65,6 +108,7 @@
   "railway=platform": 31,
   "natural=wood": 30,
   "landuse=recreation_ground": 19,
+  "PLATEAU 203 山林": 18,
   "leisure=playground": 16,
   "power=substation": 14,
   "leisure=sports_centre": 11,
@@ -86,6 +130,7 @@
   "leisure=golf_course": 4,
   "man_made=storage_tank": 4,
   "landuse=allotments": 4,
+  "PLATEAU 219 農林漁業施設用地": 4,
   "leisure=garden": 3,
   "amenity=motorcycle_parking": 3,
   "landuse=greenfield": 3,
@@ -101,6 +146,7 @@
   "leisure=dog_park": 1,
   "natural=heath": 1,
   "amenity=college": 1,
-  "landuse=orchard": 1
+  "landuse=orchard": 1,
+  "PLATEAU 221 太陽光発電": 1
  }
 }

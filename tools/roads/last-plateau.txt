@@ -1,0 +1,44 @@
+PLATEAU 板橋区 2025 spec 5.0 bldg files 43 luse files 3
+downloaded 2945 MB in 61 s
+parsed in 98 s
+{
+ "building_shapes": 144932,
+ "landuse_shapes": 268422,
+ "bytes": 141563652,
+ "counts": {
+  "luse_202": 2647,
+  "luse_203": 411,
+  "luse_204": 1071,
+  "luse_205": 605,
+  "luse_211": 185728,
+  "luse_212": 17788,
+  "luse_213": 1836,
+  "luse_214": 9309,
+  "luse_215": 6367,
+  "luse_216": 4347,
+  "luse_217": 4433,
+  "luse_219": 476,
+  "luse_220": 2,
+  "luse_221": 2,
+  "luse_222": 21540,
+  "luse_223": 1037,
+  "luse_224": 10624,
+  "luse_231": 199,
+  "shape_lod0RoofEdge": 144932,
+  "usage_401": 1938,
+  "usage_402": 1384,
+  "usage_403": 92,
+  "usage_411": 76264,
+  "usage_412": 29468,
+  "usage_413": 10275,
+  "usage_415": 2497,
+  "usage_421": 292,
+  "usage_422": 3622,
+  "usage_431": 1442,
+  "usage_441": 2281,
+  "usage_451": 13,
+  "usage_452": 431,
+  "usage_454": 1103,
+  "usage_461": 13830
+ }
+}
