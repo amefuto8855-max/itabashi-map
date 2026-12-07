@@ -641,3 +641,8 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-gcpt.is-done span{background:#8d9690}
 #itbM .c-gcpt.is-cur span{transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--a)}
 @media (prefers-reduced-motion: reduce){#itbM .c-gc-machine.is-spin .c-gc-knob,#itbM .c-gc-machine.is-spin .c-gc-globe i,#itbM .c-gc-cap.is-pop i{animation:none}}
+
+#itbM .c-wc{display:grid;place-items:center;border-radius:50%;background:#64748b;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.35)}
+#itbM .c-wc svg[aria-hidden="true"]{width:11px;height:11px;fill:#fff;stroke:none;vertical-align:0}
+#itbM .leaflet-marker-icon.c-wc{opacity:.94}
+#itbM .c-trsw-w .c-wc{position:absolute;left:7px;top:7px;width:18px;height:18px}
