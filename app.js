@@ -272,6 +272,10 @@
     '#itabashi-map .izm-rt-dia span{flex:none;white-space:nowrap}',
     '#itabashi-map .izm-rt-sum{font-size:13px;line-height:1.55}',
     '#itabashi-map .izm-rt-hist{align-items:center;font-size:13px}',
+    '#itabashi-map .izm-rt-kept{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto;margin-top:8px}',
+    '#itabashi-map .izm-rt-ki{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12.5px;line-height:1.35}',
+    '#itabashi-map .izm-rt-ki .izm-rt-kt{flex:1;min-width:0}',
+    '#itabashi-map .izm-rt .izm-rt-ki .izm-btn{height:32px;padding:0 9px;flex:none}',
     '#itabashi-map .izm-rt-hist span{flex:none}',
     '#itabashi-map .izm-rt-hist select{flex:1 1 150px;min-width:0}',
     '#itabashi-map .izm-rt select,#itabashi-map .izm-rt input[type=date]{height:34px;max-width:100%;padding:0 8px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-size:16px}',
@@ -2916,12 +2920,94 @@
       if (sv.gd && GRAPH && sv.gd !== GRAPH.date) toast('道路のデータが新しくなったため、通った道の記録を消しました', 5000);
       return false;
     }
+    rtApplyProgress(sv);
+    return !!sv.nav;
+  }
+  function rtApplyProgress(sv) {
     if (Array.isArray(sv.walked)) rtApplyWalked(sv.walked.filter(function (x) { var i = typeof x === 'number' ? x : x && x[0]; return i >= 0 && i < RP.W.e.length; }));
     (sv.done || []).forEach(function (id) { if (id >= 0 && id < RP.done.length) RP.done[id] = 1; });
     RP.end = typeof sv.end === 'number' && sv.end >= 0 && sv.end < RP.W.nV ? sv.end : -1;
     rtRecount();
     rtPlanFromHere(false);
-    return !!sv.nav;
+  }
+
+  /* ---- routes kept to go on with later: another route can be walked in between ---- */
+  var RT_KEEP_MAX = 30, keptAskT = 0, keptAskI = -1;
+  function rtKept() {
+    var a = sget('rtsaved', []);
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.cfg && Array.isArray(x.cfg.c) && isFinite(x.cfg.c[0]) && isFinite(x.cfg.c[1]); }) : [];
+  }
+  function rtSnapshot() {
+    var ids = [], c = rtCfg();
+    for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) ids.push(i);
+    return {
+      id: 'k' + Date.now(), cfg: { c: c.c.slice(), d: c.d, lv: c.lv, hist: c.hist, from: c.from },
+      key: RP.key, gd: GRAPH.date, wn: RP.W.e.length, done: ids, walked: RP.walked || [], end: RP.end,
+      doneLen: Math.round(RP.doneLen), all: Math.round(RP.postTotal), place: districtAt(c.c[0], c.c[1]) || '', t: Date.now()
+    };
+  }
+  /* the route on the map (with what was walked) goes to the kept routes */
+  function rtKeepCurrent(list) {
+    if (!RP.W || !GRAPH || !rtHasProgress()) return true;
+    list.unshift(rtSnapshot());
+    if (list.length > RT_KEEP_MAX) list.length = RT_KEEP_MAX;
+    return true;
+  }
+  /* keep this route, and make a new one (the circle can be moved again) */
+  function rtNewRoute() {
+    if (S.nav || !RP.W) return;
+    var list = rtKept();
+    rtKeepCurrent(list);
+    if (!sset('rtsaved', list)) { toast('保存領域がいっぱいのため、ルートを残せませんでした', 5000); return; }
+    RP.done = new Uint8Array(RP.done.length); RP.end = -1;
+    rtApplyWalked(rtWalkedIds(RP.W)); rtRecount(); rtPlanFromHere(false);
+    rtSave(); rtRender(); draw();
+    toast('今のルートを「保存したルート」に残しました。円を動かして、新しいルートを作れます', 5000);
+  }
+  /* open a kept route: the route on the map is kept in its place */
+  function rtOpenKept(i) {
+    if (S.nav || !GRAPH) return;
+    var list = rtKept(), it = list[i];
+    if (!it) return;
+    list.splice(i, 1);
+    rtKeepCurrent(list);
+    sset('rtsaved', list);
+    S.rtCfg = { c: it.cfg.c.slice(), d: it.cfg.d, lv: it.cfg.lv, hist: it.cfg.hist, from: it.cfg.from };
+    sset('rtcfg', S.rtCfg);
+    RP.W = null; RP.key = '';
+    rtRebuild();
+    var ok = !!RP.W && it.gd === GRAPH.date && it.wn === RP.W.e.length && it.key === RP.key;
+    if (ok) rtApplyProgress(it);
+    S.rtKeptOpen = false;
+    rtSave(); rtRender(); rtShowCircle(); draw();
+    if (ok) toast('保存したルートを開きました。「続きから案内」を押すと、続きから案内します', 5000);
+    else toast('道路のデータが新しくなったため、通った道は戻せませんでした。記録で歩いた道はルートから外してあります', 6000);
+  }
+  function rtDelKept(i, b) {
+    if (keptAskT && keptAskI === i) {
+      clearTimeout(keptAskT); keptAskT = 0; keptAskI = -1;
+      var list = rtKept();
+      list.splice(i, 1);
+      sset('rtsaved', list);
+      rtRender(); draw();
+      return;
+    }
+    clearTimeout(keptAskT); keptAskI = i;
+    b.textContent = '消す？'; b.classList.add('izm-ask');
+    keptAskT = setTimeout(function () { keptAskT = 0; keptAskI = -1; rtRender(); }, 3500);
+  }
+  function rtKeptHtml() {
+    var list = rtKept(), yr = new Date().getFullYear();
+    if (!list.length) return '';
+    var h = '<div class="izm-row"><button type="button" class="izm-btn izm-sm' + (S.rtKeptOpen ? ' izm-sel' : '') + '" data-act="rtkept">保存したルート（' + list.length + '）</button></div>';
+    if (!S.rtKeptOpen) return h;
+    h += '<div class="izm-rt-kept">' + list.map(function (it, i) {
+      return '<div class="izm-rt-ki"><span class="izm-rt-kt"><b>' + esc(it.place || '円') + '</b>　直径 ' + it.cfg.d + ' m<br><span class="izm-sub">' +
+        fmtDay(it.t, new Date(it.t).getFullYear() !== yr) + 'まで・通った道 ' + fmtDist(it.doneLen || 0) + ' / ' + fmtDist(it.all || 0) + '</span></span>' +
+        '<button type="button" class="izm-btn izm-pri" data-act="rtopenk" data-i="' + i + '">開く</button>' +
+        '<button type="button" class="izm-btn" data-act="rtdelk" data-i="' + i + '">削除</button></div>';
+    }).join('') + '</div>';
+    return h;
   }
   /* load the roads, build the plan, restore what was walked */
   function rtEnsure(after) {
@@ -2965,7 +3051,8 @@
     clampView(); updateButtons(); draw();
   }
   function rtSetCenter(p) {
-    if (rtHasProgress() || S.nav) { toast('通った道があるため、円は動かせません。動かすときは「やり直す」を押してください', 4500); return; }
+    if (S.nav) { toast('案内中は円を動かせません', 3500); return; }
+    if (rtHasProgress()) { toast('通った道があるため、円は動かせません。別の場所で案内するときは「別のルートを作る」を押してください（今のルートは保存されます）', 6000); return; }
     var c = rtCfg();
     c.c = [r1(p[0]), r1(p[1])];
     sset('rtcfg', c);
@@ -2973,7 +3060,8 @@
     draw();
   }
   function rtCenterHere() {
-    if (rtHasProgress() || S.nav) { toast('通った道があるため、円は動かせません。動かすときは「やり直す」を押してください', 4500); return; }
+    if (S.nav) { toast('案内中は円を動かせません', 3500); return; }
+    if (rtHasProgress()) { toast('通った道があるため、円は動かせません。別の場所で案内するときは「別のルートを作る」を押してください（今のルートは保存されます）', 6000); return; }
     if (!S.fix || Date.now() - S.lastFixAt > 60000) {
       if (startGPS()) { S.rtWantCenter = true; toast('現在地を取得しています…'); }
       return;
@@ -2993,7 +3081,7 @@
       '<span class="izm-sub">道路の両側を1回ずつ・時速4kmで約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '</span>';
     if (hist) h += '<br><span class="izm-sub">' + (W.walkedLen >= 1 ? '記録で通った道 ' + fmtDist(W.walkedLen) + ' を外しました' : '記録で通った道はありません') + '</span>';
     if (RP.lost >= 1) h += '<br><span class="izm-sub">まわりとつながっていない道 ' + fmtDist(RP.lost) + ' は外しました</span>';
-    if (rtHasProgress()) h += '<br>通った道 <b>' + fmtDist(RP.doneLen) + '</b> / ' + fmtDist(RP.postTotal) + '<span class="izm-sub">（円は「やり直す」まで動かせません）</span>';
+    if (rtHasProgress()) h += '<br>通った道 <b>' + fmtDist(RP.doneLen) + '</b> / ' + fmtDist(RP.postTotal) + '<span class="izm-sub">（別の場所で案内するときは「別のルートを作る」）</span>';
     return h;
   }
   function rtUpdateSum() {
@@ -3023,6 +3111,7 @@
       (c.hist === 'date' ? '<input type="date" class="izm-rt-from" value="' + c.from + '"' + dis + ' aria-label="この日付から後の記録">' : '') + '</div>';
     if (lock) {
       h += '<div class="izm-row"><button type="button" class="izm-btn izm-pri" data-act="rtgo"' + (RP.R ? '' : ' disabled') + '>続きから案内</button>' +
+        '<button type="button" class="izm-btn" data-act="rtnew">別のルートを作る</button>' +
         '<button type="button" class="izm-btn izm-danger" data-act="rtreset">やり直す</button></div>';
     } else {
       h += '<div class="izm-row"><button type="button" class="izm-btn izm-pri" data-act="rtgo"' + (RP.R ? '' : ' disabled') + '>案内開始</button>' +
@@ -3032,6 +3121,7 @@
         return '<button type="button" class="izm-btn izm-sm' + ((c.lv >> i) & 1 ? ' izm-sel' : '') + '" data-act="rtlv" data-lv="' + i + '">' + nm + '</button>';
       }).join('') + '</div>';
     }
+    h += rtKeptHtml();
     elRt.innerHTML = h;
     var hs = elRt.querySelector('.izm-rt-hs'), fr = elRt.querySelector('.izm-rt-from');
     if (hs) hs.addEventListener('change', function () {
@@ -3082,6 +3172,10 @@
         rtRebuild(); rtRender(); draw();
         break;
       case 'rtgo': navStart(); break;
+      case 'rtnew': rtNewRoute(); break;
+      case 'rtkept': S.rtKeptOpen = !S.rtKeptOpen; rtRender(); break;
+      case 'rtopenk': rtOpenKept(+b.getAttribute('data-i') || 0); break;
+      case 'rtdelk': rtDelKept(+b.getAttribute('data-i') || 0, b); break;
       case 'rtstop':
         if (stopAskT) { clearTimeout(stopAskT); stopAskT = 0; navStop(); break; }
         stopAskT = setTimeout(function () { stopAskT = 0; rtRender(); }, 3500);
@@ -3141,7 +3235,7 @@
     RP.end = rtHasProgress() ? RP.end : -1;
     rtPlanFromHere(false);
     rtSave(); rtRender(); updateButtons(); draw();
-    toast('案内を終わりました。' + (saved ? '歩いた軌跡は記録一覧に保存しました。' : '') + (rtHasProgress() ? '通った道は覚えているので、続きから案内できます' : ''), 5500);
+    toast('案内を終わりました。' + (saved ? '歩いた軌跡は記録一覧に保存しました。' : '') + (rtHasProgress() ? '通った道は覚えているので、続きから案内できます' : ''), 5000);
   }
   function navReplan(replan) {
     var N = S.nav;
