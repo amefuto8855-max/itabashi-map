@@ -246,7 +246,7 @@ def fetch_sejutsu():
         if r[0] and r[1] and (r[0], r[1]) not in seen:
             seen.add((r[0], r[1]))
             uniq.append(r)
-    log("  施術所", len(uniq), "件（表として読めなかったときの行の数", lines, "）")
+    log("  施術所", len(uniq), "件")
     save("sejutsu.json", {"page": SEJUTSU, "file": href, "title": text, "date": date, "head": ["施術所名", "住所", "施術の内容"], "rows": uniq})
 
 
