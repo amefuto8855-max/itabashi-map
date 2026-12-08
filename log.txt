@@ -1,0 +1,32 @@
+robots.txt https://catalog.data.metro.tokyo.lg.jp 取得が HTTP 403 で断られたため、RFC 9309 に従い制限なしとして扱う
+東京都のカタログ 板橋区 見つかったデータセット 4
+  取る 板橋区 公衆トイレ一覧 クリエイティブ・コモンズ 表示（CC BY）
+robots.txt https://www.opendata.metro.tokyo.lg.jp なし（制限なし）
+    取った tokyo/t131199d0000000005/3810b115-b75a-4e85-a536-89b755c85a58.csv 58250 バイト
+  使わない 板橋区 自治体標準オープンデータセット
+  使わない 板橋区 板橋区立美術館外観
+  取る 板橋区 公園・公衆便所 クリエイティブ・コモンズ 表示（CC BY）
+robots.txt https://www.city.itabashi.tokyo.jp あり Crawl-delay: None
+    ファイルを取れませんでした 板橋区 https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/014/717/20220401.xlsx NotFound('https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/014/717/20220401.xlsx')
+東京都のカタログ 練馬区 見つかったデータセット 2
+  取る 練馬区 公園トイレ一覧 クリエイティブ・コモンズ 表示（CC BY）
+robots.txt https://www.city.nerima.tokyo.jp あり Crawl-delay: None
+    取った tokyo/t131202d0000000132/2ea22d9c-7382-42e9-8576-4b9fabb46584.csv 31398 バイト
+  使わない 練馬区 帰宅支援ステーション
+東京都のカタログ 北区 見つかったデータセット 0
+東京都のカタログ 豊島区 見つかったデータセット 1
+  取る 豊島区 公衆トイレ一覧 クリエイティブ・コモンズ 表示（CC BY）
+    取った tokyo/t131164d0000000009/9d399222-9c30-4d12-a923-74bd62f80a32.csv 2095 バイト
+robots.txt https://opendata.pref.saitama.lg.jp 取得が HTTP 403 で断られたため、RFC 9309 に従い制限なしとして扱う
+埼玉県のポータルの検索に失敗 トイレ Refused('HTTP 403 https://opendata.pref.saitama.lg.jp/ckan_api/package_search?q=%E3%83%88%E3%82%A4%E3%83%AC&rows=500')
+埼玉県のポータルの検索に失敗 便所 Refused('HTTP 403 https://opendata.pref.saitama.lg.jp/ckan_api/package_search?q=%E4%BE%BF%E6%89%80&rows=500')
+埼玉県のポータルに使えるデータセットがありません: 和光市
+埼玉県のポータルに使えるデータセットがありません: 戸田市
+埼玉県のポータルに使えるデータセットがありません: 朝霞市
+前回の元データを引き継ぐ 和光市 【和光市】公衆トイレ一覧 2 ファイル
+書き出した 北区 7 データセット
+書き出しに失敗 戸田市 Refused('HTTP 403 https://opendata.pref.saitama.lg.jp/ckan_api/package_search?q=%E6%88%B8%E7%94%B0%E5%B8%82&rows=1000')
+書き出しに失敗 朝霞市 Refused('HTTP 403 https://opendata.pref.saitama.lg.jp/ckan_api/package_search?q=%E6%9C%9D%E9%9C%9E%E5%B8%82&rows=1000')
+住所から位置を調べる（座標が小数3桁までの行） 221 件（前回の結果を使う 221 件）
+  位置が分かった住所 221
+取ったデータセット 5 （地図に使う 4 ）ファイル 5 かかった時間 15 秒

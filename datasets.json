@@ -1,0 +1,127 @@
+[
+ {
+  "muni": "板橋区",
+  "pref": "tokyo",
+  "title": "公衆トイレ一覧",
+  "name": "t131199d0000000005",
+  "id": "cb085565-4f0c-4341-b766-bafdc6fee2d5",
+  "use": true,
+  "org": "板橋区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "resource_license": "",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000005",
+  "modified": "2025-12-12T08:45:30.813230",
+  "files": [
+   {
+    "file": "tokyo/t131199d0000000005/3810b115-b75a-4e85-a536-89b755c85a58.csv",
+    "name": "公衆トイレ一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_public_toilet.csv",
+    "format": "csv",
+    "bytes": 58250,
+    "modified": "2025-02-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "板橋区",
+  "pref": "tokyo",
+  "title": "公園・公衆便所",
+  "name": "t131199d0000001151",
+  "id": "82e431e1-4371-494a-8436-031f46739147",
+  "use": false,
+  "org": "板橋区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "resource_license": "",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000001151",
+  "modified": "2025-12-12T08:47:10.120460",
+  "files": []
+ },
+ {
+  "muni": "練馬区",
+  "pref": "tokyo",
+  "title": "公園トイレ一覧",
+  "name": "t131202d0000000132",
+  "id": "8860eaad-2e7e-486d-9d86-a4224f20ebf9",
+  "use": true,
+  "org": "練馬区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "resource_license": "",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000132",
+  "modified": "2026-08-31T05:10:49.307036",
+  "files": [
+   {
+    "file": "tokyo/t131202d0000000132/2ea22d9c-7382-42e9-8576-4b9fabb46584.csv",
+    "name": "公園トイレ一覧（令和8年4月1日時点）",
+    "url": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/matidukuri/public_toilet.files/131202_public_toilet.csv",
+    "format": "csv",
+    "bytes": 31398,
+    "modified": "2026-06-14T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "豊島区",
+  "pref": "tokyo",
+  "title": "公衆トイレ一覧",
+  "name": "t131164d0000000009",
+  "id": "6c688ba3-90e9-4838-a3b6-7d7738eca775",
+  "use": true,
+  "org": "豊島区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "resource_license": "",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d0000000009",
+  "modified": "2025-12-12T08:44:24.322200",
+  "files": [
+   {
+    "file": "tokyo/t131164d0000000009/9d399222-9c30-4d12-a923-74bd62f80a32.csv",
+    "name": "公衆トイレ一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_toilet.csv",
+    "format": "csv",
+    "bytes": 2095,
+    "modified": "2022-08-21T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "和光市",
+  "pref": "saitama",
+  "title": "【和光市】公衆トイレ一覧",
+  "name": 885,
+  "id": 885,
+  "org": "和光市",
+  "license": "",
+  "license_id": "",
+  "license_url": "",
+  "page": "https://opendata.pref.saitama.lg.jp/datasets/885",
+  "modified": "2026-04-09T00:00:00",
+  "files": [
+   {
+    "file": "saitama/885/5195.xlsx",
+    "name": "【和光市】公衆トイレ一覧",
+    "url": "https://opendata.pref.saitama.lg.jp/resource_download/5195",
+    "format": "xlsx",
+    "bytes": 15269,
+    "modified": "2026-04-09T00:00:00"
+   },
+   {
+    "file": "saitama/885/5194.csv",
+    "name": "【和光市】公衆トイレ一覧",
+    "url": "https://opendata.pref.saitama.lg.jp/resource_download/5194",
+    "format": "csv",
+    "bytes": 7183,
+    "modified": "2026-04-09T00:00:00"
+   }
+  ],
+  "use": true,
+  "resource_license": "pdl",
+  "carried": "2026-04-09T00:00:00"
+ }
+]

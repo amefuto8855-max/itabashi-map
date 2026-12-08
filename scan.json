@@ -1,0 +1,120 @@
+{
+ "北区": [
+  {
+   "title": "避難場所・避難所（水害対応）",
+   "notes": "【北区】北区の避難場所・避難所（水害対応）の一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000007",
+   "resources": [
+    {
+     "name": "避難場所・避難所（水害対応）",
+     "format": "XLS",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_suigai.xlsx"
+    },
+    {
+     "name": "避難場所・避難所（水害対応）",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_suigai-2.csv"
+    }
+   ]
+  },
+  {
+   "title": "避難場所・避難所（高台水害対応）",
+   "notes": "【北区】北区の避難場所・避難所（高台水害対応）の一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000006",
+   "resources": [
+    {
+     "name": "避難場所・避難所（高台水害対応）",
+     "format": "XLS",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_takadai-1.xlsx"
+    },
+    {
+     "name": "避難場所・避難所（高台水害対応）",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_takadai-2.csv"
+    }
+   ]
+  },
+  {
+   "title": "避難所（震災対応）",
+   "notes": "【北区】北区の避難所（震災対応）の一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000005",
+   "resources": [
+    {
+     "name": "避難所（震災対応）",
+     "format": "XLS",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_shinsai.xlsx"
+    },
+    {
+     "name": "避難所（震災対応）",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/hinan_shinsai.csv"
+    }
+   ]
+  },
+  {
+   "title": "区立中学校",
+   "notes": "【北区】　北区の区立中学校の一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000004",
+   "resources": [
+    {
+     "name": "区立中学校",
+     "format": "XLS",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/tyuugakkou-1.xlsx"
+    },
+    {
+     "name": "区立中学校",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/tyuugakkou-2.csv"
+    }
+   ]
+  },
+  {
+   "title": "区立小学校",
+   "notes": "【北区】　北区の区立小学校の一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000003",
+   "resources": [
+    {
+     "name": "区立小学校",
+     "format": "XLS",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/syougakkou-1.xlsx"
+    },
+    {
+     "name": "区立小学校",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/syougakkou-2.csv"
+    }
+   ]
+  },
+  {
+   "title": "AED設置場所一覧",
+   "notes": "【北区】北区が設置するAEDの一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000002",
+   "resources": [
+    {
+     "name": "AED設置場所一覧",
+     "format": "XLSX",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/open_aed-1.xlsx"
+    }
+   ]
+  },
+  {
+   "title": "公衆無線LANアクセスポイント一覧",
+   "notes": "【北区】北区が設置する公衆無線LANアクセスポイントの一覧です。",
+   "org": "北区",
+   "page": "t131172d0000000001",
+   "resources": [
+    {
+     "name": "公衆無線LANアクセスポイント一覧",
+     "format": "CSV",
+     "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/04public_wireless_lan-1.csv"
+    }
+   ]
+  }
+ ]
+}
