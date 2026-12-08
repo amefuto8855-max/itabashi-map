@@ -684,3 +684,8 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-cp-ref{display:inline;padding:0;color:var(--forest2);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #itbM .c-cp-note,#itbM .c-cp-empty{margin:14px 0 0;color:var(--ink2);font-size:calc(12.5px*var(--tz,1));line-height:1.7}
 @media (prefers-reduced-motion:reduce){#itbM .c-cpbtn,#itbM.is-app .c-stage .c-fab .c-cpbtn,#itbM .c-cp-pict,#itbM .c-cp-deal .c-cp-p,#itbM .c-cp-gi{animation:none}}
+
+#itbM .c-sig{margin:16px 0 0;padding:0;border:0;background:none;color:var(--ink3);font-size:10px;font-weight:500;line-height:1.4;letter-spacing:.04em;text-align:right}
+#itbM .c-drawer-foot .c-sig{margin:10px 4px 0}
+#itbM .c-launch .c-sig{margin:8px 0 0}
+#itbM .c-sig-base{margin:20px 0 4px}

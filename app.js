@@ -1170,6 +1170,7 @@
       function tipOff() { if (tip) { map.closeTooltip(tip); tip = null; } hov = null; }
       mapEl.addEventListener("click", function (e) {
         if (!(e.target === mapEl || pane.contains(e.target)) || (map.dragging && map.dragging.moved())) { return; }
+        if (e.target.closest && e.target.closest(".c-wc")) { return; }
         var d = pinHit(e);
         if (!d) { return; }
         e.stopPropagation();
@@ -1182,7 +1183,7 @@
         if (raf) { return; }
         raf = L.Util.requestAnimFrame(function () {
           raf = 0;
-          var d = last && (last.target === mapEl || pane.contains(last.target)) && !map._animatingZoom && !(map.dragging && map.dragging.moving()) ? pinHit(last) : null;
+          var d = last && (last.target === mapEl || pane.contains(last.target)) && !(last.target.closest && last.target.closest(".c-wc")) && !map._animatingZoom && !(map.dragging && map.dragging.moving()) ? pinHit(last) : null;
           var key = d ? (d[4] ? "s" + d[4].id : d[0].key) : null;
           mapEl.style.cursor = d ? "pointer" : "";
           if (key === hov) { return; }
@@ -2417,6 +2418,7 @@
           }).join("") + "</ul></div>";
         }
       }
+      h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
       showPanel({ type: "item", id: it.id }, h);
     }
     function viewAt(it) {
@@ -2893,6 +2895,7 @@
         WC = j;
         wcBusy = false;
         map.createPane("itbxWc").style.zIndex = 455;
+        map.createPane("itbxWcP").style.zIndex = 595;
         wcG = L.layerGroup().addTo(map);
         wcList = (j.p || []).map(function (p) {
           var o = { ll: L.latLng(p[0] / 1e5, p[1] / 1e5), m: null };
@@ -2920,11 +2923,13 @@
     function wcTipOff() { if (wcTipNow) { map.closeTooltip(wcTipNow); wcTipNow = null; } }
     function wcTip(p, ll) {
       wcTipOff();
-      wcTipNow = L.tooltip({ direction: "top", offset: [0, -9], className: "c-tr-tip", opacity: 0.95 }).setLatLng(ll).setContent(wcHtml(p));
+      wcTipNow = L.tooltip({ direction: "top", offset: p[7] ? [-15, 6] : [0, -9], className: "c-tr-tip", opacity: 0.95 }).setLatLng(ll).setContent(wcHtml(p));
       map.openTooltip(wcTipNow);
     }
+    // 公園のピンの位置に置いたトイレは、ピンの左下（中心から左へ15・下へ15ピクセル）に添え、ピンより上に出す
     function wcMk(p, ll) {
-      var m = L.marker(ll, { pane: "itbxWc", keyboard: false, icon: L.divIcon({ className: "c-wc", html: WC_SVG, iconSize: [17, 17] }) });
+      var m = L.marker(ll, { pane: p[7] ? "itbxWcP" : "itbxWc", keyboard: false,
+        icon: L.divIcon({ className: "c-wc" + (p[7] ? " is-onpin" : ""), html: WC_SVG, iconSize: [17, 17], iconAnchor: p[7] ? [23.5, -6.5] : [8.5, 8.5] }) });
       m.on("click", function () { wcTip(p, ll); });
       m.on("mouseover", function () { if (!wcTouch) { wcTip(p, ll); } });
       m.on("mouseout", function () { if (!wcTouch) { wcTipOff(); } });
@@ -4455,6 +4460,7 @@
           }).join("") + "</ul>";
       });
       h += cpNote();
+      h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
       showPanel({ type: "camp" }, h);
     }
     function cpText(s) {
@@ -4479,6 +4485,7 @@
         return "<div><dt>" + esc(r[0]) + "</dt><dd>" + cpText(r[1]) + "</dd></div>";
       }).join("") + "</dl>" + cpNote() +
         '<p class="c-cp-note">地図の区・市の境目は、「<a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">国土数値情報（行政区域）</a>」（国土交通省）を加工して作成しています。</p>';
+      h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
       showPanel({ type: "campitem", n: n }, h);
       cpGo(it);
     }
@@ -6508,6 +6515,10 @@
     pbase.appendChild(homeEl);
     pbase.appendChild(lhead);
     pbase.appendChild($(".c-index"));
+    var sigEl = document.createElement("p");
+    sigEl.className = "c-sig c-sig-base";
+    sigEl.textContent = "板橋QOL 児玉ユースケ";
+    pbase.appendChild(sigEl);
     pbody.appendChild(sheet);
     stage.appendChild(panel);
     // 検索欄：メニュー・入力・消すボタン
@@ -6550,7 +6561,7 @@
     drawer.hidden = true;
     drawer.innerHTML = '<div class="c-drawer-scrim" data-act="menu"></div><nav class="c-drawer-box" aria-label="メニュー">' +
       '<div class="c-drawer-head"><p class="c-drawer-t">' + esc(CFG.mapName) + '</p><button type="button" class="c-drawer-x" data-act="menu" aria-label="メニューを閉じる">' + icon("close") + "</button></div>" +
-      '<div class="c-drawer-main"></div><div class="c-drawer-foot"><button type="button" class="c-drawer-exit" data-act="exitapp">' + icon("shrink") + "地図を閉じて、ブログの記事を見る</button></div></nav>";
+      '<div class="c-drawer-main"></div><div class="c-drawer-foot"><button type="button" class="c-drawer-exit" data-act="exitapp">' + icon("shrink") + "地図を閉じて、ブログの記事を見る</button><p class=\"c-sig\">板橋QOL 児玉ユースケ</p></div></nav>";
     var dmain = $(".c-drawer-main", drawer), dbar = $(".c-bar");
     dmain.appendChild(dbar);
     var dlist = document.createElement("button");
@@ -6565,7 +6576,7 @@
     var launch = document.createElement("div");
     launch.className = "c-launch";
     launch.innerHTML = '<p class="c-launch-h">' + esc(CFG.mapName) + '</p><p class="c-launch-d">' + esc(($(".c-guide-lead") || {}).textContent || "") + "</p>" +
-      '<button type="button" class="c-btn is-main c-launch-go" data-act="enterapp">' + icon("expand") + "地図を画面いっぱいに開く</button>";
+      '<button type="button" class="c-btn is-main c-launch-go" data-act="enterapp">' + icon("expand") + "地図を画面いっぱいに開く</button><p class=\"c-sig\">板橋QOL 児玉ユースケ</p>";
     root.insertBefore(launch, root.firstChild);
     if (!root.classList.contains("is-app")) { root.classList.add("is-inline"); }
     // ---- 左のパネル（スマホは下のパネル）の中身 ----
