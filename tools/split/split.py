@@ -148,6 +148,30 @@ def main():
         items.append(x)
         by_id[x["i"]] = x
 
+    # ---- 暮らすの美容・マッサージと銭湯・サウナ（life.json。板橋区の一覧から tools/life/build.py で作る） ----
+    life_p = os.path.join(os.path.dirname(os.path.abspath(DATA)), "life.json")
+    L = load(life_p) if os.path.exists(life_p) else {}
+    la_map = [idx(ai, areas, v) for v in L.get("areas", [])]
+    lt_map = [idx(ti, tags, v) for v in L.get("tags", [])]
+    ll_map = [idx(li, labels, v) for v in L.get("labels", [])]
+    for c, v in L.get("cats", {}).items():
+        cats[c] = v
+    subs = dict(M.get("subs", {}))
+    subs.update(L.get("subs", {}))
+    n_life = 0
+    for o in L.get("items", []):
+        if o["i"] in by_id:
+            continue
+        x = dict(o)
+        x["a"] = la_map[o["a"]]
+        x["tg"] = [lt_map[k] for k in o.get("tg", [])]
+        if o.get("sp"):
+            x["sp"] = [[ll_map[r[0]], r[1]] for r in o["sp"]]
+        items.append(x)
+        by_id[x["i"]] = x
+        n_life += 1
+    print("美容・マッサージと銭湯・サウナ", n_life)
+
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----
     add_p = os.path.join(here, "add.json")
@@ -347,9 +371,42 @@ def main():
     # 目的ごとの件数（最初の画面のボタンに出す全体の数）。目的の決まりは purposes.json（地図の設定から書き出したもの）
     pn = {"kanko": n_of(lambda o: any(t in kk_tag for t in o["tg"]))}
     ptests = {}
+    # 過ごす：勉強・PC作業／雨の日（屋内）／子連れ向け／花や紅葉の名所／散歩・運動（公園・緑地・庭園・運動施設）／夜（地図の qMatch と同じ決まり）
+    t_in, t_kids, t_late = ti.get("時間・天候:屋内"), ti.get("子連れ:子連れ向け"), ti.get("条件:深夜営業")
+    t_night = {ti[t] for t in ("時間・天候:夜21時以降も開いている", "時間・天候:24時間") if t in ti}
+    t_flower = {ti["季節:" + f] for f in ("梅", "桜", "ツツジ", "バラ", "アジサイ", "紅葉", "モクレン") if "季節:" + f in ti}
+    ok_tags = [(ti.get(t), k) for t, k in (("観光:寺社", "jisha"), ("観光:史跡・文化財", "shiseki"), ("観光:博物館・美術館", "museum"), ("観光:庭園・公園", "garden"),
+                                          ("観光:名所", "meisho"), ("観光:動物園・水族館・植物園", "zoo"), ("観光:展望・タワー", "tower"), ("観光:遊園地・テーマパーク", "amuse"))]
+    ok_sub = {"7-1": "tower", "7-2": "amuse", "7-3": "jisha", "7-4": "shiseki"}
+    ok_cat = {"5": "museum", "6": "zoo", "21": "jisha", "22": "shiseki", "23": "museum", "24": "zoo", "25": "garden", "26": "tower", "27": "amuse", "28": "meisho"}
+    live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14"}
+    x_wifi = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
+
+    def out_kind(o):
+        tg = set(o["tg"])
+        for t, k in ok_tags:
+            if t is not None and t in tg:
+                return k
+        return ok_sub.get(o.get("s") or "") or ok_cat.get(str(o["c"])) or ""
+
+    def stay(o):
+        c, s, tg, n = str(o["c"]), o.get("s") or "", set(o["tg"]), o.get("n") or ""
+        if c == "12" and x_wifi.search(n):
+            return False
+        if (o.get("f") or 0) & 256 or (t_in is not None and t_in in tg) or (t_kids is not None and t_kids in tg) or tg & t_flower or tg & t_night:
+            return True
+        if int(c) >= 100:
+            return t_late is not None and t_late in tg
+        if (c == "1" and s != "1-2") or (c == "2" and s != "2-10") or (c == "12" and "公園" in n):
+            return True
+        return c not in live_cats and out_kind(o) == "garden"
     pp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "purposes.json")
     if os.path.exists(pp):
         for p in load(pp):
+            if p.get("stay"):
+                ptests[p["key"]] = stay
+                pn[p["key"]] = n_of(stay)
+                continue
             # 分類に入るか、タグのどれかがある場所（地図の inPurp と同じ）
             want = {ti[t] for t in (p.get("tags") or []) if t in ti}
             cs = set(p.get("cats") or [])
@@ -366,12 +423,14 @@ def main():
         lst = by_area[row[1]]
         row.append({k: sum(1 for o in lst if f(o)) for k, f in ptests.items()})
     meta = {k: v for k, v in M.items() if k not in ("areas", "tags", "labels", "cats", "facets")}
-    meta.update({"areas": areas, "tags": tags, "labels": labels, "cats": cats, "facets": facets})
+    meta.update({"areas": areas, "tags": tags, "labels": labels, "cats": cats, "facets": facets, "subs": subs})
     idx_out = {
         "v": 2, "meta": meta, "files": area_rows,
         "kk": {"made": K.get("made", ""), "kinds": K.get("kinds", []), "src": K.get("src", [])},
         "n": {"all": len(items), "food": n_of(lambda o: int(o["c"]) >= 100), "kanko": pn["kanko"]}, "pn": pn,
     }
+    if L.get("src"):
+        idx_out["lf"] = {"src": L["src"]}
     q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"]) if x)] for o in items]
 
     # ---- おすすめの場所（pick.json）：地図を開いたときのカードで、2つの一覧（23区の100か所・板橋区の公共施設）を交互に出す ----
