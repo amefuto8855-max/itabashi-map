@@ -11,7 +11,8 @@
 
 出力
   bl/i.json         {v, made, o, bt, t:[区画], src:[[名前, 提供者, ライセンス, 出典ページ]], R:[[src, 系統名, 色]], P:[系統パターンごとの R の番号]}
-  bl/t/<区画>.json   {s:[[線の番号, 系統パターンの数, p..., y0, x0, dy, dx, ...]], b:[[y, x, p...]], n:[[名前, y, x, p...]]}
+  bl/t/<区画>.json   {s:[[線の番号, 系統パターンの数, p..., y0, x0, dy, dx, ...]], d:[同じ形（形のデータがなく、直線で結んだ線）],
+                     b:[[y, x, p...]], n:[[名前, y, x, p...]]}
 """
 import collections
 import csv
@@ -275,17 +276,17 @@ def project_stops(stops, shape):
 
 
 def slices(stops, shape, centers):
-    """隣り合う停留所のあいだの線（点の並び）を返す。形がないときは、まとめた停留所の真ん中どうしを直線で結ぶ
-    （上りと下りの乗り場が道の両側にあっても、1本の線になるように）"""
+    """隣り合う停留所のあいだの線（点の並び）と、直線かどうかを返す。形がないときは、まとめた停留所の真ん中どうしを
+    直線で結ぶ（上りと下りの乗り場が道の両側にあっても、1本の線になるように）"""
     n = len(stops)
     if not shape or len(shape) < 2:
-        return [[centers[i], centers[i + 1]] for i in range(n - 1)]
+        return [([centers[i], centers[i + 1]], True) for i in range(n - 1)]
     pr = project_stops(stops, shape)
     out = []
     for i in range(n - 1):
         a, b = pr[i], pr[i + 1]
         if a is None or b is None or b[0] < a[0]:
-            out.append([centers[i], centers[i + 1]])
+            out.append(([centers[i], centers[i + 1]], True))
             continue
         g = [a[3]]
         for k in range(a[1] + 1, b[1] + 1):
@@ -298,7 +299,7 @@ def slices(stops, shape, centers):
                 h.append(p)
         if len(h) < 2:
             h = [a[3], b[3]] if a[3] != b[3] else [stops[i], stops[i + 1]]
-        out.append(h)
+        out.append((h, False))
     return out
 
 
@@ -445,7 +446,7 @@ def main(raw, trdir, out):
             else:
                 nstraight += 1
             ctr = [tuple(nodes[node_of[s]][1:]) for s in seq]
-            for i, g in enumerate(slices(pts, shape, ctr)):
+            for i, (g, straight) in enumerate(slices(pts, shape, ctr)):
                 a, b = node_of[seq[i]], node_of[seq[i + 1]]
                 g = simplify(g)
                 if a == b and length_m(g) < 30:
@@ -457,11 +458,12 @@ def main(raw, trdir, out):
                 for v in lst:
                     if similar(v[0], g):
                         v[1].add(pid)
-                        if length_m(g) > length_m(v[0]):
-                            v[0] = g          # 長いほうを残す（向きごとの乗り場のずれの分まで線を引くため）
+                        # 道に沿った形を直線より優先し、同じ種類なら長いほうを残す（向きごとの乗り場のずれの分まで線を引くため）
+                        if (v[2] and not straight) or (v[2] == straight and length_m(g) > length_m(v[0])):
+                            v[0], v[2] = g, straight
                         break
                 else:
-                    lst.append([g, {pid}])
+                    lst.append([g, {pid}, straight])
         print("系統パターン", fd["key"], fd["label"], len(P) - npat0, "（形あり", nshape, "・直線", nstraight, "）",
               "便の日付で絞らず" if use_all else "")
     if not P:
@@ -534,11 +536,11 @@ def main(raw, trdir, out):
             extra.append(n)
 
     # ---- 区画に振り分けて書き出す ----
-    tiles = collections.defaultdict(lambda: {"s": [], "b": [], "n": []})
+    tiles = collections.defaultdict(lambda: {"s": [], "d": [], "b": [], "n": []})
     sid = 0
-    nseg = 0
+    nseg = nstr = 0
     for key in sorted(segs):
-        for g, ps in segs[key]:
+        for g, ps, straight in segs[key]:
             y0, x0 = enc(*g[0])
             row = [sid, len(ps)] + sorted(ps) + [y0, x0]
             py, px = y0, x0
@@ -560,9 +562,10 @@ def main(raw, trdir, out):
             if len(g) == 1:
                 ts.add(tile_of(*g[0]))
             for t in ts:
-                tiles["%d_%d" % t]["s"].append(row)
+                tiles["%d_%d" % t]["d" if straight else "s"].append(row)
             sid += 1
             nseg += 1
+            nstr += 1 if straight else 0
     for i, ps in stop_pats.items():
         k, y, x = p11[i][0], p11[i][1], p11[i][2]
         tiles[k]["b"].append([y, x] + sorted(ps))
@@ -596,7 +599,7 @@ def main(raw, trdir, out):
     if os.path.exists(out):
         shutil.rmtree(out)
     os.replace(tmp, out)
-    print("出典", len(src), "（使ったもの", len(used_src), "）・系統", len(R), "・系統パターン", len(P), "・線", nseg,
+    print("出典", len(src), "（使ったもの", len(used_src), "）・系統", len(R), "・系統パターン", len(P), "・線", nseg, "（うち直線", nstr, "）",
           "・突き合わせたバス停", len(stop_pats), "・国土数値情報にない停留所", len(extra))
     print("区画", len(keys), "合計", sum(sizes) // 1024, "KB・最大", max(sizes) // 1024, "KB")
 
