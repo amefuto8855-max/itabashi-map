@@ -1,0 +1,8 @@
+robots.txt がありません（403）。制限なしとして読みます https://catalog.data.metro.tokyo.lg.jp
+robots.txt がありません（404）。制限なしとして読みます https://www.opendata.metro.tokyo.lg.jp
+都内公立図書館 ku 東京の公立図書館情報　東京都公立図書館オールガイド（区部） https://www.opendata.metro.tokyo.lg.jp/kyouiku/lib_info_tokyo/2_r03allguideku_2.csv 259 行 ['自治体名', 'ホームページ', '館名', '電話番号', '郵便番号', '所在地', '開館時間', '休館日1', '休館日2', '座席数', '備考', '', '']
+都内公立図書館 shi 東京の公立図書館情報　東京都公立図書館オールガイド（市部） https://www.opendata.metro.tokyo.lg.jp/kyouiku/lib_info_tokyo/3_r03allguideshi_2.csv 176 行 ['自治体名', 'ホームページ', '館名', '電話番号', '郵便番号', '所在地', '開館時間', '休館日1', '休館日2', '座席数', '備考']
+都内公立図書館 cho 東京の公立図書館情報　東京都公立図書館オールガイド（町村部） https://www.opendata.metro.tokyo.lg.jp/kyouiku/lib_info_tokyo/4_r03allguidechouson_2.csv 12 行 ['自治体名', 'ホームページ', '館名', '電話番号', '郵便番号', '所在地', '開館時間', '休館日1', '休館日2', '座席数', '備考']
+東京都公立図書館オールガイドのページ https://www.library.metro.tokyo.lg.jp/lib_info_tokyo/public/index.html ／ライセンス クリエイティブ・コモンズ 表示（CC BY）
+robots.txt を読みました https://www.ndl.go.jp
+ISIL 管理台帳（公共図書館） 公共図書館[CSV形式1.5MB] https://www.ndl.go.jp/file/library/isil/isil_libraries_public_20261201_J.csv 4987 行のうち東京都と埼玉県 602 行 ['ISIL', '機関名Institution name in Japanese', 'Institution name in English', '機関名ヨミInstitution name in Japanese (kana form)', 'Postal code', '都道府県Prefecture', '市区町村City/Ward/Town/Village', '町名番地Address', 'Telephone number', '代表FAX番号Fax number', 'URL', '旧ISIL Former ISIL', '登録日', '更新日']
