@@ -41,6 +41,7 @@ NODE_M = 150                            # 同じ名前の停留所（向きご�
 P11_NAME_M = 200                        # 国土数値情報のバス停と、同じ名前で突き合わせる距離（m）
 P11_NEAR_M = 60                         # 名前が違っても、同じバス停とみなす距離（m）
 SEG_STEP = 0.004                        # 区画に振り分けるときに、長い線の途中を調べる間隔（度）
+HIGHWAY_M = 10000                       # 停留所の間がこれより離れている系統は、高速バスとみなして除く（m）
 DEF_COLOR = "#c2410c"
 LAT0, LNG0 = 35.70, 139.72
 KX = 111320 * math.cos(math.radians(LAT0))
@@ -326,6 +327,8 @@ def main(raw, trdir, out):
                 continue
             name = nfkc(r.get("route_short_name")) or nfkc(r.get("route_long_name")) or r.get("route_id")
             col = (r.get("route_color") or "").strip().lstrip("#")
+            if "高速" in nfkc((r.get("route_short_name") or "") + (r.get("route_long_name") or "") + (r.get("route_desc") or "")):
+                continue
             routes[r["route_id"]] = (name, "#" + col.lower() if re.fullmatch(r"[0-9A-Fa-f]{6}", col) else DEF_COLOR)
         act, known = active_services(feed, today)
         use_all = not act
@@ -369,6 +372,12 @@ def main(raw, trdir, out):
                 continue
             rid, shp = trips[tid]
             pats[(rid, shp, tuple(seq2))] += 1
+        # 停留所の間が大きくあく系統（高速バス）は除く
+        nhw = len(pats)
+        pats = {k: v for k, v in pats.items() if max(dist_m(stops[a][1:], stops[b][1:]) for a, b in zip(k[2], k[2][1:])) <= HIGHWAY_M}
+        nhw -= len(pats)
+        if nhw:
+            print("停留所の間が10km以上あく系統パターン（高速バス）を除きました", fd["key"], nhw)
         # 地図の範囲に掛からないパターンは除く
         pats = {k: v for k, v in pats.items() if any(in_area(stops[s][1], stops[s][2], 0.02) for s in k[2])}
         if not pats:
