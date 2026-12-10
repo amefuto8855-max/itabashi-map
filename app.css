@@ -721,3 +721,6 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
   #itbM.is-app.has-mk .c-toast{top:112px}
   #itbM.is-app.has-mk.has-mk2 .c-toast{top:150px}
 }
+
+#itbM .c-trsw-bl::before{left:3px;right:3px;top:14.5px;height:3px;border-radius:2px;background:#c2410c;box-shadow:0 0 0 1.5px #fff}
+#itbM .c-tr-bl{font-size:calc(11.5px*var(--tz,1));font-weight:700;color:#9a3412}
