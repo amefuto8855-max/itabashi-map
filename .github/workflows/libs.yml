@@ -1,0 +1,62 @@
+name: 区・市・町・村を代表する図書館のデータを更新
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/libs.yml', 'tools/libs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kanko-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 都内公立図書館の一覧と、ISIL 管理台帳（公共図書館）を集める
+        run: python tools/libs/fetch.py "$RUNNER_TEMP/raw"
+      - name: 位置を調べて、地図用のデータを作る（libs.json）
+        if: hashFiles('tools/libs/build.py') != ''
+        run: python tools/libs/build.py "$RUNNER_TEMP/raw" libs.json
+      - name: 元データを libs-src ブランチに残す
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          printf '%s\n' "東京都教育庁「東京の公立図書館情報 東京都公立図書館オールガイド」（CC BY 4.0）と、国立国会図書館「ISIL 管理台帳ファイル」（公共図書館、東京都と埼玉県の行）です。" > README.txt
+          git init -q -b libs-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "代表する図書館の元データ（$(TZ=Asia/Tokyo date +%F)）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:libs-src
+      - name: 地図のデータを区（市）ごとのファイルに分ける（idx.json・q.json・d/・pick.json）
+        if: hashFiles('tools/libs/build.py') != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/split"
+          python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/split"
+      - name: 変わっていれば反映する
+        if: hashFiles('tools/libs/build.py') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add libs.json idx.json q.json d pick.json
+          if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
+          git commit -qm "区・市・町・村を代表する図書館のデータを更新"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin machi
+            git rebase -q origin/machi
+            printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
+            git add manifest.json
+            git commit -qm "読み込む版の指定を更新"
+            if git push -q origin HEAD:machi; then exit 0; fi
+            git reset -q --hard HEAD~1
+            sleep 10
+          done
+          exit 1
