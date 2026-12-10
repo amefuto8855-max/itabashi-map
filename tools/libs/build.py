@@ -100,7 +100,8 @@ def kanji_num(s):
 
 def norm(a):
     """住所を「〇〇1-2-3」の形にそろえる（建物名はのぞく）"""
-    a = nfkc(a)
+    a = nfkc(a).replace("ヶ", "ケ").replace("大字", "")
+    a = re.sub(r"(?<=[町村])字(?=\D)", "", a)
     a = re.sub(r"[－‐−―ｰー](?=\d)", "-", a)
     a = re.sub(r"(?<=\d)[－‐−―ｰー]", "-", a)
     a = re.sub(r"(?<=\d)\s.*$", "", a)
@@ -169,24 +170,30 @@ def main():
         q = pref + city + addr
         key = norm(q)
         g = prev.get(key)
-        if not g:
+        heads = (pref + city.replace(" ", ""), pref + city_s.replace(" ", ""))  # 郡のある町・村は、郡を付けた名前と付けない名前の両方
+        for qq in ([q, pref + city_s + addr] if city_s != city else [q]):
+            if g:
+                break
             try:
-                raw, _ = get(GSI + urllib.parse.quote(q), tries=3, timeout=30)
+                raw, _ = get(GSI + urllib.parse.quote(qq), tries=3, timeout=30)
                 res = json.loads(raw)
-                hit = next((x for x in res if nfkc(x.get("properties", {}).get("title", "")).replace(" ", "").startswith(pref + city.replace(" ", ""))), None)
+                hit = next((x for x in res if nfkc(x.get("properties", {}).get("title", "")).replace(" ", "").startswith(heads)), None)
                 if hit:
                     lng, lat = hit["geometry"]["coordinates"]
                     g = [round(lat, 6), round(lng, 6), hit["properties"]["title"]]
+                else:
+                    print("  住所検索で見つかりません", qq, [x.get("properties", {}).get("title", "") for x in res[:3]])
             except Exception as e:  # noqa: BLE001
-                print("  住所を調べられませんでした", q, repr(e)[:120])
+                print("  住所を調べられませんでした", qq, repr(e)[:120])
             time.sleep(0.5)
         if not g:
             miss.append(m + "：" + want + "（位置がわかりません）")
             continue
         geo[key] = g
         t = nfkc(g[2])
-        tk = norm(t)
-        ok = tk and (tk == key or key.startswith(tk + "-"))
+        tk = norm(re.sub(r"(?<=[都県])[^都県市区町村]+?郡", "", t))
+        kk = norm(re.sub(r"(?<=[都県])[^都県市区町村]+?郡", "", q))
+        ok = tk and (tk == kk or kk.startswith(tk + "-"))
         prec = 0 if ok and t.endswith("号") else 1 if ok and (t.endswith("番") or t.endswith("番地")) else 2
         if m not in areas:
             areas.append(m)
