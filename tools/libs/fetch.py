@@ -129,6 +129,9 @@ def fetch_isil():
                 w.writerow(head)
             w.writerows(keep)
         got += 1
+        m = re.search(r"(20\d\d)(\d\d)(\d\d)", href.rsplit("/", 1)[-1])
+        with open(os.path.join(OUT, "isil.json"), "w", encoding="utf-8") as f:
+            json.dump({"page": url, "file": href, "date": "%s-%s-%s" % m.groups() if m else ""}, f, ensure_ascii=False)
         log("ISIL 管理台帳（公共図書館）", label, href, len(rows), "行のうち東京都と埼玉県", len(keep), "行", head)
     if not got:
         raise RuntimeError("ISIL 管理台帳の公共図書館の CSV が見つかりません")

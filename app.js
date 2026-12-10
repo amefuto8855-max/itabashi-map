@@ -2094,6 +2094,13 @@
     var LF = (X && X.lf) || null, LF_KIND = { "13-1": "美容所", "13-2": "理容所", "13-3": "施術所", "14-1": "公衆浴場（普通公衆浴場）", "14-2": "公衆浴場（その他の公衆浴場）" };
     function srcHTML(it) {
       if (it.kk) { return kkSrcHTML(it); }
+      if (it.lq >= 0 && LF && LF.src && LF.src[it.lq] && it.sub === "3-9") {
+        var lb2 = LF.src[it.lq];
+        return '<div class="c-src">' + icon("info") + "<p>区・市・町・村を代表する図書館として載せています。名前と所在地は、国立国会図書館の「" + esc(lb2[0]) + "」（" + jdate(lb2[2]) + "版）によります。" +
+          "開館時間・休館日は載っていないので、公式ページで確かめてください。" +
+          (it.pin ? (it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" : "地図の位置は、住所から国土地理院の住所検索で出した位置です。") : "") +
+          '出典：<a href="' + esc(lb2[1]) + '" target="_blank" rel="noopener">国立国会図書館</a>。</p></div>';
+      }
       if (it.lq >= 0 && LF && LF.src && LF.src[it.lq]) {
         var lz = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>板橋区の「" + esc(lz[0]) + "」（" + jdate(lz[2]) + "現在）に載っている" + esc(LF_KIND[it.sub] || "施設") + "です。" +
@@ -6460,7 +6467,10 @@
         apply(false);
         if (msg) {
           toast(msg + "。長押しすると「" + kindName(kk2) + "」だけを出せます");
-        } else if (S.kind) { toast(kindName(S.kind) + "の" + countVis() + unitWord() + "を表示しています"); }
+        } else if (S.kind) {
+          toast(kindName(S.kind) + "の" + countVis() + unitWord() + "を表示しています" +
+            (S.kind === "l:library" && SB.pickK && SB.pickK.lib && SB.pickK.lib.length ? "。一覧の「今日のおすすめ」に、区・市・町・村を代表する図書館を出しています" : ""));
+        }
         if (T && T.step === 2 && kk2 === CFG.tutKind) { setTimeout(function () { if (T && T.step === 2) { tutGo(3); } }, 700); }
       }
       else if (act === "kindall") {
@@ -6868,7 +6878,13 @@
       SB.picks = [];
       fetch(BASE + "pick.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         var seen = {};
-        SB.picks = ((j && j.lists) || []).map(function (x) {
+        SB.pickK = {}; SB.pickKt = {};
+        SB.picks = ((j && j.lists) || []).filter(function (x) {
+          if (!x.k) { return true; }
+          SB.pickK[x.k] = (x.items || []).filter(function (r) { return r && r[0] && r[1]; });
+          SB.pickKt[x.k] = x.t || "おすすめの場所";
+          return false;
+        }).map(function (x) {
           var a = (x.items || []).filter(function (r) { return r && r[0] && r[1] && !seen[r[0]]; });
           a.forEach(function (r) { seen[r[0]] = 1; });
           for (var i = a.length - 1; i > 0; i--) { var q = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[q]; a[q] = t; }
@@ -6878,8 +6894,32 @@
         sbPickPaint();
       }, function () {});
     }
+    // 図書館を絞り込んでいるか（暮らすの2段目「図書館・学び」、タグ「施設の種類:図書館」、検索の言葉に「図書館」）
+    function libMode() {
+      if (atHome()) { return false; }
+      if (S.kind === "l:library") { return true; }
+      if (S.tag && /図書館/.test(S.tag)) { return true; }
+      return S.ws.some(function (w) { return /図書館/.test(w); });
+    }
     function sbPickCands() {
       var all = SB.picks || [], out = [];
+      // 図書館を絞り込んでいるとき：区・市・町・村を代表する図書館を、現在地（なければ地図の真ん中）から近い順に
+      var lb = SB.pickK && SB.pickK.lib;
+      if (lb && lb.length && libMode()) {
+        var lk = [S.purp, S.kind, S.tag, S.ws.join(" ")].join("|");
+        if (SB.libKey !== lk || !SB.libOrd) {
+          var c0 = pos ? pos : map ? map.getCenter() : null;
+          SB.libOrd = lb.slice();
+          if (c0) {
+            SB.libOrd.sort(function (a, b) {
+              var da = typeof a[7] === "number" ? meters(c0, { lat: a[7], lng: a[8] }) : 1e9, db = typeof b[7] === "number" ? meters(c0, { lat: b[7], lng: b[8] }) : 1e9;
+              return da - db;
+            });
+          }
+          SB.libKey = lk;
+        }
+        return SB.libOrd.map(function (r) { return [SB.pickKt.lib, r]; });
+      }
       if (!all.length) { return out; }
       if (atHome()) {
         // 最初の画面：2つの一覧を交互に

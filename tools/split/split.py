@@ -148,29 +148,41 @@ def main():
         items.append(x)
         by_id[x["i"]] = x
 
-    # ---- 暮らすの美容・マッサージと銭湯・サウナ（life.json。板橋区の一覧から tools/life/build.py で作る） ----
-    life_p = os.path.join(os.path.dirname(os.path.abspath(DATA)), "life.json")
-    L = load(life_p) if os.path.exists(life_p) else {}
-    la_map = [idx(ai, areas, v) for v in L.get("areas", [])]
-    lt_map = [idx(ti, tags, v) for v in L.get("tags", [])]
-    ll_map = [idx(li, labels, v) for v in L.get("labels", [])]
-    for c, v in L.get("cats", {}).items():
-        cats[c] = v
+    # ---- 足したデータ：暮らすの美容・マッサージと銭湯・サウナ（life.json、tools/life/build.py）と、
+    #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py） ----
     subs = dict(M.get("subs", {}))
-    subs.update(L.get("subs", {}))
-    n_life = 0
-    for o in L.get("items", []):
-        if o["i"] in by_id:
-            continue
-        x = dict(o)
-        x["a"] = la_map[o["a"]]
-        x["tg"] = [lt_map[k] for k in o.get("tg", [])]
-        if o.get("sp"):
-            x["sp"] = [[ll_map[r[0]], r[1]] for r in o["sp"]]
-        items.append(x)
-        by_id[x["i"]] = x
-        n_life += 1
-    print("美容・マッサージと銭湯・サウナ", n_life)
+    src_all, ext_codes, ext_picks = [], {}, []
+    for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館")):
+        ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
+        E = load(ep) if os.path.exists(ep) else {}
+        a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
+        t_map = [idx(ti, tags, v) for v in E.get("tags", [])]
+        l_map = [idx(li, labels, v) for v in E.get("labels", [])]
+        for c, v in E.get("cats", {}).items():
+            cats[c] = v
+        subs.update(E.get("subs", {}))
+        ext_codes.update(E.get("codes", {}))
+        for v in E.get("areas", []):
+            if v not in ORDER:
+                ORDER.append(v)
+        off, n = len(src_all), 0
+        src_all += E.get("src", [])
+        for o in E.get("items", []):
+            if o["i"] in by_id:
+                continue
+            x = dict(o)
+            x["a"] = a_map[o["a"]]
+            x["tg"] = [t_map[k] for k in o.get("tg", [])]
+            if o.get("sp"):
+                x["sp"] = [[l_map[r[0]], r[1]] for r in o["sp"]]
+            if isinstance(o.get("lq"), int):
+                x["lq"] = o["lq"] + off
+            items.append(x)
+            by_id[x["i"]] = x
+            n += 1
+        if E.get("pick"):
+            ext_picks.append(E["pick"])
+        print(label, n)
 
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----
@@ -318,7 +330,7 @@ def main():
     area_rows, files = [], {}
     for name in sorted(by_area, key=lambda a: (ORDER.index(a) if a in ORDER else 999, a)):
         lst = by_area[name]
-        code = CODES.get(name) or "x%04d" % areas.index(name)
+        code = CODES.get(name) or ext_codes.get(name) or "x%04d" % areas.index(name)
         files[code] = {"v": 2, "area": name, "items": lst}
         pts =[(o["y"], o["x"]) for o in lst if isinstance(o.get("y"), (int, float)) and not o.get("sa")]
         bb = [round(min(p[0] for p in pts), 4), round(min(p[1] for p in pts), 4), round(max(p[0] for p in pts), 4), round(max(p[1] for p in pts), 4)] if pts else None
@@ -429,8 +441,8 @@ def main():
         "kk": {"made": K.get("made", ""), "kinds": K.get("kinds", []), "src": K.get("src", [])},
         "n": {"all": len(items), "food": n_of(lambda o: int(o["c"]) >= 100), "kanko": pn["kanko"]}, "pn": pn,
     }
-    if L.get("src"):
-        idx_out["lf"] = {"src": L["src"]}
+    if src_all:
+        idx_out["lf"] = {"src": src_all}
     q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"]) if x)] for o in items]
 
     # ---- おすすめの場所（pick.json）：地図を開いたときのカードで、2つの一覧（23区の100か所・板橋区の公共施設）を交互に出す ----
@@ -459,6 +471,18 @@ def main():
                 rows.append([iid, o["n"], areas[o["a"]], why, tier, ph or 0, o["c"]])
             picks.append({"t": src_l.get("t") or title, "items": rows})
             print("おすすめの場所", src_l.get("t") or title, len(rows), "（写真あり", sum(1 for r in rows if r[5]), "）")
+        # 足したデータの一覧（区・市・町・村を代表する図書館）：図書館を絞り込んでいるときのカード。地図の段（pk）は変えない。位置（y, x）も付ける
+        for ex in ext_picks:
+            rows = []
+            for iid, why in ex["items"]:
+                o = by_id.get(iid)
+                if not o:
+                    print("おすすめの場所が見つかりません", iid)
+                    continue
+                ph = (km.get(iid) or {}).get("p")
+                rows.append([iid, o["n"], areas[o["a"]], why, 0, ph or 0, o["c"], o.get("y"), o.get("x")])
+            picks.append({"t": ex["t"], "k": ex.get("k", ""), "items": rows})
+            print("おすすめの場所", ex["t"], len(rows))
 
     # ---- 書き出す（全部を作り終えてから。途中で失敗したときに、ファイルどうしが食い違わないように） ----
     def dump(path, obj):

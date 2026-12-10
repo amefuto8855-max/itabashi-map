@@ -1,0 +1,220 @@
+"""区・市・町・村を代表する図書館：地図に入れる場所（libs.json）を作る（GitHub Actions で動かす）。
+
+  python build.py <元データのフォルダ> <出力 libs.json>
+
+- 範囲は地域通貨（P）の地図と同じ：23区・多摩の30市町村・埼玉の地図の枠に入る市町（area.json）
+- 1つの区・市・町・村から1館。中央館（中央図書館）・本館を選ぶ（下の PICK）。松伏町は図書館がない（公民館の図書室だけ）ので入れない
+- すでに地図にある館（板橋区・練馬区・北区・豊島区・和光市・戸田市・朝霞市・蕨市）は、その場所をそのまま使う（@ID）
+- 名前と所在地は、国立国会図書館「ISIL 管理台帳ファイル」（公共図書館、パブリックドメイン）。位置は国土地理院の住所検索
+- split.py が、この libs.json を地図のデータ（idx.json・q.json・d/・pick.json）に入れる
+"""
+import csv
+import datetime
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fetch import get  # noqa: E402
+
+RAW, OUT = sys.argv[1:3]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
+MUNI = "https://maps.gsi.go.jp/js/muni.js"
+PREV = "https://raw.githubusercontent.com/amefuto8855-max/itabashi-map/libs-src/geo.json"
+ISIL_PAGE = "https://www.ndl.go.jp/jp/library/isil/index.html"
+
+# 区・市・町・村ごとの代表する図書館（ISIL 管理台帳の名前。@ はすでに地図にある場所の ID）
+# 23区と多摩は、東京都公立図書館オールガイドで各自治体の最初に載っている館（中央館）と同じ
+PICK = {
+    "千代田区": "千代田区立千代田図書館", "中央区": "中央区立京橋図書館", "港区": "港区立みなと図書館", "新宿区": "新宿区立中央図書館",
+    "文京区": "文京区立真砂中央図書館", "台東区": "台東区立中央図書館", "墨田区": "墨田区立ひきふね図書館", "江東区": "江東区立江東図書館",
+    "品川区": "品川区立品川図書館", "目黒区": "目黒区立八雲中央図書館", "大田区": "大田区立大田図書館", "世田谷区": "世田谷区立中央図書館",
+    "渋谷区": "渋谷区立中央図書館", "中野区": "中野区立中央図書館", "杉並区": "杉並区立中央図書館", "豊島区": "@3-42", "北区": "@3-31",
+    "荒川区": "荒川区立中央図書館", "板橋区": "@3-07", "練馬区": "@3-22", "足立区": "足立区立中央図書館", "葛飾区": "葛飾区立中央図書館",
+    "江戸川区": "江戸川区立中央図書館",
+    "八王子市": "八王子市中央図書館", "立川市": "立川市中央図書館", "武蔵野市": "武蔵野市立中央図書館", "三鷹市": "三鷹市立三鷹図書館",
+    "青梅市": "青梅市中央図書館", "府中市": "府中市立中央図書館", "昭島市": "昭島市民図書館", "調布市": "調布市立中央図書館",
+    "町田市": "町田市立中央図書館", "小金井市": "小金井市立図書館", "小平市": "小平市中央図書館", "日野市": "日野市立中央図書館",
+    "東村山市": "東村山市立中央図書館", "国分寺市": "国分寺市立本多図書館", "国立市": "くにたち中央図書館", "福生市": "福生市立中央図書館",
+    "狛江市": "狛江市立中央図書館", "東大和市": "東大和市立中央図書館", "清瀬市": "清瀬市立中央図書館", "東久留米市": "東久留米市立中央図書館",
+    "武蔵村山市": "武蔵村山市立雷塚図書館", "多摩市": "多摩市立中央図書館", "稲城市": "稲城市立中央図書館", "羽村市": "羽村市図書館",
+    "あきる野市": "あきる野市中央図書館", "西東京市": "西東京市中央図書館", "瑞穂町": "瑞穂町図書館", "日の出町": "日の出町立図書館",
+    "檜原村": "檜原村立図書館", "奥多摩町": "奥多摩町立古里図書館",
+    "さいたま市": "さいたま市立中央図書館", "川越市": "川越市立中央図書館", "川口市": "川口市立中央図書館", "所沢市": "所沢市立所沢図書館",
+    "東松山市": "東松山市立図書館", "春日部市": "春日部市立中央図書館", "狭山市": "狭山市立中央図書館", "上尾市": "上尾市図書館",
+    "草加市": "草加市立中央図書館", "越谷市": "越谷市立図書館", "蕨市": "@3-n0a12", "戸田市": "@3-45", "入間市": "入間市立図書館",
+    "朝霞市": "@3-ne238", "志木市": "志木市立柳瀬川図書館", "和光市": "@3-44", "新座市": "新座市立中央図書館", "桶川市": "桶川市立中央図書館",
+    "北本市": "北本市立中央図書館", "八潮市": "八潮市立八幡図書館", "富士見市": "富士見市立中央図書館", "三郷市": "三郷市立図書館",
+    "蓮田市": "蓮田市図書館", "坂戸市": "坂戸市立中央図書館", "鶴ヶ島市": "鶴ヶ島市立中央図書館", "日高市": "日高市立図書館",
+    "吉川市": "吉川市立図書館", "ふじみ野市": "ふじみ野市立上福岡図書館", "白岡市": "白岡市立図書館", "伊奈町": "伊奈町立図書館",
+    "三芳町": "三芳町立中央図書館", "川島町": "川島町立図書館", "宮代町": "宮代町立図書館", "杉戸町": "杉戸町立図書館",
+}
+# 名前に「中央」がないが、東京都公立図書館オールガイドで最初に載っている館（中央館・本館）
+KIND = {"千代田区": "中央館", "中央区": "中央館", "港区": "中央館", "墨田区": "中央館", "江東区": "中央館", "品川区": "中央館", "大田区": "中央館",
+        "三鷹市": "中央館", "国分寺市": "中央館", "武蔵村山市": "中央館", "奥多摩町": "中央館", "小金井市": "本館", "羽村市": "本館", "昭島市": "本館"}
+# すでに地図にある館の、おすすめのカードに出す説明（地図のデータの説明から）
+WHY = {
+    "3-07": "1階が子ども向けのフロアで、カフェもある区立の中央図書館です",
+    "3-31": "大正時代の赤レンガ倉庫を生かした中央図書館で、蔵書は40万冊以上です",
+    "3-42": "東池袋のライズアリーナビルにある中央図書館で、平日は22:00まで開いています",
+    "3-22": "練馬区立図書館の中で、いちばん大きい館です",
+    "3-44": "和光市本町にある市立図書館で、平日は20:00まで開いています",
+    "3-45": "戸田市立中央図書館で、3階に郷土博物館があります",
+    "3-ne238": "朝霞市立図書館の本館です",
+    "3-n0a12": "蕨市立図書館の本館です",
+}
+
+
+def nfkc(s):
+    return unicodedata.normalize("NFKC", str(s or "")).strip()
+
+
+def load(p, default=None):
+    if not os.path.exists(p):
+        return default
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def muni_of(city):
+    """ISIL の市区町村（さいたま市浦和区・西多摩郡瑞穂町）→ 地図の区・市・町・村（さいたま市・瑞穂町）"""
+    c = re.sub(r"^.+?郡", "", nfkc(city).replace(" ", ""))
+    m = re.match(r"^(.+?市)", c)
+    return m.group(1) if m else c
+
+
+def kanji_num(s):
+    k = {"〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    if "十" in s:
+        a, _, b = s.partition("十")
+        return (k.get(a, 1) if a else 1) * 10 + (k.get(b, 0) if b else 0)
+    return int("".join(str(k[c]) for c in s))
+
+
+def norm(a):
+    """住所を「〇〇1-2-3」の形にそろえる（建物名はのぞく）"""
+    a = nfkc(a)
+    a = re.sub(r"[－‐−―ｰー](?=\d)", "-", a)
+    a = re.sub(r"(?<=\d)[－‐−―ｰー]", "-", a)
+    a = re.sub(r"(?<=\d)\s.*$", "", a)
+    a = re.sub(r"\s+", "", a)
+    a = re.sub(r"([〇一二三四五六七八九十]+)丁目", lambda m: "%d-" % kanji_num(m.group(1)), a)
+    a = re.sub(r"(\d+)丁目", r"\1-", a)
+    a = re.sub(r"(\d+)番地?の?", r"\1-", a)
+    a = re.sub(r"(\d+)号", r"\1", a)
+    m = re.match(r"^(\D*?\d+(?:-\d+){0,3})", a)
+    return (m.group(1) if m else a).rstrip("-")
+
+
+def codes():
+    """区・市・町・村のコード（国土地理院の muni.js）。地図のファイル名に使う"""
+    out = {}
+    try:
+        raw, _ = get(MUNI)
+        for m in re.finditer(r"'(\d+),([^,]+),(\d{5}),([^']+)'", raw.decode("utf-8", "replace")):
+            name = re.sub(r"^.+?郡", "", nfkc(m.group(4)).replace(" ", "").replace("　", ""))
+            if m.group(2) in ("東京都", "埼玉県"):
+                out.setdefault(name, m.group(3))
+    except Exception as e:  # noqa: BLE001
+        print("区・市・町・村のコードを読めませんでした", repr(e)[:160])
+    out.setdefault("さいたま市", "11100")
+    return out
+
+
+def main():
+    area = load(os.path.join(ROOT, "area.json"))["a"]
+    munis = [m for m in area if m != "東京都"]
+    rows = list(csv.reader(open(os.path.join(RAW, "isil.csv"), encoding="utf-8")))
+    head, body = rows[0], rows[1:]
+    ci = {k: next(i for i, h in enumerate(head) if k in h) for k in ("ISIL", "機関名Institution", "都道府県", "市区町村", "町名番地", "URL", "更新日")}
+    lib = {}
+    for r in body:
+        lib[(muni_of(r[ci["市区町村"]]), nfkc(r[ci["機関名Institution"]]))] = r
+    prev = {}
+    try:
+        raw, _ = get(PREV, tries=2, timeout=60)
+        prev = json.loads(raw)
+    except Exception as e:  # noqa: BLE001
+        print("前回の位置はありません", repr(e)[:120])
+    geo, code = {}, codes()
+    areas, tags, items, pick, miss = [], [], [], [], []
+
+    def ti(t):
+        if t not in tags:
+            tags.append(t)
+        return tags.index(t)
+
+    for m in munis:
+        want = PICK.get(m)
+        if not want:
+            print("代表する図書館を決めていません", m)
+            continue
+        if want.startswith("@"):
+            pick.append([want[1:], WHY.get(want[1:], "")])
+            continue
+        r = lib.get((m, want))
+        if not r:
+            miss.append(m + "：" + want)
+            continue
+        pref, city, addr = nfkc(r[ci["都道府県"]]), nfkc(r[ci["市区町村"]]), nfkc(r[ci["町名番地"]])
+        city_s = re.sub(r"^.+?郡", "", city)
+        ad = city_s + addr
+        q = pref + city + addr
+        key = norm(q)
+        g = prev.get(key)
+        if not g:
+            try:
+                raw, _ = get(GSI + urllib.parse.quote(q), tries=3, timeout=30)
+                res = json.loads(raw)
+                hit = next((x for x in res if nfkc(x.get("properties", {}).get("title", "")).replace(" ", "").startswith(pref + city.replace(" ", ""))), None)
+                if hit:
+                    lng, lat = hit["geometry"]["coordinates"]
+                    g = [round(lat, 6), round(lng, 6), hit["properties"]["title"]]
+            except Exception as e:  # noqa: BLE001
+                print("  住所を調べられませんでした", q, repr(e)[:120])
+            time.sleep(0.5)
+        if not g:
+            miss.append(m + "：" + want + "（位置がわかりません）")
+            continue
+        geo[key] = g
+        t = nfkc(g[2])
+        tk = norm(t)
+        ok = tk and (tk == key or key.startswith(tk + "-"))
+        prec = 0 if ok and t.endswith("号") else 1 if ok and (t.endswith("番") or t.endswith("番地")) else 2
+        if m not in areas:
+            areas.append(m)
+        name = nfkc(r[ci["機関名Institution"]])
+        kind = KIND.get(m) or ("中央館" if "中央" in name else "本館" if any(k[0] == m and k[1] != want and k[1].startswith(want) for k in lib) else "")
+        why = (m + "の図書館の" + kind + "です") if kind else (m + "を代表する図書館です")
+        iid = "lb-" + (code.get(m) or "x" + str(len(items)))
+        o = {"i": iid, "c": "3", "s": "3-9", "n": name, "a": areas.index(m), "ad": ad, "y": g[0], "x": g[1],
+             "f": {0: 0, 1: 1 | 128, 2: 1 | 8}[prec],
+             "tg": [ti(x) for x in ("目的:本を読む・借りる", "施設の種類:図書館", "料金:無料", "時間・天候:屋内", "エリア:" + m, "運営:" + m + "立", "情報源:一覧の情報")],
+             "ld": why + "。開館時間や休館日は、公式ページで確かめてください。", "lq": 0, "gq": name + " " + pref + ad, "ck": TODAY}
+        u = nfkc(r[ci["URL"]])
+        if u.startswith("http"):
+            o["u"] = u
+        items.append(o)
+        pick.append([iid, why])
+    out = {
+        "v": 1, "made": TODAY, "areas": areas, "cats": {}, "tags": tags, "labels": [], "codes": {m: code[m] for m in areas if m in code},
+        "src": [["ISIL 管理台帳ファイル（公共図書館）", ISIL_PAGE, (load(os.path.join(RAW, "isil.json"), {}) or {}).get("date") or TODAY]],
+        "items": items, "pick": {"t": "区・市・町・村を代表する図書館", "k": "lib", "items": pick},
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(RAW, "geo.json"), "w", encoding="utf-8") as f:
+        json.dump(geo, f, ensure_ascii=False, indent=0)
+    print("libs.json", len(items), "館（地図にある館を合わせて", len(pick), "館）／見つからない", miss,
+          "／位置の細かさ", {k: sum(1 for o in items if (o["f"] & 9) == v) for k, v in (("号", 0), ("番地", 1), ("町", 9))})
+
+
+if __name__ == "__main__":
+    main()
