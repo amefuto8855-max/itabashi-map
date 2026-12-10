@@ -2922,7 +2922,7 @@
           var m = L.circleMarker(o.ll, { renderer: trPtR, radius: 4.5, color: "#ffffff", weight: 1.5, fillColor: "#c2410c", fillOpacity: 1, bubblingMouseEvents: false });
           var tip = "<b>" + esc(s[0]) + "</b>（バス停）" + (ops.length ? "<br>" + esc(ops.join("、")) : "") +
             (rts.length ? '<br><span class="c-tr-rts">' + esc(rts.join("、")) + (s[5] ? "ほか" + s[5] + "系統" : "") + "</span>" : "");
-          busMarkEv(m, o.ll, tip, key);
+          busMarkEv(m, o.ll, tip, key, s[0]);
           return m;
         };
         trBus.push(o);
@@ -3082,7 +3082,7 @@
         var o = { ll: blLL(a[1], a[2]), m: null };
         o.mk = function () {
           var m = L.circleMarker(o.ll, { renderer: blPtR, radius: 4.5, color: "#ffffff", weight: 1.5, fillColor: BL_COLOR, fillOpacity: 1, bubblingMouseEvents: false });
-          busMarkEv(m, o.ll, function () { return blExHtml(a[0], blStop[key]); }, key);
+          busMarkEv(m, o.ll, function () { return blExHtml(a[0], blStop[key]); }, key, a[0]);
           return m;
         };
         blExtra.push(o);
@@ -3108,10 +3108,10 @@
       return "<b>" + esc(name) + "</b>（バス停）" + (ops.length ? "<br>" + esc(ops.join("、")) : "") +
         (rts.length ? '<br><span class="c-tr-rts">' + esc(rts.slice(0, 12).join("、")) + (rts.length > 12 ? "ほか" + (rts.length - 12) + "系統" : "") + "</span>" : "");
     }
-    function blTipAdd(key) {
+    function blTipAdd(key, name) {
       var ps = BL && trOn.bl && map && map.hasLayer(blG) ? blStop[key] : null;
       if (!ps || !ps.length) { return ""; }
-      return '<br><span class="c-tr-bl">太い線：ここに止まる' + esc(blOps(ps).join("・")) + "の路線</span>";
+      return '<br><span class="c-tr-bl">太い線：' + esc(name) + "に止まる" + esc(blOps(ps).join("・")) + "の路線</span>";
     }
     // バス停の吹き出し：指で押したときは、地図のほかの所かほかのバス停を押すまで出しておき、そのあいだ止まる系統の線を太くする
     // （印に結びつけた吹き出しは、指を離したときに消えることがあるため、地図に出す）。PCはマウスを乗せているあいだだけ
@@ -3121,17 +3121,17 @@
       if (busTipKey) { blHiOff(busTipKey); busTipKey = null; }
       busTipBl = false;
     }
-    function busTip(ll, base, key) {
+    function busTip(ll, base, key, name) {
       busTipOff();
-      var add = blTipAdd(key);
+      var add = blTipAdd(key, name);
       busTipNow = L.tooltip({ direction: "top", offset: [0, -6], className: "c-tr-tip", opacity: 0.95 }).setLatLng(ll).setContent(base + add);
       map.openTooltip(busTipNow);
       busTipKey = key;
       busTipBl = !!add;
       if (add) { blHi(key); }
     }
-    function busMarkEv(m, ll, tip, key) {
-      function open() { busTip(ll, typeof tip === "function" ? tip() : tip, key); }
+    function busMarkEv(m, ll, tip, key, name) {
+      function open() { busTip(ll, typeof tip === "function" ? tip() : tip, key, name); }
       m.on("click", open);
       m.on("mouseover", function () { if (!wcTouch) { open(); } });
       m.on("mouseout", function () { if (!wcTouch && busTipKey === key) { busTipOff(); } });
