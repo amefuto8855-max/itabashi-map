@@ -2268,8 +2268,8 @@
       return { dist: dist, pe: pe, hit: hit };
     }
     /* ---- the cost of walking a road only to get somewhere, so the route keeps off the roads walked before:
-       - a road walked before (delivered: mask, or in the records: e.walked) with nothing left to deliver: TW.passed
-         times its length;
+       - a road walked before (delivered: mask; in the records: e.walked, e.passed, also a road with no households;
+         walked in this guidance: e.passed) with nothing left to deliver: TW.passed times its length;
        - one of the roads to walk now (`only`) that would have nothing left to deliver when walked again (houses on one
          side only, or a road with the houses on the right whose two ways are walked anyway): TW.passed too;
        - a road with households still to deliver that is not one of the roads to walk now: TW.fresh (going along it
@@ -2281,7 +2281,7 @@
         var e = W.e[i], left = sidesLeft(W, i, mask), f = 1;
         if (left && only && only[i]) f = !e.zig || left !== 3 ? TW.passed : 1;
         else if (left) f = TW.fresh;
-        else if (e.walked || (mask && (mask[2 * i] || mask[2 * i + 1]))) f = TW.passed;
+        else if (e.walked || e.passed || (mask && (mask[2 * i] || mask[2 * i + 1]))) f = TW.passed;
         tw[i] = f;
       }
     }
@@ -3261,13 +3261,16 @@
     return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : 0;
   }
   /* the roads of W that a record went along: within WALK_NEAR_M and in the same direction for WALK_SHARE of the road */
+  /* the roads walked in the records: [road, sides] (1 = the right side going from a to b, 2 = the other side, 3 = both);
+     4 = a road with no households walked (only to keep the route off it). With 「外さない」 only the walk going on now
+     counts, and only for keeping off */
   function rtWalkedIds(W) {
     var c = rtCfg(), out = [];
-    if (!W || !GRAPH || c.hist === 'off') return out;
-    var from = c.hist === 'date' ? ymdStart(c.from) : 0, mpu = GRAPH.mpu;
+    if (!W || !GRAPH) return out;
+    var from = c.hist === 'date' ? ymdStart(c.from) : 0, mpu = GRAPH.mpu, off = c.hist === 'off';
     var near = WALK_NEAR_M / mpu, C = 20 / mpu, reach = W.rr + 80 / mpu, jump = 80 / mpu;
     var cdx = S.corr.dx, cdy = S.corr.dy, cells = {}, n = 0, hcells = {}, hn = 0, pid = 0, hnear = HAND_NEAR_M / mpu;
-    var recs = S.routes.slice();
+    var recs = off ? [] : S.routes.slice();
     if (S.rec) recs.push(S.rec);
     recs.forEach(function (r) {
       if (!r || !Array.isArray(r.segs)) return;
@@ -3335,7 +3338,6 @@
     }
     W.e.forEach(function (e, ei) {
       var F0 = e.req0 !== undefined ? e.reqF0 : e.reqF, B0 = e.req0 !== undefined ? e.reqB0 : e.reqB;
-      if (!F0 && !B0) return;
       if (!nearWalk(e)) return;
       var p = e.p, L = RT.plen(p);
       if (!L) return;
@@ -3354,8 +3356,9 @@
         }
         acc += sl;
       }
-      var mask = e.zig ? (cnt && (hf >= WALK_SHARE * cnt || hb >= WALK_SHARE * cnt) ? 3 : 0) :
-        (F0 && cnt && hf >= WALK_SHARE * cnt ? 1 : 0) | (B0 && cnt && hb >= WALK_SHARE * cnt ? 2 : 0);
+      var any = cnt && (hf >= WALK_SHARE * cnt || hb >= WALK_SHARE * cnt), mask;
+      if (off || (!F0 && !B0)) mask = any ? 4 : 0;
+      else mask = e.zig ? (any ? 3 : 0) : (F0 && cnt && hf >= WALK_SHARE * cnt ? 1 : 0) | (B0 && cnt && hb >= WALK_SHARE * cnt ? 2 : 0) || (any ? 4 : 0);
       if (mask) out.push([ei, mask]);
     });
     return out;
@@ -3393,20 +3396,22 @@
   }
   /* take the roads `ids` out of the roads to walk (and put back the ones taken out before) */
   function rtApplyWalked(ids) {
-    var W = RP.W, set = {}, list = [];
+    var W = RP.W, set = {}, seen = {};
     if (!W) return;
     (ids || []).forEach(function (x) {
-      // [road, sides]; a plain number (saved before sides were kept) = both sides
+      // [road, sides]; a plain number (saved before sides were kept) = both sides; 4 = walked, nothing to deliver
       var i = typeof x === 'number' ? x : x && x[0], m = typeof x === 'number' ? 3 : x && x[1] & 3;
-      if (typeof i === 'number' && m) set[i] = (set[i] || 0) | m;
+      if (typeof i !== 'number') return;
+      seen[i] = 1;
+      if (m) set[i] = (set[i] || 0) | m;
     });
     W.walkedLen = 0;
     W.e.forEach(function (e, i) {
       if (e.req0 === undefined) { e.req0 = e.req; e.reqF0 = e.reqF; e.reqB0 = e.reqB; }
       e.req = e.req0; e.reqF = e.reqF0; e.reqB = e.reqB0; e.walked = 0; e.skipped = false; e.avoid = false;
+      e.passed = !!seen[i];
       var m = set[i] || 0;
       if (!m || !e.req) return;
-      list.push([i, m]);
       if (e.zig) { e.req = e.reqF = e.reqB = false; e.walked = 3; W.walkedLen += e.len; return; }
       var n0 = (e.reqF ? 1 : 0) + (e.reqB ? 1 : 0), w = 0;
       if ((m & 1) && e.reqF) { e.reqF = false; w |= 1; }
@@ -3415,7 +3420,7 @@
       e.walked = w;
       W.walkedLen += e.len * ((w & 1 ? 1 : 0) + (w & 2 ? 1 : 0)) / n0;
     });
-    RP.walked = list;
+    RP.walked = (ids || []).slice();
     // roads taken out of the route by hand
     W.skipLen = 0;
     (RP.skip || []).forEach(function (i) {
@@ -3425,6 +3430,13 @@
       e.req = e.reqF = e.reqB = false; e.skipped = true; e.avoid = true;
     });
     RT.totals(W);
+  }
+  /* while guiding: the roads walked so far (also the walk going on, and the roads only walked through) count as walked
+     before, for keeping the next parts of the route off them; what is to be delivered does not change */
+  function rtRefreshPassed() {
+    var W = RP.W;
+    if (!W) return;
+    rtWalkedIds(W).forEach(function (x) { W.e[x[0]].passed = true; });
   }
   /* what was delivered (by the guidance, and in the records counted as walked): road length (a road counts its
      length once when all its sides with households are done) and households. RP.doneN = sides done by the guidance */
@@ -3503,6 +3515,7 @@
     if (!W) return false;
     var st = rtStart(W, nav);
     if (!st) return false;
+    if (nav) rtRefreshPassed();
     var only = null, end = -1, ch = null;
     if (replan && RP.only && rtLeftIn(RP.only) >= RT_KEEP_PART_M) { only = RP.only; end = RP.end; }
     else {
@@ -3537,6 +3550,7 @@
     if (!W || !R || RP.noMore || RP.endV < 0) return false;
     var mask = RP.done.slice();
     R.steps.forEach(function (sp) { if (sp.got & 1) mask[2 * sp.w] = 1; if (sp.got & 2) mask[2 * sp.w + 1] = 1; });
+    rtRefreshPassed();
     RT.setTransit(W, mask, null);
     var ch = RT.pickChunk(W, mask, RP.endV);
     if (!ch) { RP.noMore = true; return false; }
@@ -3861,6 +3875,7 @@
     while (N.si < st.length && st[N.si].s1 <= N.prog + 4) {
       var sp = st[N.si];
       if (sp.got && rtMark(sp.w, sp.got)) changed = true;
+      RP.W.e[sp.w].passed = true;
       N.si++;
     }
     if (changed) rtSaveSoon();
