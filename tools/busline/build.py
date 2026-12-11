@@ -10,7 +10,10 @@
   突き合わない停留所（国土数値情報のあとにできた停留所など）は、名前と止まる系統パターンを一緒に書く。
 
 出力
-  bl/i.json         {v, made, o, bt, t:[区画], src:[[名前, 提供者, ライセンス, 出典ページ]], R:[[src, 系統名, 色]], P:[系統パターンごとの R の番号]}
+  bl/i.json         {v, made, o, bt, t:[区画], src:[[名前, 提供者, ライセンス, 出典ページ]], R:[[src, 系統名, 色]], P:[系統パターンごとの R の番号],
+                     B:[系統パターンごとに 南, 西, 北, 東（線の範囲）], E:[系統パターンごとに 始発, 終着（N の番号）], N:[停留所の名前]}
+  線は、停留所ごとに決めた1点（国土数値情報のバス停の印の位置か、まとめた停留所の真ん中）で始め・終えるので、
+  停留所で途切れずにつながる。
   bl/t/<区画>.json   {s:[[線の番号, 系統パターンの数, p..., y0, x0, dy, dx, ...]], d:[同じ形（形のデータがなく、直線で結んだ線）],
                      b:[[y, x, p...]], n:[[名前, y, x, p...]]}
 """
@@ -43,6 +46,8 @@ P11_NAME_M = 400                        # 国土数値情報のバス停と、�
 P11_NEAR_M = 60                         # 名前が違っても、同じバス停とみなす距離（m）
 SEG_STEP = 0.004                        # 区画に振り分けるときに、長い線の途中を調べる間隔（度）
 HIGHWAY_M = 10000                       # 停留所の間がこれより離れている系統は、高速バスとみなして除く（m）
+OUTER_PAD = 0.15                        # 地図の範囲に掛かる系統は、範囲の外もこの幅（度）までは線を引く（始発から終着まで出すため）
+ANCHOR_M = 80                           # 線をつなぐ点：国土数値情報のバス停がこの距離までにあれば、バス停の印の位置でつなぐ（m）
 DEF_COLOR = "#c2410c"
 LAT0, LNG0 = 35.70, 139.72
 KX = 111320 * math.cos(math.radians(LAT0))
@@ -308,6 +313,7 @@ def main(raw, trdir, out):
     feeds = json.load(open(os.path.join(raw, "feeds.json"), encoding="utf-8"))
     src, R, Rix, P = [], [], {}, []
     pat_nodes = []                     # 系統パターンごとの、止まる停留所（まとめたもの）の番号
+    pat_ends = []                      # 系統パターンごとの、始発と終着の停留所の名前
     nodes = []                         # [名前, lat, lng]
     segs = {}                          # (node, node) -> [[形, set(パターン)], ...]
     for fd in feeds:
@@ -439,6 +445,7 @@ def main(raw, trdir, out):
             pid = len(P)
             P.append(Rix[rk])
             pat_nodes.append(sorted({node_of[s] for s in seq}))
+            pat_ends.append((stops[seq[0]][0], stops[seq[-1]][0]))
             pts = [stops[s][1:] for s in seq]
             shape = shapes.get(shp) if shp else None
             if shape:
@@ -451,7 +458,7 @@ def main(raw, trdir, out):
                 g = simplify(g)
                 if a == b and length_m(g) < 30:
                     continue
-                if not any(in_area(p[0], p[1]) for p in g):
+                if not any(in_area(p[0], p[1], OUTER_PAD) for p in g):
                     continue
                 key = (min(a, b), max(a, b))
                 lst = segs.setdefault(key, [])
@@ -460,10 +467,10 @@ def main(raw, trdir, out):
                         v[1].add(pid)
                         # 道に沿った形を直線より優先し、同じ種類なら長いほうを残す（向きごとの乗り場のずれの分まで線を引くため）
                         if (v[2] and not straight) or (v[2] == straight and length_m(g) > length_m(v[0])):
-                            v[0], v[2] = g, straight
+                            v[0], v[2], v[3] = g, straight, a
                         break
                 else:
-                    lst.append([g, {pid}, straight])
+                    lst.append([g, {pid}, straight, a])      # 形・系統パターン・直線か・形の始まりの停留所
         print("系統パターン", fd["key"], fd["label"], len(P) - npat0, "（形あり", nshape, "・直線", nstraight, "）",
               "便の日付で絞らず" if use_all else "")
     if not P:
@@ -505,6 +512,7 @@ def main(raw, trdir, out):
         pgrid[(int(s[4] / G), int(s[5] / G))].append(i)
     stop_pats = collections.defaultdict(set)
     matched = set()
+    node_p11 = collections.defaultdict(list)    # 停留所（まとめたもの）ごとの、突き合わせた国土数値情報のバス停
     for i, (k, y, x, nm, lat, lng) in enumerate(p11):
         cands = near_nodes(lat, lng, P11_NAME_M)
         hit = [n for d, n in cands if names_match(nm, nodes[n][0])]
@@ -515,6 +523,7 @@ def main(raw, trdir, out):
         for n in hit:
             stop_pats[i] |= node_pats[n]
             matched.add(n)
+            node_p11[n].append(i)
     extra = []
     for n in node_pats:
         if n in matched:
@@ -532,15 +541,54 @@ def main(raw, trdir, out):
                         best = (d, i)
         if best:
             stop_pats[best[1]] |= node_pats[n]
+            node_p11[n].append(best[1])
         else:
             extra.append(n)
+
+    # ---- 線をつなぐ点：停留所ごとに1点に決め、その停留所に着く線と出る線を、どれもその点で始め・終える ----
+    # 国土数値情報のバス停（地図の印）が近くにあれば印の位置、なければまとめた停留所の真ん中
+    anchor = {}
+    for n in node_pats:
+        c = tuple(nodes[n][1:])
+        best = None
+        for i in node_p11.get(n, []):
+            d = dist_m(c, p11[i][4:])
+            if d <= ANCHOR_M and (best is None or d < best[0]):
+                best = (d, i)
+        anchor[n] = tuple(p11[best[1]][4:]) if best else c
+
+    def joined(g, a0, a1, straight):
+        if straight:
+            return [anchor[a0], anchor[a1]]
+        g = list(g)
+        for end, an in ((0, anchor[a0]), (-1, anchor[a1])):
+            if dist_m(g[end], an) <= 3:
+                g[end] = an
+            elif end == 0:
+                g.insert(0, an)
+            else:
+                g.append(an)
+        return g
 
     # ---- 区画に振り分けて書き出す ----
     tiles = collections.defaultdict(lambda: {"s": [], "d": [], "b": [], "n": []})
     sid = 0
     nseg = nstr = 0
+    pbox = {}
     for key in sorted(segs):
-        for g, ps, straight in segs[key]:
+        for g, ps, straight, a0 in segs[key]:
+            a1 = key[1] if a0 == key[0] else key[0]
+            g = joined(g, a0, a1, straight)
+            if length_m(g) < 5:
+                continue
+            for pid in ps:
+                b = pbox.get(pid)
+                for p in g:
+                    y, x = enc(*p)
+                    if b is None:
+                        b = pbox[pid] = [y, x, y, x]
+                    else:
+                        b[0], b[1], b[2], b[3] = min(b[0], y), min(b[1], x), max(b[2], y), max(b[3], x)
             y0, x0 = enc(*g[0])
             row = [sid, len(ps)] + sorted(ps) + [y0, x0]
             py, px = y0, x0
@@ -593,7 +641,20 @@ def main(raw, trdir, out):
         keys.append(k)
         sizes.append(os.path.getsize(path))
     used_src = sorted({R[p][0] for p in P})
-    meta = {"v": 1, "made": today.strftime("%Y%m%d"), "o": list(O), "bt": list(BT), "t": keys, "src": src, "R": R, "P": P}
+    # 系統パターンごとの、線の範囲（B：南・西・北・東）と、始発・終着の名前（E：N の番号）
+    names, nix = [], {}
+
+    def ni(nm):
+        if nm not in nix:
+            nix[nm] = len(names)
+            names.append(nm)
+        return nix[nm]
+    B, E = [], []
+    for pid in range(len(P)):
+        B += pbox.get(pid, [0, 0, 0, 0])
+        E += [ni(pat_ends[pid][0]), ni(pat_ends[pid][1])]
+    meta = {"v": 2, "made": today.strftime("%Y%m%d"), "o": list(O), "bt": list(BT), "t": keys, "src": src, "R": R, "P": P,
+            "B": B, "E": E, "N": names}
     with open(os.path.join(tmp, "i.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
     if os.path.exists(out):
