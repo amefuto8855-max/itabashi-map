@@ -1185,6 +1185,16 @@
         if (e.target.closest && e.target.closest(".c-wc")) { return; }
         var d = pinHit(e);
         if (!d) { return; }
+        // 経路の出発・到着を地図で選んでいるとき：1つの場所のピンならその場所を選ぶ。いくつかまとまったピンは、押した地点を選ぶ
+        if (RT.pick) {
+          var one = d[4] || (d[0] && d[0].vis && d[0].vis.length === 1 ? d[0].vis[0] : null);
+          if (!one) { return; }
+          e.stopPropagation();
+          e.preventDefault();
+          tipOff();
+          rtPickEnd(null, "", one);
+          return;
+        }
         e.stopPropagation();
         e.preventDefault();
         tipOff();
@@ -3135,8 +3145,9 @@
     }
     function busMarkEv(m, ll, tip, key, name) {
       function open() { busTip(ll, typeof tip === "function" ? tip() : tip, key, name); }
-      m.on("click", open);
-      m.on("mouseover", function () { if (!wcTouch) { open(); } });
+      // 経路の出発・到着を地図で選んでいるときは、押したバス停を選ぶ
+      m.on("click", function () { if (RT.pick) { rtPickEnd(ll, name + "（バス停）"); } else { open(); } });
+      m.on("mouseover", function () { if (!wcTouch && !RT.pick) { open(); } });
       m.on("mouseout", function () { if (!wcTouch && busTipKey === key) { busTipOff(); } });
     }
     function blHi(key) {
@@ -3228,6 +3239,7 @@
       blSync();
     }
     function blMapClick(e) {
+      if (RT.pick) { return; }
       if (busTipKey) { busTipOff(); }
       if (!BL || !trOn.bl || !blG || (!map.hasLayer(blG) && !blSel)) { return; }
       var segs = blHitSegs(e);
@@ -3750,14 +3762,15 @@
         rtPaintForm(true);
         return;
       }
-      if (!RT.date) { rtNowSet(); }
+      if (mode == null) { rtNowSet(); RT.mode = "dep"; }
       mode = mode || RT.mode;
       ds = ds || RT.date;
       t = t == null ? rtMin(RT.time) : t;
-      if (RT.sys === "all") { netGo(); return; }
+      if (RT.sys === "all") { rtLower(); netGo(); return; }
       RT.busy = TO ? "経路を調べています" : "時刻表を読み込んでいます";
       RT.msg = "";
       RT.edit = "";
+      rtLower();
       rtPaintForm();
       rtPaintRes();
       toLoad().then(function () {
@@ -3816,10 +3829,10 @@
         '<button type="button" class="c-rt-val" data-act="rtedit" data-k="' + k + '" aria-expanded="' + (on ? "true" : "false") + '">' + val + "</button></div>";
       if (on) {
         h += '<div class="c-rt-pick"><input type="search" class="c-rt-q" placeholder="駅・停留所・場所の名前" aria-label="' + lb + 'する場所を名前で探す" autocomplete="off" enterkeyhint="search" value="' + esc(RT.q) + '">' +
+          '<ul class="c-rt-sug"></ul>' +
           '<p class="c-rt-hint">住所では探せません。駅名・停留所名で探してください。</p>' +
           '<div class="c-rt-quick"><button type="button" class="c-act" data-act="rtme" data-k="' + k + '">' + icon("locate") + "現在地</button>" +
-          '<button type="button" class="c-act" data-act="rtmap" data-k="' + k + '">' + icon("map") + "地図をタップして選ぶ</button></div>" +
-          '<ul class="c-rt-sug"></ul></div>';
+          '<button type="button" class="c-act" data-act="rtmap" data-k="' + k + '">' + icon("map") + "地図をタップして選ぶ</button></div></div>";
       }
       return h;
     }
@@ -3829,19 +3842,13 @@
     }
     function rtFormHTML() {
       if (RT.compact && RT.from && RT.to && !RT.edit) {
-        return '<div class="c-rt-form is-compact"><button type="button" class="c-rt-sum" data-act="rtexpand" aria-label="出発・到着・日時を変える">' +
+        return '<div class="c-rt-form is-compact"><button type="button" class="c-rt-sum" data-act="rtexpand" aria-label="出発と到着を変える">' +
           '<span class="c-rt-sumrow"><span class="c-rt-lb">出発</span><b>' + esc(rtShow(RT.from).name) + "</b></span>" +
           '<span class="c-rt-sumrow is-to"><span class="c-rt-lb">到着</span><b>' + esc(rtShow(RT.to).name) + "</b></span>" +
-          '<span class="c-rt-sumwhen">' + (RT.sys === "all" ? icon("route") + "所要時間の目安" : icon("clock") + esc(rtWhenText())) + '<span class="c-rt-sumgo">変える</span></span></button></div>';
+          '<span class="c-rt-sumwhen">' + (RT.sys === "all" ? icon("route") + "所要時間の目安" : icon("train") + "都営交通の時刻表で調べた経路") + '<span class="c-rt-sumgo">変える</span></span></button></div>';
       }
       return '<div class="c-rt-form">' + rtPtHTML("from") +
         '<div class="c-rt-mid"><button type="button" class="c-rt-swap" data-act="rtswap" aria-label="出発と到着を入れ替える">' + icon("swap") + "</button></div>" + rtPtHTML("to") +
-        (RT.sys === "all" ? "" : '<div class="c-rt-when"><div class="c-rt-mode" role="group" aria-label="時刻の決め方">' +
-        '<button type="button" data-act="rtmode" data-m="dep" aria-pressed="' + (RT.mode === "dep" ? "true" : "false") + '">出発</button>' +
-        '<button type="button" data-act="rtmode" data-m="arr" aria-pressed="' + (RT.mode === "arr" ? "true" : "false") + '">到着</button></div>' +
-        '<input type="date" class="c-rt-date" value="' + esc(RT.date) + '" aria-label="日付">' +
-        '<input type="time" class="c-rt-time" value="' + esc(RT.time) + '" aria-label="時刻">' +
-        '<button type="button" class="c-rt-now" data-act="rtnow">いま</button></div>') +
         '<button type="button" class="c-btn is-main c-rt-go" data-act="rtgo">' + icon("search") + "経路を調べる</button></div>";
     }
     function rtLegsHTML(J) {
@@ -4538,13 +4545,30 @@
         '<div class="c-rt">' + rtSysHTML() + rtFormHTML() + '<div class="c-rt-res" aria-live="polite">' + rtResHTML() + "</div>" + '<div class="c-rt-srcbox">' + rtSrcHTML() + "</div></div>";
       showPanel({ type: "route" }, h);
       rtSug();
-      if (RT.edit) { rtFocus(); }
+      if (RT.edit) { rtFocus(); rtRaise(); }
       (RT.sys === "all" ? netLoad() : toLoad()).then(function () {
         var sb = $(".c-rt-srcbox", sheet);
         if (sb && rtIn()) { sb.innerHTML = rtSrcHTML(); }
         rtSug();
       }, function () {});
       if (wait) { rtResolveGo(); } else if (RT.from && RT.to && !RT.res) { rtGo(); } else { rtDraw(!!RT.res); }
+    }
+    // スマホ：出発・到着を名前で選んでいるあいだは、パネルを上まで広げ、選んでいる欄をパネルの上に寄せる
+    // （キーボードが出ても、入力欄と候補の一覧が隠れないように）。経路を調べたら元の高さに戻す
+    function rtRaise() {
+      if (!narrow() || !RT.edit || !rtIn()) { return; }
+      if (PS.snap !== "full") { RT.raised = true; setSnap("full"); }
+      requestAnimationFrame(function () {
+        var row = $(".c-rt-pt.is-edit", sheet), head = $(".c-sh-head", sheet), pick = $(".c-rt-pick", sheet), hh = head ? head.offsetHeight : 0;
+        if (!row) { return; }
+        // 候補がまだ少なくても欄をパネルの上まで寄せられるように、候補の場所の高さを、広げたパネルの高さに合わせて取っておく
+        if (pick) { pick.style.minHeight = Math.max(0, (PS.px || sheet.clientHeight) - hh - row.offsetHeight - 24) + "px"; }
+        sheet.scrollTop += row.getBoundingClientRect().top - sheet.getBoundingClientRect().top - hh - 6;
+      });
+    }
+    function rtLower() {
+      if (RT.raised && narrow() && rtIn() && PS.snap === "full") { setSnap("half"); }
+      RT.raised = false;
     }
     function rtFocus() {
       var q = $(".c-rt-q", sheet);
@@ -4558,6 +4582,7 @@
       f.parentNode.replaceChild(d.firstChild, f);
       rtSug();
       if (focus && RT.edit) { rtFocus(); }
+      if (RT.edit) { rtRaise(); }
     }
     function rtPaintRes() {
       var r = $(".c-rt-res", sheet);
@@ -4643,11 +4668,15 @@
       stage.classList.remove("is-rtpick");
       if (rtBar) { rtBar.hidden = true; }
     }
-    function rtPickEnd(ll) {
+    function rtPickEnd(ll, name, it) {
       var k = RT.pick;
       PS.pickAt = Date.now();
       rtPickStop();
-      if (ll && k) { RT[k] = { lat: ll.lat, lng: ll.lng, name: "地図で選んだ地点" }; RT.res = null; }
+      if (it && k) {
+        // 場所のピン：場所の名前で、最寄りの駅を調べてから
+        RT[k] = rtWait({ lat: it.lat, lng: it.lng, name: it.name, sub: CATS[it.cat].short, id: it.id }, k);
+        RT.res = null;
+      } else if (ll && k) { RT[k] = { lat: ll.lat, lng: ll.lng, name: name || "地図で選んだ地点" }; RT.res = null; }
       rtOpen();
     }
     function rtDraw(fit) {
@@ -4743,6 +4772,10 @@
         if (o && o.scrollIntoView) { o.scrollIntoView({ block: "nearest" }); }
       } else if (act === "rtprev" || act === "rtnext") { rtShift(act === "rtnext" ? 1 : -1); }
     }
+    root.addEventListener("focusin", function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains("c-rt-q")) { rtRaise(); }
+    });
     root.addEventListener("input", function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains("c-rt-q")) { RT.q = t.value; rtSug(); }
