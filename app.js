@@ -2260,12 +2260,30 @@
         if (d > dist[v]) continue;
         if (stop && stop(v, d)) { hit = v; break; }
         for (var k = W.adjS[v]; k < W.adjS[v + 1]; k++) {
-          // a road taken out of the route by hand is walked only when there is no other way
-          var ei = W.adj[k], w = W.e[ei], u = w.a === v ? w.b : w.a, nd = d + (w.avoid ? w.len * 20 + 300 : w.len);
+          // a road taken out of the route by hand is walked only when there is no other way; W.tw: setTransit()
+          var ei = W.adj[k], w = W.e[ei], u = w.a === v ? w.b : w.a, nd = d + (w.avoid ? w.len * 20 + 300 : W.tw ? w.len * W.tw[ei] : w.len);
           if (nd < dist[u]) { dist[u] = nd; pe[u] = ei; h.push(nd, u); }
         }
       }
       return { dist: dist, pe: pe, hit: hit };
+    }
+    /* ---- the cost of walking a road only to get somewhere, so the route keeps off the roads walked before:
+       - a road walked before (delivered: mask, or in the records: e.walked) with nothing left to deliver: TW.passed
+         times its length;
+       - one of the roads to walk now (`only`) that would have nothing left to deliver when walked again (houses on one
+         side only, or a road with the houses on the right whose two ways are walked anyway): TW.passed too;
+       - a road with households still to deliver that is not one of the roads to walk now: TW.fresh (going along it
+         delivers it); the other roads their length ---- */
+    var TW = { passed: 3, fresh: 0.7 };
+    function setTransit(W, mask, only) {
+      var tw = W.tw && W.tw.length === W.e.length ? W.tw : (W.tw = new Float32Array(W.e.length));
+      for (var i = 0; i < W.e.length; i++) {
+        var e = W.e[i], left = sidesLeft(W, i, mask), f = 1;
+        if (left && only && only[i]) f = !e.zig || left !== 3 ? TW.passed : 1;
+        else if (left) f = TW.fresh;
+        else if (e.walked || (mask && (mask[2 * i] || mask[2 * i + 1]))) f = TW.passed;
+        tw[i] = f;
+      }
     }
     /* [[edge, dir], ...] from a source of `res` to v */
     function pathTo(W, res, v) {
@@ -3064,7 +3082,7 @@
       nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen, totals: totals,
       snapTrace: snapTrace, tracePieces: tracePieces, residential: residential, passes: passes, zigDone: zigDone,
       buildWard: buildWard, sideBits: sideBits, sideValues: sideValues, sideLeft: sideLeft, sidesLeft: sidesLeft, pickChunk: pickChunk,
-      chunkEnd: chunkEnd, edgesAround: edgesAround, dijkstra: dijkstra
+      chunkEnd: chunkEnd, edgesAround: edgesAround, dijkstra: dijkstra, setTransit: setTransit, TW: TW
     };
   })();
   /* ROUTER-END */
@@ -3488,11 +3506,14 @@
     var only = null, end = -1, ch = null;
     if (replan && RP.only && rtLeftIn(RP.only) >= RT_KEEP_PART_M) { only = RP.only; end = RP.end; }
     else {
+      RT.setTransit(W, RP.done, null);
       ch = RT.pickChunk(W, RP.done, st.s);
       if (!ch) { RP.only = null; RP.chunk = null; RP.noMore = true; return false; }
+      RT.setTransit(W, RP.done, ch.only);
       ch.end = RT.chunkEnd(W, RP.done, ch);
       only = ch.only; end = ch.end;
     }
+    RT.setTransit(W, RP.done, only);
     var res = RT.plan(W, RP.done, st.s, end, st.pre, !!replan, only);
     // the way of walking is not known (standing, or a start point): the end of the road that gives the shorter route
     if (st.free && st.pre && st.near) {
@@ -3516,8 +3537,10 @@
     if (!W || !R || RP.noMore || RP.endV < 0) return false;
     var mask = RP.done.slice();
     R.steps.forEach(function (sp) { if (sp.got & 1) mask[2 * sp.w] = 1; if (sp.got & 2) mask[2 * sp.w + 1] = 1; });
+    RT.setTransit(W, mask, null);
     var ch = RT.pickChunk(W, mask, RP.endV);
     if (!ch) { RP.noMore = true; return false; }
+    RT.setTransit(W, mask, ch.only);
     ch.end = RT.chunkEnd(W, mask, ch);
     var res = RT.plan(W, mask, RP.endV, ch.end, null, false, ch.only);
     if (!res || !res.seq.length) { RP.noMore = true; return false; }
