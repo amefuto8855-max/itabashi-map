@@ -219,6 +219,13 @@
     '#itabashi-map.izm-fs .izm-toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
     '#itabashi-map.izm-fs.izm-sheet-open .izm-toast{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-sheet-body{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}',
+    '#itabashi-map .izm-pick{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 11px;border-radius:12px;background:rgba(10,14,24,.96);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;white-space:nowrap}',
+    '#itabashi-map .izm-pick-t{font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text;letter-spacing:.01em}',
+    '#itabashi-map .izm-pick .izm-btn{height:34px;padding:0 11px}',
+    '#itabashi-map .izm-pick .izm-x{width:34px;height:34px}',
+    '#itabashi-map .izm-pick i{position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;background:rgba(10,14,24,.96);transform:rotate(45deg)}',
+    '#itabashi-map .izm-pick.izm-up i{bottom:-6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}',
+    '#itabashi-map .izm-pick.izm-down i{top:-6px;border-left:1px solid var(--line);border-top:1px solid var(--line)}',
     '#itabashi-map .izm-toast{position:absolute;left:50%;bottom:80px;z-index:8;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 14px;border-radius:10px;background:rgba(10,14,24,.96);border:1px solid var(--line);font-size:13px;text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}',
     '#itabashi-map .izm-sheet{position:absolute;left:0;right:0;bottom:0;z-index:7;max-height:72%;display:flex;flex-direction:column;background:var(--panel2);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.4)}',
     '#itabashi-map .izm-sheet-head{display:flex;align-items:center;gap:6px;padding:12px 8px 6px 16px;font-size:15px;font-weight:700}',
@@ -335,6 +342,9 @@
     '<div class="izm-attr"><div>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
     '<div class="izm-osm"><span class="izm-osm-t">道路</span>：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap</a></div>' +
     '<div class="izm-plt">建物：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国交省&nbsp;PLATEAU</a>を加工</div></div>' +
+    '<div class="izm-pick" hidden><span class="izm-pick-t"></span>' +
+    '<button type="button" class="izm-btn izm-sm izm-pri" data-act="pickcopy">座標をコピー</button>' +
+    '<button type="button" class="izm-x" data-act="pickclose" aria-label="閉じる">' + ICON.close + '</button><i></i></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -344,6 +354,7 @@
   var elStatus = q('.izm-status'), elHud = q('.izm-hud'), elHudTxt = q('.izm-hudtxt');
   var elBanner = q('.izm-banner'), elSheet = q('.izm-sheet'), elList = q('.izm-sheet-body');
   var elToast = q('.izm-toast'), elDialog = q('.izm-dialog'), elTop = q('.izm-top');
+  var elPick = q('.izm-pick'), elPickT = q('.izm-pick-t');
   var elLegend = q('.izm-legend'), elLoading = q('.izm-loading');
   var btn = {
     locate: q('[data-act=locate]'), rec: q('[data-act=rec]'), fix: q('[data-act=fix]'),
@@ -1208,6 +1219,8 @@
     drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
+    drawPick(ctx);
+    placePick();
     if (again) draw();
   }
 
@@ -1251,6 +1264,70 @@
     btn.full.innerHTML = S.fs ? ICON.unfull + '<span>戻る</span>' : ICON.full + '<span>全画面</span>';
     elHud.hidden = !S.rec;
     updateHud();
+  }
+  /* ---------- the long-pressed place: its 座標 (緯度, 経度) with a button that copies them ---------- */
+  function pickText(w) { var ll = toLL(w[0], w[1]); return ll[0].toFixed(6) + ', ' + ll[1].toFixed(6); }
+  function showPick(w) {
+    S.pick = { w: w, text: pickText(w) };
+    elPickT.textContent = S.pick.text;
+    var b = elPick.querySelector('[data-act=pickcopy]');
+    b.textContent = '座標をコピー'; b.disabled = false;
+    elPick.hidden = false;
+    placePick(); draw();
+  }
+  function closePick() {
+    if (!S.pick) return;
+    S.pick = null; elPick.hidden = true; draw();
+  }
+  /* the card stands just above the place (below it near the top of the map) and moves with the map */
+  function placePick() {
+    if (!S.pick) return;
+    var v = S.view, sp = turnPt(v.tx + S.pick.w[0] * v.s, v.ty + S.pick.w[1] * v.s), cw = elPick.offsetWidth, ch = elPick.offsetHeight;
+    var off = sp[0] < -20 || sp[0] > S.cw + 20 || sp[1] < -20 || sp[1] > S.ch + 20 || S.memoMode || S.corrMode || S.hand;
+    elPick.style.visibility = off ? 'hidden' : '';
+    if (off) return;
+    var left = Math.max(8, Math.min(S.cw - cw - 8, sp[0] - cw / 2)), up = sp[1] - ch - 18 >= 8;
+    elPick.style.left = Math.round(left) + 'px';
+    elPick.style.top = Math.round(up ? sp[1] - ch - 18 : sp[1] + 18) + 'px';
+    elPick.style.setProperty('--ax', Math.round(Math.max(14, Math.min(cw - 14, sp[0] - left))) + 'px');
+    elPick.classList.toggle('izm-up', up); elPick.classList.toggle('izm-down', !up);
+  }
+  function drawPick(c) {
+    if (!S.pick || (!S.nav && RP.start && RP.start[0] === S.pick.w[0] && RP.start[1] === S.pick.w[1])) return;
+    var v = S.view, sp = turnPt(v.tx + S.pick.w[0] * v.s, v.ty + S.pick.w[1] * v.s);
+    c.beginPath(); c.arc(sp[0], sp[1], 7, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.95)'; c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = '#0b1220'; c.stroke();
+    c.beginPath(); c.arc(sp[0], sp[1], 2.5, 0, Math.PI * 2); c.fillStyle = '#0b1220'; c.fill();
+  }
+  /* copy a text (with the tap that asked for it); done(true / false) */
+  function copyText(text, done) {
+    function old() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(function () { done(true); }, old); } catch (e) { old(); }
+    } else old();
+  }
+  function pickCopy() {
+    if (!S.pick) return;
+    var text = S.pick.text, b = elPick.querySelector('[data-act=pickcopy]');
+    copyText(text, function (ok) {
+      if (ok) {
+        b.textContent = 'コピーしました'; b.disabled = true;
+        toast('座標をコピーしました（' + text + '）', 2500);
+        setTimeout(function () { if (S.pick && S.pick.text === text) closePick(); }, 1500);
+      } else {
+        // copying is not allowed here: the numbers can be selected and copied by hand
+        try { var r = document.createRange(); r.selectNodeContents(elPickT); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+        toast('コピーできませんでした。座標の数字を長押しして、コピーしてください', 4500);
+      }
+    });
   }
   var toastT = 0;
   function toast(msg, ms) {
@@ -5084,6 +5161,8 @@
     if (handAct(act, b) || memoAct(act, b) || rtAct(act, b)) return;
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
+      case 'pickcopy': pickCopy(); break;
+      case 'pickclose': closePick(); break;
       case 'locate': onLocate(); break;
       case 'rec': if (S.rec) stopRec(); else startRec(); break;
       case 'fix': if (S.corrMode) closeCorr(); else openCorr(); break;
@@ -5182,8 +5261,9 @@
         if (!gest || gest.type !== 'pan' || gest.moved || nPtr !== 1) return;
         gest.moved = true; gest.held = true;   // the map does not follow the finger after a long press
         if (navigator.vibrate) { try { navigator.vibrate(30); } catch (er) {} }
-        var ul = unturn(lp);
-        rtPlaceAt([(ul.x - S.view.tx) / S.view.s, (ul.y - S.view.ty) / S.view.s]);
+        var ul = unturn(lp), lw = [(ul.x - S.view.tx) / S.view.s, (ul.y - S.view.ty) / S.view.s];
+        showPick([Math.round(lw[0] * 10) / 10, Math.round(lw[1] * 10) / 10]);
+        rtPlaceAt(lw);
       }, LONG_MS);
     }
   });
@@ -5232,6 +5312,7 @@
   cv.addEventListener('pointercancel', endPointer);
   function onTap(p) {
     if (!ready) return;
+    if (S.pick) { closePick(); lastTap = null; return; }
     var u = unturn(p);
     if (S.memoMode) {
       lastTap = null; ghostUntil = Date.now() + 600;
