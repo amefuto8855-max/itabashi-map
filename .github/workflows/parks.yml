@@ -1,0 +1,83 @@
+name: 公園データの更新
+
+# tools/parks/ を変えて push したときと、手で動かしたときだけ動く。道路と建物のデータ（roads.yml）は作り直さない
+# （道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
+# Geofabrik の関東の OpenStreetMap データから板橋区まわりの公園を取り出し、parks-v1.json（地図の青いPのピン）を作る
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/parks/**'
+      - '.github/workflows/parks.yml'
+      - '!tools/parks/last-*.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parks
+  cancel-in-progress: false
+
+jobs:
+  parks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: |
+          set -o pipefail
+          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install "shapely>=2,<3" "osmium>=3.7"; } 2>&1 | tail -n 20 | tee -a run.log
+
+      - name: Download OpenStreetMap (Kanto)
+        run: |
+          set -o pipefail
+          for i in 1 2 3; do
+            if curl -sSfL --retry 3 --max-time 900 -A "itabashi-map (https://github.com/amefuto8855-max/itabashi-map)" \
+                 -o kanto.osm.pbf https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf 2>&1 | tee -a run.log; then
+              break
+            fi
+            sleep 60
+          done
+          ls -l kanto.osm.pbf | tee -a run.log
+          osmium fileinfo -g header.option.osmosis_replication_timestamp kanto.osm.pbf > date.txt 2>>run.log || echo "" > date.txt
+          cat date.txt | tee -a run.log
+
+      - name: Extract parks around the ward
+        run: |
+          set -o pipefail
+          {
+            osmium extract -b 139.6170,35.7300,139.7300,35.8060 -s smart kanto.osm.pbf -o area.osm.pbf --overwrite &&
+            osmium tags-filter area.osm.pbf nwr/leisure=park,playground -o parks.osm.pbf --overwrite &&
+            ls -l parks.osm.pbf
+          } 2>&1 | tee -a run.log
+
+      - name: Build parks-v1.json
+        run: |
+          set -o pipefail
+          python3 tools/parks/build_parks.py parks.osm.pbf parks-v1.json "$(cat date.txt)" 2>&1 | tee tools/parks/last-parks.txt
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch tools/parks/last-error.txt
+          git add parks-v1.json tools/parks/last-parks.txt
+          git commit -m "公園のデータ（OpenStreetMap）を更新" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
+
+      - name: Save the log when something failed
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -c 20000 run.log > tools/parks/last-error.txt 2>/dev/null || echo "no log" > tools/parks/last-error.txt
+          git add tools/parks/last-error.txt
+          git commit -m "公園データの更新に失敗（ログ）" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
