@@ -538,8 +538,8 @@
   function centerY() {
     var top = TOP;
     if (S.rt && elRt && !elRt.hidden) top = Math.max(TOP, Math.min(S.ch - BOTTOM - 60, elRt.offsetTop + elRt.offsetHeight + 8));
-    // while guiding, the user is low on the screen so that more of the way ahead shows
-    return top + (S.ch - top - BOTTOM) * (S.nav && !S.nav.arrived ? 0.76 : 0.5);
+    // the map is not turned, so the way ahead can be any way: the user stays in the middle, also while guiding
+    return top + (S.ch - top - BOTTOM) * 0.5;
   }
   function centerOnW(p, minScale) {
     var v = S.view;
@@ -590,25 +590,11 @@
     return b;
   }
   /* while guiding (and following the user): the way the phone faces (or the way of walking) goes to the top */
+  /* the map is not turned: north stays at the top, also while guiding (turning the map with the way of walking was
+     stopped at the user's request) */
   function rotStep() {
-    var N = S.nav, want = 0;
-    if (N && !N.arrived) {
-      if (S.follow) {
-        var h = currentHeading();
-        if (h == null) h = walkHeading();
-        if (h != null) {
-          var hr = h * DEG;
-          if (Math.abs(Math.atan2(Math.sin(hr - ROT_AIM), Math.cos(hr - ROT_AIM))) > 8 * DEG) ROT_AIM = hr;
-        }
-      }
-      want = ROT_AIM;
-    } else ROT_AIM = 0;
-    if (nPtr > 0) return false;
-    var d = Math.atan2(Math.sin(want - ROT), Math.cos(want - ROT));
-    if (Math.abs(d) < 0.004) { ROT = want; return false; }
-    ROT += d * 0.22;
-    ROT = Math.atan2(Math.sin(ROT), Math.cos(ROT));
-    return true;
+    ROT = 0; ROT_AIM = 0;
+    return false;
   }
 
   /* ---------- drawing ---------- */
