@@ -356,7 +356,7 @@
     '<div class="izm-pick" hidden><div class="izm-pick-r"><span class="izm-pick-t"></span>' +
     '<button type="button" class="izm-x" data-act="pickclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
     '<div class="izm-pick-r"><button type="button" class="izm-btn izm-sm izm-pri" data-act="pickcopy">座標をコピー</button>' +
-    '<button type="button" class="izm-btn izm-sm" data-act="pickgoal">ここへ配りながら向かう</button></div><i></i></div>' +
+    '<button type="button" class="izm-btn izm-sm" data-act="pickgoal">配りながら向かう</button></div><i></i></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -3924,7 +3924,7 @@
 
   /* a long press on the map: the start point there (the route panel opens if it was closed) */
   function rtPlaceAt(p) {
-    if (S.nav) { toast('案内中は開始地点を変えられません。ここへ行くときは「ここへ配りながら向かう」を押してください', 4500); return; }
+    if (S.nav) { toast('案内中は開始地点を変えられません。長押しした場所へ行くときは「配りながら向かう」を押してください', 4500); return; }
     if (!S.rt) { S.rtWantAt = p; rtOpen(); return; }
     if (!RP.W || RP.building) { S.rtWantAt = p; return; }
     RP.startPrev = { was: RP.start, now: [r1(p[0]), r1(p[1])] };
@@ -3933,8 +3933,8 @@
     rtSave(); rtRender(); draw();
     toast('ここを開始地点にしました', 1800);
   }
-  /* 「ここへ配りながら向かう」 on the card of a long-pressed place: that place is the 目的地. The long press also made it
-     the start point: the start point goes back to what it was before */
+  /* 「配りながら向かう」 on the card of a long-pressed place: that place is the 目的地. The long press also made it the
+     start point: the start point goes back to what it was before */
   function rtGoalAt(w) {
     var g = [r1(w[0]), r1(w[1])], sp = RP.startPrev;
     function same(a, b) { return !!a && !!b && Math.abs(a[0] - b[0]) < 0.6 && Math.abs(a[1] - b[1]) < 0.6; }
@@ -3949,7 +3949,7 @@
     }
     if (S.nav) say('目的地へ、配りながら向かいます');
     rtSave(); rtRender(); draw();
-    toast('ここを目的地にしました。' + (S.nav ? '配りながら向かいます' : '「案内開始」を押すと、配りながら向かいます'), 3500);
+    toast('長押しした場所を目的地にしました。' + (S.nav ? '配りながら向かいます' : '「案内開始」を押すと、配りながら向かいます'), 3500);
   }
   function rtGoalOff() {
     if (!RP.goal) return;
