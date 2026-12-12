@@ -42,10 +42,10 @@
     routes: sget('routes', []),
     shown: sget('shown', {}),
     corrMode: false, sheet: false, fs: false, wake: null,
-    pinsOn: sget('pins', true) !== false, selPin: -1,
+    pinsOn: sget('pins', true) !== false, selPin: -1, parksOn: sget('parks', true) !== false, selPark: -1,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
-    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
+    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -155,6 +155,7 @@
     stop: '<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="#ff5a4f"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 2.6c-3.5 0-6.3 2.7-6.3 6.2 0 4.5 6.3 12.4 6.3 12.4s6.3-7.9 6.3-12.4c0-3.5-2.8-6.2-6.3-6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="8.9" r="2.3" fill="currentColor"/></svg>',
     house: '<svg viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h12V9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    park: '<svg viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 17V7.4h3.3a2.9 2.9 0 0 1 0 5.8H9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     road: '<svg viewBox="0 0 24 24"><path d="M8.2 3.2 4.6 20.8M15.8 3.2l3.6 17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4v3.2M12 10.4v3.2M12 16.8V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     route: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3.2 2.6"/><path d="M8 15.5h4.6a2 2 0 0 0 0-4h-1.2a2 2 0 0 1 0-4H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     memo: '<svg viewBox="0 0 24 24"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.6L12 20.4 9.6 16H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.6 8.4h8.8M7.6 11.9h5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -216,10 +217,19 @@
     '#itabashi-map .izm-attr{position:absolute;right:10px;bottom:74px;z-index:3;max-width:calc(100% - 226px);padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.5);color:rgba(255,255,255,.85);font-size:10px;line-height:1.5;text-align:right;word-break:keep-all;overflow-wrap:normal}',
     '#itabashi-map .izm-attr a{color:inherit;text-decoration:underline}',
     '#itabashi-map.izm-fs .izm-attr{bottom:calc(74px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}',
+    '#itabashi-map .izm-side.izm-compact{gap:4px}',
+    '#itabashi-map .izm-side.izm-compact button{height:32px}',
+    '#itabashi-map .izm-side.izm-compact button.izm-lay{height:36px;gap:1px;font-size:9px}',
+    '#itabashi-map .izm-side.izm-compact svg{width:17px;height:17px}',
+    '#itabashi-map .izm-side.izm-tiny [data-act=zin],#itabashi-map .izm-side.izm-tiny [data-act=zout]{display:none}',
+    '#itabashi-map .izm-attr.izm-attr-l{right:64px}',
+    '#itabashi-map.izm-fs .izm-attr.izm-attr-l{right:calc(64px + env(safe-area-inset-right,0px))}',
     '#itabashi-map.izm-fs .izm-toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
     '#itabashi-map.izm-fs.izm-sheet-open .izm-toast{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-sheet-body{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}',
-    '#itabashi-map .izm-pick{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 11px;border-radius:12px;background:rgba(10,14,24,.96);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;white-space:nowrap}',
+    '#itabashi-map .izm-pick{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:5px;padding:5px;border-radius:12px;background:rgba(10,14,24,.96);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;white-space:nowrap}',
+    '#itabashi-map .izm-pick-r{display:flex;align-items:center;gap:6px}',
+    '#itabashi-map .izm-pick-r .izm-pick-t{flex:1 1 auto;padding-left:6px}',
     '#itabashi-map .izm-pick-t{font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text;letter-spacing:.01em}',
     '#itabashi-map .izm-pick .izm-btn{height:34px;padding:0 11px}',
     '#itabashi-map .izm-pick .izm-x{width:34px;height:34px}',
@@ -324,6 +334,7 @@
     '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
     '<button type="button" class="izm-lay" data-act="roads" aria-label="道路の表示切替">' + ICON.road + '<span>道路</span></button>' +
     '<button type="button" class="izm-lay" data-act="lu" aria-label="住居（青）と住居ではない所（赤）の表示切替">' + ICON.house + '<span>住居</span></button>' +
+    '<button type="button" class="izm-lay" data-act="parks" aria-label="公園のピンの表示切替">' + ICON.park + '<span>公園</span></button>' +
     '<button type="button" class="izm-lay" data-act="route" aria-label="配るルート">' + ICON.route + '<span>ルート</span></button>' +
     '<button type="button" data-act="zin" aria-label="拡大">' + ICON.plus + '</button><button type="button" data-act="zout" aria-label="縮小">' + ICON.minus + '</button></div>' +
     '<div class="izm-banner" hidden></div>' +
@@ -342,9 +353,10 @@
     '<div class="izm-attr"><div>出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a></div>' +
     '<div class="izm-osm"><span class="izm-osm-t">道路</span>：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©&nbsp;OpenStreetMap</a></div>' +
     '<div class="izm-plt">建物：<a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国交省&nbsp;PLATEAU</a>を加工</div></div>' +
-    '<div class="izm-pick" hidden><span class="izm-pick-t"></span>' +
-    '<button type="button" class="izm-btn izm-sm izm-pri" data-act="pickcopy">座標をコピー</button>' +
-    '<button type="button" class="izm-x" data-act="pickclose" aria-label="閉じる">' + ICON.close + '</button><i></i></div>' +
+    '<div class="izm-pick" hidden><div class="izm-pick-r"><span class="izm-pick-t"></span>' +
+    '<button type="button" class="izm-x" data-act="pickclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
+    '<div class="izm-pick-r"><button type="button" class="izm-btn izm-sm izm-pri" data-act="pickcopy">座標をコピー</button>' +
+    '<button type="button" class="izm-btn izm-sm" data-act="pickgoal">ここへ配りながら向かう</button></div><i></i></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -359,7 +371,7 @@
   var btn = {
     locate: q('[data-act=locate]'), rec: q('[data-act=rec]'), fix: q('[data-act=fix]'),
     list: q('[data-act=list]'), full: q('[data-act=full]'), pins: q('[data-act=pins]'), memo: q('[data-act=memo]'),
-    roads: q('[data-act=roads]'), lu: q('[data-act=lu]'), route: q('[data-act=route]')
+    roads: q('[data-act=roads]'), lu: q('[data-act=lu]'), parks: q('[data-act=parks]'), route: q('[data-act=route]')
   };
   var elOsm = q('.izm-osm'), elOsmT = q('.izm-osm-t'), elPlt = q('.izm-plt'), elRt = q('.izm-rt');
 
@@ -500,12 +512,26 @@
     v.tx = (S.cw - BW * v.s) / 2 - OB[0] * v.s;
     v.ty = TOP + (S.ch - TOP - BOTTOM - BH * v.s) / 2 - OB[1] * v.s;
   }
+  /* the buttons on the right stay above the bottom bar and the credit: smaller (izm-compact), then without + / −
+     (izm-tiny); when they still meet the credit, it moves to the left of them */
+  function fitSide() {
+    var side = q('.izm-side'), attr = q('.izm-attr'), bar = q('.izm-bar');
+    if (!side || !attr || !bar) return;
+    side.classList.remove('izm-compact', 'izm-tiny'); attr.classList.remove('izm-attr-l');
+    var ab = attr.getBoundingClientRect(), lim = bar.getBoundingClientRect().top - 8;
+    if (ab.height > 0 && ab.right > side.getBoundingClientRect().left - 4) lim = Math.min(lim, ab.top - 6);
+    if (side.getBoundingClientRect().bottom > lim) side.classList.add('izm-compact');
+    if (side.getBoundingClientRect().bottom > lim) side.classList.add('izm-tiny');
+    var sb = side.getBoundingClientRect();
+    if (ab.height > 0 && sb.bottom > ab.top - 4 && ab.right > sb.left - 4) attr.classList.add('izm-attr-l');
+  }
   function resize(refit) {
     if (ready && !S.fs && !S.memoDlg) {
       var BW = OB[2] - OB[0], BH = OB[3] - OB[1];
       var want = Math.round(Math.min(Math.max(root.clientWidth * BH / BW + TOP + BOTTOM, 380), (window.innerHeight || 800) * 0.82));
       if (Math.abs(root.offsetHeight - want) > 1) root.style.height = want + 'px';
     }
+    fitSide();
     var r = root.getBoundingClientRect();
     var cw = Math.max(1, Math.round(r.width)), ch = Math.max(1, Math.round(r.height));
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -797,6 +823,101 @@
     for (var i = 0; i < PINS.length; i++) {
       var s = pinScreen(PINS[i]), d = Math.hypot(pt.x - s[0], pt.y - (pinM ? s[1] - 13 : s[1]));
       if (d < (pinM ? 18 : 12) && d <= best) { best = d; hit = i; }
+    }
+    return hit;
+  }
+  /* ---------- 公園: a blue pin with a white P (parks-v1.json, from OpenStreetMap) ---------- */
+  var PARKS = null, parksLoading = false, parksWait = [], PARK_COL = '#1479ff';
+  function loadParks(cb) {
+    if (PARKS) { if (cb) cb(true); return; }
+    if (cb) parksWait.push(cb);
+    if (parksLoading) return;
+    parksLoading = true;
+    function done(ok) {
+      parksLoading = false;
+      var list = parksWait; parksWait = [];
+      list.forEach(function (f) { f(ok); });
+      updateButtons(); draw();
+    }
+    var x = new XMLHttpRequest();
+    x.open('GET', BASE + 'parks-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
+    x.onload = function () {
+      if (x.status >= 200 && x.status < 300) {
+        try {
+          PARKS = (JSON.parse(x.responseText).p || []).map(function (r) { return { x: +r[0], y: +r[1], name: String(r[2] || ''), m2: +r[3] || 0 }; })
+            .filter(function (pk) { return isFinite(pk.x) && isFinite(pk.y); });
+          done(true); return;
+        } catch (e) {}
+      }
+      if (x.status === 404) { PARKS = []; done(true); return; }   // the data is not made yet
+      done(false);
+    };
+    x.onerror = function () { done(false); };
+    x.send();
+  }
+  /* 'pin' when the map is close, 'badge' (a round mark with P) farther, 'dot' for the whole ward */
+  function parkMode() { var s = S.view.s; return s >= 0.5 ? 'pin' : s >= 0.2 ? 'badge' : 'dot'; }
+  function drawParkPin(c, x, y, big) {
+    var k = big ? 1.3 : 1, r = 8.6 * k, h = 23 * k;
+    c.save();
+    c.translate(x, y);
+    c.beginPath(); c.ellipse(0, 0, 4.5 * k, 1.8 * k, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.45)'; c.fill();
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(-2.5 * k, -5 * k, -r, -8.5 * k, -r, -h + r);
+    c.arc(0, -h + r, r, Math.PI, 0);
+    c.bezierCurveTo(r, -8.5 * k, 2.5 * k, -5 * k, 0, 0);
+    c.closePath();
+    c.fillStyle = PARK_COL; c.fill();
+    c.lineWidth = 1.6; c.strokeStyle = '#fff'; c.stroke();
+    c.fillStyle = '#fff'; c.font = '800 ' + (11.5 * k).toFixed(1) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('P', 0.3 * k, -h + r + 0.8 * k);
+    c.restore();
+  }
+  function drawParkBadge(c, x, y) {
+    c.beginPath(); c.arc(x, y, 6.6, 0, Math.PI * 2); c.fillStyle = PARK_COL; c.fill();
+    c.lineWidth = 1.3; c.strokeStyle = '#fff'; c.stroke();
+    c.fillStyle = '#fff'; c.font = '800 9px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('P', x + 0.3, y + 0.6);
+  }
+  function drawParkDot(c, x, y) {
+    c.beginPath(); c.arc(x, y, 2.6, 0, Math.PI * 2); c.fillStyle = PARK_COL; c.fill();
+    c.lineWidth = 0.8; c.strokeStyle = 'rgba(255,255,255,.85)'; c.stroke();
+  }
+  function drawParks(c) {
+    if (!PARKS || !PARKS.length) return;
+    var mode = parkMode(), fn = mode === 'pin' ? drawParkPin : mode === 'badge' ? drawParkBadge : drawParkDot;
+    c.save();
+    for (var i = PARKS.length - 1; i >= 0; i--) {
+      if (i === S.selPark) continue;
+      var s = pinScreen(PARKS[i]);
+      if (s[0] < -30 || s[1] < -10 || s[0] > S.cw + 30 || s[1] > S.ch + 40) continue;
+      fn(c, s[0], s[1], false);
+    }
+    if (S.selPark >= 0 && PARKS[S.selPark]) { var t = pinScreen(PARKS[S.selPark]); (mode === 'dot' ? drawParkBadge : drawParkPin)(c, t[0], t[1], true); }
+    c.restore();
+  }
+  function drawParkLabel(c, pk) {
+    var s = pinScreen(pk), txt = pk.name || '公園';
+    if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
+    c.font = '700 13px ' + FONT;
+    var lift = parkMode() === 'dot' ? 10 : 23 * 1.3;
+    var w = c.measureText(txt).width + 20, h = 28, x = s[0] - w / 2, y = s[1] - lift - h - 6;
+    x = Math.max(6, Math.min(S.cw - w - 6, x));
+    if (y < 6) y = s[1] + 10;
+    roundRect(c, x, y, w, h, 8);
+    c.fillStyle = 'rgba(10,14,24,.95)'; c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = PARK_COL; c.stroke();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(txt, x + w / 2, y + h / 2 + 0.5);
+    c.textAlign = 'start'; c.textBaseline = 'alphabetic';
+  }
+  function pickPark(pt) {
+    var hit = -1, best = 1e9, mode = parkMode();
+    if (!PARKS) return -1;
+    for (var i = 0; i < PARKS.length; i++) {
+      var s = pinScreen(PARKS[i]), d = Math.hypot(pt.x - s[0], pt.y - (mode === 'pin' ? s[1] - 14 : s[1]));
+      if (d < (mode === 'pin' ? 18 : 12) && d <= best) { best = d; hit = i; }
     }
     return hit;
   }
@@ -1201,10 +1322,12 @@
     if (S.hand && HAND) drawHandDraft(ctx, map);
     // pins, memos, the user's dot and labels stand upright at their (turned) places
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (S.parksOn) drawParks(ctx);
     if (S.pinsOn) drawPins(ctx);
     drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
+    if (S.parksOn && PARKS && S.selPark >= 0 && PARKS[S.selPark]) drawParkLabel(ctx, PARKS[S.selPark]);
     drawPick(ctx);
     placePick();
     if (again) draw();
@@ -1239,9 +1362,11 @@
     btn.memo.classList.toggle('izm-on', S.memoMode);
     btn.roads.classList.toggle('izm-on', S.roadsOn);
     btn.lu.classList.toggle('izm-on', S.luOn);
+    btn.parks.classList.toggle('izm-on', S.parksOn);
     btn.route.classList.toggle('izm-on', S.rt);
-    elOsm.hidden = !S.roadsOn && !S.luOn;
-    elOsmT.textContent = S.roadsOn && S.luOn ? '道路・土地' : S.roadsOn ? '道路' : '土地';
+    var osm = [S.roadsOn ? '道路' : '', S.luOn ? '土地' : '', S.parksOn && PARKS && PARKS.length ? '公園' : ''].filter(Boolean);
+    elOsm.hidden = !osm.length;
+    elOsmT.textContent = osm.join('・');
     elPlt.hidden = !S.luOn;
     elLegend.hidden = !S.pinsOn || !PINS.length;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
@@ -1250,6 +1375,7 @@
     btn.full.innerHTML = S.fs ? ICON.unfull + '<span>戻る</span>' : ICON.full + '<span>全画面</span>';
     elHud.hidden = !S.rec;
     updateHud();
+    fitSide();
   }
   /* ---------- the long-pressed place: its 座標 (緯度, 経度) with a button that copies them ---------- */
   function pickText(w) { var ll = toLL(w[0], w[1]); return ll[0].toFixed(6) + ', ' + ll[1].toFixed(6); }
@@ -2436,7 +2562,7 @@
     /* ---- roads walked once (either way): pick the way so that every point is left about as often as it is reached;
        first each road from the end with more arrivals, then chains of these roads turned round from a point with too
        many arrivals to one with too many departures ---- */
-    function orientZig(W, arcs, zig, s, t) {
+    function orientZig(W, arcs, zig, s, t, prefer) {
       if (!zig.length) return;
       var n = W.nV, D = new Int32Array(n), dir = new Int8Array(zig.length), at = {}, k;
       arcs.forEach(function (a) { D[a.v]++; D[a.u]--; });
@@ -2445,7 +2571,7 @@
       function tail(k) { var e = W.e[zig[k]]; return dir[k] > 0 ? e.a : e.b; }
       for (k = 0; k < zig.length; k++) {
         var e = W.e[zig[k]];
-        dir[k] = D[e.a] >= D[e.b] ? 1 : -1;
+        dir[k] = prefer && prefer[zig[k]] ? prefer[zig[k]] : D[e.a] >= D[e.b] ? 1 : -1;
         D[tail(k)]--; D[head(k)]++;
         (at[e.a] || (at[e.a] = [])).push(k);
         if (e.b !== e.a) (at[e.b] || (at[e.b] = [])).push(k);
@@ -2609,8 +2735,9 @@
     }
 
     /* ---- plan: walk every road side to do (reqF / reqB) not in `done`, from s to t; with `only` (a mark for each
-       road), only the roads marked ---- */
-    function plan(W, done, s, t, pre, creditPre, only) {
+       road), only the roads marked; `prefer` (1 / -1 for each road, or null): the way a road crossed in a zigzag is
+       walked first (see orientZig) ---- */
+    function plan(W, done, s, t, pre, creditPre, only, prefer) {
       var n = W.nV, seen = new Uint8Array(n), queue = [s], i, k;
       seen[s] = 1;
       while (queue.length) {
@@ -2640,7 +2767,7 @@
         if (sl & 1) { arcs.push(arc(W, i, 1, 0)); left += e.len; }
         if (sl & 2) { arcs.push(arc(W, i, -1, 0)); left += e.len; }
       }
-      orientZig(W, arcs, zig, s, t);
+      orientZig(W, arcs, zig, s, t, prefer);
       balance(W, arcs, s, t);
       connect(W, arcs, s);
       if (s !== t) {
@@ -2755,6 +2882,61 @@
       }
       return best >= 0 ? best : ch.c;
     }
+    /* ---- a walk from s to t that delivers on the way (配りながら向かう) ----
+       The spine: the way from s to t with the transit costs (along roads still to do, off the roads walked before).
+       The roads still to do within `half` metres of the spine (and dead-end roads off it up to LEG_SPUR_M long) are
+       walked like a part of the route, from s to t. On the spine a road delivered one side at a time (not e.zig) is
+       delivered only on the right side going toward t (no going back along the way; its other side stays to do).
+       The widest band (LEG_HALF) whose walk fits D + D x LEG_X (at least LEG_ADD_MIN, at most LEG_ADD_MAX more,
+       D = the shortest way) is used; with none, the narrowest. */
+    var LEG_HALF = [80, 50, 25, 0], LEG_SPUR_M = 120, LEG_X = 1.5, LEG_ADD_MIN = 400, LEG_ADD_MAX = 2000;
+    function legPlan(W, mask, s, t, pre, creditPre, halves) {
+      var E = W.e.length, i, k, res, HS = halves || LEG_HALF;
+      if (s === t) {
+        res = plan(W, mask, s, t, pre, creditPre, new Uint8Array(E));
+        if (res) { res.D = 0; res.half = 0; res.walk = 0; res.budget = 0; }
+        return res;
+      }
+      W.tw = null;
+      var D = dijkstra(W, [s], function (v) { return v === t; }).dist[t];
+      if (!isFinite(D)) return null;
+      setTransit(W, mask, null);
+      var path = pathTo(W, dijkstra(W, [s], function (v) { return v === t; }), t);
+      var onV = new Uint8Array(W.nV), dirOn = new Int8Array(E), srcs = [s];
+      onV[s] = 1;
+      for (k = 0; k < path.length; k++) {
+        var pe = W.e[path[k][0]];
+        dirOn[path[k][0]] = path[k][1];
+        if (!onV[pe.a]) { onV[pe.a] = 1; srcs.push(pe.a); }
+        if (!onV[pe.b]) { onV[pe.b] = 1; srcs.push(pe.b); }
+      }
+      var far = HS[0] + LEG_SPUR_M;
+      W.tw = null;
+      var band = dijkstra(W, srcs, function (v, d) { return d > far; }).dist;
+      // the sides to deliver: on the spine, a road delivered one side at a time only on the right side going toward t;
+      // a road crossed in a zigzag is first turned toward t (dirOn)
+      var m2 = mask ? mask.slice() : new Uint8Array(E * 2);
+      for (i = 0; i < E; i++) if (dirOn[i] && !W.e[i].zig) m2[2 * i + (dirOn[i] > 0 ? 1 : 0)] = 1;
+      var budget = D + Math.max(LEG_ADD_MIN, Math.min(LEG_ADD_MAX, D * LEG_X)), preM = pre ? plen(pre.p) * W.mpu : 0, best = null;
+      for (var h = 0; h < HS.length; h++) {
+        var half = HS[h], only = new Uint8Array(E);
+        for (i = 0; i < E; i++) {
+          var e = W.e[i];
+          if (!e.req) continue;
+          var da = band[e.a], db = band[e.b];
+          if (dirOn[i] || (half > 0 && (Math.max(da, db) <= half ||
+              (Math.min(da, db) <= half && e.len <= LEG_SPUR_M && W.deg[da <= db ? e.b : e.a] === 1)))) only[i] = 1;
+        }
+        setTransit(W, m2, only);
+        res = plan(W, m2, s, t, pre, creditPre, only, dirOn);
+        if (!res || res.t !== t) continue;
+        var walk = route(W, res.seq, pre, res.preId, res.preGot).total - preM;
+        res.D = D; res.half = half; res.walk = walk; res.budget = budget;
+        best = res;
+        if (walk <= budget) break;
+      }
+      return best;
+    }
     function edgesAround(W, x0, y0, x1, y1) {
       if (W.Gd) return edgesIn(W.Gd, x0, y0, x1, y1);
       var out = [];
@@ -2806,8 +2988,13 @@
       return best;
     }
 
-    /* ---- the route as one line, with distances (metres) ---- */
-    function route(W, seq, pre, preId, preGot) {
+    /* the part of road near.e from its end v to the spot near (walked after the end of a route: to a 目的地) */
+    function partTo(W, near, v) {
+      var e = W.e[near.e];
+      return v === e.a ? { w: near.e, dir: 1, p: subLine(e.p, 0, near.along) } : { w: near.e, dir: -1, p: reversed(subLine(e.p, near.along, plen(e.p))) };
+    }
+    /* ---- the route as one line, with distances (metres); post: a part of a road walked after the end ---- */
+    function route(W, seq, pre, preId, preGot, post) {
       var mpu = W.mpu, steps = [], X = [], Y = [], S = [], tot = 0;
       function add(w, dir, kind, p, id, got) {
         var i0 = X.length ? X.length - 1 : 0, j = 0;
@@ -2827,6 +3014,7 @@
         add(pre.w, pre.dir, pg ? 0 : 1, pre.p, null, pg);
       }
       seq.forEach(function (a) { var p = W.e[a.w].p; add(a.w, a.dir, a.kind, a.dir > 0 ? p : reversed(p), null, a.got); });
+      if (post && plen(post.p) * mpu >= 0.5) add(post.w, post.dir, 1, post.p, null, 0);
       return { steps: steps, x: new Float64Array(X), y: new Float64Array(Y), s: new Float64Array(S), total: tot, mpu: mpu };
     }
     function bearingBetween(R, i, j) { return Math.atan2(R.x[j] - R.x[i], -(R.y[j] - R.y[i])) * 180 / Math.PI; }
@@ -3145,7 +3333,7 @@
       nearest: nearest, startFrom: startFrom, nearestReqVertex: nearestReqVertex, plen: plen, totals: totals,
       snapTrace: snapTrace, tracePieces: tracePieces, residential: residential, passes: passes, zigDone: zigDone,
       buildWard: buildWard, sideBits: sideBits, sideValues: sideValues, sideLeft: sideLeft, sidesLeft: sidesLeft, pickChunk: pickChunk,
-      chunkEnd: chunkEnd, edgesAround: edgesAround, dijkstra: dijkstra, setTransit: setTransit, TW: TW
+      chunkEnd: chunkEnd, edgesAround: edgesAround, dijkstra: dijkstra, setTransit: setTransit, TW: TW, legPlan: legPlan, partTo: partTo
     };
   })();
   /* ROUTER-END */
@@ -3163,7 +3351,8 @@
   var RP = {
     W: null, lv: 0, done: null, skip: [], walked: [], start: null, started: false, only: null, end: -1, chunk: null,
     seq: [], pre: null, preId: -1, preGot: 0, R: null, T: null, endV: -1, endPt: null, parts: 0,
-    doneLen: 0, doneVal: 0, doneN: 0, noMore: false, restored: false, building: false
+    doneLen: 0, doneVal: 0, doneN: 0, noMore: false, restored: false, building: false,
+    goal: null, goalFail: false, legN: 0, legEnd: -1, startPrev: null, post: null
   };
   var rtSaveT = 0;
   var TURN = {
@@ -3570,47 +3759,112 @@
     for (var i = 0; i < W.e.length; i++) { if (!only[i]) continue; var lf = RT.sideLeft(W, i, RP.done); if (lf) m += lf[0]; }
     return m;
   }
+  /* where the user is, when the route first goes from there to the start point chosen on the map, delivering on the
+     way (配りながら開始地点へ向かう: the user is farther than RT_START_NEAR_M from it and has not reached it); else null */
+  function rtUserStart(W, nav) {
+    if (!RP.start || (nav && RP.started) || S.rtApp === 'direct') return null;
+    if (!S.fix || Date.now() - S.lastFixAt > 60000) return null;
+    var up = toW(S.fix.lat, S.fix.lon), dx = up[0] - RP.start[0], dy = up[1] - RP.start[1];
+    if (Math.sqrt(dx * dx + dy * dy) * graphMpu() <= RT_START_NEAR_M) return null;
+    var near = RT.nearest(W, up[0], up[1]);
+    if (!near) return null;
+    var ang = nav ? walkAngle() : null;
+    if (near.d <= RT_NEAR_M) { var s0 = RT.startFrom(W, near, ang); s0.near = near; s0.free = ang == null; return s0; }
+    return { s: RT.startFrom(W, near, null).s, pre: null };
+  }
+  /* the end of the road of the 目的地 nearer to it, and the part of that road from there to the 目的地 */
+  function rtGoalVertex(W) {
+    if (!RP.goal) return null;
+    var nr = RT.nearest(W, RP.goal[0], RP.goal[1]);
+    if (!nr) return null;
+    var e = W.e[nr.e], v = nr.along >= RT.plen(e.p) / 2 ? e.b : e.a;
+    return { v: v, near: nr, post: RT.partTo(W, nr, v) };
+  }
+  /* fn(st) made from st; when the way of walking is not known (standing, or a start point), also from the other end of
+     the road: the shorter route (a walk delivering on the way: the one delivering more, then the shorter) */
+  function rtBestStart(W, st, fn, leg) {
+    var res = fn(st);
+    if (st.free && st.pre && st.near) {
+      var alt = RT.startFrom(W, st.near, st.pre.dir > 0 ? st.near.seg + Math.PI : st.near.seg);
+      alt.near = st.near;
+      var res2 = fn(alt);
+      if (res2 && res) {
+        var t1 = RT.route(W, res.seq, st.pre, res.preId, res.preGot).total, t2 = RT.route(W, res2.seq, alt.pre, res2.preId, res2.preGot).total;
+        if (leg && res2.half !== res.half ? res2.half > res.half : t2 < t1 - 1) return { res: res2, st: alt };
+      } else if (res2) return { res: res2, st: alt };
+    }
+    return { res: res, st: st };
+  }
   /* (re)make the route from where it starts; replan = after leaving the route: the parts being walked go on while
-     enough of them is left, else the next part is chosen */
+     enough of them is left, else the next part is chosen. With a 目的地 (RP.goal): from the start to it, delivering on
+     the way, and no more parts. When the start point chosen on the map is far from the user: first from the user to
+     it, delivering on the way (RP.legN steps, up to RP.legEnd metres) */
   function rtPlanFromHere(nav, replan) {
     var W = RP.W;
-    RP.R = null; RP.T = null; RP.seq = []; RP.noMore = false; RP.endPt = null;
+    RP.R = null; RP.T = null; RP.seq = []; RP.noMore = false; RP.endPt = null; RP.legN = 0; RP.legEnd = -1; RP.goalFail = false; RP.post = null;
     if (!W) return false;
     var st = rtStart(W, nav);
     if (!st) return false;
     if (nav) rtRefreshPassed();
-    var only = null, end = -1, ch = null;
-    if (replan && RP.only && rtLeftIn(RP.only) >= RT_KEEP_PART_M) { only = RP.only; end = RP.end; }
-    else {
-      RT.setTransit(W, RP.done, null);
-      ch = RT.pickChunk(W, RP.done, st.s);
-      if (!ch) { RP.only = null; RP.chunk = null; RP.noMore = true; return false; }
-      RT.setTransit(W, RP.done, ch.only);
-      ch.end = RT.chunkEnd(W, RP.done, ch);
-      only = ch.only; end = ch.end;
+    var us = rtUserStart(W, nav), ms = us ? { s: st.s, pre: null } : st, credit = !us && !!replan;
+    var main = null, only = null, end = -1, ch = null, b;
+    if (RP.goal) {
+      var gv = rtGoalVertex(W);
+      if (!gv) { RP.goalFail = true; return false; }
+      b = rtBestStart(W, ms, function (s1) { return RT.legPlan(W, RP.done, s1.s, gv.v, s1.pre, credit); }, true);
+      if (!b.res) { RP.goalFail = true; return false; }
+      RP.post = gv.post;
+      // the walk ends along the road of the 目的地 (past it): it ends at the 目的地 instead
+      var last = b.res.seq[b.res.seq.length - 1], ge = W.e[gv.near.e];
+      if (last && last.w === gv.near.e) {
+        var ov = last.dir > 0 ? ge.a : ge.b;
+        b.res.seq = b.res.seq.slice(0, -1); b.res.t = ov;
+        RP.post = RT.partTo(W, gv.near, ov);
+      }
+    } else {
+      if (replan && RP.only && rtLeftIn(RP.only) >= RT_KEEP_PART_M) { only = RP.only; end = RP.end; }
+      else {
+        RT.setTransit(W, RP.done, null);
+        ch = RT.pickChunk(W, RP.done, ms.s);
+        if (!ch) { RP.only = null; RP.chunk = null; RP.noMore = true; return false; }
+        RT.setTransit(W, RP.done, ch.only);
+        ch.end = RT.chunkEnd(W, RP.done, ch);
+        only = ch.only; end = ch.end;
+      }
+      RT.setTransit(W, RP.done, only);
+      b = rtBestStart(W, ms, function (s1) { return RT.plan(W, RP.done, s1.s, end, s1.pre, credit, only); }, false);
+      if (!b.res) return false;
     }
-    RT.setTransit(W, RP.done, only);
-    var res = RT.plan(W, RP.done, st.s, end, st.pre, !!replan, only);
-    // the way of walking is not known (standing, or a start point): the end of the road that gives the shorter route
-    if (st.free && st.pre && st.near) {
-      var alt = RT.startFrom(W, st.near, st.pre.dir > 0 ? st.near.seg + Math.PI : st.near.seg);
-      var res2 = RT.plan(W, RP.done, alt.s, end, alt.pre, !!replan, only);
-      if (res2 && (!res || RT.route(W, res2.seq, alt.pre, res2.preId, res2.preGot).total < RT.route(W, res.seq, st.pre, res.preId, res.preGot).total - 1)) { res = res2; st = alt; }
+    main = b.res; ms = b.st;
+    var seq = main.seq, pre = ms.pre, preId = main.preId, preGot = main.preGot, leg = null;
+    if (us) {
+      // the start point is far: from the user to it first, delivering on the way (not what the route after it delivers)
+      var mask = RP.done.slice();
+      main.seq.forEach(function (a) { if (a.got & 1) mask[2 * a.w] = 1; if (a.got & 2) mask[2 * a.w + 1] = 1; });
+      var lb = rtBestStart(W, us, function (s1) { return RT.legPlan(W, mask, s1.s, ms.s, s1.pre, !!replan); }, true);
+      if (lb.res) {
+        leg = lb.res; us = lb.st;
+        seq = leg.seq.concat(main.seq); pre = us.pre; preId = leg.preId; preGot = leg.preGot;
+      }
     }
-    if (!res) return false;
     if (ch) RP.chunk = ch;
-    RP.only = only; RP.end = res.t;
-    RP.seq = res.seq; RP.pre = st.pre; RP.preId = res.preId; RP.preGot = res.preGot;
-    RP.R = RT.route(W, res.seq, st.pre, res.preId, res.preGot);
+    if (RP.goal) { RP.only = null; RP.chunk = null; } else RP.only = only;
+    RP.end = main.t;
+    RP.seq = seq; RP.pre = pre; RP.preId = preId; RP.preGot = preGot;
+    RP.R = RT.route(W, seq, pre, preId, preGot, RP.post);
     RP.T = RT.turns(W, RP.R);
-    RP.endV = res.t; RP.endPt = [W.vx[res.t], W.vy[res.t]];
+    if (leg) {
+      RP.legN = leg.seq.length + (pre && RT.plen(pre.p) * W.mpu >= 0.5 ? 1 : 0);
+      RP.legEnd = RP.legN ? RP.R.steps[RP.legN - 1].s1 : 0;
+    }
+    RP.endV = main.t; RP.endPt = [W.vx[main.t], W.vy[main.t]];
     RP.parts = 1;
     return RP.R.steps.length > 0;
   }
-  /* the next part of the route, from its end (while guiding, when the end is near) */
+  /* the next part of the route, from its end (while guiding, when the end is near); none on the way to a 目的地 */
   function rtExtend() {
     var W = RP.W, R = RP.R;
-    if (!W || !R || RP.noMore || RP.endV < 0) return false;
+    if (!W || !R || RP.noMore || RP.endV < 0 || RP.goal) return false;
     var mask = RP.done.slice();
     R.steps.forEach(function (sp) { if (sp.got & 1) mask[2 * sp.w] = 1; if (sp.got & 2) mask[2 * sp.w + 1] = 1; });
     rtRefreshPassed();
@@ -3625,16 +3879,16 @@
     for (var i = 0; i < only.length; i++) if (ch.only[i]) only[i] = 1;
     RP.only = only; RP.end = res.t; RP.chunk = ch;
     RP.seq = RP.seq.concat(res.seq);
-    RP.R = RT.route(W, RP.seq, RP.pre, RP.preId, RP.preGot);
+    RP.R = RT.route(W, RP.seq, RP.pre, RP.preId, RP.preGot, RP.post);
     RP.T = RT.turns(W, RP.R);
     RP.endV = res.t; RP.endPt = [W.vx[res.t], W.vy[res.t]];
     RP.parts++;
     return true;
   }
-  /* households, 集合住宅 and their 戸数 that the route delivers from step i0 on */
-  function rtRouteStats(R, i0) {
-    var W = RP.W, got = {}, out = { val: 0, pins: 0, units: 0 };
-    for (var i = i0 || 0; i < R.steps.length; i++) { var sp = R.steps[i]; if (sp.got) got[sp.w] = (got[sp.w] || 0) | sp.got; }
+  /* households, 集合住宅 and their 戸数 that the route delivers from step i0 on (up to step i1) */
+  function rtRouteStats(R, i0, i1) {
+    var W = RP.W, got = {}, out = { val: 0, pins: 0, units: 0 }, n = i1 == null ? R.steps.length : Math.min(i1, R.steps.length);
+    for (var i = i0 || 0; i < n; i++) { var sp = R.steps[i]; if (sp.got) got[sp.w] = (got[sp.w] || 0) | sp.got; }
     for (var w in got) {
       var e = W.e[w], g = got[w] & RT.sidesLeft(W, +w, RP.done);
       if (g & 1) { out.val += e.vF; out.pins += e.nF; out.units += e.uF; }
@@ -3650,7 +3904,7 @@
     if (!RP.W || !GRAPH) return;
     var ids = [];
     for (var i = 0; i < RP.done.length; i++) if (RP.done[i]) ids.push(i);
-    sset('rtward', { v: 2, gd: GRAPH.date, n: RP.W.e.length, done: ids, skip: RP.skip || [], start: RP.start, nav: !!S.nav, t: Date.now() });
+    sset('rtward', { v: 2, gd: GRAPH.date, n: RP.W.e.length, done: ids, skip: RP.skip || [], start: RP.start, goal: RP.goal, nav: !!S.nav, t: Date.now() });
   }
   function rtSaveSoon() { if (!rtSaveT) rtSaveT = setTimeout(rtSave, 3000); }
   function rtRestore() {
@@ -3663,19 +3917,56 @@
     }
     RP.skip = (Array.isArray(sv.skip) ? sv.skip : []).filter(function (i) { return typeof i === 'number' && i >= 0 && i < W.e.length; });
     RP.start = Array.isArray(sv.start) && isFinite(sv.start[0]) && isFinite(sv.start[1]) ? sv.start : null;
+    RP.goal = Array.isArray(sv.goal) && isFinite(sv.goal[0]) && isFinite(sv.goal[1]) ? sv.goal : null;
     (sv.done || []).forEach(function (id) { if (id >= 0 && id < RP.done.length) RP.done[id] = 1; });
     return !!sv.nav;
   }
 
   /* a long press on the map: the start point there (the route panel opens if it was closed) */
   function rtPlaceAt(p) {
-    if (S.nav) { toast('案内中は開始地点を変えられません。変えるときは「終了」を押してから長押ししてください', 4500); return; }
+    if (S.nav) { toast('案内中は開始地点を変えられません。ここへ行くときは「ここへ配りながら向かう」を押してください', 4500); return; }
     if (!S.rt) { S.rtWantAt = p; rtOpen(); return; }
     if (!RP.W || RP.building) { S.rtWantAt = p; return; }
-    RP.start = [r1(p[0]), r1(p[1])];
+    RP.startPrev = { was: RP.start, now: [r1(p[0]), r1(p[1])] };
+    RP.start = RP.startPrev.now;
     rtPlanFromHere(false);
     rtSave(); rtRender(); draw();
     toast('ここを開始地点にしました', 1800);
+  }
+  /* 「ここへ配りながら向かう」 on the card of a long-pressed place: that place is the 目的地. The long press also made it
+     the start point: the start point goes back to what it was before */
+  function rtGoalAt(w) {
+    var g = [r1(w[0]), r1(w[1])], sp = RP.startPrev;
+    function same(a, b) { return !!a && !!b && Math.abs(a[0] - b[0]) < 0.6 && Math.abs(a[1] - b[1]) < 0.6; }
+    closePick();
+    if (same(S.rtWantAt, g)) S.rtWantAt = null;
+    if (sp && same(sp.now, g) && same(RP.start, g)) RP.start = sp.was;
+    RP.startPrev = null;
+    RP.goal = g;
+    if (!S.rt) rtOpen();
+    else if (RP.W && !RP.building) {
+      if (S.nav) navReplan(false); else { rtPlanFromHere(false); rtShowRoute(); }
+    }
+    if (S.nav) say('目的地へ、配りながら向かいます');
+    rtSave(); rtRender(); draw();
+    toast('ここを目的地にしました。' + (S.nav ? '配りながら向かいます' : '「案内開始」を押すと、配りながら向かいます'), 3500);
+  }
+  function rtGoalOff() {
+    if (!RP.goal) return;
+    RP.goal = null;
+    if (RP.W && !RP.building) { if (S.nav) navReplan(false); else rtPlanFromHere(false); }
+    if (S.nav) say('目的地をやめました。配るルートを案内します');
+    rtSave(); rtRender(); draw();
+    toast('目的地をやめました' + (S.nav ? '。ここから配るルートを案内します' : ''), 2500);
+  }
+  /* how to go to the start point chosen on the map: 'deliver' = delivering on the way, 'direct' = straight there */
+  function rtSetApp(m) {
+    if (S.rtApp === m) return;
+    S.rtApp = m; sset('rtapp', m);
+    if (RP.W && !RP.building) { if (S.nav) navReplan(true); else rtPlanFromHere(false); }
+    if (S.nav) say(m === 'direct' ? 'まっすぐ開始地点へ向かってください' : '配りながら開始地点へ向かいます');
+    rtRender(); draw();
+    toast(m === 'direct' ? '開始地点まで、配らずにまっすぐ向かいます' : '開始地点まで、配りながら向かいます', 2500);
   }
   /* the start point = where the user is */
   function rtStartHere() {
@@ -3723,7 +4014,7 @@
     updateStatus(); updateButtons();
     var want = !!S.rtWantAt;
     rtEnsure(function () { if (!want) rtShowRoute(); });
-    if (!want && !S.rtHinted) { S.rtHinted = true; toast('地図を1秒長押しすると、そこを開始地点にできます', 3500); }
+    if (!want && !S.rtHinted) { S.rtHinted = true; toast('地図を1秒長押しすると、そこを開始地点か目的地にできます', 3500); }
   }
   function rtClose() {
     if (S.nav) return;
@@ -3738,7 +4029,7 @@
     for (var i = 0; i < R.x.length && R.s[i] <= 1200; i++) {
       b[0] = Math.min(b[0], R.x[i]); b[1] = Math.min(b[1], R.y[i]); b[2] = Math.max(b[2], R.x[i]); b[3] = Math.max(b[3], R.y[i]);
     }
-    if (RP.start) { b[0] = Math.min(b[0], RP.start[0]); b[1] = Math.min(b[1], RP.start[1]); b[2] = Math.max(b[2], RP.start[0]); b[3] = Math.max(b[3], RP.start[1]); }
+    [RP.start, RP.goal].forEach(function (q) { if (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); } });
     var top = elRt && !elRt.hidden ? elRt.offsetTop + elRt.offsetHeight + 10 : TOP;
     var aw = Math.max(120, S.cw - 40), ah = Math.max(120, S.ch - top - BOTTOM - 20);
     S.follow = false;
@@ -3752,15 +4043,29 @@
     var W = RP.W;
     if (!GRAPH) return graphFailed ? '道路のつながりのデータを読み込めませんでした' : '道路のつながりのデータを読み込み中…';
     if (RP.building || !W) return '板橋区の道路と住居を調べています…';
-    if (!RP.R) return RP.noMore ? '配る道が残っていません' + (W.walkedLen >= 1 ? '（記録で通った道を除いています）' : '') : 'ルートを作れませんでした';
-    var ch = RP.chunk, h = '', st = rtRouteStats(RP.R, 0);
-    if (ch) {
-      var place = districtAt(W.vx[ch.c], W.vy[ch.c]);
-      h += (ch.d >= 80 ? '開始地点から ' + fmtDist(ch.d) + ' 先の' : '') + (place ? '<b>' + esc(place) + '</b>のあたり' : 'このあたり') + 'から配ります<br>';
+    if (!RP.R) {
+      if (RP.goal) return RP.goalFail ? '目的地までの道が見つかりませんでした' : 'ルートを作れませんでした';
+      return RP.noMore ? '配る道が残っていません' + (W.walkedLen >= 1 ? '（記録で通った道を除いています）' : '') : 'ルートを作れませんでした';
     }
-    h += '最初の区切り：ルート <b>' + fmtDist(RP.R.total) + '</b>・約' + fmtDurJa(RP.R.total / WALK_MPS * 1000) + '・約 <b>' + Math.round(st.val) + '戸</b>';
-    if (st.pins) h += '（集合住宅 ' + st.pins + '棟・' + Math.round(st.units) + '戸）';
-    h += '<br><span class="izm-sub">' + MODE_SUB[S.rtMode] + '</span>';
+    var ch = RP.chunk, h = '', nL = RP.legEnd >= 0 ? RP.legN : 0, rest = RP.R.total - (nL ? RP.legEnd : 0), st;
+    if (nL) {
+      var ls = rtRouteStats(RP.R, 0, nL);
+      h += '開始地点まで配りながら：<b>' + fmtDist(RP.legEnd) + '</b>・約' + fmtDurJa(RP.legEnd / WALK_MPS * 1000) + '・約 <b>' + Math.round(ls.val) + '戸</b><br>';
+    }
+    st = rtRouteStats(RP.R, nL);
+    if (RP.goal) {
+      h += (nL ? '開始地点から' : '') + '目的地まで配りながら：ルート <b>' + fmtDist(rest) + '</b>・約' + fmtDurJa(rest / WALK_MPS * 1000) + '・約 <b>' + Math.round(st.val) + '戸</b>';
+      if (st.pins) h += '（集合住宅 ' + st.pins + '棟・' + Math.round(st.units) + '戸）';
+      h += '<br><span class="izm-sub">目的地に着くと案内が終わります。' + MODE_SUB[S.rtMode] + '</span>';
+    } else {
+      if (ch) {
+        var place = districtAt(W.vx[ch.c], W.vy[ch.c]);
+        h += (ch.d >= 80 ? '開始地点から ' + fmtDist(ch.d) + ' 先の' : '') + (place ? '<b>' + esc(place) + '</b>のあたり' : 'このあたり') + 'から配ります<br>';
+      }
+      h += (nL ? '開始地点から' : '') + '最初の区切り：ルート <b>' + fmtDist(rest) + '</b>・約' + fmtDurJa(rest / WALK_MPS * 1000) + '・約 <b>' + Math.round(st.val) + '戸</b>';
+      if (st.pins) h += '（集合住宅 ' + st.pins + '棟・' + Math.round(st.units) + '戸）';
+      h += '<br><span class="izm-sub">' + MODE_SUB[S.rtMode] + '</span>';
+    }
     if (RP.doneLen >= 1) h += '<br>配った道 <b>' + fmtDist(RP.doneLen) + '</b>・約' + Math.round(RP.doneVal) + '戸<span class="izm-sub">（' + (rtCfg().hist !== 'off' && W.walkedLen >= 1 ? '記録で通った道を含みます。' : '') + 'ルートから外しています）</span>';
     if (!W.valued) h += '<br><span class="izm-sub">' + (luFailed ? '住居のデータを読み込めなかったため、道路の両側に配ります' : '住居のデータを読み込み中…') + '</span>';
     return h;
@@ -3774,6 +4079,8 @@
     var fresh = S.fix && Date.now() - S.lastFixAt < 60000;
     var h = '<div class="izm-rt-dia"><span>開始地点</span><b class="izm-rt-st">' + (RP.start ? '地図の旗' : fresh ? '現在地' : '地図の真ん中') + '</b>' +
       (RP.start || !fresh ? '<button type="button" class="izm-btn izm-sm" data-act="rtcenter">現在地にする</button>' : '') + close + '</div>';
+    if (RP.goal) h += '<div class="izm-rt-dia izm-rt-goal"><span>目的地</span><b class="izm-rt-st">地図のゴール</b>' +
+      '<button type="button" class="izm-btn izm-sm" data-act="rtgoaloff">目的地をやめる</button></div>';
     h += '<div class="izm-rt-sum">' + rtSummary() + '</div>';
     if (!GRAPH) {
       if (graphFailed) h += '<div class="izm-row"><button type="button" class="izm-btn izm-sm" data-act="rtretry">もう一度読み込む</button></div>';
@@ -3782,6 +4089,9 @@
     }
     h += '<div class="izm-row izm-rt-hist"><span>配り方</span>' + ['auto', 'right', 'zig'].map(function (m) {
       return '<button type="button" class="izm-btn izm-sm' + (S.rtMode === m ? ' izm-sel' : '') + '" data-act="rtmode' + m + '">' + MODE_NAME[m] + '</button>';
+    }).join('') + '</div>';
+    if (RP.start) h += '<div class="izm-row izm-rt-hist"><span>開始地点まで</span>' + [['deliver', '配りながら'], ['direct', 'まっすぐ']].map(function (o) {
+      return '<button type="button" class="izm-btn izm-sm' + (S.rtApp === o[0] ? ' izm-sel' : '') + '" data-act="rtapp' + o[0] + '">' + o[1] + '</button>';
     }).join('') + '</div>';
     h += '<div class="izm-row izm-rt-hist"><span>通った道</span><select class="izm-rt-hs" aria-label="記録で通ったことのある道の扱い">' +
       [['all', 'すべての記録で外す'], ['date', '日付から後で外す'], ['off', '外さない']].map(function (o) {
@@ -3832,6 +4142,10 @@
         rtEnsure();
         break;
       case 'rtgo': navStart(); break;
+      case 'rtgoaloff': rtGoalOff(); break;
+      case 'rtappdeliver': rtSetApp('deliver'); break;
+      case 'rtappdirect': rtSetApp('direct'); break;
+      case 'rtapp': rtSetApp(S.rtApp === 'direct' ? 'deliver' : 'direct'); break;
       case 'rtmode': rtSetMode(S.rtMode === 'auto' ? 'right' : S.rtMode === 'right' ? 'zig' : 'auto'); break;
       case 'rtmodeauto': rtSetMode('auto'); break;
       case 'rtmoderight': rtSetMode('right'); break;
@@ -3874,8 +4188,11 @@
     RP.started = false;
     var vo = S.voice;
     S.voice = true; say(vo ? '案内を開始します' : ''); S.voice = vo;   // a word inside the tap lets the iPhone speak later
-    if (S.fix && Date.now() - S.lastFixAt < 30000) navReplan(false);
-    else { S.nav.planAt = Date.now(); S.nav.approach = true; S.nav.appDist = 0; }
+    if (S.fix && Date.now() - S.lastFixAt < 30000) {
+      navReplan(false);
+      if (RP.legEnd >= 0) say('配りながら開始地点へ向かいます');
+      else if (RP.goal && RP.R) say('配りながら目的地へ向かいます');
+    } else { S.nav.planAt = Date.now(); S.nav.approach = true; S.nav.appDist = 0; S.nav.fresh = true; }
     S.follow = !!S.fix;
     if (S.fix) followNow(false);
     if (S.view.s < 2) zoomAt(2 / S.view.s, S.cw / 2, centerY());
@@ -3887,7 +4204,9 @@
   }
   function navStop() {
     if (!S.nav) return;
+    var reached = !!(S.nav.arrived && RP.goal);
     S.nav = null;
+    if (reached) RP.goal = null;   // the 目的地 was reached: done with it
     watchStop();
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
     // the record started with the guidance ends with it and is saved in 記録一覧
@@ -3898,7 +4217,7 @@
     RP.started = false;
     rtPlanFromHere(false);
     rtSave(); rtRender(); updateButtons(); draw();
-    toast('案内を終わりました。' + (saved ? '歩いた軌跡は記録一覧に保存しました。' : '') + (rtHasProgress() ? '配った道は覚えているので、次はその続きから案内します' : ''), 5000);
+    toast('案内を終わりました。' + (reached ? '目的地に着いたので、目的地はやめました。' : '') + (saved ? '歩いた軌跡は記録一覧に保存しました。' : '') + (rtHasProgress() ? '配った道は覚えているので、次はその続きから案内します' : ''), 5000);
   }
   function navReplan(replan) {
     var N = S.nav;
@@ -3912,14 +4231,21 @@
       var p = toW(S.fix.lat, S.fix.lon), d0 = Math.sqrt((p[0] - R.x[0]) * (p[0] - R.x[0]) + (p[1] - R.y[0]) * (p[1] - R.y[0])) * graphMpu();
       N.approach = d0 > RT_NEAR_M;
       N.appDist = d0;
-      if (!N.approach) rtArrivedAtStart();
+      if (!N.approach && RP.legEnd < 0) rtArrivedAtStart();
     }
     rtSaveSoon();
   }
-  /* the user is on the route: from now on the route is made again from where the user is */
+  /* the user is on the route (past the walk to the start point, when there is one): from now on the route is made
+     again from where the user is */
   function rtArrivedAtStart() {
     RP.started = true;
     if (RP.start) { RP.start = null; rtSaveSoon(); }
+  }
+  /* the walk from the user to the start point chosen on the map (delivering on the way) is done */
+  function rtLegDone() {
+    RP.legEnd = -1; RP.legN = 0;
+    rtArrivedAtStart();
+    say(RP.goal ? '開始地点に着きました。ここから、配りながら目的地へ向かいます' : '開始地点に着きました。ここから配るルートです');
   }
   function navNext() {
     var N = S.nav, T = RP.T;
@@ -3981,15 +4307,17 @@
     S.walk = (S.walk || []).filter(function (w) { return now - w[2] < 20000; });
     if (q === 'ok') { S.walk.push([p[0], p[1], now]); if (S.walk.length > 8) S.walk.shift(); }
     if (!S.follow && now - (S.lastGesture || 0) > 20000) { S.follow = true; followNow(false); updateButtons(); }
+    // guiding started before the user's spot was known: the route is made from the first good fix
+    if (N.fresh && q === 'ok' && f.acc <= 40) { N.fresh = false; navReplan(false); rtRender(); draw(); return; }
     if (!RP.R && !N.arrived) { navReplan(false); rtRender(); draw(); return; }
     if (N.approach) {
       var R0 = RP.R;
       N.appDist = Math.sqrt((p[0] - R0.x[0]) * (p[0] - R0.x[0]) + (p[1] - R0.y[0]) * (p[1] - R0.y[0])) * graphMpu();
       if (N.appDist <= RT_NEAR_M) {
         N.approach = false; N.planAt = now; N.said = {};
-        rtArrivedAtStart();
-        say('ルートの開始地点に着きました');
-      } else if (!N.said.app) { N.said.app = 1; say('ルートの開始地点へ向かってください'); }
+        if (RP.legEnd >= 0) say('ルートに着きました。配りながら開始地点へ向かいます');
+        else { rtArrivedAtStart(); say(RP.goal ? 'ルートに着きました。配りながら目的地へ向かいます' : 'ルートの開始地点に着きました'); }
+      } else if (!N.said.app) { N.said.app = 1; say(RP.start && RP.legEnd < 0 ? 'ルートの開始地点へ向かってください' : 'ルートの始まりへ向かってください'); }
       rtRender(); draw();
       return;
     }
@@ -4002,6 +4330,7 @@
       N.off = 0; N.lastAt = now;
       if (q === 'ok' && m.s > N.prog) N.prog = m.s;
       navMarkDone();
+      if (RP.legEnd >= 0 && N.prog >= RP.legEnd - 8) rtLegDone();
       // the end of the route is near: the next part is added
       if (!RP.noMore && RP.R.total - N.prog < RT_EXT_M) rtExtend();
       navSpeak();
@@ -4015,10 +4344,11 @@
     }
     if (RP.R && !N.arrived && N.prog >= RP.R.total - 12) {
       if (!(!RP.noMore && rtExtend())) {
-        N.arrived = true; N.allDone = true;
+        N.arrived = true; N.allDone = !RP.goal;
         N.prog = RP.R.total;
         navMarkDone();
-        say('ルートの終わりに着きました。配る道が残っていません。お疲れさまでした');
+        if (RP.legEnd >= 0) { RP.legEnd = -1; RP.legN = 0; rtArrivedAtStart(); }
+        say(RP.goal ? '目的地に着きました。お疲れさまでした' : 'ルートの終わりに着きました。配る道が残っていません。お疲れさまでした');
       }
     }
     rtSaveSoon(); rtRender(); draw();
@@ -4057,8 +4387,13 @@
   function rtRenderNav() {
     var N = S.nav, R = RP.R, ic = 'S', dist = '', label = '', sub = '', stale = !S.fix || Date.now() - S.lastFixAt > 30000;
     if (stale) label = S.fix ? '位置情報の更新が止まっています' : '現在地を取得中…';
+    else if (N.arrived && RP.goal) { ic = 'END'; label = '目的地に着きました'; sub = '「目的地をやめる」を押すと、ここから続けて配るルートを案内します'; }
     else if (N.arrived) { ic = 'END'; label = 'ルートの終わりに着きました'; sub = '配る道が残っていません'; }
-    else if (N.approach || !R) { ic = 'GO'; dist = R ? fmtAway(N.appDist) : ''; label = R ? '開始地点へ' : 'ルートを計算中…'; sub = R ? '地図の白い点線の先からルートが始まります' : ''; }
+    else if (N.approach || !R) {
+      ic = 'GO'; dist = R ? fmtAway(N.appDist) : '';
+      label = !R ? (RP.goal && RP.goalFail ? '目的地までの道が見つかりません' : 'ルートを計算中…') : RP.start && RP.legEnd < 0 ? '開始地点へ' : 'ルートへ';
+      sub = R ? '地図の白い点線の先からルートが始まります' : '';
+    }
     else {
       var t = navNextTurn(), k0 = navNext();
       if (t) {
@@ -4088,7 +4423,9 @@
         '<b class="izm-nv-vat"></b><button type="button" class="izm-btn" data-act="rtvatp" aria-label="10 m 遠くで案内">＋</button></div>' +
         '<div class="izm-row izm-nv-more"><button type="button" class="izm-btn izm-sm" data-act="rtskip">道を外す</button>' +
         '<button type="button" class="izm-btn izm-sm" data-act="rtunskip"></button>' +
-        '<button type="button" class="izm-btn izm-sm" data-act="rtwatch"></button></div>' +
+        '<button type="button" class="izm-btn izm-sm" data-act="rtwatch"></button>' +
+        '<button type="button" class="izm-btn izm-sm" data-act="rtapp"></button>' +
+        '<button type="button" class="izm-btn izm-sm" data-act="rtgoaloff">目的地をやめる</button></div>' +
         '<div class="izm-nv-p"><div class="izm-nv-bar"><i></i></div><div class="izm-sub izm-nv-pt"></div></div>';
       elRt._ic = '';
     }
@@ -4107,6 +4444,10 @@
     if (va) va.textContent = '曲がる ' + S.voiceAt + ' m 手前';
     var ub = elRt.querySelector('[data-act=rtunskip]');
     if (ub) { var ns = RP.skip ? RP.skip.length : 0; ub.hidden = !ns; ub.textContent = '外した道を戻す'; }
+    var ab = elRt.querySelector('[data-act=rtapp]');
+    if (ab) { ab.hidden = !(RP.start && !RP.started) || N.arrived; ab.textContent = S.rtApp === 'direct' ? '配りながら開始地点へ' : 'まっすぐ開始地点へ'; }
+    var gb = elRt.querySelector('[data-act=rtgoaloff]');
+    if (gb) gb.hidden = !RP.goal;
     var wb = elRt.querySelector('[data-act=rtwatch]');
     if (wb) { var wp = WATCH.on && (!WATCH.audio || WATCH.audio.paused); wb.textContent = WATCH.on ? (wp ? '時計（押して再開）' : '時計に表示中') : '時計に表示'; wb.classList.toggle('izm-sel', WATCH.on && !wp); }
     watchUpdate();
@@ -4115,7 +4456,10 @@
     var pct = R && R.total > 0 ? Math.min(100, N.prog / R.total * 100) : 0;
     var left = R ? Math.max(0, R.total - N.prog) : 0;
     elRt.querySelector('.izm-nv-bar i').style.width = pct.toFixed(1) + '%';
-    elRt.querySelector('.izm-nv-pt').textContent = '配った道 ' + fmtDist(RP.doneLen) + '・約' + Math.round(RP.doneVal) + '戸　この先のルート ' + fmtDist(left) + '・約' + fmtDurJa(left / WALK_MPS * 1000) + (RP.noMore ? '' : '（続きは近づくと足します）');
+    var ahead = RP.legEnd >= 0 && R ? '開始地点まで ' + fmtDist(Math.max(0, RP.legEnd - N.prog)) + '（配りながら）　' : '';
+    ahead += RP.goal ? '目的地まで ' + fmtDist(left) + '・約' + fmtDurJa(left / WALK_MPS * 1000)
+      : 'この先のルート ' + fmtDist(left) + '・約' + fmtDurJa(left / WALK_MPS * 1000) + (RP.noMore ? '' : '（続きは近づくと足します）');
+    elRt.querySelector('.izm-nv-pt').textContent = '配った道 ' + fmtDist(RP.doneLen) + '・約' + Math.round(RP.doneVal) + '戸　' + ahead;
   }
 
   /* ---- drawing ---- */
@@ -4129,16 +4473,19 @@
   }
   function drawRt(c, x0, y0, x1, y1) {
     var v = S.view;
-    // the start point chosen on the map: a flag
-    function startMark() {
-      if (S.nav || !RP.start) return;
-      var sx = v.tx + RP.start[0] * v.s, sy = v.ty + RP.start[1] * v.s;
+    // the start point chosen on the map: a green flag (while guiding, until it is reached); the 目的地: a red flag
+    function flagMark(q, col) {
+      var sx = v.tx + q[0] * v.s, sy = v.ty + q[1] * v.s;
       c.save();
-      c.beginPath(); c.arc(sx, sy, 10, 0, Math.PI * 2); c.fillStyle = '#16a34a'; c.fill();
+      c.beginPath(); c.arc(sx, sy, 10, 0, Math.PI * 2); c.fillStyle = col; c.fill();
       c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke();
       c.beginPath(); c.moveTo(sx - 3, sy + 5.5); c.lineTo(sx - 3, sy - 5.5); c.lineTo(sx + 5, sy - 3); c.lineTo(sx - 3, sy - 0.5);
       c.lineWidth = 2; c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.stroke();
       c.restore();
+    }
+    function startMark() {
+      if (RP.goal) flagMark(RP.goal, '#e11d48');
+      if (RP.start && !(S.nav && RP.started)) flagMark(RP.start, '#16a34a');
     }
     var Wk = RP.W;
     if (Wk && Wk.walkedLen > 0) {
@@ -4369,8 +4716,8 @@
       c.setLineDash([3, 6]); c.lineWidth = 2.6; c.strokeStyle = '#fff'; c.stroke(); c.setLineDash([]);
       c.beginPath(); c.arc(v.tx + R.x[0] * v.s, v.ty + R.y[0] * v.s, 6, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill();
     }
-    // goal (the place the route comes back to)
-    if (RP.endPt) {
+    // the end of the route (with a 目的地: its red flag instead)
+    if (RP.endPt && !RP.goal) {
       var gx = v.tx + RP.endPt[0] * v.s, gy = v.ty + RP.endPt[1] * v.s;
       c.beginPath(); c.arc(gx, gy, 8.5, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill();
       c.lineWidth = 3; c.strokeStyle = '#22d3ee'; c.stroke();
@@ -5148,6 +5495,7 @@
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
       case 'pickcopy': pickCopy(); break;
+      case 'pickgoal': if (S.pick) rtGoalAt(S.pick.w); break;
       case 'pickclose': closePick(); break;
       case 'locate': onLocate(); break;
       case 'rec': if (S.rec) stopRec(); else startRec(); break;
@@ -5155,6 +5503,13 @@
       case 'list': if (S.sheet) closeSheet(); else openSheet(); break;
       case 'closelist': closeSheet(); break;
       case 'full': if (S.fs) exitFs(); else enterFs(); break;
+      case 'parks':
+        S.parksOn = !S.parksOn; S.selPark = -1;
+        sset('parks', S.parksOn);
+        if (S.parksOn) loadParks(function (ok) { if (!ok) toast('公園のデータを読み込めませんでした', 3000); });
+        updateButtons(); draw();
+        toast(S.parksOn ? '公園に青いPのピンを表示しました' + (PARKS && !PARKS.length ? '（公園のデータがまだありません）' : '') : '公園のピンを隠しました', 1800);
+        break;
       case 'pins':
         S.pinsOn = !S.pinsOn; S.selPin = -1;
         sset('pins', S.pinsOn); updateButtons(); draw();
@@ -5310,8 +5665,13 @@
     if (mh) { lastTap = null; ghostUntil = Date.now() + 600; openMemoView(mh); return; }
     if (S.pinsOn) {
       var hit = pickPin(p);
-      if (hit >= 0) { S.selPin = hit === S.selPin ? -1 : hit; lastTap = null; draw(); return; }
+      if (hit >= 0) { S.selPin = hit === S.selPin ? -1 : hit; S.selPark = -1; lastTap = null; draw(); return; }
       if (S.selPin >= 0) { S.selPin = -1; draw(); }
+    }
+    if (S.parksOn && PARKS) {
+      var ph = pickPark(p);
+      if (ph >= 0) { S.selPark = ph === S.selPark ? -1 : ph; lastTap = null; draw(); return; }
+      if (S.selPark >= 0) { S.selPark = -1; draw(); }
     }
     var now = Date.now();
     if (lastTap && now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 32) {
@@ -5384,6 +5744,7 @@
     ready = true;
     if (S.roadsOn) loadRoads();
     if (S.luOn) loadLU(function () { draw(); });
+    if (S.parksOn) loadParks();
     refreshPlace();
     resize(true);
     updateStatus();
