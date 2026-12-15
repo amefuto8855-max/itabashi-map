@@ -306,8 +306,9 @@ def norm_addr(a):
 
 def pretty_addr(a):
     a = nfkc(a)
-    a = re.sub(r"^\d{3}-\d{4}\s*", "", a)
-    a = re.sub(r"^東京都", "", a)
+    a = re.sub(r"(?<=\d)\s*[-ー－‐−―ｰ]\s*(?=\d)", "-", a)  # 番地のつなぎの字をそろえる
+    a = re.sub(r"^〒?\s*\d{3}-?\d{3,4}\s*", "", a)  # 郵便番号（「175-0094」「1740043」「173-001」など）
+    a = re.sub(r"^東京都\s*", "", a)
     a = re.sub(r"^板橋区\s+", "板橋区", a)
     return re.sub(r"\s+", " ", a).strip()
 
