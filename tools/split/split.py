@@ -149,10 +149,12 @@ def main():
         by_id[x["i"]] = x
 
     # ---- 足したデータ：暮らすの美容・マッサージと銭湯・サウナ（life.json、tools/life/build.py）と、
-    #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py） ----
+    #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py）と、
+    #      いたばしPayの加盟店のうち地図の分類に入る店（pay.json、tools/pay/build.py） ----
     subs = dict(M.get("subs", {}))
     src_all, ext_codes, ext_picks = [], {}, []
-    for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館")):
+    for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館"),
+                      ("pay.json", "いたばしPayの加盟店から足した店")):
         ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
         E = load(ep) if os.path.exists(ep) else {}
         a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
