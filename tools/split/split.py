@@ -186,6 +186,15 @@ def main():
         if E.get("pick"):
             ext_picks.append(E["pick"])
         print(label, n)
+        # pay.json の on：地図にすでにある、いたばしPayの加盟店。足した店と同じ「支払い:いたばしPay」のタグを付ける
+        if E.get("on"):
+            tp, n_on = idx(ti, tags, "支払い:いたばしPay"), 0
+            for iid in E["on"]:
+                o = by_id.get(iid)
+                if o is not None and tp not in o.get("tg", []):
+                    o["tg"] = list(o.get("tg", [])) + [tp]
+                    n_on += 1
+            print("  いたばしPayのタグを付けた地図の店", n_on, "／", len(E["on"]))
 
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----

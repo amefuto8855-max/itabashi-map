@@ -10,6 +10,7 @@
   地図に分類がない店。店名だけでは種類がわからない店。位置が仮の値の店（BENTO_〜）
 - 地図にすでにある店（名前が同じか似ていて近くにある店）は足さない。同じ店が一覧に2回ある時は1つにする
 - split.py が、この pay.json を地図のデータ（idx.json・q.json・d/）に入れる
+- 足す店と、地図にすでにある加盟店（on：地図の項目の ID）には、split.py で「支払い:いたばしPay」のタグを付ける
 """
 import collections
 import datetime
@@ -35,6 +36,7 @@ SRC, MAP, OUT = sys.argv[1:4]
 REVIEW = "--review" in sys.argv
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
 
+PAY_TAG = "支払い:いたばしPay"
 SUB_NAME = {
     "13-1": "美容室", "13-2": "理容室", "13-3": "マッサージ・指圧", "13-4": "ネイル・エステ", "13-5": "整体・リラクゼーション", "13-6": "接骨院・整骨院",
     "14-1": "銭湯", "14-2": "サウナ・スパ",
@@ -423,6 +425,11 @@ def main():
                 o["tg_n"] = [M["tags"][t] for t in o.get("tg", [])]
                 exist.append(o)
     on_map = {int(m.group(1)) for o in exist for m in [re.search(r"-m(\d+)$", str(o["i"]))] if m}
+    by_mid = collections.defaultdict(list)  # 加盟店の ID → その ID で地図に入っている項目（飲食店版から入った店）
+    for o in exist:
+        m = re.search(r"-m(\d+)$", str(o["i"]))
+        if m:
+            by_mid[int(m.group(1))].append(o["i"])
     net = json.load(open(os.path.join(MAP, "tr", "net.json"), encoding="utf-8"))
     oy, ox = net["o"]
     stations = [(s[0], ((oy + s[1]) / 1e5, (ox + s[2]) / 1e5)) for s in net["S"]]
@@ -464,9 +471,11 @@ def main():
     stats = collections.Counter()
     why_out = collections.defaultdict(list)
     cands = []
+    on = set()  # 地図にすでにある加盟店（地図の項目の ID）
     for r in rows:
         if r["id"] in on_map:
             stats["地図にある（ID）"] += 1
+            on.update(by_mid[r["id"]])
             continue
         sub, extra = classify(r)
         if not sub:
@@ -485,7 +494,8 @@ def main():
         hit, how = None, ""
         rf = fam(r["cat"], r["sub"])
         if r["id"] in SAME_AS:
-            dups.append((r, {"n": SAME_AS[r["id"]], "i": "-"}, "名前の書き方ちがい（手で確認）"))
+            o = next((o for o, d in sorted(near(r["pos"]), key=lambda x: x[1]) if o["n"] == SAME_AS[r["id"]]), None)
+            dups.append((r, o or {"n": SAME_AS[r["id"]], "i": "-"}, "名前の書き方ちがい（手で確認）"))
             continue
         for o, d in sorted(near(r["pos"]), key=lambda x: x[1]):
             s = same_shop(r["name"], o["n"])
@@ -552,6 +562,7 @@ def main():
         for t in r["extra"]:
             if t not in tg:
                 tg.append(t)
+        tg.append(PAY_TAG)
         x = {"i": "py-m%d" % r["id"], "c": cat, "s": sub if "-" in sub else "", "n": r["name"], "t": town, "a": 0, "ad": r["addr"] or "板橋区",
              "y": round(pos[0], 6), "x": round(pos[1], 6), "f": 64, "tg": [ti(t) for t in tg], "gq": (r["name"] + " " + (r["addr"] or "板橋区")).strip()}
         if not x["s"]:
@@ -561,12 +572,18 @@ def main():
         items.append(x)
     items.sort(key=lambda o: (int(o["c"]), o.get("s", ""), o["t"], o["n"]))
 
-    out = {"v": 1, "made": TODAY, "areas": ["板橋区"], "cats": {}, "subs": NEW_SUBS, "labels": [], "tags": tags, "src": [], "items": items}
+    # 地図にすでにある加盟店：名前と位置で同じ店と判断した店と、加盟店の ID で地図に入っている店（区のオープンデータの施設は除く）
+    for r, o, how in dups:
+        if o.get("i") and o["i"] != "-" and not str(o["i"]).startswith(("py-", "ku-")):
+            on.add(o["i"])
+    out = {"v": 1, "made": TODAY, "areas": ["板橋区"], "cats": {}, "subs": NEW_SUBS, "labels": [], "tags": tags, "src": [], "items": items,
+           "on": sorted(on)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
     cnt = collections.Counter(o.get("s") or o["c"] for o in items)
-    print("加盟店", len(rows), "／地図にある（ID）", stats["地図にある（ID）"], "／分類に入る店", len(cands), "／地図にある（名前と位置）", len(dups), "／足す店", len(items))
+    print("加盟店", len(rows), "／地図にある（ID）", stats["地図にある（ID）"], "／分類に入る店", len(cands), "／地図にある（名前と位置）", len(dups), "／足す店", len(items),
+          "／いたばしPayのタグを付ける地図の店", len(on))
     print("足す店（分類ごと）", dict(sorted(cnt.items(), key=lambda kv: (int(kv[0].split("-")[0]), kv[0]))))
     print("入れない店", {k: len(v) for k, v in why_out.items()})
     if REVIEW:

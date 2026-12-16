@@ -776,7 +776,15 @@
     }
     function unitTier(u) { var v = shown(u), t = 3; for (var k = 0; k < v.length; k++) { t = Math.min(t, tierOf(v[k])); } return t; }
     function narrowed() { return !!(S.kind || kindNar() || S.cond || S.presets.length || S.ws.length || S.area || S.town || S.tag || S.hint); }
-    function tierShow(t, z, nar) { return t === 1 || (t === 2 && z >= Z_MID) || (t === 3 && (z >= Z_ALL || nar)); }
+    // 小さな場所は、ズーム14以上で、しかも地図に写っている横幅が4km以下のときに出す（絞り込んでいるときは、いつも出す）。
+    // スマホの縦の画面は、ズーム14で横3km前後なので今までどおり。PCの広い画面では、同じくらいの範囲まで拡大したときに出す
+    var SMALL_W = 4000, VW = { w: -1 };
+    function viewW() {
+      if (!map) { return 0; }
+      if (VW.w < 0) { var vb = map.getBounds(), vl = vb.getCenter().lat; VW.w = map.distance([vl, vb.getWest()], [vl, vb.getEast()]); }
+      return VW.w;
+    }
+    function tierShow(t, z, nar) { return t === 1 || (t === 2 && z >= Z_MID) || (t === 3 && (nar || (z >= Z_ALL && viewW() <= SMALL_W))); }
     function iconOf(it) { return (CFG.subicon && CFG.subicon[it.sub]) || CATS[it.cat].icon; }
     function unitStyle(u, st) {
       var v = shown(u), multi = v.length > 1, big = st.sel || st.hot, s = multi ? null : statusOf(v[0]);
@@ -1284,6 +1292,7 @@
         map.on("zoomend", kuZoom);
         kuZoom();
       })();
+      map.on("move zoom viewreset resize", function () { VW.w = -1; });
       map.on("moveend", function () { syncPins(); });
       map.on("moveend", debounce(function () {
         if (S.rings && ringMode() === "center") { drawRings(); } else { buildRail(); }
@@ -2093,6 +2102,7 @@
     function tagText(t) {
       var f = facet(t), v = label(t);
       if (f === "最寄り駅") { return v + "駅"; }
+      if (f === "支払い") { return v + "が使える"; }
       if (f === "運営会社") { return "運営：" + v; }
       if (f === "駐車場" || f === "駐輪場") { return f + " " + v; }
       if (f === "料金" && v === "要確認") { return "料金は要確認"; }
@@ -2166,6 +2176,10 @@
           return '<div class="c-src">' + icon("info") + "<p>厚生労働省の食品衛生申請等システムで、" + jdate(it.md) +
             "に営業許可を受けた店です。ジャンルは店名から分けました。" + (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") +
             '出典：<a href="https://ifas.mhlw.go.jp/faspub/_link.do" target="_blank" rel="noopener">食品衛生申請等システム</a>（厚生労働省）のオープンデータ。</p></div>';
+        }
+        if (it.tags.indexOf("支払い:いたばしPay") !== -1 && !it.ofc && !it.os && !it.md && !it.kd) {
+          return '<div class="c-src">' + icon("info") + "<p>いたばしPayの加盟店の一覧に載っている店です。いたばしPayが使えるかどうかや営業時間は、行く前にお店で確かめてください。" +
+            (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") + "</p></div>";
         }
         if (it.kd && CFG.kyokaUrl) {
           return '<div class="c-src">' + icon("info") + "<p>板橋区の食品営業許可施設一覧で、" + jdate(it.kd) +
