@@ -1,0 +1,53 @@
+name: 郵便番号の位置の表を更新
+# 日本郵便の郵便番号データ（毎月末に更新）と、Geolonia 住所データ（CC BY 4.0）から zip.json を作る（tools/zip/build.py）
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/zip.yml', 'tools/zip/**']
+  schedule:
+    - cron: "41 18 3 * *"  # 毎月4日 3:41（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kanko-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 郵便番号データと住所データを取ってくる
+        run: |
+          mkdir -p "$RUNNER_TEMP/zip"
+          cd "$RUNNER_TEMP/zip"
+          curl -fsSL --retry 3 -o utf_ken_all.zip https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip \
+            || curl -fsSL --retry 3 -o utf_ken_all.zip https://www.post.japanpost.jp/zipcode/dl/utf/zip/utf_ken_all.zip
+          curl -fsSL --retry 3 -o latest.csv https://raw.githubusercontent.com/geolonia/japanese-addresses/master/data/latest.csv
+          ls -l
+      - name: 郵便番号の位置の表を作る（zip.json）
+        run: python tools/zip/build.py "$RUNNER_TEMP/zip/utf_ken_all.zip" "$RUNNER_TEMP/zip/latest.csv" tr/net.json zip.json
+      - name: 変わっていれば反映する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zip.json
+          if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
+          git commit -qm "郵便番号の位置の表を更新"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin machi
+            git rebase -q origin/machi
+            printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
+            git add manifest.json
+            git commit -qm "読み込む版の指定を更新"
+            if git push -q origin HEAD:machi; then exit 0; fi
+            git reset -q --hard HEAD~1
+            sleep 10
+          done
+          exit 1
