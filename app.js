@@ -1264,6 +1264,26 @@
       Object.keys(CATS).forEach(function (c) { svgImg(CATS[c].icon); });
       pinLayer = new PinCanvas({ pane: "itbxPins", padding: 0.3 }).addTo(map);
       hookPins();
+      // ---- 23区の名前を地図に文字で出す（ズーム11〜15。ピンより上に重ねるが、押したときはピンが反応する）。位置は国土数値情報（行政区域）の区の形の重心 ----
+      (function () {
+        var KU = [["千代田区", 35.6877, 139.7547], ["中央区", 35.6711, 139.7772], ["港区", 35.653, 139.738], ["新宿区", 35.7011, 139.709], ["文京区", 35.7175, 139.7473], ["台東区", 35.7155, 139.7859], ["墨田区", 35.7123, 139.8155], ["江東区", 35.666, 139.8167], ["品川区", 35.6116, 139.7255], ["目黒区", 35.63, 139.6883], ["大田区", 35.5675, 139.7275], ["世田谷区", 35.6397, 139.6351], ["渋谷区", 35.6679, 139.6963], ["中野区", 35.7109, 139.6624], ["杉並区", 35.6968, 139.6254], ["豊島区", 35.7315, 139.7116], ["北区", 35.7659, 139.7289], ["荒川区", 35.7399, 139.7813], ["板橋区", 35.7726, 139.6765], ["練馬区", 35.7478, 139.6177], ["足立区", 35.7788, 139.7951], ["葛飾区", 35.7533, 139.8557], ["江戸川区", 35.6926, 139.8757]];
+        var kp = map.createPane("itbxKu");
+        kp.style.zIndex = 592;
+        kp.style.pointerEvents = "none";
+        var kl = L.layerGroup(KU.map(function (k) {
+          return L.marker([k[1], k[2]], { pane: "itbxKu", interactive: false, keyboard: false,
+            icon: L.divIcon({ className: "c-kulbl", html: "<span>" + esc(k[0]) + "</span>", iconSize: [0, 0] }) });
+        }));
+        function kuZoom() {
+          var z = Math.round(map.getZoom());
+          if (z >= 11 && z <= 15) {
+            kp.setAttribute("data-z", String(Math.min(z, 13)));
+            if (!map.hasLayer(kl)) { kl.addTo(map); }
+          } else if (map.hasLayer(kl)) { map.removeLayer(kl); }
+        }
+        map.on("zoomend", kuZoom);
+        kuZoom();
+      })();
       map.on("moveend", function () { syncPins(); });
       map.on("moveend", debounce(function () {
         if (S.rings && ringMode() === "center") { drawRings(); } else { buildRail(); }

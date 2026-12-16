@@ -724,3 +724,6 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 
 #itbM .c-trsw-bl::before{left:3px;right:3px;top:14.5px;height:3px;border-radius:2px;background:#c2410c;box-shadow:0 0 0 1.5px #fff}
 #itbM .c-tr-bl{font-size:calc(11.5px*var(--tz,1));font-weight:700;color:#9a3412}
+#itbM .c-kulbl span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--font);font-weight:900;font-size:15px;line-height:1;letter-spacing:.14em;color:var(--ink2);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;pointer-events:none;-webkit-user-select:none;user-select:none}
+#itbM .leaflet-pane[data-z="11"] .c-kulbl span{font-size:11px;letter-spacing:.06em}
+#itbM .leaflet-pane[data-z="12"] .c-kulbl span{font-size:13px;letter-spacing:.1em}
