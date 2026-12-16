@@ -1,9 +1,9 @@
-"""板橋区と隣の区・市の公衆トイレの元データを集める（GitHub Actions で動かす）。
+"""23区と、板橋区の隣の市の公衆トイレの元データを集める（GitHub Actions で動かす）。
 
   python fetch.py <出力フォルダ> [前回の元データのフォルダ]
 
 集めるもの
-  tokyo/<データセット>/    東京都オープンデータカタログにある、板橋区・練馬区・北区・豊島区のトイレの一覧
+  tokyo/<データセット>/    東京都オープンデータカタログにある、23区のトイレの一覧
   saitama/<データセット>/  埼玉県オープンデータポータルサイトにある、和光市・戸田市・朝霞市のトイレの一覧
   datasets.json           取ったデータセット（区・市、名前、ライセンス、ページ、ファイル、use＝地図に使うか）
   packages.json           カタログの検索で見つかったデータセットの情報（そのまま）
@@ -29,14 +29,24 @@ UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
 TOKYO = "https://catalog.data.metro.tokyo.lg.jp/api/3/action/"
 SAITAMA = "https://opendata.pref.saitama.lg.jp/ckan_api/"
 # 区と、東京都オープンデータカタログでの組織の名前
-TOKYO_ORGS = {"板橋区": "t131199", "練馬区": "t131202", "北区": "t131172", "豊島区": "t131164"}
+TOKYO_ORGS = {
+    "板橋区": "t131199", "練馬区": "t131202", "北区": "t131172", "豊島区": "t131164",
+    "千代田区": "t131016", "中央区": "t131024", "港区": "t131032", "新宿区": "t131041", "文京区": "t131059", "台東区": "t131067",
+    "墨田区": "t131075", "江東区": "t131083", "品川区": "t131091", "目黒区": "t131105", "大田区": "t131113", "世田谷区": "t131121",
+    "渋谷区": "t131130", "中野区": "t131148", "杉並区": "t131156", "荒川区": "t131181", "足立区": "t131211", "葛飾区": "t131229",
+    "江戸川区": "t131237",
+}
 SAITAMA_CITIES = ["和光市", "戸田市", "朝霞市"]
 WORDS = ("トイレ", "便所")
 # 取るデータセットの名前（公衆トイレ・公園トイレの一覧）と、取らないもの（災害用・計画など）
 TAKE = re.compile(r"(公衆|公園|公共).*(トイレ|便所)|(トイレ|便所).*(一覧|情報)")
-SKIP = re.compile(r"災害|マンホール|仮設|防災|携帯|改修|計画|診断|清掃|利用状況|アンケート|調査")
-# 地図に使うのは、自治体標準オープンデータセットの「公衆トイレ一覧」「公園トイレ一覧」だけ（ほかは中身を確かめる用に取るだけ）
-STANDARD = re.compile(r"(公衆|公園)(トイレ|便所)一覧")
+SKIP = re.compile(r"災害|マンホール|仮設|防災|携帯|改修|計画|診断|清掃|利用状況|アンケート|調査|行政資料集")
+# 地図に使うのは、自治体標準オープンデータセットの「公衆トイレ一覧」「公園トイレ一覧」だけ（ほかは中身を確かめる用に取るだけ）。
+# 名前が「公衆トイレ」だけのものと、ファイルの名前が「公衆・公園トイレ」のもの（台東区の「トイレ情報」）も、同じ一覧として使う
+STANDARD = re.compile(r"(公衆|公園)(トイレ|便所)一覧|^(公衆|公園)(トイレ|便所)$")
+STANDARD_FILE = re.compile(r"公衆・公園(トイレ|便所)|^(公衆|公園)(トイレ|便所)(一覧)?$")
+# 住所検索にかける時間の上限（残りは次の回に調べる。前回の結果は geo.json から引き継ぐ）
+GEO_BUDGET = 25 * 60
 GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
 OUT = None
 LOG = []
@@ -150,6 +160,12 @@ def usable(title):
     return bool(TAKE.search(title)) and not SKIP.search(title)
 
 
+def standard(p):
+    if STANDARD.search((p.get("title") or "").strip()):
+        return True
+    return any(STANDARD_FILE.search((r.get("name") or "").strip()) for r in p.get("resources") or [])
+
+
 def take(muni, pref, p, page):
     files = []
     for r in p.get("resources") or []:
@@ -182,7 +198,7 @@ def take(muni, pref, p, page):
     org = p.get("organization") or {}
     rl = sorted({str(r.get("resource_license_id")) for r in p.get("resources") or [] if r.get("resource_license_id")})
     return {"muni": muni, "pref": pref, "title": p.get("title") or "", "name": p.get("name") or "", "id": p.get("id"),
-            "use": bool(STANDARD.search(p.get("title") or "")),
+            "use": standard(p),
             "org": org.get("title") or "", "license": p.get("license_title") or "", "license_id": p.get("license_id") or "",
             "resource_license": ",".join(rl), "license_url": p.get("license_url") or "",
             "page": page or p.get("package_url") or "", "modified": p.get("metadata_modified") or "", "files": files}
@@ -320,7 +336,11 @@ def geocode(keep):
         if old.get(a):
             geo[a] = old[a]
     log("住所から位置を調べる（座標が小数3桁までの行）", len(geo), "件（前回の結果を使う", sum(1 for v in geo.values() if v), "件）")
+    t0 = time.time()
     for a in [a for a, v in geo.items() if not v]:
+        if time.time() - t0 > GEO_BUDGET:
+            log("  住所検索の時間の上限に来たので、残りは次の回に調べる")
+            break
         try:
             j = json.loads(get(GSI + urllib.parse.quote(a), timeout=30))
         except Exception as e:  # noqa: BLE001
