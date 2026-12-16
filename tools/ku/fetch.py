@@ -28,6 +28,7 @@ import urllib.robotparser
 UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
 TOKYO = "https://catalog.data.metro.tokyo.lg.jp/api/3/action/"
 GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
+GEO_BUDGET = 75 * 60  # 住所検索にかける時間の上限（秒）。残りは次の回に調べる（結果は geo.json に残る）
 # 区と、東京都オープンデータカタログでの組織の名前（板橋区は地図のもとのデータがあるので入れない）
 WARDS = {
     "千代田区": "t131016", "中央区": "t131024", "港区": "t131032", "新宿区": "t131041", "文京区": "t131059", "台東区": "t131067",
@@ -35,14 +36,12 @@ WARDS = {
     "渋谷区": "t131130", "中野区": "t131148", "杉並区": "t131156", "豊島区": "t131164", "北区": "t131172", "荒川区": "t131181",
     "練馬区": "t131202", "足立区": "t131211", "葛飾区": "t131229", "江戸川区": "t131237",
 }
-# 取るデータセット（施設の一覧）と、取らないもの（統計・計画・イベント・医療・防災など）
-TAKE = re.compile(r"公共施設|施設一覧|施設情報|施設の位置|位置情報|公園|児童遊園|遊び場|児童館|児童センター|子育て|子ども家庭|図書館|スポーツ|体育|運動場|"
-                  r"プール|集会|区民センター|地域センター|区民館|区民会館|会館|ふれあい|いこい|敬老|シニア|生涯学習|文化施設|文化センター|区民農園|区役所|"
-                  r"出張所|区民事務所|区民生活|官公署|ひろば|広場")
-SKIP = re.compile(r"災害|避難|防災|AED|医療|病院|診療|薬局|介護|保育|幼稚園|学校|統計|予算|決算|計画|調査|アンケート|工事|入札|利用状況|利用者数|"
-                  r"件数|人数|実績|料金|使用料|予約|議会|選挙|人口|世帯|ごみ|清掃|駐輪|駐車|自転車|放置|マンホール|トイレ|便所|喫煙|指定管理|評価|職員|募集|"
-                  r"補助|助成|講座|イベント|行事|カレンダー|空き|貸出|蔵書|資料一覧|図書一覧|新着|雑誌|樹木|街路樹|樹木医|点検|修繕|台帳|面積|"
-                  r"バリアフリー|Wi-?Fi|wifi|ＷｉＦｉ|無線|電話番号|メール|AI|ロボット|コロナ|ワクチン|食中毒|飲食|消費|物価|景況")
+# 取るデータセット（build.py の USE と同じ。施設の一覧）と、取らないもの
+TAKE = re.compile(r"公共施設一覧$|公共施設情報$|^公共施設$|都市公園・都立公園一覧|区内の公園一覧|^区立公園$|^都立公園$|区内の児童遊園一覧|^児童遊園$|"
+                  r"区立公園・児童遊園・遊び場一覧|ふれあい広場|スポーツ施設一覧|^スポーツ施設$|区立プール|その他のスポーツ施設|多目的広場|屋外プール|"
+                  r"公立図書館情報|^図書館$|^区立図書館$|^図書館一覧$|子育て施設一覧|^児童館$|児童館・こどもクラブ|児童館等一覧|地域子育て支援拠点|"
+                  r"児童センター一覧|子ども家庭支援センター|^集会施設$|区民館・公会堂|生涯学習施設|区役所、分庁舎|^区民農園$|文化・スポーツ施設")
+SKIP = re.compile(r"GIF|利用|件数|人数|統計|蔵書|所蔵|事業実施")
 # CC BY（表示）と同じに使えるライセンス
 LICENSE_OK = re.compile(r"CC[\s-]*BY(?![\s-]*(NC|ND|SA))|cc-by(?!-nc|-nd)|クリエイティブ・コモンズ\s*表示(?!.*(非営利|改変禁止|継承))|"
                         r"政府標準利用規約|公共データ利用規約|PDL|Public Data License|odc-by|CC0|cc-zero|パブリックドメイン", re.I)
@@ -223,8 +222,7 @@ def tokyo():
         log("東京都のカタログ", muni, "データセット", len(pk))
         for p in pk:
             title = p.get("title") or ""
-            text = title + " " + " ".join(t.get("name", "") for t in p.get("tags") or [])
-            if not TAKE.search(text) or SKIP.search(title):
+            if not TAKE.search(title) or SKIP.search(title):
                 continue
             if not LICENSE_OK.search(lic_of(p)):
                 log("  ライセンスが合わないので取らない", muni, title, lic_of(p))
@@ -275,7 +273,11 @@ def geocode(prev):
             old = {}
     geo = {a: old.get(a) for a in addrs}
     log("住所から位置を調べる", len(geo), "件（前回の結果を使う", sum(1 for v in geo.values() if v), "件）")
+    t0 = time.time()
     for a in [a for a, v in geo.items() if not v]:
+        if time.time() - t0 > GEO_BUDGET:
+            log("  住所検索の時間の上限に来たので、残りは次の回に調べる")
+            break
         try:
             j = json.loads(get(GSI + urllib.parse.quote(a), timeout=30))
         except Exception as e:  # noqa: BLE001

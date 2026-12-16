@@ -150,11 +150,12 @@ def main():
 
     # ---- 足したデータ：暮らすの美容・マッサージと銭湯・サウナ（life.json、tools/life/build.py）と、
     #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py）と、
-    #      いたばしPayの加盟店のうち地図の分類に入る店（pay.json、tools/pay/build.py） ----
+    #      いたばしPayの加盟店のうち地図の分類に入る店（pay.json、tools/pay/build.py）と、
+    #      22区のオープンデータの公園・児童館・図書館・スポーツ施設・集会施設など（ku.json、tools/ku/build.py） ----
     subs = dict(M.get("subs", {}))
     src_all, ext_codes, ext_picks = [], {}, []
     for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館"),
-                      ("pay.json", "いたばしPayの加盟店から足した店")):
+                      ("pay.json", "いたばしPayの加盟店から足した店"), ("ku.json", "22区のオープンデータの施設")):
         ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
         E = load(ep) if os.path.exists(ep) else {}
         a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
