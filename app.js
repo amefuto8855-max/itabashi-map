@@ -3395,7 +3395,7 @@
         return by[lic].join("・") + (lic ? "（" + esc(/PDL/.test(lic) ? "公共データ利用規約 第1.0版" : lic) + "）" : "");
       }).join("、") + "を加工して作成。" + (WC.fix ? "位置の一部は、国土地理院の住所検索で住所から細かくしています。" : "") +
         (d ? "データは" + d[1] + "年" + Number(d[2]) + "月" + Number(d[3]) + "日に取得しました。" : "") +
-        (miss.length ? esc(miss.join("・")) + "は、公衆トイレの公開データがないため出していません。" : "");
+        (miss.length ? esc(miss.join("・")) + "は、公衆トイレの公開データがないか、取得できなかったため出していません。" : "");
     }
     function wcSync() {
       if (!map) { return; }
