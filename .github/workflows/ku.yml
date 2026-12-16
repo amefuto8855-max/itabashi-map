@@ -1,0 +1,71 @@
+name: 22区の施設を地図に入れる
+# 板橋区以外の22区のオープンデータ（東京都オープンデータカタログ）から、公園・児童館・図書館・スポーツ施設・集会施設などを集めて ku.json を作る
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/ku.yml', 'tools/ku/**']
+  schedule:
+    - cron: "17 19 9 * *"  # 毎月10日 4:17（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kanko-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 前回の元データ（ku-src ブランチ）を用意する
+        run: git clone -q --depth 1 -b ku-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/prev" || echo "前回の元データはありません"
+      - name: 22区のオープンデータから施設の一覧を取る
+        run: |
+          pip install -q openpyxl xlrd
+          python tools/ku/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev"
+      - name: 地図用のデータを作る（ku.json）
+        run: |
+          if [ ! -f tools/ku/build.py ]; then echo "build.py がまだありません"; exit 0; fi
+          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json --need-geo
+          python tools/ku/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev" --geo
+          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json
+      - name: 元データを ku-src ブランチに残す
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          printf '%s\n' "板橋区以外の22区が東京都オープンデータカタログで公開している施設の一覧です。" "ライセンスと出典は datasets.json に書いてあります。" > README.txt
+          git init -q -b ku-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "22区の施設の元データ（$(TZ=Asia/Tokyo date +%F)）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ku-src
+      - name: 地図のデータを区（市）ごとのファイルに分ける（idx.json・q.json・d/）
+        run: |
+          if [ ! -f ku.json ]; then echo "ku.json がまだありません"; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/split"
+          python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/split"
+      - name: 変わっていれば反映する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f ku.json ] && git add ku.json idx.json q.json d
+          if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
+          git commit -qm "22区の施設を地図に入れる"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin machi
+            git rebase -q origin/machi
+            printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
+            git add manifest.json
+            git commit -qm "読み込む版の指定を更新"
+            if git push -q origin HEAD:machi; then exit 0; fi
+            git reset -q --hard HEAD~1
+            sleep 10
+          done
+          exit 1
