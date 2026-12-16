@@ -244,7 +244,8 @@ def load_existing():
     ex = []
     for p in glob.glob(os.path.join(MAP, "d", "*.json")):
         for o in json.load(open(p, encoding="utf-8")).get("items", []):
-            if o["i"] in old_ids or not isinstance(o.get("y"), (int, float)):
+            # この一覧（ku.json）から入った施設（id が ku- で始まる）は、地図にもとからある施設として比べない
+            if o["i"] in old_ids or str(o["i"]).startswith("ku-") or not isinstance(o.get("y"), (int, float)):
                 continue
             c = str(o["c"])
             fam = FAMILY.get(o.get("s") or "") or FAMILY.get(c)
@@ -350,6 +351,8 @@ def main():
         with open(os.path.join(RAW, "need_geo.json"), "w", encoding="utf-8") as f:
             json.dump(sorted(need), f, ensure_ascii=False, indent=0)
         print("座標がない施設の住所", len(need))
+        # 1回目（住所を調べる前）は、調べる住所を書き出すだけにする。ku.json は住所を調べたあとの2回目で作る
+        return
 
     # 同じ区の中の重複：同じ分類のまとまりで、名前が同じか似ていて近いもの。データの位置があるもの・専用の一覧のものを残す
     rank = {"library": 0, "sport": 1, "kids": 2, "park": 3, "misc": 4, "std": 5}
