@@ -48,7 +48,7 @@ POI = {"1003": "公園", "1512": "図書館", "1110": "体育館", "1106": "運�
        "3731": "駐車", "1006": "防災", "1409": "通所", "1407": "福祉事務所", "1405": "保育"}
 
 R = lambda p: re.compile(p, re.M)  # 「$」は名前の行の終わり（名前と種別の列を改行でつないで調べる）
-EXCL = R(r"小学校|中学校|高校|高等学校|学校|学園|幼稚園|保育|こども園|子ども園|学童|ねりっこ|放課後|キッズクラブ|こどもクラブ|子どもクラブ|倉庫|備蓄|防災|"
+EXCL = R(r"更衣室|小学校|中学校|高校|高等学校|学校|学園|幼稚園|保育|こども園|子ども園|学童|ねりっこ|放課後|キッズクラブ|こどもクラブ|子どもクラブ|倉庫|備蓄|防災|"
          r"避難|駐輪|駐車|自転車|清掃|リサイクル|資源|ごみ|作業所|授産|グループホーム|ホーム$|デイサービス|デイホーム|通所|在宅|包括支援|障害|障がい|"
          r"就労|福祉事務所|特別養護|老人ホーム|ケアハウス|病院|診療|急病|消防|警察|交番|寮|住宅|公舎|宿舎|水防|ポンプ|排水|下水|処理場|霊園|墓地|斎場|"
          r"火葬|保養|臨海学園|臨海学校|林間学園|林間学校|ロッジ|山荘|移動|巡回|書庫|車庫|機械|変電|トイレ|便所|喫煙|案内板|掲示板|看板|橋$|水門|樋門|閘門|ポスト|"
@@ -156,6 +156,9 @@ def meters(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
     return 6371000 * 2 * math.asin(math.sqrt(h))
+
+
+STATUS_NOTE = re.compile(r"\s*[(（](休館中|休止中|工事中|閉館)[)）]")
 
 
 def clean_name(n):
@@ -308,6 +311,12 @@ def main():
             si = next(i for i, s in enumerate(srcs) if s[0] == d["title"] and s[3] == ward)
             for r in rows:
                 name = clean_name(cell(r, ni))
+                # 名前に付いた「(休館中)」などは、名前から外して、地図の状態（休館中の印）にする
+                st = ""
+                m_st = STATUS_NOTE.search(name)
+                if m_st:
+                    st = m_st.group(1)
+                    name = (name[:m_st.start()] + name[m_st.end():]).strip()
                 if not name or len(name) < 2:
                     continue
                 extra = " ".join(cell(r, i) for i in ex_cols)
@@ -343,7 +352,7 @@ def main():
                     stats["区の外"] += 1
                     continue
                 url = cell(r, ui)
-                rows_out.append({"ward": ward, "name": name, "c": c, "s": s, "tags": tags, "addr": addr, "pos": pos, "how": how, "lq": si,
+                rows_out.append({"ward": ward, "name": name, "st": st, "c": c, "s": s, "tags": tags, "addr": addr, "pos": pos, "how": how, "lq": si,
                                  "url": url if url.startswith("http") else "", "kind": kind, "key": key(name, ward)})
         if not seen_file:
             stats["読めないデータセット"] += 1
@@ -378,6 +387,20 @@ def main():
         kept2.append(o)
     kept = kept2
 
+    # 同じ区で、同じ名前の施設が別の分類で同じ場所に2つあるとき（荏原文化センター：集会施設とプール）は1つにする。
+    # 名前で決まる分類と同じ方を残す（どちらも同じでなければ、先の方）
+    kept3 = []
+    for o in kept:
+        j = next((i for i, k in enumerate(kept3) if k["ward"] == o["ward"] and k["key"] == o["key"] and meters(o["pos"], k["pos"]) <= 80), None)
+        if j is None:
+            kept3.append(o)
+            continue
+        stats["同じ場所に別の分類で重複"] += 1
+        n = by_rules(o["name"])
+        if n and (n[0], n[1]) == (o["c"], o["s"]) and (n[0], n[1]) != (kept3[j]["c"], kept3[j]["s"]):
+            kept3[j] = o
+    kept = kept3
+
     idx, ex = load_existing()
     grid = collections.defaultdict(list)
     for fam, k, p, n in ex:
@@ -405,6 +428,14 @@ def main():
             tags.append(t)
         return tags.index(t)
 
+    # 出かけるの観光スポットと同じ場所（名前が同じで600m以内）の施設には、その観光スポットの ID を付ける（dk）。
+    # 地図は、目的別と検索では観光スポットの方だけを出す（暮らすの地図には、この施設を出す）
+    kk_by = collections.defaultdict(list)
+    for p in glob.glob(os.path.join(MAP, "d", "*.json")):
+        for k in json.load(open(p, encoding="utf-8")).get("items", []):
+            if str(k["i"]).startswith("kk") and isinstance(k.get("y"), (int, float)):
+                kk_by[key(k["n"])].append((k["i"], (k["y"], k["x"])))
+
     for o in final:
         hid = hashlib.sha1((o["ward"] + "|" + o["key"] + "|" + o["c"] + o["s"]).encode("utf-8")).hexdigest()[:10]
         f = 64 | (1 | 128 if o["how"] == "geo" else 0)
@@ -415,6 +446,12 @@ def main():
             del x["s"]
         if o["url"]:
             x["u"] = o["url"]
+        if o.get("st"):
+            x["st"] = o["st"]
+        tw = sorted((meters(o["pos"], kp), kid) for kid, kp in kk_by.get(o["key"], []) if meters(o["pos"], kp) <= 600)
+        if tw:
+            x["dk"] = tw[0][1]
+            stats["出かけると同じ場所"] += 1
         items.append(x)
     ids = collections.Counter(x["i"] for x in items)
     for x in items:

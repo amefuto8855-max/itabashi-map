@@ -128,7 +128,8 @@ def main():
         if not any(g[0] == f[0] for g in facets):
             facets.append(f)
 
-    items = [dict(o) for o in D["items"]]
+    # Googleマップの口コミの件数（rv）は、地図のデータに入れない
+    items = [{k: v for k, v in o.items() if k != "rv"} for o in D["items"]]
     by_id = {o["i"]: o for o in items}
     for s in K.get("same", []):
         o = by_id.get(s[0])
@@ -413,11 +414,30 @@ def main():
                 return k
         return ok_sub.get(o.get("s") or "") or ok_cat.get(str(o["c"])) or ""
 
+    t_hall = ti.get("施設の種類:ホール")
+    lk_hall = {"12-w18", "12-w19", "12-w21"}  # 地図の LK_HALL（都の無料Wi-Fiの分類にある、ホール）
+
+    def desk_or_room(o):
+        """区役所・出張所・保健所などの窓口と、予約して借りる集会室・高齢者向けの施設（地図の liveKind が gov・meeting のもの）"""
+        c, s, tg, n = str(o["c"]), o.get("s") or "", set(o["tg"]), o.get("n") or ""
+        if c == "12":
+            return not x_wifi.search(n) and o["i"] not in lk_hall and "公園" not in n
+        if s in ("8-4", "4-2"):
+            return True
+        return s == "8-1" and (t_hall is None or t_hall not in tg)
+
     def stay(o):
         c, s, tg, n = str(o["c"]), o.get("s") or "", set(o["tg"]), o.get("n") or ""
         if c == "12" and x_wifi.search(n):
             return False
-        if (o.get("f") or 0) & 256 or (t_in is not None and t_in in tg) or (t_kids is not None and t_kids in tg) or tg & t_flower or tg & t_night:
+        # 出かけるの観光スポットと同じ場所の、22区の施設（dk）：観光スポットが目的別に入るときは、観光スポットの方だけ数える（地図の inPurp と同じ）
+        tw = by_id.get(o.get("dk") or "")
+        if tw is not None and tw is not o and stay(tw):
+            return False
+        # 雨の日は屋内の場所（窓口・集会室などは除く）。子どもと遊ぶは、子連れ向けの場所と、児童館・子育てひろば・児童遊園
+        rain = t_in is not None and t_in in tg and not desk_or_room(o)
+        kids = (t_kids is not None and t_kids in tg) or s in ("1-2", "4-1")
+        if (o.get("f") or 0) & 256 or rain or kids or tg & t_flower or tg & t_night:
             return True
         if int(c) >= 100:
             return t_late is not None and t_late in tg

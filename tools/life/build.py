@@ -91,6 +91,7 @@ def main():
     sejutsu = load(os.path.join(RAW, "sejutsu.json"), {})
     geo = load(os.path.join(RAW, "geocode.json"), {})
     tags, labels, items, seen = [], [], [], set()
+    hair = {}  # 美容所と理容所の両方で登録された店（名前と住所が同じ）は、1つにまとめる
     skip = {"private": 0, "nogeo": 0, "other": 0, "dup": 0}
 
     def ti(t):
@@ -121,6 +122,15 @@ def main():
             skip["dup"] += 1
             return
         seen.add(key)
+        hk = (re.sub(r"\s", "", name).lower(), norm_addr(addr)) if sub in ("13-1", "13-2") else None
+        if hk and hk in hair:
+            # 先に入れた方（美容室か理容室）に、もう一方の種類のタグを足す
+            first = hair[hk]
+            for t in tg:
+                if ti(t) not in first["tg"]:
+                    first["tg"].append(ti(t))
+            skip["dup"] += 1
+            return
         ad = clean_addr(addr)
         pt = place(geo, ad)
         if not pt:
@@ -131,6 +141,8 @@ def main():
              "y": pt[0], "x": pt[1], "f": 64 | {0: 0, 1: 1 | 128, 2: 1 | 8}[pt[2]], "tg": [ti(t) for t in tg], "gq": name + " " + ad, "lq": lq, "ck": TODAY}
         if sp:
             o["sp"] = [[li(a), b] for a, b in sp]
+        if hk:
+            hair[hk] = o
         items.append(o)
 
     # 環境衛生営業施設一覧：理容所・美容所・公衆浴場
