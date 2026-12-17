@@ -1,8 +1,8 @@
-"""公団（UR賃貸）の団地の場所を調べるための材料 -> tools/koudan/osm-dump.json
+"""公団（UR賃貸）・都営・区営・公社の住宅の場所を調べるための材料 -> tools/koudan/osm-dump.json
 
 1. koudan_list.json の住所を国土地理院の住所検索で緯度・経度にする
-2. OpenStreetMap から、その近く（NEAR_M 以内）の建物と住宅地、住所の点を含む住宅地、
-   名前や管理者が UR・公団・団地名に当たるものを取り出す
+2. OpenStreetMap から、UR の団地の近く（NEAR_M 以内）の建物と住宅地、住所の点を含む住宅地と、
+   名前や管理者が UR・公団・都営・区営・公社・団地名などに当たるもの（区のまわり全体。形も）を取り出す
 
 usage: python3 tools/koudan/dump_osm.py <koudan.osm.pbf> tools/koudan/osm-dump.json
 """
@@ -26,7 +26,8 @@ WARD = Polygon([tuple(p) for p in DATA['outline']])
 if not WARD.is_valid:
     WARD = WARD.buffer(0)
 WARD_NEAR = prep(WARD.buffer(300 / MPU))
-PAT = re.compile(r'UR|ＵＲ|都市再生機構|都市機構|住宅公団|公団|住宅・都市整備|団地|パークタウン|ゆりの木|けやき台|グリーンプラザ|アンサンブル|アミティ|アーバンライフ|ビュータワー|エステート|蓮根|高島平')
+PAT = re.compile(r'UR|ＵＲ|都市再生機構|都市機構|住宅公団|公団|住宅・都市整備|団地|パークタウン|ゆりの木|けやき台|グリーンプラザ|アンサンブル|アミティ|'
+                 r'アーバンライフ|ビュータワー|エステート|蓮根|高島平|都営|区営|公社|住宅供給|ＪＫＫ|JKK|コーシャ|トミンハイム|アパート|住宅|号棟|号館|けやき苑|ハイツ')
 KEEP = ('name', 'name:ja', 'operator', 'owner', 'building', 'building:levels', 'landuse', 'residential', 'amenity', 'shop', 'office',
         'addr:full', 'addr:housenumber', 'addr:block_number', 'addr:quarter', 'addr:neighbourhood', 'ref', 'note', 'description', 'source')
 
@@ -125,7 +126,7 @@ for c in LIST:
     P = [Point(p['x'], p['y']) for p in c['pts']]
     cands = []
     for oid, typ, t, poly, isb, isr, named in h.areas:
-        if not P:
+        if not P or c.get('type', 'ur') != 'ur':
             break
         d = min(poly.distance(q) for q in P)
         contains = any(poly.contains(q) for q in P)
@@ -134,11 +135,11 @@ for c in LIST:
                           'm2': int(poly.area * MPU * MPU), 'd': int(d * MPU), 'in': contains,
                           'c': [round(poly.centroid.x, 1), round(poly.centroid.y, 1)], **poly_out(poly)})
     cands.sort(key=lambda r: (r['d'], -r['m2']))
-    out['complexes'].append({'id': c['id'], 'name': c['name'], 'units': c['units'], 'pts': c['pts'], 'cands': cands})
+    out['complexes'].append({'id': c['id'], 'type': c.get('type', 'ur'), 'name': c['name'], 'units': c['units'], 'pts': c['pts'], 'cands': cands})
 for oid, typ, t, poly, isb, isr, named in h.areas:
     if named:
         out['named_anywhere'].append({'id': typ + str(oid), 'kind': 'b' if isb else 'r' if isr else 'n', 'tags': t,
-                                      'm2': int(poly.area * MPU * MPU), 'c': [round(poly.centroid.x, 1), round(poly.centroid.y, 1)]})
+                                      'm2': int(poly.area * MPU * MPU), 'c': [round(poly.centroid.x, 1), round(poly.centroid.y, 1)], **poly_out(poly)})
 
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
@@ -149,6 +150,6 @@ for g in out['complexes']:
     named = [r['tags'].get('name', '') for r in g['cands'] if r['tags'].get('name')]
     print(g['name'], g['units'], '| points', [(p.get('title'), p.get('lat'), p.get('lon')) for p in g['pts']],
           '| cands', dict(kinds), '| names', named[:25])
-print('named anywhere', len(out['named_anywhere']), [r['tags'].get('name') for r in out['named_anywhere']][:200])
+print('named anywhere', len(out['named_anywhere']), [r['tags'].get('name') for r in out['named_anywhere'] if re.search(r'都営|区営|公社|コーシャ|トミンハイム', r['tags'].get('name', ''))][:400])
 print('named nodes', len(h.nodes), [n['tags'].get('name') for n in h.nodes][:120])
 print('bytes', os.path.getsize(OUT))
