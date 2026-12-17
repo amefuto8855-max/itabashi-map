@@ -42,7 +42,7 @@
     routes: sget('routes', []),
     shown: sget('shown', {}),
     corrMode: false, sheet: false, fs: false, wake: null,
-    pinsOn: sget('pins', true) !== false, selPin: -1, parksOn: sget('parks', true) !== false, selPark: -1,
+    pinsOn: sget('pins', true) !== false, selPin: -1, selK: -1, parksOn: sget('parks', true) !== false, selPark: -1,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
     hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
@@ -195,6 +195,8 @@
     '#itabashi-map .izm-lg-n span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}',
     '#itabashi-map .izm-lg-n span:first-child{transform:none}',
     '#itabashi-map .izm-lg-n span:last-child{transform:translateX(-100%)}',
+    '#itabashi-map .izm-lg-k{display:flex;align-items:center;gap:6px;margin-top:3px}',
+    '#itabashi-map .izm-lg-k i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#ff1fb4;border:1.5px solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:9.5px;line-height:1}',
     '#itabashi-map .izm-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}',
     '#itabashi-map .izm-bar button{position:relative;height:60px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}',
     '#itabashi-map .izm-bar button.izm-on{background:rgba(77,163,255,.24);border-color:rgba(77,163,255,.75);color:#dcedff}',
@@ -328,7 +330,7 @@
     '<canvas class="izm-cv"></canvas>' +
     '<div class="izm-loading">地図を読み込み中…</div>' +
     '<div class="izm-top"><div class="izm-pill izm-status"></div><div class="izm-pill izm-hud" hidden><span class="izm-rdot"></span><span class="izm-hudtxt"></span></div></div>' +
-    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div></div>' +
+    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div><div class="izm-lg-k" hidden><i>公</i>公団（UR賃貸）の団地</div></div>' +
     '<div class="izm-side">' +
     '<button type="button" class="izm-lay" data-act="pins" aria-label="総戸数のピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
     '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
@@ -791,7 +793,7 @@
   function drawPins(c) {
     var mode = pinMode(), fn = mode === 'pin' ? drawPin : drawDot;
     for (var i = 0; i < PINS.length; i++) {
-      if (i === S.selPin) continue;
+      if (i === S.selPin || PINS[i].k >= 0) continue;
       var s = pinScreen(PINS[i]);
       if (s[0] < -30 || s[1] < -10 || s[0] > S.cw + 30 || s[1] > S.ch + 40) continue;
       fn(c, s[0], s[1], PINS[i].hue, false);
@@ -821,8 +823,114 @@
   function pickPin(pt) {
     var hit = -1, best = 1e9, pinM = pinMode() === 'pin';
     for (var i = 0; i < PINS.length; i++) {
+      if (PINS[i].k >= 0) continue;
       var s = pinScreen(PINS[i]), d = Math.hypot(pt.x - s[0], pt.y - (pinM ? s[1] - 13 : s[1]));
       if (d < (pinM ? 18 : 12) && d <= best) { best = d; hit = i; }
+    }
+    return hit;
+  }
+  /* ---------- 公団（UR賃貸の団地, koudan-v1.json）: the 総戸数 pins inside a 団地 are drawn as a big magenta pin with 公;
+     a 団地 with no 総戸数 pin inside gets one at its middle. Only how they look: the route counts the 総戸数 pins as
+     before ---------- */
+  var KOUDAN = null, KPINS = [], KOUDAN_COL = '#ff1fb4';
+  function loadKoudan() {
+    var x = new XMLHttpRequest();
+    x.open('GET', BASE + 'koudan-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
+    x.onload = function () {
+      if (x.status < 200 || x.status >= 300) return;
+      try { KOUDAN = JSON.parse(x.responseText).k || []; } catch (e) { KOUDAN = null; return; }
+      koudanPins(); updateButtons(); draw();
+    };
+    x.send();
+  }
+  function inRing(r, px, py) {
+    var inside = false;
+    for (var i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+      var xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1];
+      if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  /* which 総戸数 pins are in which 団地 (PINS[i].k), and the pins drawn for the 団地 (KPINS) */
+  function koudanPins() {
+    KPINS = []; S.selK = -1;
+    PINS.forEach(function (p) { p.k = -1; });
+    if (!KOUDAN) return;
+    KOUDAN.forEach(function (d, k) {
+      var bb = [1e9, 1e9, -1e9, -1e9], n = 0;
+      (d.sites || []).forEach(function (r) { for (var i = 0; i < r.length; i += 2) { bb[0] = Math.min(bb[0], r[i]); bb[1] = Math.min(bb[1], r[i + 1]); bb[2] = Math.max(bb[2], r[i]); bb[3] = Math.max(bb[3], r[i + 1]); } });
+      PINS.forEach(function (p, i) {
+        if (p.k >= 0 || p.x < bb[0] || p.x > bb[2] || p.y < bb[1] || p.y > bb[3]) return;
+        if (!d.sites.some(function (r) { return inRing(r, p.x, p.y); })) return;
+        p.k = k; n++;
+        KPINS.push({ x: p.x, y: p.y, n: p.n, k: k, pin: i });
+      });
+      if (!n && d.c) KPINS.push({ x: d.c[0], y: d.c[1], n: 0, k: k, pin: -1 });
+    });
+    if (S.selPin >= 0 && PINS[S.selPin] && PINS[S.selPin].k >= 0) S.selPin = -1;
+  }
+  function drawKoudanPin(c, x, y, big) {
+    var k = big ? 1.3 : 1, r = 10.5 * k, h = 28 * k;
+    c.save();
+    c.translate(x, y);
+    c.beginPath(); c.ellipse(0, 0, 5.5 * k, 2.2 * k, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(0,0,0,.5)'; c.fill();
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(-3 * k, -6 * k, -r, -10.5 * k, -r, -h + r);
+    c.arc(0, -h + r, r, Math.PI, 0);
+    c.bezierCurveTo(r, -10.5 * k, 3 * k, -6 * k, 0, 0);
+    c.closePath();
+    c.fillStyle = KOUDAN_COL; c.fill();
+    c.lineWidth = 2.2; c.strokeStyle = '#fff'; c.stroke();
+    c.fillStyle = '#fff'; c.font = '800 ' + (12.5 * k).toFixed(1) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('公', 0, -h + r + 0.8 * k);
+    c.restore();
+  }
+  function drawKoudanDot(c, x, y) {
+    c.beginPath(); c.arc(x, y, 6.6, 0, Math.PI * 2); c.fillStyle = KOUDAN_COL; c.fill();
+    c.lineWidth = 1.6; c.strokeStyle = '#fff'; c.stroke();
+    c.fillStyle = '#fff'; c.font = '800 8.5px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('公', x, y + 0.5);
+  }
+  function drawKoudan(c) {
+    if (!KPINS.length) return;
+    var pinM = pinMode() === 'pin';
+    c.save();
+    for (var i = 0; i < KPINS.length; i++) {
+      if (i === S.selK) continue;
+      var s = pinScreen(KPINS[i]);
+      if (s[0] < -30 || s[1] < -10 || s[0] > S.cw + 30 || s[1] > S.ch + 40) continue;
+      (pinM ? drawKoudanPin : drawKoudanDot)(c, s[0], s[1], false);
+    }
+    if (S.selK >= 0 && KPINS[S.selK]) { var t = pinScreen(KPINS[S.selK]); drawKoudanPin(c, t[0], t[1], true); }
+    c.restore();
+  }
+  function fmtUnits(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function drawKoudanLabel(c, kp) {
+    var d = KOUDAN && KOUDAN[kp.k];
+    if (!d) return;
+    var s = pinScreen(kp), l1 = '公団（UR賃貸）' + d.name, l2 = (kp.pin >= 0 ? 'このピン ' + fmtUnits(kp.n) + '戸・' : '') + 'UR賃貸 ' + fmtUnits(d.units) + '戸';
+    if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
+    c.font = '700 13px ' + FONT;
+    var w1 = c.measureText(l1).width;
+    c.font = '600 12px ' + FONT;
+    var w2 = c.measureText(l2).width;
+    var w = Math.max(w1, w2) + 22, h = 44, x = s[0] - w / 2, y = s[1] - 28 * 1.3 - h - 6;
+    x = Math.max(6, Math.min(S.cw - w - 6, x));
+    if (y < 6) y = s[1] + 10;
+    roundRect(c, x, y, w, h, 9);
+    c.fillStyle = 'rgba(10,14,24,.95)'; c.fill();
+    c.lineWidth = 2; c.strokeStyle = KOUDAN_COL; c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#fff'; c.font = '700 13px ' + FONT; c.fillText(l1, x + w / 2, y + 15);
+    c.fillStyle = '#ffd1f0'; c.font = '600 12px ' + FONT; c.fillText(l2, x + w / 2, y + 31);
+    c.textAlign = 'start'; c.textBaseline = 'alphabetic';
+  }
+  function pickKoudan(pt) {
+    var hit = -1, best = 1e9, pinM = pinMode() === 'pin';
+    for (var i = 0; i < KPINS.length; i++) {
+      var s = pinScreen(KPINS[i]), d = Math.hypot(pt.x - s[0], pt.y - (pinM ? s[1] - 17 : s[1]));
+      if (d < (pinM ? 21 : 13) && d <= best) { best = d; hit = i; }
     }
     return hit;
   }
@@ -1323,10 +1431,11 @@
     // pins, memos, the user's dot and labels stand upright at their (turned) places
     ctx.setTransform(d, 0, 0, d, 0, 0);
     if (S.parksOn) drawParks(ctx);
-    if (S.pinsOn) drawPins(ctx);
+    if (S.pinsOn) { drawPins(ctx); drawKoudan(ctx); }
     drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
+    if (S.pinsOn && S.selK >= 0 && KPINS[S.selK]) drawKoudanLabel(ctx, KPINS[S.selK]);
     if (S.parksOn && PARKS && S.selPark >= 0 && PARKS[S.selPark]) drawParkLabel(ctx, PARKS[S.selPark]);
     drawPick(ctx);
     placePick();
@@ -1369,6 +1478,7 @@
     elOsmT.textContent = osm.join('・');
     elPlt.hidden = !S.luOn;
     elLegend.hidden = !S.pinsOn || !PINS.length;
+    q('.izm-lg-k').hidden = !KPINS.length;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
     if (S.rec) { btn.rec.classList.add('izm-recon'); btn.rec.innerHTML = ICON.stop + '<span>停止</span>'; }
     else { btn.rec.classList.remove('izm-recon'); btn.rec.innerHTML = ICON.rec + '<span>記録開始</span>'; }
@@ -5511,7 +5621,7 @@
         toast(S.parksOn ? '公園に青いPのピンを表示しました' + (PARKS && !PARKS.length ? '（公園のデータがまだありません）' : '') : '公園のピンを隠しました', 1800);
         break;
       case 'pins':
-        S.pinsOn = !S.pinsOn; S.selPin = -1;
+        S.pinsOn = !S.pinsOn; S.selPin = -1; S.selK = -1;
         sset('pins', S.pinsOn); updateButtons(); draw();
         toast(S.pinsOn ? '総戸数のピンを表示しました' : '総戸数のピンを隠しました', 1400);
         break;
@@ -5664,6 +5774,9 @@
     var mh = pickMemo(p);
     if (mh) { lastTap = null; ghostUntil = Date.now() + 600; openMemoView(mh); return; }
     if (S.pinsOn) {
+      var kh = pickKoudan(p);
+      if (kh >= 0) { S.selK = kh === S.selK ? -1 : kh; S.selPin = -1; S.selPark = -1; lastTap = null; draw(); return; }
+      if (S.selK >= 0) { S.selK = -1; draw(); }
       var hit = pickPin(p);
       if (hit >= 0) { S.selPin = hit === S.selPin ? -1 : hit; S.selPark = -1; lastTap = null; draw(); return; }
       if (S.selPin >= 0) { S.selPin = -1; draw(); }
@@ -5745,6 +5858,7 @@
     if (S.roadsOn) loadRoads();
     if (S.luOn) loadLU(function () { draw(); });
     if (S.parksOn) loadParks();
+    loadKoudan();
     refreshPlace();
     resize(true);
     updateStatus();

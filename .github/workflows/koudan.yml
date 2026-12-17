@@ -1,17 +1,15 @@
 name: 公団（UR賃貸）の団地の場所を調べる
 
-# tools/koudan/ を変えて push したときと、手で動かしたときだけ動く。道路と建物のデータ（roads.yml）は作り直さない
-# （道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
+# tools/koudan/koudan_list.json か dump_osm.py を変えて push したときと、手で動かしたときだけ動く。
+# 道路と建物のデータ（roads.yml）は作り直さない（道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
 # koudan_list.json の住所を国土地理院の住所検索で場所にし、近くの建物と住宅地を OpenStreetMap から取り出して
-# tools/koudan/osm-dump.json に書く（地図の公団のピンを作る材料）
+# tools/koudan/osm-dump.json に書く（地図の公団のピンを作る材料。koudan-v1.json は build_koudan.py で作る）
 on:
   push:
     branches: [main]
     paths:
-      - 'tools/koudan/**'
-      - '.github/workflows/koudan.yml'
-      - '!tools/koudan/last-*.txt'
-      - '!tools/koudan/osm-dump.json'
+      - 'tools/koudan/koudan_list.json'
+      - 'tools/koudan/dump_osm.py'
   workflow_dispatch:
 
 permissions:
