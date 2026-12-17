@@ -6474,6 +6474,7 @@
           paintHeading();
           if (!quiet) { map.setView([pos.lat, pos.lng], CFG.meZoomOut != null ? map.getMaxZoom() - CFG.meZoomOut : 14); }
         }
+        locAsk(false);
         if (S.rings) { drawRings(); } else { buildRail(); }
         sbBuild();
         if (!quiet) { toast("現在地を表示しました"); }
@@ -6543,7 +6544,7 @@
         : dev === "ipad" ? (br === "safari" ? (sv >= 26 ? "ipad26" : "ipad18") : br === "chrome" ? "iosc" : "other")
         : dev === "android" ? (br === "chrome" ? "andc" : br === "samsung" ? "sam" : "other") : "ios26";
       if (inapp) { v = dev === "android" ? "andc" : dev === "ipad" ? "ipad26" : "ios26"; }
-      return { show: !!dev && !standalone, inapp: inapp, v: v };
+      return { show: !!dev && !standalone, inapp: inapp, v: v, dev: dev, app: standalone };
     })();
     var A2V = {
       ios26: { t: "iPhoneのSafari（iOS 26）", s: [["dots", "画面右下の「…」を押します。「…」がないときは、画面下の共有ボタン（四角から上向きの矢印）を押して、3へ進みます。"],
@@ -6688,6 +6689,7 @@
       if (!b || !root.contains(b)) { return; }
       var a = b.getAttribute("data-a2");
       if (a === "open") { a2Open(b); }
+      else if (a === "iapp") { if (A2E.v === "ios26" && !A2E.inapp) { a2sOpen(b); } else { a2Open(b); } }
       else if (a === "close") { a2Close(); }
       else if (a === "tab") { A2.tab = b.getAttribute("data-k"); A2.v = ""; a2Paint(); }
       else if (a === "var") { A2.v = b.getAttribute("data-v"); a2Paint(); }
@@ -7199,6 +7201,107 @@
     fab.className = "c-fab";
     ["camp", "rt", "locate", "zin", "zout"].forEach(function (a) { var b = $('[data-act="' + a + '"]', side); if (b) { fab.appendChild(b); } });
     stage.appendChild(fab);
+    // 現在地が出ていない間は、現在地のボタンを青くして「現在地を有効にしてください」の吹き出しを添える。現在地が出たら元に戻す
+    var locBtn = $('[data-act="locate"]', fab);
+    if (locBtn) {
+      var locTip = document.createElement("span");
+      locTip.className = "c-locask";
+      locTip.textContent = "現在地を有効にしてください";
+      locBtn.appendChild(locTip);
+      locAsk(!pos && !!navigator.geolocation);
+    }
+    function locAsk(on) {
+      if (!locBtn) { return; }
+      locBtn.classList.toggle("is-ask", on);
+      locBtn.setAttribute("aria-label", on ? "現在地を有効にしてください" : "現在地を表示");
+    }
+    // iPhoneのブラウザで開いたときだけ、左上（分類のボタンの下）に、ホーム画面に置く案内の青いボタンを出す
+    // （ホーム画面のアイコンから開いたときは出さない）。iOS 26のSafariは画像の手順、ほかは今までの案内を開く
+    if (A2E.dev === "iphone" && !A2E.app) {
+      var iappBtn = document.createElement("button");
+      iappBtn.type = "button";
+      iappBtn.className = "c-iapp";
+      iappBtn.setAttribute("data-a2", "iapp");
+      iappBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg>' +
+        "<span>iPhoneで全画面表示・<br>アプリ化できます！</span>";
+      stage.appendChild(iappBtn);
+    }
+    // 画像の手順（iOS 26のSafari）：押す場所を赤い丸で囲んだ画面を、1枚ずつ出す
+    var A2S = { el: null, i: 0, from: null, x0: null };
+    var A2S_STEPS = [
+      ["画面の下の「≡」を押します。", 960, 756, "Safariの画面の下にある、アドレスの左の「≡」を赤い丸で囲んだ画面"],
+      ["「共有」を押します。", 960, 994, "「≡」を押すと出るメニューで、「共有」を赤い丸で囲んだ画面"],
+      ["右下の「表示を増やす」を押します。", 960, 886, "共有の画面で、右下の「表示を増やす」を赤い丸で囲んだ画面"],
+      ["「ホーム画面に追加」を押し、次の画面で「追加」を押します。", 960, 1430, "共有の画面を広げたところで、「ホーム画面に追加」を赤い丸で囲んだ画面"],
+    ];
+    function a2sBuild() {
+      if (A2S.el) { return A2S.el; }
+      var el = document.createElement("div");
+      el.className = "c-a2s";
+      el.hidden = true;
+      el.innerHTML = '<div class="c-a2-scrim" data-a2s="close"></div><section class="c-a2s-box" role="dialog" aria-modal="true" aria-labelledby="itbM-a2s-h">' +
+        '<div class="c-a2s-head"><h3 class="c-a2s-h" id="itbM-a2s-h">全画面表示・アプリ化の手順</h3><button type="button" class="c-a2-x" data-a2s="close" aria-label="閉じる">' + icon("close") + "</button></div>" +
+        '<p class="c-a2s-tx" aria-live="polite"><span class="c-a2s-n"></span><span class="c-a2s-t"></span></p>' +
+        '<div class="c-a2s-fig">' + A2S_STEPS.map(function (s, i) {
+          return '<img class="c-a2s-img" data-i="' + i + '" width="' + s[1] + '" height="' + s[2] + '" alt="' + esc(s[3]) + '" decoding="async" hidden>';
+        }).join("") + '<p class="c-a2s-end" hidden>これで星のアイコンが追加されます</p></div>' +
+        '<div class="c-a2s-nav"><button type="button" class="c-a2s-b" data-a2s="prev">戻る</button><span class="c-a2s-dots" aria-hidden="true">' +
+        A2S_STEPS.map(function () { return "<i></i>"; }).join("") + '</span><button type="button" class="c-a2s-b is-go" data-a2s="next">次へ</button></div></section>';
+      el.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-a2s]") : null;
+        if (!b) { return; }
+        var a = b.getAttribute("data-a2s");
+        if (a === "close") { a2sClose(); }
+        else if (a === "prev") { a2sGo(A2S.i - 1); }
+        else if (a === "next") { if (A2S.i >= A2S_STEPS.length - 1) { a2sClose(); } else { a2sGo(A2S.i + 1); } }
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { e.stopPropagation(); a2sClose(); }
+        else if (e.key === "ArrowRight") { a2sGo(A2S.i + 1); }
+        else if (e.key === "ArrowLeft") { a2sGo(A2S.i - 1); }
+      });
+      // 画像を左右にずらしても、前後の手順へ進める
+      var fig = $(".c-a2s-fig", el);
+      fig.addEventListener("touchstart", function (e) { A2S.x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      fig.addEventListener("touchend", function (e) {
+        if (A2S.x0 === null || !e.changedTouches.length) { return; }
+        var dx = e.changedTouches[0].clientX - A2S.x0;
+        A2S.x0 = null;
+        if (Math.abs(dx) >= 48) { a2sGo(A2S.i + (dx < 0 ? 1 : -1)); }
+      }, { passive: true });
+      stage.appendChild(el);
+      return (A2S.el = el);
+    }
+    function a2sGo(i) {
+      var el = A2S.el, n = A2S_STEPS.length;
+      if (!el || i < 0 || i >= n) { return; }
+      A2S.i = i;
+      $(".c-a2s-n", el).textContent = (i + 1) + "/" + n;
+      $(".c-a2s-t", el).textContent = A2S_STEPS[i][0];
+      $$(".c-a2s-img", el).forEach(function (im) { im.hidden = Number(im.getAttribute("data-i")) !== i; });
+      $(".c-a2s-end", el).hidden = i !== n - 1;
+      $$(".c-a2s-dots i", el).forEach(function (d, k) { d.className = k === i ? "is-on" : ""; });
+      $('[data-a2s="prev"]', el).disabled = i === 0;
+      $('[data-a2s="next"]', el).textContent = i === n - 1 ? "閉じる" : "次へ";
+    }
+    function a2sOpen(from) {
+      if (T) { return; }
+      drawerOpen(false);
+      var el = a2sBuild();
+      // 画像は、初めて開いたときに4枚とも読み込む（次の手順へすぐ進めるように）
+      $$(".c-a2s-img", el).forEach(function (im) { if (!im.getAttribute("src")) { im.src = BASE + "a2/ios26-" + (Number(im.getAttribute("data-i")) + 1) + ".webp"; } });
+      A2S.from = from || null;
+      a2sGo(0);
+      el.hidden = false;
+      try { $('[data-a2s="next"]', el).focus({ preventScroll: true }); } catch (e) {}
+    }
+    function a2sClose() {
+      if (!A2S.el || A2S.el.hidden) { return; }
+      A2S.el.hidden = true;
+      var f = A2S.from;
+      A2S.from = null;
+      if (f && document.contains(f) && f.offsetParent) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }
     // PCで左のパネルを閉じる・開くつまみ
     var pcTg = document.createElement("button");
     pcTg.type = "button";
@@ -7741,6 +7844,7 @@
     function hintHide() {
       clearTimeout(hintTimer);
       if (hintEl) { hintEl.hidden = true; }
+      hintOverlap();
     }
     function hintShow() {
       if (hintDone || T || !root.classList.contains("is-app") || !drawer.hidden || RT.pick) { return; }
@@ -7784,6 +7888,15 @@
       ar.style.top = side2 ? Math.round(Math.max(12, Math.min(bh - 12, cy - y))) + "px" : "";
       clearTimeout(hintTimer);
       hintTimer = setTimeout(hintHide, 7000);
+      hintOverlap();
+    }
+    // 案内の吹き出しと重なる「iPhoneで全画面表示」のボタン・現在地の吹き出しは、案内の吹き出しが消えるまで隠す
+    function hintOverlap() {
+      var hr = hintEl && !hintEl.hidden ? hintEl.getBoundingClientRect() : null;
+      [["is-hintia", ".c-iapp"], ["is-hintloc", ".c-locask"]].forEach(function (x) {
+        var el = $(x[1], stage), r = el && hr ? el.getBoundingClientRect() : null;
+        stage.classList.toggle(x[0], !!r && r.width > 0 && r.left < hr.right && r.right > hr.left && r.top < hr.bottom && r.bottom > hr.top);
+      });
     }
     root.addEventListener("pointerdown", function (e) { if (hintEl && !hintEl.hidden && !hintEl.contains(e.target)) { hintHide(); } }, true);
     window.addEventListener("resize", hintHide);
@@ -7804,6 +7917,8 @@
     }
 
     takeState(st0);
+    // 開いた直後は「食べる」を選んだ状態にする。URLに地図の状態（#c=…）やスポットへのリンクがあるときは、そちらに従う
+    if (location.hash.indexOf("#c=") !== 0 && location.hash.indexOf("#" + P + "-") !== 0 && atHome() && PURP.food) { setPurp("food"); }
     guideOpen(!store.get(KEY.guide, 0));
     paintTry();
     if (tagHint && CFG.tagHint && !store.get(KEY.taghint, 0) && !store.get(KEY.tut, 0) && "IntersectionObserver" in window) {
