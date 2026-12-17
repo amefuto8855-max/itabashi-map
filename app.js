@@ -195,7 +195,8 @@
     '#itabashi-map .izm-lg-n span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}',
     '#itabashi-map .izm-lg-n span:first-child{transform:none}',
     '#itabashi-map .izm-lg-n span:last-child{transform:translateX(-100%)}',
-    '#itabashi-map .izm-lg-k{display:flex;align-items:center;gap:6px;margin-top:3px}',
+    '#itabashi-map .izm-lg-k{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:4px}',
+    '#itabashi-map .izm-lg-k span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}',
     '#itabashi-map .izm-lg-k i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#ff1fb4;border:1.5px solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:9.5px;line-height:1}',
     '#itabashi-map .izm-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}',
     '#itabashi-map .izm-bar button{position:relative;height:60px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}',
@@ -330,7 +331,7 @@
     '<canvas class="izm-cv"></canvas>' +
     '<div class="izm-loading">地図を読み込み中…</div>' +
     '<div class="izm-top"><div class="izm-pill izm-status"></div><div class="izm-pill izm-hud" hidden><span class="izm-rdot"></span><span class="izm-hudtxt"></span></div></div>' +
-    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div><div class="izm-lg-k" hidden><i>公</i>公団（UR賃貸）の団地</div></div>' +
+    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div><div class="izm-lg-k" hidden><span><i>公</i>公団</span><span><i>都</i>都営</span><span><i>区</i>区営</span><span><i>社</i>公社</span></div></div>' +
     '<div class="izm-side">' +
     '<button type="button" class="izm-lay" data-act="pins" aria-label="総戸数のピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
     '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
@@ -829,10 +830,16 @@
     }
     return hit;
   }
-  /* ---------- 公団（UR賃貸の団地, koudan-v1.json）: the 総戸数 pins inside a 団地 are drawn as a big magenta pin with 公;
-     a 団地 with no 総戸数 pin inside gets one at its middle. Only how they look: the route counts the 総戸数 pins as
-     before ---------- */
+  /* ---------- 公的住宅（koudan-v1.json: 公団＝UR賃貸・都営・区営・改良・公社）: the 総戸数 pins inside a 団地 are drawn
+     as a big magenta pin with 公 / 都 / 区 / 社; a 団地 with no 総戸数 pin inside gets one at its middle. Only how they
+     look: the route counts the 総戸数 pins as before ---------- */
   var KOUDAN = null, KPINS = [], KOUDAN_COL = '#ff1fb4';
+  /* the letter on the pin, the name of the kind and its short name (for the 戸数) */
+  var KTYPE = {
+    ur: ['公', '公団（UR賃貸）', 'UR賃貸'], toei: ['都', '都営住宅', '都営'], kuei: ['区', '区営住宅', '区営'],
+    kairyo: ['区', '改良住宅（区）', '改良住宅'], kosha: ['社', '公社住宅', '公社']
+  };
+  function ktype(k) { var d = KOUDAN && KOUDAN[k]; return KTYPE[d && d.type] || KTYPE.ur; }
   function loadKoudan() {
     var x = new XMLHttpRequest();
     x.open('GET', BASE + 'koudan-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
@@ -869,7 +876,7 @@
     });
     if (S.selPin >= 0 && PINS[S.selPin] && PINS[S.selPin].k >= 0) S.selPin = -1;
   }
-  function drawKoudanPin(c, x, y, big) {
+  function drawKoudanPin(c, x, y, big, ch) {
     var k = big ? 1.3 : 1, r = 10.5 * k, h = 28 * k;
     c.save();
     c.translate(x, y);
@@ -883,14 +890,14 @@
     c.fillStyle = KOUDAN_COL; c.fill();
     c.lineWidth = 2.2; c.strokeStyle = '#fff'; c.stroke();
     c.fillStyle = '#fff'; c.font = '800 ' + (12.5 * k).toFixed(1) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('公', 0, -h + r + 0.8 * k);
+    c.fillText(ch || '公', 0, -h + r + 0.8 * k);
     c.restore();
   }
-  function drawKoudanDot(c, x, y) {
+  function drawKoudanDot(c, x, y, big, ch) {
     c.beginPath(); c.arc(x, y, 6.6, 0, Math.PI * 2); c.fillStyle = KOUDAN_COL; c.fill();
     c.lineWidth = 1.6; c.strokeStyle = '#fff'; c.stroke();
     c.fillStyle = '#fff'; c.font = '800 8.5px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('公', x, y + 0.5);
+    c.fillText(ch || '公', x, y + 0.5);
   }
   function drawKoudan(c) {
     if (!KPINS.length) return;
@@ -900,23 +907,23 @@
       if (i === S.selK) continue;
       var s = pinScreen(KPINS[i]);
       if (s[0] < -30 || s[1] < -10 || s[0] > S.cw + 30 || s[1] > S.ch + 40) continue;
-      (pinM ? drawKoudanPin : drawKoudanDot)(c, s[0], s[1], false);
+      (pinM ? drawKoudanPin : drawKoudanDot)(c, s[0], s[1], false, ktype(KPINS[i].k)[0]);
     }
-    if (S.selK >= 0 && KPINS[S.selK]) { var t = pinScreen(KPINS[S.selK]); drawKoudanPin(c, t[0], t[1], true); }
+    if (S.selK >= 0 && KPINS[S.selK]) { var t = pinScreen(KPINS[S.selK]); drawKoudanPin(c, t[0], t[1], true, ktype(KPINS[S.selK].k)[0]); }
     c.restore();
   }
   function fmtUnits(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function drawKoudanLabel(c, kp) {
     var d = KOUDAN && KOUDAN[kp.k];
     if (!d) return;
-    var s = pinScreen(kp), l1 = '公団（UR賃貸）' + d.name, l2 = (kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸・' : '') + 'UR賃貸 ' + fmtUnits(d.units) + '戸';
+    var ty = ktype(kp.k), s = pinScreen(kp), l1 = ty[1] + ' ' + d.name, l2 = (kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸・' : '') + ty[2] + ' ' + fmtUnits(d.units) + '戸' + (d.est ? '・建物は推定' : '');
     if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
     c.font = '700 13px ' + FONT;
     var w1 = c.measureText(l1).width;
     c.font = '600 12px ' + FONT;
     var w2 = c.measureText(l2).width;
     var w = Math.max(w1, w2) + 22, h = 44, x = s[0] - w / 2, y = s[1] - 28 * 1.3 - h - 6;
-    x = Math.max(6, Math.min(S.cw - w - 6, x));
+    x = Math.max(6, Math.min(S.cw - w - (S.cw - w - 62 >= 6 ? 62 : 6), x));   /* clear of the buttons on the right */
     if (y < 6) y = s[1] + 10;
     roundRect(c, x, y, w, h, 9);
     c.fillStyle = 'rgba(10,14,24,.95)'; c.fill();
