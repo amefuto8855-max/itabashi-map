@@ -1,0 +1,83 @@
+name: 公団（UR賃貸）の団地の場所を調べる
+
+# tools/koudan/ を変えて push したときと、手で動かしたときだけ動く。道路と建物のデータ（roads.yml）は作り直さない
+# （道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
+# koudan_list.json の住所を国土地理院の住所検索で場所にし、近くの建物と住宅地を OpenStreetMap から取り出して
+# tools/koudan/osm-dump.json に書く（地図の公団のピンを作る材料）
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/koudan/**'
+      - '.github/workflows/koudan.yml'
+      - '!tools/koudan/last-*.txt'
+      - '!tools/koudan/osm-dump.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koudan
+  cancel-in-progress: false
+
+jobs:
+  koudan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: |
+          set -o pipefail
+          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install "shapely>=2,<3" "osmium>=3.7"; } 2>&1 | tail -n 20 | tee -a run.log
+
+      - name: Download OpenStreetMap (Kanto)
+        run: |
+          set -o pipefail
+          for i in 1 2 3; do
+            if curl -sSfL --retry 3 --max-time 900 -A "itabashi-map (https://github.com/amefuto8855-max/itabashi-map)" \
+                 -o kanto.osm.pbf https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf 2>&1 | tee -a run.log; then
+              break
+            fi
+            sleep 60
+          done
+          ls -l kanto.osm.pbf | tee -a run.log
+
+      - name: Extract buildings and residential land around the ward
+        run: |
+          set -o pipefail
+          {
+            osmium extract -b 139.6170,35.7300,139.7300,35.8060 -s smart kanto.osm.pbf -o area.osm.pbf --overwrite &&
+            osmium tags-filter area.osm.pbf nwr/building nwr/landuse=residential nwr/name nwr/operator nwr/owner -o koudan.osm.pbf --overwrite &&
+            ls -l koudan.osm.pbf
+          } 2>&1 | tee -a run.log
+
+      - name: Dump
+        run: |
+          set -o pipefail
+          python3 tools/koudan/dump_osm.py koudan.osm.pbf tools/koudan/osm-dump.json 2>&1 | tee tools/koudan/last-dump.txt
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch tools/koudan/last-error.txt
+          git add tools/koudan/osm-dump.json tools/koudan/last-dump.txt
+          git commit -m "公団（UR賃貸）の団地の場所を調べた結果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
+
+      - name: Save the log when something failed
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -c 20000 run.log > tools/koudan/last-error.txt 2>/dev/null || echo "no log" > tools/koudan/last-error.txt
+          git add tools/koudan/last-error.txt
+          git commit -m "公団の団地の場所の調べに失敗（ログ）" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
