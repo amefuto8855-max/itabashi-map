@@ -909,7 +909,7 @@
   function drawKoudanLabel(c, kp) {
     var d = KOUDAN && KOUDAN[kp.k];
     if (!d) return;
-    var s = pinScreen(kp), l1 = '公団（UR賃貸）' + d.name, l2 = (kp.pin >= 0 ? 'このピン ' + fmtUnits(kp.n) + '戸・' : '') + 'UR賃貸 ' + fmtUnits(d.units) + '戸';
+    var s = pinScreen(kp), l1 = '公団（UR賃貸）' + d.name, l2 = (kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸・' : '') + 'UR賃貸 ' + fmtUnits(d.units) + '戸';
     if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
     c.font = '700 13px ' + FONT;
     var w1 = c.measureText(l1).width;
