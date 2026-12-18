@@ -14,7 +14,11 @@ dump_osm.py が GitHub Actions で作る）、landuse-v1.json（PLATEAU の建�
            120戸以上の団地: 住所に近い総戸数のある建物を、総戸数の計が団地の戸数の 85% になるまで（150% は超えない）。
            足りなければ、取った建物のすぐ横の大きい建物。区画に総戸数のある建物がなければ、区画の大きい建物
         3. どれもないとき: 住所の場所の建物（総戸数が団地の戸数とかけ離れていなければ）。なければ住所の場所にピン
-  住所から決めた団地には est = 1 を付ける（地図に「建物は推定」と出す）。同じ街区で分けられない団地は MERGE で1つにする
+  区立高齢者住宅（けやき苑）: 住所（号まで）の場所の建物
+  取りこぼし: 団地の戸数に足りない分を、団地の建物から 40 m までの総戸数のある住宅で足す（同じ区画か団地の棟らしい住宅。
+  戸数の 95% になるまで、110% は超えない）。総戸数のピンが1本もない小さい団地は、住所から 40 m までの戸数の近い住宅1つ
+  住所から決めた団地には est = 1、足した建物には se（その sites の番号）を付ける（地図に「建物は推定」と出す）。
+  同じ街区で分けられない団地は MERGE で1つにする
 
 usage: python3 tools/koudan/build_koudan.py   (リポジトリの中で。koudan-v1.json を書く)
 """
@@ -146,6 +150,15 @@ dump = {c['id']: c for c in DUMP['complexes']}
 CPLX = LIST['list']
 for c in CPLX:
     c['P'] = [Point(p['x'], p['y']) for p in dump[c['id']]['pts']]
+# 区立高齢者住宅（けやき苑）: 板橋区のページ（区立高齢者住宅のご案内）の3苑。民間の建物の一部を区が借りている。戸数は3苑で81戸
+# （苑ごとの戸数は出ていない）。場所は国土地理院の住所検索で調べた住所の点（号まで）
+KEYAKI = [('keyaki1', '成増けやき苑', '成増4-37-1', 35.786007, 139.637726),
+          ('keyaki2', '小豆沢けやき苑', '小豆沢4-19-18', 35.781033, 139.69783),
+          ('keyaki3', '大谷口上町けやき苑', '大谷口上町84-5', 35.746517, 139.687866)]
+for kid, nm, show, lat, lon in KEYAKI:
+    wx = (6378137.0 * math.radians(lon) - G['X0']) / G['R0']
+    wy = (G['Y0'] - 6378137.0 * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))) / G['R0']
+    CPLX.append({'id': kid, 'type': 'keyaki', 'name': nm, 'units': 0, 'show': show, 'P': [Point(wx, wy)]})
 
 # ---- 1. OpenStreetMap features named for a 団地: each goes to the 団地 with the longest name in it, then the nearest ----
 for f in DUMP['named_anywhere']:
@@ -189,8 +202,9 @@ def item_of(c, shapes, method, extra_rings=()):
     if c.get('ur'):
         it['url'] = 'https://www.ur-net.go.jp/chintai/kanto/tokyo/' + c['ur'] + '.html'
     it['_method'] = method
-    it['_shapes'] = shapes
+    it['_shapes'] = list(shapes)
     it['_id'] = c['id']
+    it['_P'] = c['P']
     return it
 
 
@@ -284,10 +298,14 @@ FACES, FTREE = road_faces()
 
 
 def face_at(pt):
+    i = face_idx(pt)
+    return FACES[i] if i is not None else None
+
+
+def face_idx(pt):
     for i in FTREE.query(pt):
-        f = FACES[int(i)]
-        if f.contains(pt):
-            return f
+        if FACES[int(i)].contains(pt):
+            return int(i)
     return None
 
 
@@ -426,7 +444,17 @@ def evidence(c):
 
 
 picks = []
-order = [c for c in CPLX if c['type'] != 'ur' and not c.get('merged')]
+for c in CPLX:
+    if c['type'] != 'keyaki':
+        continue
+    pk = Pick(c)
+    a = c['P'][0]
+    inside = [int(i) for i in B_TREE.query(a) if int(i) not in bown and B_POLY[int(i)].contains(a)]
+    near = inside or [i for i in blds_near(a, 12, True) if i not in bown]
+    if near:
+        pk.take(min(near, key=lambda i: B_POLY[i].distance(a))); pk.how.append('address')
+    picks.append(pk)
+order = [c for c in CPLX if c['type'] not in ('ur', 'keyaki') and not c.get('merged')]
 order.sort(key=lambda c: (evidence(c), c['units']))
 for c in order:
     pk = Pick(c)
@@ -470,9 +498,107 @@ for pk in picks:
     it = item_of(c, pk.shapes, how, pk.extra)
     if it is None:
         continue
-    if not any(h.startswith('osm') for h in pk.how):
+    it['_areas'] = [a for k, n, a in c.get('osm', []) if k in ('r', 'n') and m2(a) <= 150000]
+    if not any(h.startswith('osm') for h in pk.how) and c['type'] != 'keyaki':
         it['est'] = 1
     out.append(it)
+
+# ---- 取りこぼし: 団地の戸数に足りない分を、団地の建物のすぐ近くの総戸数のある住宅で足す ----
+# 足した建物は推定（se に、その sites の番号を書く。地図はそのピンに「建物は推定」と出す）
+TOP_D = 40          # 団地の建物から 40 m まで
+TOP_TO, TOP_CAP = 0.95, 1.10   # 戸数の 95% になるまで足す。110% は超えない
+
+
+def add_site(it, i, js):
+    bown[i] = it['_id']
+    poly = B_POLY[i]
+    it['_shapes'].append(poly)
+    it.setdefault('se', []).append(len(it['sites']))
+    it['sites'].append(ring_of(poly))
+    near = poly.buffer(BUF_M / MPU)
+    for j in js:
+        pown[j] = it['_id']
+        if not near.contains(PIN_PTS[j]):
+            it['se'].append(len(it['sites']))
+            it['sites'].append(ring_of(PIN_PTS[j].buffer(1 / MPU, 2)))
+    it['_how'] = it.get('_how', 0) + 1
+
+
+def have_of(it):
+    return sum(PINS[j][2] for j, o in pown.items() if o == it['_id'])
+
+
+def free_u(i):
+    js = [j for j in PB.get(i, []) if j not in pown]
+    return js, sum(PINS[j][2] for j in js)
+
+
+# 総戸数のピンを1本も持たない小さい団地（住所から推した団地）: 住所から 40 m までの、総戸数が団地の戸数の 0.5〜2 倍の住宅1つ
+for it in out:
+    U = it['units']
+    if not U or U >= 120 or not it.get('est') or have_of(it):
+        continue
+    best = None
+    for a in it['_P']:
+        for i in B_TREE.query(a.buffer(TOP_D / MPU)):
+            i = int(i)
+            if i in bown or B_CLS[i] != 0:
+                continue
+            js, u = free_u(i)
+            d = B_POLY[i].distance(a) * MPU
+            if u and d <= TOP_D and 0.5 <= u / U <= 2.0:
+                sc = abs(math.log(u / U)) + d / 50
+                if best is None or sc < best[0]:
+                    best = (sc, i, js)
+    if best:
+        add_site(it, best[1], best[2])
+
+# 戸数に足りない団地: 団地の建物に近い住宅から順に（団地どうしで近い方が先）
+need = {}
+for it in out:
+    U = it['units']
+    if U and it['_shapes']:
+        h = have_of(it)
+        if 0 < h < TOP_TO * U:
+            need[it['_id']] = it
+# 足すのは、団地の建物と同じ区画（車の通る道で囲まれた所）の住宅か、団地の棟らしい住宅（面積 300 m2 以上で総戸数 20戸以上、
+# または団地のいちばん小さい棟の6割以上の面積と総戸数）。OpenStreetMap に団地の敷地があれば、その中だけ
+pairs = []
+for cid, it in need.items():
+    Gs = unary_union(it['_shapes'])
+    fb = {face_idx(sh.representative_point()) for sh in it['_shapes']} - {None}
+    areas = it.get('_areas')
+    inA = unary_union(areas).buffer(5 / MPU) if areas else None
+    own_b = [(sum(PINS[j][2] for j in pins_in(sh.buffer(BUF_M / MPU)) if pown.get(j) == cid), m2(sh)) for sh in it['_shapes']]
+    own_b = sorted(x for x in own_b if x[0])
+    small = own_b[0] if own_b else (10 ** 9, 10 ** 9)
+    for i in B_TREE.query(Gs.buffer(TOP_D / MPU)):
+        i = int(i)
+        if i in bown or B_CLS[i] != 0:
+            continue
+        d = B_POLY[i].distance(Gs) * MPU
+        js, u = free_u(i)
+        if d > TOP_D or not u:
+            continue
+        rp = B_POLY[i].representative_point()
+        if inA is not None and not inA.contains(rp):
+            continue
+        if face_idx(rp) not in fb and not (m2(B_POLY[i]) >= 300 and u >= 20) \
+                and not (u >= 0.6 * small[0] and m2(B_POLY[i]) >= 0.6 * small[1]):
+            continue
+        pairs.append((d, cid, i))
+pairs.sort()
+got_u = {cid: have_of(it) for cid, it in need.items()}
+for d, cid, i in pairs:
+    it = need[cid]
+    U = it['units']
+    if i in bown or got_u[cid] >= TOP_TO * U:
+        continue
+    js, u = free_u(i)
+    if not u or got_u[cid] + u > TOP_CAP * U:
+        continue
+    add_site(it, i, js)
+    got_u[cid] += u
 
 # ---- report (the pins each 団地 gets, as the map works it out: the first 団地 in the list wins) ----
 got = Counter(); gsum = Counter(); seenp = set()
@@ -485,9 +611,10 @@ for n, it in enumerate(out):
             seenp.add(j); got[n] += 1; gsum[n] += PINS[j][2]
 REPORT = []
 for n, it in enumerate(out):
-    REPORT.append((it['type'], it['name'], it['units'], it['_method'] + ('（推定）' if it.get('est') else ''), len(it['sites']), got[n], gsum[n], it['_id']))
+    REPORT.append((it['type'], it['name'], it['units'], it['_method'] + ('（推定）' if it.get('est') else '') + ('＋近く%d' % it['_how'] if it.get('_how') else ''), len(it['sites']), got[n], gsum[n], it['_id']))
 for it in out:
-    it.pop('_method'); it.pop('_shapes'); it.pop('_id')
+    for k in ('_method', '_shapes', '_id', '_P', '_how', '_areas'):
+        it.pop(k, None)
 res = {'v': 2, 'src': LIST['src'] + '。建物の形は PLATEAU（国土交通省）と OpenStreetMap', 'k': out}
 with open(os.path.join(ROOT, 'koudan-v1.json'), 'w', encoding='utf-8') as f:
     json.dump(res, f, ensure_ascii=False, separators=(',', ':'))

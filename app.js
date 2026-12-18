@@ -837,7 +837,7 @@
   /* the letter on the pin, the name of the kind and its short name (for the 戸数) */
   var KTYPE = {
     ur: ['公', '公団（UR賃貸）', 'UR賃貸'], toei: ['都', '都営住宅', '都営'], kuei: ['区', '区営住宅', '区営'],
-    kairyo: ['区', '改良住宅（区）', '改良住宅'], kosha: ['社', '公社住宅', '公社']
+    kairyo: ['区', '改良住宅（区）', '改良住宅'], keyaki: ['区', '区立高齢者住宅', ''], kosha: ['社', '公社住宅', '公社']
   };
   function ktype(k) { var d = KOUDAN && KOUDAN[k]; return KTYPE[d && d.type] || KTYPE.ur; }
   function loadKoudan() {
@@ -868,11 +868,14 @@
       (d.sites || []).forEach(function (r) { for (var i = 0; i < r.length; i += 2) { bb[0] = Math.min(bb[0], r[i]); bb[1] = Math.min(bb[1], r[i + 1]); bb[2] = Math.max(bb[2], r[i]); bb[3] = Math.max(bb[3], r[i + 1]); } });
       PINS.forEach(function (p, i) {
         if (p.k >= 0 || p.x < bb[0] || p.x > bb[2] || p.y < bb[1] || p.y > bb[3]) return;
-        if (!d.sites.some(function (r) { return inRing(r, p.x, p.y); })) return;
+        var si = -1;
+        d.sites.some(function (r, j) { if (inRing(r, p.x, p.y)) { si = j; return true; } return false; });
+        if (si < 0) return;
         p.k = k; n++;
-        KPINS.push({ x: p.x, y: p.y, n: p.n, k: k, pin: i });
+        /* est: the building was worked out (from the address, or added beside the 団地 to make up its 戸数) */
+        KPINS.push({ x: p.x, y: p.y, n: p.n, k: k, pin: i, est: !!(d.est || (d.se && d.se.indexOf(si) >= 0)) });
       });
-      if (!n && d.c) KPINS.push({ x: d.c[0], y: d.c[1], n: 0, k: k, pin: -1 });
+      if (!n && d.c) KPINS.push({ x: d.c[0], y: d.c[1], n: 0, k: k, pin: -1, est: !!d.est });
     });
     if (S.selPin >= 0 && PINS[S.selPin] && PINS[S.selPin].k >= 0) S.selPin = -1;
   }
@@ -916,7 +919,7 @@
   function drawKoudanLabel(c, kp) {
     var d = KOUDAN && KOUDAN[kp.k];
     if (!d) return;
-    var ty = ktype(kp.k), s = pinScreen(kp), l1 = ty[1] + ' ' + d.name, l2 = (kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸・' : '') + ty[2] + ' ' + fmtUnits(d.units) + '戸' + (d.est ? '・建物は推定' : '');
+    var ty = ktype(kp.k), s = pinScreen(kp), l1 = ty[1] + ' ' + d.name, l2 = [kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸' : '', d.units ? ty[2] + ' ' + fmtUnits(d.units) + '戸' : '', kp.est ? '建物は推定' : ''].filter(Boolean).join('・') || ty[1];
     if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
     c.font = '700 13px ' + FONT;
     var w1 = c.measureText(l1).width;
