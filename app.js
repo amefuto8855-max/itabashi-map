@@ -42,7 +42,7 @@
     routes: sget('routes', []),
     shown: sget('shown', {}),
     corrMode: false, sheet: false, fs: false, wake: null,
-    pinsOn: sget('pins', true) !== false, selPin: -1, selK: -1, parksOn: sget('parks', true) !== false, selPark: -1,
+    pinsOn: sget('pins', true) !== false, selPin: -1, selK: -1, parksOn: sget('parks', true) !== false, selPark: -1, black: false,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
     hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
@@ -1421,7 +1421,7 @@
   }
   function render() {
     raf = 0;
-    if (!ready) return;
+    if (!ready || S.black) return;
     var again = rotStep();
     var v = S.view, d = S.dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1719,6 +1719,38 @@
     if (w) w.release().catch(function () {});
   }
 
+  /* ---------- 記録中の黒い画面: 記録中に地図の何もない所をタップすると、画面全体を黒で覆う（もう一度タップで戻す）。
+     画面は点いたまま（記録と音声の案内は続く）で、地図は描かない ---------- */
+  var blackEl = null, blackT = 0;
+  function blackCancel() { clearTimeout(blackT); blackT = 0; }
+  function blackOn() {
+    blackT = 0;
+    if (S.black || !S.rec) return;
+    S.black = true;
+    var el = blackEl = document.createElement('div');
+    el.className = 'izm-black';
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', '画面を戻す');
+    el.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;width:100vw;height:100vh;height:100lvh;margin:0;padding:0;' +
+      'background:#000;z-index:2147483647;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;' +
+      'user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center;cursor:pointer';
+    el.innerHTML = '<span style="color:#444;font:600 14px ' + FONT + ';transition:opacity 1.2s;pointer-events:none">記録中　タップで戻ります</span>';
+    el.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); blackOff(); });
+    (document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(el);
+    setTimeout(function () { if (blackEl === el && el.firstChild) el.firstChild.style.opacity = '0'; }, 1800);
+  }
+  function blackOff() {
+    blackCancel();
+    if (!S.black) return;
+    S.black = false;
+    if (blackEl && blackEl.parentNode) blackEl.parentNode.removeChild(blackEl);
+    blackEl = null;
+    ghostUntil = Date.now() + 400;
+    updateHud();
+    draw();
+  }
+
   /* ---------- recording ---------- */
   var saveT = 0;
   function saveCurrent() { if (S.rec) sset('current', S.rec); }
@@ -1769,6 +1801,7 @@
   function stopRec(endAt) {
     var r = S.rec;
     if (!r) return;
+    blackOff();
     clearTimeout(saveT); saveT = 0;
     S.rec = null;
     sdel('current');
@@ -5700,6 +5733,7 @@
   cv.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
+    blackCancel();
     try { cv.setPointerCapture(e.pointerId); } catch (er) {}
     if (!ptrs[e.pointerId]) nPtr++;
     ptrs[e.pointerId] = local(e);
@@ -5783,24 +5817,29 @@
     if (S.corrMode) { lastTap = null; applyCorr(u); return; }
     var mh = pickMemo(p);
     if (mh) { lastTap = null; ghostUntil = Date.now() + 600; openMemoView(mh); return; }
+    var shut = false;   // the tap closed a label
     if (S.pinsOn) {
       var kh = pickKoudan(p);
       if (kh >= 0) { S.selK = kh === S.selK ? -1 : kh; S.selPin = -1; S.selPark = -1; lastTap = null; draw(); return; }
-      if (S.selK >= 0) { S.selK = -1; draw(); }
+      if (S.selK >= 0) { S.selK = -1; shut = true; draw(); }
       var hit = pickPin(p);
       if (hit >= 0) { S.selPin = hit === S.selPin ? -1 : hit; S.selPark = -1; lastTap = null; draw(); return; }
-      if (S.selPin >= 0) { S.selPin = -1; draw(); }
+      if (S.selPin >= 0) { S.selPin = -1; shut = true; draw(); }
     }
     if (S.parksOn && PARKS) {
       var ph = pickPark(p);
       if (ph >= 0) { S.selPark = ph === S.selPark ? -1 : ph; lastTap = null; draw(); return; }
-      if (S.selPark >= 0) { S.selPark = -1; draw(); }
+      if (S.selPark >= 0) { S.selPark = -1; shut = true; draw(); }
     }
     var now = Date.now();
+    blackCancel();
     if (lastTap && now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 32) {
       lastTap = null;
       zoomAt(2, u.x, u.y);
-    } else lastTap = { t: now, x: p.x, y: p.y };
+    } else {
+      lastTap = { t: now, x: p.x, y: p.y };
+      if (S.rec && !shut && !S.hand) blackT = setTimeout(blackOn, 340);
+    }
   }
   cv.addEventListener('wheel', function (e) {
     if (!ready) return;
