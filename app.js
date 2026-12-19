@@ -6689,7 +6689,7 @@
       if (!b || !root.contains(b)) { return; }
       var a = b.getAttribute("data-a2");
       if (a === "open") { a2Open(b); }
-      else if (a === "iapp") { if (A2E.v === "ios26" && !A2E.inapp) { a2sOpen(b); } else { a2Open(b); } }
+      else if (a === "iapp") { var sk = A2E.inapp ? "" : A2E.v === "ios26" ? "ios26" : A2E.v === "andc" ? "andc" : ""; if (sk) { a2sOpen(b, sk); } else { a2Open(b); } }
       else if (a === "close") { a2Close(); }
       else if (a === "tab") { A2.tab = b.getAttribute("data-k"); A2.v = ""; a2Paint(); }
       else if (a === "var") { A2.v = b.getAttribute("data-v"); a2Paint(); }
@@ -7215,45 +7215,52 @@
       locBtn.classList.toggle("is-ask", on);
       locBtn.setAttribute("aria-label", on ? "現在地を有効にしてください" : "現在地を表示");
     }
-    // iPhoneのブラウザで開いたときだけ、左上（分類のボタンの下）に、ホーム画面に置く案内の青いボタンを出す
-    // （ホーム画面のアイコンから開いたときは出さない）。iOS 26のSafariは画像の手順、ほかは今までの案内を開く
-    if (A2E.dev === "iphone" && !A2E.app) {
+    // iPhone・Androidのブラウザで開いたときだけ、左上（分類のボタンの下）に、ホーム画面に置く案内の青いボタンを出す
+    // （ホーム画面のアイコンから開いたときは出さない）。iOS 26のSafariとAndroidのChromeは画像の手順、ほかは今までの案内を開く
+    if ((A2E.dev === "iphone" || A2E.dev === "android") && !A2E.app) {
       var iappBtn = document.createElement("button");
       iappBtn.type = "button";
       iappBtn.className = "c-iapp";
       iappBtn.setAttribute("data-a2", "iapp");
       iappBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg>' +
-        "<span>iPhoneで全画面表示・<br>アプリ化できます！</span>";
+        (A2E.dev === "android" ? "<span>Androidでホーム画面に<br>アイコンを置けます！</span>" : "<span>iPhoneで全画面表示・<br>アプリ化できます！</span>");
       stage.appendChild(iappBtn);
     }
-    // 画像の手順（iOS 26のSafari）：押す場所を赤い丸で囲んだ画面を、1枚ずつ出す
-    var A2S = { el: null, i: 0, from: null, x0: null };
-    var A2S_STEPS = [
-      ["まず、Safariで地図を開きます。\n次に、画面の下の「≡」を押します。", 960, 756, "Safariの画面の下にある、アドレスの左の「≡」を赤い丸で囲んだ画面"],
-      ["「共有」を押します。", 960, 994, "「≡」を押すと出るメニューで、「共有」を赤い丸で囲んだ画面"],
-      ["右下の「表示を増やす」を押します。", 960, 886, "共有の画面で、右下の「表示を増やす」を赤い丸で囲んだ画面"],
-      ["「ホーム画面に追加」を押し、次の画面で「追加」を押します。", 960, 1430, "共有の画面を広げたところで、「ホーム画面に追加」を赤い丸で囲んだ画面"],
-    ];
+    // 画像の手順：押す場所を赤い丸で囲んだ画面を、1枚ずつ出す（iOS 26のSafariは画面写真、AndroidのChromeはChromeの画面に似せた絵）
+    var A2S = { el: null, k: "", i: 0, from: null, x0: null };
+    var A2S_SETS = {
+      ios26: { h: "全画面表示・アプリ化の手順", img: "a2/ios26-", end: "これで星のアイコンが追加されます", s: [
+        ["まず、Safariで地図を開きます。\n次に、画面の下の「≡」を押します。", 960, 756, "Safariの画面の下にある、アドレスの左の「≡」を赤い丸で囲んだ画面"],
+        ["「共有」を押します。", 960, 994, "「≡」を押すと出るメニューで、「共有」を赤い丸で囲んだ画面"],
+        ["右下の「表示を増やす」を押します。", 960, 886, "共有の画面で、右下の「表示を増やす」を赤い丸で囲んだ画面"],
+        ["「ホーム画面に追加」を押し、次の画面で「追加」を押します。", 960, 1430, "共有の画面を広げたところで、「ホーム画面に追加」を赤い丸で囲んだ画面"],
+      ] },
+      andc: { h: "ホーム画面にアイコンを置く手順", img: "a2/android-", end: "これでホーム画面にアイコンが追加されます", s: [
+        ["まず、Chromeで地図を開きます。\n次に、画面右上の「⋮」を押します。", 960, 932, "Chromeの画面の右上にある「⋮」を赤い丸で囲んだ絵"],
+        ["「インストールしてショートカットを作成」を押します。\n「ホーム画面に追加」と出るときは、押して4へ進みます。", 960, 1606, "「⋮」を押すと出るメニューで、「インストールしてショートカットを作成」を赤い丸で囲んだ絵"],
+        ["「ショートカットを作成」を押します。", 960, 746, "「インストール」と「ショートカットを作成」が並んだ画面で、「ショートカットを作成」を赤い丸で囲んだ絵"],
+        ["名前を確かめて「追加」を押します。\n次の画面が出たら、「追加」（機種によっては「自動的に追加」）を押します。", 960, 578, "名前を入れる画面で、「追加」を赤い丸で囲んだ絵"],
+      ] },
+    };
+    function a2sSteps() { return A2S_SETS[A2S.k] ? A2S_SETS[A2S.k].s : []; }
     function a2sBuild() {
       if (A2S.el) { return A2S.el; }
       var el = document.createElement("div");
       el.className = "c-a2s";
       el.hidden = true;
       el.innerHTML = '<div class="c-a2-scrim" data-a2s="close"></div><section class="c-a2s-box" role="dialog" aria-modal="true" aria-labelledby="itbM-a2s-h">' +
-        '<div class="c-a2s-head"><h3 class="c-a2s-h" id="itbM-a2s-h">全画面表示・アプリ化の手順</h3><button type="button" class="c-a2-x" data-a2s="close" aria-label="閉じる">' + icon("close") + "</button></div>" +
+        '<div class="c-a2s-head"><h3 class="c-a2s-h" id="itbM-a2s-h"></h3><button type="button" class="c-a2-x" data-a2s="close" aria-label="閉じる">' + icon("close") + "</button></div>" +
         '<p class="c-a2s-tx" aria-live="polite"><span class="c-a2s-n"></span><span class="c-a2s-t"></span></p>' +
-        '<div class="c-a2s-fig">' + A2S_STEPS.map(function (s, i) {
-          return '<img class="c-a2s-img" data-i="' + i + '" width="' + s[1] + '" height="' + s[2] + '" alt="' + esc(s[3]) + '" decoding="async" hidden>';
-        }).join("") + '<p class="c-a2s-end" hidden>これで星のアイコンが追加されます</p></div>' +
-        '<div class="c-a2s-nav"><button type="button" class="c-a2s-b" data-a2s="prev">戻る</button><span class="c-a2s-dots" aria-hidden="true">' +
-        A2S_STEPS.map(function () { return "<i></i>"; }).join("") + '</span><button type="button" class="c-a2s-b is-go" data-a2s="next">次へ</button></div></section>';
+        '<div class="c-a2s-fig"><p class="c-a2s-end" hidden></p></div>' +
+        '<div class="c-a2s-nav"><button type="button" class="c-a2s-b" data-a2s="prev">戻る</button><span class="c-a2s-dots" aria-hidden="true"></span>' +
+        '<button type="button" class="c-a2s-b is-go" data-a2s="next">次へ</button></div></section>';
       el.addEventListener("click", function (e) {
         var b = e.target && e.target.closest ? e.target.closest("[data-a2s]") : null;
         if (!b) { return; }
         var a = b.getAttribute("data-a2s");
         if (a === "close") { a2sClose(); }
         else if (a === "prev") { a2sGo(A2S.i - 1); }
-        else if (a === "next") { if (A2S.i >= A2S_STEPS.length - 1) { a2sClose(); } else { a2sGo(A2S.i + 1); } }
+        else if (a === "next") { if (A2S.i >= a2sSteps().length - 1) { a2sClose(); } else { a2sGo(A2S.i + 1); } }
       });
       el.addEventListener("keydown", function (e) {
         if (e.key === "Escape") { e.stopPropagation(); a2sClose(); }
@@ -7272,24 +7279,46 @@
       stage.appendChild(el);
       return (A2S.el = el);
     }
+    // 手順の組（iOS 26のSafari・AndroidのChrome）を入れる。画像は、手順を開いたときに全部読み込む（次の手順へすぐ進めるように）
+    function a2sSet(k) {
+      var el = A2S.el, set = A2S_SETS[k];
+      if (!el || !set || A2S.k === k) { return; }
+      A2S.k = k;
+      $(".c-a2s-h", el).textContent = set.h;
+      var fig = $(".c-a2s-fig", el), end = $(".c-a2s-end", el);
+      end.textContent = set.end;
+      $$(".c-a2s-img", el).forEach(function (im) { im.parentNode.removeChild(im); });
+      set.s.forEach(function (st, i) {
+        var im = document.createElement("img");
+        im.className = "c-a2s-img";
+        im.setAttribute("data-i", String(i));
+        im.width = st[1];
+        im.height = st[2];
+        im.alt = st[3];
+        im.decoding = "async";
+        im.hidden = true;
+        im.src = BASE + set.img + (i + 1) + ".webp";
+        fig.insertBefore(im, end);
+      });
+      $(".c-a2s-dots", el).innerHTML = set.s.map(function () { return "<i></i>"; }).join("");
+    }
     function a2sGo(i) {
-      var el = A2S.el, n = A2S_STEPS.length;
+      var el = A2S.el, steps = a2sSteps(), n = steps.length;
       if (!el || i < 0 || i >= n) { return; }
       A2S.i = i;
       $(".c-a2s-n", el).textContent = (i + 1) + "/" + n;
-      $(".c-a2s-t", el).textContent = A2S_STEPS[i][0];
+      $(".c-a2s-t", el).textContent = steps[i][0];
       $$(".c-a2s-img", el).forEach(function (im) { im.hidden = Number(im.getAttribute("data-i")) !== i; });
       $(".c-a2s-end", el).hidden = i !== n - 1;
       $$(".c-a2s-dots i", el).forEach(function (d, k) { d.className = k === i ? "is-on" : ""; });
       $('[data-a2s="prev"]', el).disabled = i === 0;
       $('[data-a2s="next"]', el).textContent = i === n - 1 ? "閉じる" : "次へ";
     }
-    function a2sOpen(from) {
-      if (T) { return; }
+    function a2sOpen(from, k) {
+      if (T || !A2S_SETS[k]) { return; }
       drawerOpen(false);
       var el = a2sBuild();
-      // 画像は、初めて開いたときに4枚とも読み込む（次の手順へすぐ進めるように）
-      $$(".c-a2s-img", el).forEach(function (im) { if (!im.getAttribute("src")) { im.src = BASE + "a2/ios26-" + (Number(im.getAttribute("data-i")) + 1) + ".webp"; } });
+      a2sSet(k);
       A2S.from = from || null;
       a2sGo(0);
       el.hidden = false;
