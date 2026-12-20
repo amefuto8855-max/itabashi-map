@@ -584,6 +584,13 @@
     return [v.tx + p[0] * v.s, v.ty + p[1] * v.s];
   }
   function followNow(zoomIn) { if (S.fix) centerOnW(toW(S.fix.lat, S.fix.lon), zoomIn ? 1.2 : 0); }
+  /* the map follows the user: now, or from the first fix */
+  var FOLLOW_BACK = 10000;   // 記録中・案内中: the map follows again this long after the map was last touched
+  function followStart(zoomIn) {
+    S.follow = true;
+    if (S.fix && ready) followNow(zoomIn); else S.pendingCenter = true;
+    updateButtons();
+  }
 
   /* ---------- 案内中は、向いている方を画面の上にする ---------- */
   var ROT = 0, ROT_AIM = 0;   // radians: the bearing (clockwise from north) shown at the top of the screen
@@ -1620,6 +1627,8 @@
       if (S.outside) toast(AREA_NAME + 'の外にいます（境界まで' + fmtAway(S.outDist) + '）', 4000);
       updateButtons();
     }
+    if (!S.follow && (S.rec || S.nav) && !S.pendingCenter && !S.memoMode && !S.corrMode && !S.hand && !S.pick &&
+        now - (S.lastGesture || 0) > FOLLOW_BACK) { S.follow = true; updateButtons(); }
     if (S.follow) followNow();
     if (S.nav) navOnFix();
     updateStatus();
@@ -1794,6 +1803,7 @@
     saveCurrent();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
     requestWake();
+    followStart(true);
     updateButtons();
     toast('記録を開始しました');
     draw();
@@ -1848,6 +1858,7 @@
     enableOrientation();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
     requestWake();
+    followStart(true);
     updateButtons();
     toast('記録を再開しました');
     draw();
@@ -4459,7 +4470,6 @@
     var p = toW(f.lat, f.lon), now = Date.now(), q = f.q || 'ok';
     S.walk = (S.walk || []).filter(function (w) { return now - w[2] < 20000; });
     if (q === 'ok') { S.walk.push([p[0], p[1], now]); if (S.walk.length > 8) S.walk.shift(); }
-    if (!S.follow && now - (S.lastGesture || 0) > 20000) { S.follow = true; followNow(false); updateButtons(); }
     // guiding started before the user's spot was known: the route is made from the first good fix
     if (N.fresh && q === 'ok' && f.acc <= 40) { N.fresh = false; navReplan(false); rtRender(); draw(); return; }
     if (!RP.R && !N.arrived) { navReplan(false); rtRender(); draw(); return; }
