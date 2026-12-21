@@ -156,7 +156,8 @@ def main():
     subs = dict(M.get("subs", {}))
     src_all, ext_codes, ext_picks = [], {}, []
     for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館"),
-                      ("pay.json", "いたばしPayの加盟店から足した店"), ("ku.json", "22区のオープンデータの施設")):
+                      ("pay.json", "いたばしPayの加盟店から足した店"), ("ku.json", "22区のオープンデータの施設"),
+                      ("wifi.json", "Wi-Fi・電源が使えるチェーン店")):
         ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
         E = load(ep) if os.path.exists(ep) else {}
         a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
@@ -196,6 +197,19 @@ def main():
                     o["tg"] = list(o.get("tg", [])) + [tp]
                     n_on += 1
             print("  いたばしPayのタグを付けた地図の店", n_on, "／", len(E["on"]))
+        # wifi.json の tagon：地図にすでにある店に足すタグ（チェーンの公式の店舗検索で確かめた、Wi-Fi・電源）。地図の項目の ID → タグの名前
+        if E.get("tagon"):
+            n_on = 0
+            for iid, names in E["tagon"].items():
+                o = by_id.get(iid)
+                if o is None:
+                    continue
+                for nm in names:
+                    t = idx(ti, tags, nm)
+                    if t not in o.get("tg", []):
+                        o["tg"] = list(o.get("tg", [])) + [t]
+                n_on += 1
+            print("  Wi-Fi・電源のタグを足した地図の店", n_on, "／", len(E["tagon"]))
 
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----

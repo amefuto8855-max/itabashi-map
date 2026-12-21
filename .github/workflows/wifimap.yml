@@ -1,0 +1,45 @@
+name: Wi-Fi・電源が使えるチェーン店を地図に入れる
+# wifi.json は手元で作る（tools/wifi/build.py。元の店の一覧は wifi-src ブランチの stores.json）
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/wifimap.yml', 'wifi.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kanko-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 地図のデータを区（市）ごとのファイルに分ける（idx.json・q.json・d/）
+        run: |
+          mkdir -p "$RUNNER_TEMP/split"
+          python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/split"
+      - name: 変わっていれば反映する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add idx.json q.json d
+          if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
+          git commit -qm "Wi-Fi・電源が使えるチェーン店を地図に入れる"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin machi
+            git rebase -q origin/machi
+            printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
+            git add manifest.json
+            git commit -qm "読み込む版の指定を更新"
+            if git push -q origin HEAD:machi; then exit 0; fi
+            git reset -q --hard HEAD~1
+            sleep 10
+          done
+          exit 1
