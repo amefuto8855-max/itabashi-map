@@ -1,0 +1,770 @@
+[
+{
+"robots": "map.mcdonalds.co.jp",
+"st": "ok"
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.555,35.725,139.595",
+"bytes": 1477
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.595,35.725,139.635",
+"bytes": 283
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.635,35.725,139.675",
+"bytes": 2345
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.675,35.725,139.715",
+"bytes": 2043
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.715,35.725,139.755",
+"bytes": 2348
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.695,139.755,35.725,139.79",
+"bytes": 2946
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.555,35.755,139.595",
+"bytes": 863
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.595,35.755,139.635",
+"bytes": 888
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.635,35.755,139.675",
+"bytes": 1994
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.675,35.755,139.715",
+"bytes": 2019
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.715,35.755,139.755",
+"bytes": 2055
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.725,139.755,35.755,139.79",
+"bytes": 1762
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.555,35.785,139.595",
+"bytes": 572
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.595,35.785,139.635",
+"bytes": 1442
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.635,35.785,139.675",
+"bytes": 1131
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.675,35.785,139.715",
+"bytes": 1175
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.715,35.785,139.755",
+"bytes": 1682
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.755,139.755,35.785,139.79",
+"bytes": 583
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.555,35.815,139.595",
+"bytes": 1151
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.595,35.815,139.635",
+"bytes": 2
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.635,35.815,139.675",
+"bytes": 1146
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.675,35.815,139.715",
+"bytes": 1726
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.715,35.815,139.755",
+"bytes": 1126
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.785,139.755,35.815,139.79",
+"bytes": 293
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.555,35.84,139.595",
+"bytes": 569
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.595,35.84,139.635",
+"bytes": 293
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.635,35.84,139.675",
+"bytes": 595
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.675,35.84,139.715",
+"bytes": 2312
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.715,35.84,139.755",
+"bytes": 616
+},
+{
+"url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.815,139.755,35.84,139.79",
+"bytes": 281
+},
+{
+"robots": "www.mos.jp",
+"st": "4xx"
+},
+{
+"url": "https://www.mos.jp/common/shop/js/search.js",
+"bytes": 43708
+},
+{
+"url": "https://www.mos.jp/data/shop/shop.json",
+"bytes": 3923162
+},
+{
+"robots": "shop.doutor.co.jp",
+"st": "ok"
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13119&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 63229
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13120&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 86010
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13117&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 42658
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13116&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 113213
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=11229&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 13755
+},
+{
+"url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=11224&datum=wgs84&limit=100&offset=0&add=detail",
+"bytes": 7112
+},
+{
+"robots": "c-united.co.jp",
+"st": "4xx"
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.555,139.595",
+"bytes": 6021
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.595,139.635",
+"bytes": 2041
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.635,139.675",
+"bytes": 9777
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.675,139.715",
+"bytes": 11578
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.715,139.755",
+"bytes": 28105
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.695,35.725,139.755,139.79",
+"bytes": 42144
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.555,139.595",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.595,139.635",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.635,139.675",
+"bytes": 2229
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.675,139.715",
+"bytes": 22141
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.715,139.755",
+"bytes": 12391
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.725,35.755,139.755,139.79",
+"bytes": 4084
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.555,139.595",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.595,139.635",
+"bytes": 2033
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.635,139.675",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.675,139.715",
+"bytes": 4193
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.715,139.755",
+"bytes": 4369
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.755,35.785,139.755,139.79",
+"bytes": 1953
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.555,139.595",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.595,139.635",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.635,139.675",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.675,139.715",
+"bytes": 1907
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.715,139.755",
+"bytes": 5960
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.785,35.815,139.755,139.79",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.555,139.595",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.595,139.635",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.635,139.675",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.675,139.715",
+"bytes": 1839
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.715,139.755",
+"bytes": 2
+},
+{
+"url": "https://c-united.co.jp/store/request_search/?bounds=35.815,35.84,139.755,139.79",
+"bytes": 2
+},
+{
+"robots": "eu.komeda.co.jp",
+"st": "4xx"
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E6%9D%BF%E6%A9%8B%E5%8C%BA&all=true",
+"bytes": 4273
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/373",
+"bytes": 6048
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/703",
+"bytes": 5888
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/860",
+"bytes": 5889
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/871",
+"bytes": 5917
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1212",
+"bytes": 5606
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E6%9D%BF%E6%A9%8B%E5%8C%BA&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E7%B7%B4%E9%A6%AC%E5%8C%BA&all=true",
+"bytes": 3864
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/782",
+"bytes": 6089
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/944",
+"bytes": 5747
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E7%B7%B4%E9%A6%AC%E5%8C%BA&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E5%8C%97%E5%8C%BA&all=true",
+"bytes": 7353
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/805",
+"bytes": 6022
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1007",
+"bytes": 5691
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1045",
+"bytes": 6163
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1193",
+"bytes": 5661
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E5%8C%97%E5%8C%BA&all=true",
+"bytes": 3720
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E8%B1%8A%E5%B3%B6%E5%8C%BA&all=true",
+"bytes": 4667
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/436",
+"bytes": 5866
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/514",
+"bytes": 5787
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/657",
+"bytes": 6282
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/899",
+"bytes": 6167
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1016",
+"bytes": 5933
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1030",
+"bytes": 5850
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop/1192",
+"bytes": 5647
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E8%B1%8A%E5%B3%B6%E5%8C%BA&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E5%92%8C%E5%85%89%E5%B8%82&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E5%92%8C%E5%85%89%E5%B8%82&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E6%88%B8%E7%94%B0%E5%B8%82&all=true",
+"bytes": 3614
+},
+{
+"url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=2&keyword=%E6%88%B8%E7%94%B0%E5%B8%82&all=true",
+"bytes": 3614
+},
+{
+"robots": "store-info.skylark.co.jp",
+"st": "ok"
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn75p/",
+"bytes": 34445
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn75r/",
+"bytes": 30579
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn75x/",
+"bytes": 7821
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn75z/",
+"bytes": 21679
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn770/",
+"bytes": 31222
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn771/",
+"bytes": 44944
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn772/",
+"bytes": 26944
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn773/",
+"bytes": 53677
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn774/",
+"bytes": 81965
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn775/",
+"bytes": 64128
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn776/",
+"bytes": 42709
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn777/",
+"bytes": 91043
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn778/",
+"bytes": 37288
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn779/",
+"bytes": 14278
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77b/",
+"bytes": 20876
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77c/",
+"bytes": 27158
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77d/",
+"bytes": 34221
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77e/",
+"bytes": 36301
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77f/",
+"bytes": 22053
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77g/",
+"bytes": 20599
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77h/",
+"bytes": 93247
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77k/",
+"bytes": 27016
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77s/",
+"bytes": 31422
+},
+{
+"url": "https://store-info.skylark.co.jp/api/point/xn77u/",
+"bytes": 18722
+},
+{
+"robots": "shop.dennys.jp",
+"st": "ok"
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn75p/",
+"bytes": 8229
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn75r/",
+"bytes": 13
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn75x/",
+"bytes": 13
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn75z/",
+"bytes": 13
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn770/",
+"bytes": 2840
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn771/",
+"bytes": 12283
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn772/",
+"bytes": 5971
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn773/",
+"bytes": 2864
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn774/",
+"bytes": 9051
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn775/",
+"bytes": 9024
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn776/",
+"bytes": 5811
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn777/",
+"bytes": 17152
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn778/",
+"bytes": 5550
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn779/",
+"bytes": 13
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77b/",
+"bytes": 13
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77c/",
+"bytes": 5678
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77d/",
+"bytes": 3087
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77e/",
+"bytes": 6090
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77f/",
+"bytes": 3078
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77g/",
+"bytes": 5841
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77h/",
+"bytes": 9018
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77k/",
+"bytes": 9552
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77s/",
+"bytes": 2859
+},
+{
+"url": "https://shop.dennys.jp/api/point/xn77u/",
+"bytes": 13
+},
+{
+"robots": "www.hoshinocoffee.com",
+"st": "ok"
+},
+{
+"url": "https://www.hoshinocoffee.com/shop.html",
+"bytes": 242872
+},
+{
+"robots": "shop.tullys.co.jp",
+"st": "ok"
+},
+{
+"url": "https://shop.tullys.co.jp/tokyo",
+"bytes": 3635264
+},
+{
+"robots": "www.ginza-renoir.co.jp",
+"st": "ok"
+},
+{
+"url": "https://www.ginza-renoir.co.jp/shopsearch/shopsearch.json",
+"bytes": 112009
+},
+{
+"robots": "shop.pronto.co.jp",
+"st": "ok"
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E6%9D%BF%E6%A9%8B%E5%8C%BA",
+"bytes": 70405
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E7%B7%B4%E9%A6%AC%E5%8C%BA",
+"bytes": 77264
+},
+{
+"url": "https://shop.pronto.co.jp/detail/6018/",
+"bytes": 73057
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E5%8C%97%E5%8C%BA",
+"bytes": 182430
+},
+{
+"url": "https://shop.pronto.co.jp/detail/1503/",
+"bytes": 91125
+},
+{
+"url": "https://shop.pronto.co.jp/detail/267/",
+"bytes": 87879
+},
+{
+"url": "https://shop.pronto.co.jp/detail/180/",
+"bytes": 91273
+},
+{
+"url": "https://shop.pronto.co.jp/detail/58/",
+"bytes": 89475
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E8%B1%8A%E5%B3%B6%E5%8C%BA",
+"bytes": 156327
+},
+{
+"url": "https://shop.pronto.co.jp/detail/1509/",
+"bytes": 88506
+},
+{
+"url": "https://shop.pronto.co.jp/detail/46/",
+"bytes": 83978
+},
+{
+"url": "https://shop.pronto.co.jp/detail/240/",
+"bytes": 88148
+},
+{
+"url": "https://shop.pronto.co.jp/detail/185/",
+"bytes": 88505
+},
+{
+"url": "https://shop.pronto.co.jp/detail/258/",
+"bytes": 85525
+},
+{
+"url": "https://shop.pronto.co.jp/detail/141/",
+"bytes": 84310
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E5%92%8C%E5%85%89%E5%B8%82",
+"bytes": 70405
+},
+{
+"url": "https://shop.pronto.co.jp/all/?keywords=%E6%88%B8%E7%94%B0%E5%B8%82",
+"bytes": 70405
+},
+{
+"robots": "search.freshnessburger.co.jp",
+"st": "4xx"
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E6%9D%BF%E6%A9%8B%E5%8C%BA",
+"bytes": 66527
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E7%B7%B4%E9%A6%AC%E5%8C%BA",
+"bytes": 83045
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3031440/",
+"bytes": 115296
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3033015/",
+"bytes": 121048
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E5%8C%97%E5%8C%BA",
+"bytes": 135743
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E8%B1%8A%E5%B3%B6%E5%8C%BA",
+"bytes": 107522
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3031509/",
+"bytes": 121060
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3031084/",
+"bytes": 113352
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3033029/",
+"bytes": 117750
+},
+{
+"url": "https://search.freshnessburger.co.jp/detail/3033027/",
+"bytes": 112537
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E5%92%8C%E5%85%89%E5%B8%82",
+"bytes": 66527
+},
+{
+"url": "https://search.freshnessburger.co.jp/all/?keywords=%E6%88%B8%E7%94%B0%E5%B8%82",
+"bytes": 66527
+},
+{
+"robots": "msearch.gsi.go.jp",
+"st": "4xx"
+},
+{
+"url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%B8%B8%E7%9B%A4%E5%8F%B04-3-1",
+"bytes": 176
+}
+]
