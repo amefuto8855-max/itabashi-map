@@ -1,54 +1,66 @@
 [
  {
-  "url": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13119&datum=wgs84&limit=100&offset=0&add=detail",
+  "url": "https://shop.tullys.co.jp/tokyo",
   "status": 200,
-  "final": "https://shop.doutor.co.jp/doutor/api/proxy2/shop/list?address=13119&datum=wgs84&limit=100&offset=0&add=detail",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 63229,
-  "file": "shop.doutor.co.jp/0c99d6b4__doutor_api_proxy2_shop_list_address_13119_datum_wgs84_limit_100_offset_0_add_de.html"
+  "final": "https://shop.tullys.co.jp/tokyo",
+  "type": "text/html; charset=utf-8",
+  "bytes": 3635264,
+  "file": "shop.tullys.co.jp/1b1504bb__tokyo_.html"
  },
  {
-  "url": "https://shop.ufs.co.jp/ufs/api/proxy2/shop/list?address=13119&datum=wgs84&limit=100&offset=0&add=detail",
+  "url": "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/",
   "status": 200,
-  "final": "https://shop.ufs.co.jp/ufs/api/proxy2/shop/list?address=13119&datum=wgs84&limit=100&offset=0&add=detail",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 55,
-  "file": "shop.ufs.co.jp/9510d4fc__ufs_api_proxy2_shop_list_address_13119_datum_wgs84_limit_100_offset_0_add_detai.html"
+  "final": "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/",
+  "type": "text/html",
+  "bytes": 59294,
+  "file": "www.ginza-renoir.co.jp/6ac58706__shopsearch_shops_tokyo_toshima-ku__.html"
  },
  {
-  "url": "https://hn8madehag.execute-api.ap-northeast-1.amazonaws.com/prd-2019-08-21/storesearch?size=100&q.parser=structured&q=%28and+pref_code%3A13+address_2%3A%27%E6%9D%BF%E6%A9%8B%E5%8C%BA%27%29&fq=%28and+data_type%3A%27prd%27%29&sort=zip_code+asc%2Cstore_id+asc&start=0",
-  "status": 403
+  "url": "https://www.ginza-renoir.co.jp/shopsearch/javascripts/utils.js",
+  "status": 200,
+  "final": "https://www.ginza-renoir.co.jp/shopsearch/javascripts/utils.js",
+  "type": "application/javascript",
+  "bytes": 3605,
+  "file": "www.ginza-renoir.co.jp/03eb7275__shopsearch_javascripts_utils.js_.html"
  },
  {
-  "url": "https://map.mcdonalds.co.jp/api/poi?bounds=35.74,139.62,35.80,139.73",
+  "url": "https://shop.pronto.co.jp/all/?keywords=%E8%B1%8A%E5%B3%B6%E5%8C%BA",
   "status": 200,
-  "final": "https://map.mcdonalds.co.jp/api/poi?bounds=35.74,139.62,35.80,139.73",
-  "type": "application/json;charset=utf-8",
-  "bytes": 7454,
-  "file": "map.mcdonalds.co.jp/bde4aef9__api_poi_bounds_35.74_139.62_35.80_139.73.html"
+  "final": "https://shop.pronto.co.jp/all/?keywords=%E8%B1%8A%E5%B3%B6%E5%8C%BA",
+  "type": "text/html; charset=utf-8",
+  "bytes": 156327,
+  "file": "shop.pronto.co.jp/51695a89__all__keywords_E8_B1_8A_E5_B3_B6_E5_8C_BA.html"
  },
  {
-  "url": "https://c-united.co.jp/store/request_search/?bounds=35.70,35.83,139.55,139.78",
+  "url": "https://shop.pronto.co.jp/all/?service=1384272c-059e-11ee-9797-0a58a9feac02",
   "status": 200,
-  "final": "https://c-united.co.jp/store/request_search/?bounds=35.70,35.83,139.55,139.78",
+  "final": "https://shop.pronto.co.jp/all/?service=1384272c-059e-11ee-9797-0a58a9feac02",
+  "type": "text/html; charset=utf-8",
+  "bytes": 435713,
+  "file": "shop.pronto.co.jp/0fc731b8__all__service_1384272c-059e-11ee-9797-0a58a9feac02.html"
+ },
+ {
+  "url": "https://search.freshnessburger.co.jp/all/?equipment=164488d4-7b31-11ef-a45f-0a58a9feac02",
+  "status": 200,
+  "final": "https://search.freshnessburger.co.jp/all/?equipment=164488d4-7b31-11ef-a45f-0a58a9feac02",
+  "type": "text/html; charset=utf-8",
+  "bytes": 417672,
+  "file": "search.freshnessburger.co.jp/66dfa08f__all__equipment_164488d4-7b31-11ef-a45f-0a58a9feac02.html"
+ },
+ {
+  "url": "https://eu.komeda.co.jp/v1/hp/shop/373",
+  "status": 200,
+  "final": "https://eu.komeda.co.jp/v1/hp/shop/373",
   "type": "application/json",
-  "bytes": 124315,
-  "file": "c-united.co.jp/be32ed9b__store_request_search__bounds_35.70_35.83_139.55_139.78.html"
+  "bytes": 6048,
+  "file": "eu.komeda.co.jp/3bebdb7e__v1_hp_shop_373_.html"
  },
  {
-  "url": "https://eu.komeda.co.jp/v1/hp/shop-meta-data",
+  "url": "https://c-united.co.jp/store/request_search/?bounds=35.74,35.78,139.64,139.70",
   "status": 200,
-  "final": "https://eu.komeda.co.jp/v1/hp/shop-meta-data",
+  "final": "https://c-united.co.jp/store/request_search/?bounds=35.74,35.78,139.64,139.70",
   "type": "application/json",
-  "bytes": 3593,
-  "file": "eu.komeda.co.jp/5a263665__v1_hp_shop-meta-data_.html"
- },
- {
-  "url": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E6%9D%BF%E6%A9%8B%E5%8C%BA&all=true",
-  "status": 200,
-  "final": "https://eu.komeda.co.jp/v1/hp/shop?brand_type=1&keyword=%E6%9D%BF%E6%A9%8B%E5%8C%BA&all=true",
-  "type": "application/json",
-  "bytes": 4273,
-  "file": "eu.komeda.co.jp/66198819__v1_hp_shop_brand_type_1_keyword_E6_9D_BF_E6_A9_8B_E5_8C_BA_all_true.html"
+  "bytes": 4193,
+  "file": "c-united.co.jp/e06659ed__store_request_search__bounds_35.74_35.78_139.64_139.70.html"
  }
 ]

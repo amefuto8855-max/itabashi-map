@@ -1,0 +1,89 @@
+/** @return {HTMLElement} */
+export const $ = (id) => document.getElementById(id);
+/** @return {HTMLElement} */
+export const $1 = (selector) => document.querySelector(selector);
+/** @return {NodeListOf<HTMLElement>} */
+export const $$ = (selector) => document.querySelectorAll(selector);
+/**
+ * @template T
+ * @param {T} obj
+ * @param {...((obj: T) => any)} cbs
+ * @return T
+ */
+export const $tap = (obj, ...cbs) => (cbs.forEach((cb) => cb(obj)), obj);
+/**
+ * @template T
+ * @param {T} obj
+ * @param {...((obj: NonNullable<T>) => any)} cbs
+ * @return T
+ */
+export const $tapIf = (obj, ...cbs) => obj == null ? obj : (cbs.forEach((cb) => cb(obj)), obj);
+
+const format$n = new Intl.NumberFormat('en-US');
+export const $n = (num) => format$n.format(num);
+
+export const toISODate = (date) => [
+  date.getFullYear(),
+  `0${date.getMonth() + 1}`.slice(-2),
+  `0${date.getDate()}`.slice(-2),
+].join('-');
+export const today = toISODate(new Date());
+
+export const safeParseJson = (s) => { try { return JSON.parse(s); } catch (e) { console.error(e) } };
+
+const popprops = (ary) => (ary[0] && !(typeof ary[0] === 'string' || ary[0] instanceof Node)) ? ary.shift() : {};
+/** @return {HTMLElement} */
+export const $e = (tagName, ...rest) => {
+  const element = document.createElement(tagName);
+  const { style, ...props2 } = popprops(rest);
+  Object.assign(element, props2);
+  Object.assign(element.style, style);
+  const attrs = popprops(rest);
+  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+  element.append(...rest);
+  return element;
+};
+
+const fetchImpl = async (input, init, meth) => {
+  const res = await fetch(input, init);
+  if (!res.ok) throw new Error(`fetch(${input.url ?? input}): ${res.status}`);
+  return await res[meth]();
+};
+const erroror = (def) => (err) => (console.error(err), def);
+export const fetchJson = (input, init) => fetchImpl(input, init, 'json').catch(erroror({}));
+/** @return {Promise<string>} */
+export const fetchText = (input, init) => fetchImpl(input, init, 'text').catch(erroror(''));
+
+/** @return {Promise<{shops:any[],suspensions:any[],closes:any[],categories:object,brands:object}>} */
+const fetchData = async () => {
+  const rawdata = await fetchJson(`${basePath}/shopsearch.json`);
+  const data = { shops: [], suspensions: [], closes: [], categories: {}, brands: {}, ...rawdata };
+  let position = 0;
+  const areas = {};
+  data.categories.エリア?.forEach(({ slug: pref, children }) => {
+    children?.forEach(({ slug: city }) => (areas[`${pref}/${city}`] = ++position));
+  });
+  data.shops.sort((a, b) => (areas[`${a.prefecture}/${a.city}`] ?? 0) - (areas[`${b.prefecture}/${b.city}`] ?? 0));
+  return data;
+}
+
+export const basePath = (new URL(import.meta.url)).pathname.replace(/\/javascripts\/utils\.js$/, '');
+export const shopsearchdata = fetchData();
+
+export const updateNotices = async (parent) => {
+  const data = await shopsearchdata;
+  parent.querySelectorAll('[data-open-info]').forEach((e) => {
+    const date = new Date(e.dataset.openInfo);
+    date.setDate(date.getDate() + +(e.dataset.days || 30));
+    e.hidden = toISODate(date) < today;
+  });
+  parent.querySelectorAll('[data-shop-notice]')?.forEach((e) => {
+    const uniqid = e.dataset.shopNotice;
+    const suspension = data.suspensions?.find((n) => n.uniqid === uniqid);
+    const close = data.closes?.find((n) => n.uniqid === uniqid);
+    const links = [suspension, close].filter((i) => i).map((notice) =>
+      $e('a', { href: notice.url, target: '_blank' }, $e('span', { className: 'shopnotice' }, notice.title))
+    );
+    e.replaceChildren(...links);
+  });
+}
