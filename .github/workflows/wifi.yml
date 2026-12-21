@@ -1,0 +1,34 @@
+name: Wi-Fi・電源が使えるチェーン店を集める
+# 集めた結果（stores.json）は wifi-src ブランチに残す。地図に入れる wifi.json は、手元で tools/wifi/build.py を動かして作る
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/wifi.yml', 'tools/wifi/fetch.py']
+permissions:
+  contents: write
+concurrency:
+  group: wifi-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 各チェーンの公式の店舗検索から集め、住所から位置を出す（robots.txt を守る）
+        run: python tools/wifi/fetch.py "$RUNNER_TEMP/wifi"
+      - name: 結果を wifi-src ブランチに残す
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/wifi"
+          git init -q -b wifi-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Wi-Fi・電源が使えるチェーン店（$(TZ=Asia/Tokyo date +%F)）出典：各チェーンの公式の店舗検索、国土地理院（住所検索）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:wifi-src
