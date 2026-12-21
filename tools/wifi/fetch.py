@@ -126,6 +126,7 @@ def strip_tags(s):
 
 # ---- 住所 ----
 DASH = r"[‐‑‒–—―−ーｰ\-]"
+TYPO = [("板橋区常磐台", "板橋区常盤台")]  # チェーンのページの住所の書きまちがい（町名の字）
 
 
 def tidy_addr(addr, pref=""):
@@ -135,6 +136,8 @@ def tidy_addr(addr, pref=""):
     head, rest = re.sub(r"\s+", "", m.group(1)), m.group(2)
     rest = re.sub(r"(?<=\d)\s*" + DASH + r"\s*(?=\d)", "-", rest)
     a = head + rest
+    for wrong, right in TYPO:
+        a = a.replace(wrong, right)
     if pref and not a.startswith(("東京都", "埼玉県")):
         a = pref + a
     return a.strip()
