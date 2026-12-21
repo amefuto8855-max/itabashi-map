@@ -1,0 +1,873 @@
+$(function() {
+    var map;
+    var maps_initialized = false;
+    var is_watching = false;
+    var infoBox;
+    var coverRect;
+    var loaded_pois = {};
+    var location_loaded = false;
+    var loaded_bounds = null;
+    var displayed_markers = [];
+    var displayable_pois = null;
+
+    var current_search_word = '';
+
+    var FIT_BOUNDS_MAX_ZOOM = 14;
+
+    var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = Math.random()*16|0, v = c === 'x' ? r : (r&0x3|0x8);
+            return v.toString(16);
+        }
+    );
+
+    var geocoder = new google.maps.Geocoder();
+    var geoMarker = new GeolocationMarker();
+
+    if (page_mode == 'detail') {
+        var poi_lat = center_lat;
+        var poi_lng = center_lng;
+        var directionsService = new google.maps.DirectionsService();
+        var directionsDisplay = new google.maps.DirectionsRenderer({suppressMarkers: true});
+        var currentPositionCallback = null;
+        if ($.superbox) {
+            $.superbox.settings = {
+                boxWidth: 'auto',
+                boxHeight: 'auto',
+                closeTxt: '<img src="' + static_url + 'images/theme/mcdonalds/btn_close.png" alt="閉じる" title="閉じる">'
+            };
+            $.superbox();
+        }
+    }
+
+    function initMaps() {
+        var initial_zoom = default_zoom;
+        if (page_mode == 'top') {
+            var latlng = getCookie('last-latlng');
+            if (latlng) {
+                latlng = latlng.split(',');
+                if (latlng.length >= 3) {
+                    center_lat = latlng[0]
+                    center_lng = latlng[1]
+                    initial_zoom = parseInt(latlng[2])
+                }
+            }
+            var req = getQuery()
+            if ('l' in req && req['l']) {
+                latlng = req['l'].split(',');
+                center_lat = latlng[0]
+                center_lng = latlng[1]
+            }
+            if ('z' in req) {
+                initial_zoom = Number(req['z'])
+            }
+        }
+        google.maps.visualRefresh = true;
+        map = new google.maps.Map(document.getElementById('map-canvas'), {
+            zoom: initial_zoom,
+            center: new google.maps.LatLng(center_lat, center_lng),
+            mapTypeId: google.maps.MapTypeId.ROADMAP,
+            mapTypeControl: false,
+            streetViewControl: false,
+            cameraControl: false,
+            zoomControl: true,
+            zoomControlOptions: {
+                position: google.maps.ControlPosition.RIGHT_TOP
+            }
+        });
+        if (is_sp) {
+            map.setOptions({
+            });
+        }
+        setExtraControls();
+        if (page_mode == 'top') {
+            infoBox = new InfoBox({
+                alignBottom: true,
+                maxWidth: 0,
+                zIndex: null,
+                isHidden: true,
+                pane: 'floatPane',
+                enableEventPropagation: false,
+                closeBoxURL: static_url + 'images/theme/mcdonalds/close.gif',
+            });
+            map.setOptions({scrollwheel: false});
+        }
+        coverRect = new google.maps.Rectangle({
+            bounds: new google.maps.LatLngBounds(new google.maps.LatLng(-85, -180), new google.maps.LatLng(85, 180)),
+            strokeOpacity: 0,
+            fillOpacity: 0,
+            zIndex: -10000,
+            clickable: true,
+            cursor: 'default',
+            visible: true,
+            map: map
+        });
+        if (page_mode == 'top') {
+            google.maps.event.addListener(map, 'idle', onMapIdle);
+        } else if (page_mode == 'detail') {
+            var position = new google.maps.LatLng(center_lat, center_lng);
+            var marker = new google.maps.Marker({
+                icon: marker_urls[marker_index],
+                position: position,
+                map: map
+            });
+        }
+        google.maps.event.addListener(map, 'projection_changed', onProjectionChanged);
+
+        initialFilter()
+    }
+
+    function initialFilter() {
+        /**
+         *  ?f=<<カンマ区切りの検索条件indexリスト>>&m=<<カンマ区切りの店舗タイプindexリスト>>
+        **/
+        var req = getQuery();
+        var filter = ''
+        if ('f' in req) filter = req['f'];
+        var markers = ''
+        if ('m' in req) markers = req['m'];
+
+        if (filter != '') {
+            var filter_list = filter.split(',');
+            _.each(filter_list, function(f, index) {
+                $('.float-panel .conditions [data-index='+f+'] .switch').addClass('on')
+            });
+        }
+        if (markers != '') {
+            _.defer(function() {
+                $('.float-panel .markers h4').click();
+            })
+            var filter_list = markers.split(',');
+            _.each(filter_list, function(f, index) {
+                $('.float-panel .markers [data-index='+f+'] .switch').addClass('on')
+            });
+        }
+    }
+
+    function initialSearch() {
+        /**
+         *  ?q=<<キーワード>>&st=<<サーチタイプ>>
+         *  サーチタイプ: freeword or geosearch
+        **/
+        var req = getQuery();
+        var query = '';
+        var search_type = '';
+        if ('q' in req) query = req['q'];
+        if ('st' in req) search_type = req['st'];
+
+        if (query != '') {
+            $('.float-panel .search-form input').val(query);
+
+            if (search_type == 'freeword') {
+                var $dest = $('[data-search-type=freeword]');
+                $('.search ul li').removeClass('active');
+                $dest.addClass('active');
+                $('.search .search-form').data('searchType', $dest.data('searchType'));
+                var phWord = _.template(search_by_message, {type: $dest.text()});
+                $('.search input[name="search-word"]').attr('placeholder', phWord);
+            }
+
+            _.defer(submitTextSearch);
+        }
+    }
+
+    function setExtraControls() {
+        if (navigator.geolocation) {
+            var cl_button_element = document.createElement('div');
+            cl_button_element.className = 'current-location-button theme-color';
+            if (page_mode == 'top') {
+                map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(cl_button_element);
+            } else if (page_mode == 'detail') {
+                map.controls[google.maps.ControlPosition.RIGHT_TOP].push(cl_button_element);
+            }
+            google.maps.event.addDomListener(cl_button_element, 'click', onClickCurrentLocation);
+        }
+        if (page_mode == 'detail') {
+            var directions_element = document.createElement('div');
+            directions_element.className = 'directions';
+            directions_element.innerHTML = _.template($('#direction-template').html(), {});
+            map.controls[google.maps.ControlPosition.LEFT_TOP].push(directions_element);
+            $(directions_element).find('label').click(onClickRouteLabel);
+            var theEvent;
+            $(directions_element).find('select.route-from').change(function(e) {
+                if (navigator.userAgent.indexOf('iPhone') != -1) {
+                    theEvent = e;
+                } else {
+                    onRouteFromChange(e);
+                }
+            });
+            if (navigator.userAgent.indexOf('iPhone') != -1) {
+                $(directions_element).find('select.route-from').focusout(function() {
+                    if (theEvent) {
+                        onRouteFromChange(theEvent);
+                    }
+                });
+            }
+            $(directions_element).find('.revertLink').click(onClickRevertLink);
+            $(directions_element).find('.close').click(onRouteNaviResultClose);
+            get_neighborhood();
+            get_stations(directions_element);
+            var maplink_button_element = document.createElement('div');
+            maplink_button_element.className = 'maplink';
+            maplink_button_element.innerHTML = _.template($('#maplink-template').html(), {
+                lat: poi_lat,
+                lng: poi_lng
+            });
+            map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(maplink_button_element);
+        }
+    }
+
+    function onProjectionChanged() {
+        if (maps_initialized) {
+            return;
+        }
+        maps_initialized = true;
+        onInitialized();
+        initialSearch();
+    }
+
+    function onInitialized() {
+        if (page_mode == 'top') {
+            var latlng = getCookie('last-latlng-t');
+            if (latlng) {
+                latlng = latlng.split(',');
+                if (latlng.length >= 3) {
+                    center_lat = latlng[0]
+                    center_lng = latlng[1]
+                    initial_zoom = latlng[2]
+                }
+            } else {
+                if (navigator.geolocation) {
+                    var is_first = true;
+                    getCurrentLocation(null, is_first);
+                }
+            }
+            var req = getQuery()
+            if ('l' in req && req['l']) {
+                latlng = req['l'].split(',');
+                center_lat = latlng[0]
+                center_lng = latlng[1]
+            }
+            if ('z' in req) {
+                initial_zoom = Number(req['z'])
+            }
+        }
+    }
+
+    function onMapIdle() {
+        var bounds = map.getBounds();
+        if (!bounds) {
+            return;
+        }
+        var ne = bounds.getNorthEast();
+        var sw = bounds.getSouthWest();
+        if (inLoadedBounds(ne, sw)) {
+            updateList();
+        } else {
+            loadPOI();
+        }
+        var latlng = map.getCenter();
+        setCookie('last-latlng', latlng.lat() + ',' + latlng.lng() + ',' + map.getZoom(), 60 * 60 * 24 * 1000 * 90);
+        setCookie('last-latlng-t', '1', 60 * 1000 * 10);
+    }
+
+    function inLoadedBounds(ne, sw) {
+        if (loaded_bounds === null) {
+            return false;
+        } else if (loaded_bounds.contains(ne) && loaded_bounds.contains(sw)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function getNewBounds() {
+        var R = 128 / Math.PI;
+        var zoom = map.getZoom();
+        var bounds = map.getBounds();
+        var ne = bounds.getNorthEast();
+        var ne_tile = get_coords(ne, zoom);
+        var p = {
+            x: ne_tile.pixelCoord.x - ne_tile.innerCoord.x + 128 + 256,
+            y: ne_tile.pixelCoord.y - ne_tile.innerCoord.y + 128 - 256
+        };
+        var w = {
+            x: p.x / Math.pow(2, zoom),
+            y: p.y / Math.pow(2, zoom)
+        };
+        var lng_rad2 = w.x / R - Math.PI;
+        var lat_rad2 = Math.asin((Math.pow(Math.E, -(w.y - 128) / (R / 2)) - 1) / (1 + Math.pow(Math.E, -(w.y - 128) / (R / 2))));
+        var lat = lat_rad2 / (Math.PI / 180);
+        var lng = lng_rad2 / (Math.PI / 180);
+        var tile_ne = new google.maps.LatLng(lat, lng);
+        var sw = bounds.getSouthWest();
+        var sw_tile = get_coords(sw, zoom);
+        p = {
+            x: sw_tile.pixelCoord.x - sw_tile.innerCoord.x + 128 - 256,
+            y: sw_tile.pixelCoord.y - sw_tile.innerCoord.y + 128 + 256
+        };
+        w = {
+            x: p.x / Math.pow(2, zoom),
+            y: p.y / Math.pow(2, zoom)
+        };
+        lng_rad2 = w.x/R - Math.PI;
+        lat_rad2 = Math.asin((Math.pow(Math.E, -(w.y - 128) / (R / 2)) - 1) / (1 + Math.pow(Math.E, -(w.y - 128) / (R / 2))));
+        var sw_lat = lat_rad2 / (Math.PI / 180);
+        var sw_lng = lng_rad2 / (Math.PI / 180);
+        var tile_sw = new google.maps.LatLng(sw_lat, sw_lng);
+        var tile_bounds = new google.maps.LatLngBounds(tile_sw, tile_ne);
+        return tile_bounds;
+    }
+
+    function getSelectedConditions() {
+        var filter_indexes = [];
+        $('.conditions .switch.on').each(function() {
+            filter_indexes.push($(this).parent('li').data('index'));
+        });
+        return filter_indexes;
+    }
+
+    function loadPOI(fit) {
+        var url = './api/poi';
+        var query = getQuery();
+        if ('g' in query) {
+            url += '?g=' + query.g;
+        } else if ('e' in query) {
+            url += '?e=' + query.e;
+        }
+        var params = {
+            'uuid': uuid
+        };
+        var refresh = false;
+        if (fit && current_search_word != '') {
+            params['q'] = current_search_word;
+            loaded_bounds = new google.maps.LatLngBounds(new google.maps.LatLng(-90, -180), new google.maps.LatLng(90, 180));
+            refresh = true;
+        } else {
+            loaded_bounds = getNewBounds();
+            var ne = loaded_bounds.getNorthEast();
+            var sw = loaded_bounds.getSouthWest();
+            params['bounds'] = sw.lat() + ',' + sw.lng() + ',' + ne.lat() + ',' + ne.lng();
+        }
+        $.ajax({
+            type: 'GET',
+            url : url,
+            data: params,
+            dataType: 'json',
+            cache: false
+        }).done(function(results) {
+            onLoadPOI(results, fit, refresh);
+        });
+    }
+
+    function reloadPOI(fit) {
+        clearMarkers();
+        loadPOI(fit);
+    }
+
+    function clearMarkers() {
+        infoBox.close();
+        _.each(displayed_markers, function(poi_id){
+            loaded_pois[poi_id].marker.setMap(null);
+            google.maps.event.clearListeners(loaded_pois[poi_id].marker);
+        });
+        displayed_markers = [];
+    }
+
+    function onLoadPOI(results, fit, refresh) {
+        if (refresh) {
+            displayable_pois = [];
+        } else {
+            displayable_pois = null;
+        }
+        _.each(results, function(result) {
+            if (refresh) {
+                displayable_pois.push(result.id);
+            }
+            if (!(result.id in loaded_pois) && 'key' in result) {
+                loaded_pois[result.id] = result;
+            }
+        });
+        displayPOI(fit, refresh);
+        updateList();
+    }
+
+    function displayPOI(fit, refresh) {
+        if (refresh) {
+            clearMarkers();
+        }
+        var store_types = [];
+        var conditions = getSelectedConditions();
+        var target_pois;
+        if (displayable_pois === null) {
+            target_pois = _.map(loaded_pois, function(v, poi_id) {
+                return poi_id;
+            });
+        } else {
+            target_pois = displayable_pois;
+        }
+        _.each(target_pois, function(poi_id) {
+            var info = loaded_pois[poi_id];
+            var i = _.indexOf(displayed_markers, info.id);
+            if (passThroughFilter(info, store_types, conditions)) {
+                if (i === -1) {
+                    info.marker = addMarker(info);
+                    displayed_markers.push(info.id);
+                }
+            } else {
+                if (i !== -1) {
+                    info.marker.setMap(null);
+                    displayed_markers.splice(i, 1);
+                }
+            }
+        });
+        if (fit && displayed_markers.length > 0) {
+            var bounds = new google.maps.LatLngBounds();
+            _.each(displayed_markers, function(poi_id) {
+                var poi = loaded_pois[poi_id];
+                bounds.extend(
+                    new google.maps.LatLng(poi.latitude, poi.longitude));
+            });
+            var zoom = getZoomByBounds(map, bounds);
+            if (zoom > FIT_BOUNDS_MAX_ZOOM) {
+                zoom = FIT_BOUNDS_MAX_ZOOM;
+            }
+            map.panTo(bounds.getCenter());
+            map.setZoom(zoom);
+        }
+    }
+
+    function passThroughFilter(poi, store_types, conditions) {
+        if (store_types.length > 0 && _.indexOf(store_types, poi.marker_index) === -1) {
+            return false;
+        }
+        if (conditions.length > 0) {
+            var flag = true;
+            _.each(conditions, function(condition) {
+                if (poi.condition_values[condition - 1] === 0) {
+                    flag = false;
+                }
+            });
+            if (!flag) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function updateList() {
+        var pois = _.map(displayed_markers, function(poi_id) {
+            return loaded_pois[poi_id];
+        });
+        pois = _.filter(pois, function(poi) {
+            return map.getBounds().contains(new google.maps.LatLng(poi.latitude, poi.longitude));
+        });
+        if (pois.length > 0) {
+            $('.store-list h4').text(pois.length + ' 件の店舗があります');
+        } else {
+            $('.store-list h4').text('店舗が見つかりません');
+        }
+        pois = _.sortBy(pois, function(poi){
+            return google.maps.geometry.spherical.computeDistanceBetween(
+                map.getCenter(),
+                new google.maps.LatLng(poi.latitude, poi.longitude)
+            );
+        }).slice(0, 50);
+        var tmpl = $('#map-result-template').html();
+        results_html = '';
+        _.each(pois, function(poi) {
+            results_html += _.template(tmpl, poi);
+        });
+        $('.store-list ul').html(results_html);
+        $('.store-list ul li').on('click', function() {
+            showInfoBox(loaded_pois[$(this).data('poi-id')]);
+        });
+    }
+
+    function addMarker(data) {
+        var position = new google.maps.LatLng(data.latitude, data.longitude);
+        var marker = new google.maps.Marker({
+            icon: marker_urls[data.marker_index],
+            position: position
+        });
+        google.maps.event.addListener(marker, 'click', function() {
+            showInfoBox(data);
+        });
+        marker.setMap(map);
+        return marker;
+    }
+
+    function clearMarkers() {
+        infoBox.close();
+        _.each(displayed_markers, function(poi_id){
+            loaded_pois[poi_id].marker.setMap(null);
+            google.maps.event.clearListeners(loaded_pois[poi_id].marker);
+        });
+        displayed_markers = [];
+    }
+
+    function showInfoBox(poi) {
+        var infoBoxElement = document.createElement('div');
+        infoBoxElement.className = 'infoBoxContent';
+        infoBox.setContent(infoBoxElement);
+        infoBoxElement.innerHTML = _.template($('#infobox-template').html(), poi);
+        infoBox.setPosition(new google.maps.LatLng(poi.latitude, poi.longitude));
+        infoBox.open(map);
+        setTimeout(function() {
+            infoBox.setOptions({
+                pixelOffset: new google.maps.Size(-1 * ($('.infoBoxContent').width() + 20) / 2, -80)
+            });
+            infoBox.setVisible(true);
+        }, 100);
+    }
+
+    function getCurrentLocation(is_first) {
+        var success = function(position) {
+            center_lat = position.coords.latitude;
+            center_lng = position.coords.longitude;
+            geoMarker.setCircleOptions({
+                fillOpacity: 0,
+                strokeOpacity: 0
+            });
+            geoMarker.setMap(map);
+            var is_first = location_loaded ? 0 : 1;
+            if (!is_watching) {
+                is_watching = true;
+                map.panTo(new google.maps.LatLng(center_lat, center_lng));
+                map.setZoom(default_zoom);
+                location_loaded = true;
+            }
+            if (currentPositionCallback) {
+                currentPositionCallback(center_lat, center_lng);
+                currentPositionCallback = null;
+            }
+        };
+        var error = function(error) {
+            if (location_loaded) {
+                return;
+            }
+            if (is_first !== true) {
+                window.alert('位置情報の取得に失敗しました。');
+            }
+            if (watch_id) {
+                navigator.geolocation.clearWatch(watch_id);
+            }
+            map.setCenter(new google.maps.LatLng(center_lat, center_lng));
+            if (is_first !== true) {
+                location_loaded = true;
+            }
+        };
+        var watch_id = null;
+        if (navigator.userAgent.indexOf('Firefox') === -1) {
+            watch_id = navigator.geolocation.watchPosition(success, error, {
+                enableHighAccuracy: true
+            });
+        } else {
+            navigator.geolocation.getCurrentPosition(success, error, {
+                enableHighAccuracy: true
+            });
+        }
+    }
+
+    function onClickCurrentLocation() {
+        if (is_watching) {
+            map.panTo(new google.maps.LatLng(center_lat, center_lng));
+            map.setZoom(default_zoom);
+        } else {
+            getCurrentLocation();
+        }
+    }
+
+    function initFloatPanel() {
+        $('.search ul li').click(function() {
+            $('.search ul li').removeClass('active');
+            $(this).addClass('active');
+            $('.search .search-form').data('searchType', $(this).data('searchType'));
+            var phWord = $(this).text() + 'で探す';
+            $('.search input[name="search-word"]').attr('placeholder', phWord);
+        });
+        $('.search form').submit(submitTextSearch);
+        $('.search .search-icon').click(submitTextSearch);
+        $('.search .reset-btn').click(resetTextSearch);
+        $('.each-box h4').click(function() {
+            if ($(this).hasClass('collapsed') && !$(this).hasClass('result-zero')) {
+                $(this).next('ul').slideDown('fast', _.bind(function() {
+                    $(this).removeClass('collapsed');
+                }, this));
+            } else {
+                $(this).next('ul').slideUp('fast', _.bind(function() {
+                    $(this).addClass('collapsed');
+                }, this));
+            }
+        });
+        $('.conditions .switch').click(function() {
+            if ($(this).hasClass('on')) {
+                $(this).removeClass('on');
+            } else {
+                $(this).addClass('on');
+            }
+            changeFilter();
+        });
+    }
+
+    function submitTextSearch() {
+        var searchType = $('.search .search-form').data('searchType');
+        var searchWord = $('.search input[name="search-word"]').val();
+        searchWord = $.trim(searchWord);
+        if (!searchWord) {
+            $('.search input[name="search-word"]').val('');
+        }
+        switch (searchType) {
+            case 'geocode':
+                geocodeSearch(searchWord);
+                break;
+            case 'freeword':
+                if (current_search_word != searchWord) {
+                    current_search_word = searchWord;
+                    reloadPOI(current_search_word != '');
+                }
+                break;
+        }
+    }
+
+    function geocodeSearch(text) {
+        if (!text) return;
+        geocoder.geocode({
+            'address': text,
+            'region': 'JP'
+        }, function(results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                var bounds = results[0].geometry.viewport;
+                if (bounds) {
+                    var zoom = getZoomByBounds(map, bounds);
+                    if (zoom > FIT_BOUNDS_MAX_ZOOM) {
+                        zoom = FIT_BOUNDS_MAX_ZOOM;
+                    }
+                    map.panTo(bounds.getCenter());
+                    map.setZoom(zoom);
+                } else {
+                    map.setZoom(default_zoom);
+                    map.panTo(results[0].geometry.location);
+                }
+            }
+        });
+    }
+
+    function resetTextSearch() {
+        current_search_word = '';
+        $('.search input[name="search-word"]').val('');
+        current_filter = '';
+        $('.conditions .switch').removeClass('on');
+        reloadPOI(false);
+    }
+
+    function changeFilter() {
+        infoBox.close();
+        displayPOI();
+        updateList();
+    }
+
+    function getZoomByBounds(map, bounds){
+        var map_type = map.mapTypes.get(map.getMapTypeId());
+        if (!map_type) {
+            return;
+        }
+        var MAX_ZOOM = map_type.maxZoom || 21 ;
+        var MIN_ZOOM = map_type.minZoom || 0 ;
+        var ne = map.getProjection().fromLatLngToPoint( bounds.getNorthEast() );
+        var sw = map.getProjection().fromLatLngToPoint( bounds.getSouthWest() );
+        var worldCoordWidth = Math.abs(ne.x-sw.x);
+        var worldCoordHeight = Math.abs(ne.y-sw.y);
+        var FIT_PAD = 30;
+        for (var zoom = MAX_ZOOM; zoom >= MIN_ZOOM; --zoom) {
+            if (worldCoordWidth * (1 << zoom) + 2 * FIT_PAD < $(map.getDiv()).width() && worldCoordHeight * (1 << zoom) + 2 * FIT_PAD < $(map.getDiv()).height()) {
+                return zoom;
+            }
+        }
+        return 0;
+    }
+
+    function get_neighborhood() {
+        var el = $('div.neighborhood ul.poi-list');
+        if(!el.length) return;
+        var tmpl = $('#map-result-template').html();
+        if(!tmpl) return;
+
+        $.ajax({
+            url: '../api/neighborhood/' + poi_key,
+            type: 'GET',
+            dataType: 'json'
+        }).done(function(results){
+            _.each(results, function(result){
+                var template = _.template(tmpl);
+                $(el).append(template(result));
+            });
+            adjustColumnHeight();
+        });
+    }
+
+    function get_stations(directions_element) {
+        var el = $(directions_element).find('select.route-from optgroup');
+        if (!el.length) {
+            return;
+        }
+        var tmpl = $('#station-template').html();
+        if (!tmpl) {
+            return;
+        }
+        $.ajax({
+            url: '../api/stations/' + poi_key,
+            type: 'GET',
+            dataType: 'json'
+        }).done(function(results){
+            _.each(results, function(result) {
+                $(el).append(_.template(tmpl, result));
+                $('#detail-content .stations td').append('<span>' + result.name + '</span>');
+                if ($('#detail-content .stations td').length == 0)
+                    $('#detail-content .stations').append('<span>' + result.name + '</span>');
+            });
+        });
+    }
+
+    function onClickRouteLabel() {
+        var targetMode = $('.route-navigation label').data('mode');
+        var $targetEl = $('.route-navigation label');
+        if (targetMode == 'walking') {
+            $targetEl.data('mode', 'driving');
+            $targetEl.css('backgroundPosition', '0 -34px');
+        } else {
+            $targetEl.data('mode', 'walking');
+            $targetEl.css('backgroundPosition', '0 0');
+        }
+        if ($('.route-navigation-result').is(':visible')) {
+            if (depLatLng) {
+                get_direction(depLatLng.lat(), depLatLng.lng());
+            } else {
+                $('.route-navigation select').change();
+            }
+        }
+    }
+
+    var depMarker = new google.maps.Marker({
+        icon: static_url + 'images/theme/dennys/marker_start.png',
+        draggable: true
+    });;
+
+    google.maps.event.addListener(depMarker, 'dragend', function(e) {
+        get_direction(e.latLng.lat(), e.latLng.lng());
+        depLatLng = e.latLng;
+    });
+
+    function onRouteFromChange(e) {
+        function currentPosition(lat, lng) {
+            depMarker.setPosition(new google.maps.LatLng(lat, lng));
+            depMarker.setMap(map);
+            get_direction(lat, lng);
+        }
+
+        depMarker.setMap(null);
+        var value = $(e.target).val();
+        if (value != '2') {
+            depLatLng = null;
+        }
+        if (value == '0') {
+            directionsDisplay.setMap(null);
+            $('.route-navigation-result').hide();
+        } else if (value == '1') {
+            if (navigator.geolocation) {
+                if (is_watching) {
+                    currentPosition(center_lat, center_lng);
+                } else {
+                    currentPositionCallback = function() {
+                        currentPosition(center_lat, center_lng);
+                    };
+                    getCurrentLocation();
+                }
+            }
+        } else if (value == '2') {
+            directionsDisplay.setMap(null);
+            $('.route-navigation-result').hide();
+            $('.route-navigation label, .route-navigation select').fadeOut(function() {
+                $('.route-navigation .dep-info').show();
+                $('.route-navigation').addClass('depSelect');
+                google.maps.event.addListener(coverRect, 'click', function(e) {
+                    depLatLng = e.latLng;
+                    depMarker.setPosition(depLatLng);
+                    depMarker.setMap(map);
+                    get_direction(depLatLng.lat(), depLatLng.lng());
+                    google.maps.event.clearListeners(coverRect, 'click');
+                    $('.route-navigation select').val('0');
+                    revertRouteNavi();
+                });
+            });
+        } else {
+            var el = $(e.target).find('option:selected');
+            depMarker.setPosition(new google.maps.LatLng(el.data('lat'), el.data('lng')));
+            depMarker.setMap(map);
+            get_direction(el.data('lat'), el.data('lng'));
+        }
+    }
+
+    function onClickRevertLink() {
+        google.maps.event.clearListeners(coverRect, 'click');
+        $('.route-navigation select').val('0');
+        revertRouteNavi();
+    }
+
+    function revertRouteNavi() {
+        $('.route-navigation .dep-info').hide();
+        $('.route-navigation').removeClass('depSelect');
+        $('.route-navigation label, .route-navigation select').show()
+    }
+
+    function get_direction(lat, lng){
+        var request = {
+            origin: new google.maps.LatLng(lat, lng),
+            destination: new google.maps.LatLng(poi_lat, poi_lng)
+        };
+        if ($('.route-navigation label').data('mode') == 'walking') {
+            request['travelMode'] = google.maps.DirectionsTravelMode.WALKING;
+        } else {
+            request['travelMode'] = google.maps.DirectionsTravelMode.DRIVING;
+        }
+        directionsService.route(request, function(result, status) {
+            if (status == google.maps.DirectionsStatus.OK) {
+                $('.route-navigation-result div').show();
+                $('.route-navigation-result .error').hide();
+                var distance = result.routes[0].legs[0].distance.text;
+                var duration = result.routes[0].legs[0].duration.text;
+                $('.route-navigation-result .duration').text(duration);
+                if (duration.length > 3) {
+                    $('.route-navigation-result').width(160);
+                } else {
+                    $('.route-navigation-result').width(120);
+                }
+                $('.route-navigation-result .distance').text(distance);
+                $('.route-navigation-result').slideDown();
+                directionsDisplay.setDirections(result);
+                directionsDisplay.setMap(map);
+            } else {
+                directionsDisplay.setMap(null);
+                var errorText = 'ルート検索に失敗しました。';
+                if (status == google.maps.DirectionsStatus.ZERO_RESULTS) {
+                    errorText = 'ルートが見つかりませんでした。';
+                }
+                $('.route-navigation-result').css('width', 'auto');
+                $('.route-navigation-result div').hide();
+                $('.route-navigation-result .error').text(errorText).show();
+                $('.route-navigation-result').slideDown();
+            }
+        });
+    }
+
+    function onRouteNaviResultClose() {
+        directionsDisplay.setMap(null);
+        depMarker.setMap(null);
+        $('.route-navigation-result').hide();
+        $('.route-navigation select').val('0');
+    }
+
+    initMaps();
+    if (page_mode == 'top') {
+        initFloatPanel();
+    }
+});

@@ -1,0 +1,160 @@
+import { $, $$, $1, $e, $n, $tapIf, basePath, fetchText, safeParseJson, shopsearchdata, today, updateNotices } from "./utils.js";
+
+updateNotices(document);
+
+$tapIf(getShopData(), (data) => {
+  const history = getShopHistory();
+  setShopHistory([data.uniqid, ...history.filter((uniqid) => uniqid !== data.uniqid)]);
+});
+$$('.recent-shops').forEach(async (e) => {
+  const history = getShopHistory();
+  if (!history.length) return;
+
+  const { shops, categories } = await shopsearchdata;
+  const tbl = e.querySelector('table.list tbody');
+  const list = e.querySelector('.search-histry-text-list');
+  if (tbl) {
+    e.hidden = false;
+    history.forEach(async (uniqid) => {
+      const shop = shops.find((shop) => shop.uniqid === uniqid);
+      if (!shop) return;
+      const tr = $e('tr');
+      tbl.append(tr);
+      tr.outerHTML = await fetchText(`${basePath}/+info/table/${uniqid}.html`);
+      await updateNotices(tr);
+    });
+  }
+  if (list) {
+    e.hidden = false;
+    list.append(...history.flatMap((uniqid) => {
+      const shop = shops.find((shop) => shop.uniqid === uniqid);
+      const brand = categories.ブランド?.find(({ slug }) => slug === shop?.brand);
+      if (!shop) return [];
+      return $e('li', $e('a', { className: `${shop.brand}-logo`, href: shop.permalink}, `${brand?.name} ${shop.name}`));
+    }));
+  }
+});
+
+$$('.shops-around-here').forEach(async (ul) => {
+  const data = getShopData();
+  if (!data || !data.lat || !data.lng) return;
+
+  const { shops, categories } = await shopsearchdata;
+  const foundShops = [];
+  shops.forEach((shop) => {
+    if (location.href.endsWith(shop.permalink)) return;
+    if (shop.open_date && new Date(shop.open_date) > today) return;
+    if (shop.close_date && new Date(shop.close_date) < today) return;
+    const lat = shop.latitude;
+    const lng = shop.longitude;
+    if (!(lat && lng)) return;
+    const distance = computeDistance(data, { lat, lng });
+    if (distance <= 10000) foundShops.push({ distance, shop });
+  });
+  if (!foundShops.length) return;
+
+  foundShops.sort((a, b) => a.distance - b.distance);
+  ul.replaceChildren(...foundShops.slice(0, 10).map(({ distance, shop }) => {
+    const brand = categories.ブランド?.find(({ slug }) => slug === shop.brand);
+    const distanceShow = distance < 1000 ? `${$n(Math.round(distance))} m` : `${$n(Math.round(distance / 100) / 10)} km`;
+    return $e('li', $e('a',
+      { className: `${shop.brand}-logo`, href: shop.permalink },
+      `${brand?.name} ${shop.name} (${distanceShow})`,
+    ));
+  }));
+});
+
+$$('.search-select-prefecture').forEach((e) => e.addEventListener('change', (ev) => {
+  const value = ev.target.value;
+  const city = ev.target.closest('section').querySelector('.search-select-city');
+  if (!value || !city) return;
+  [...city.options].forEach((opt) => {
+    if (opt.value) opt.hidden = opt.dataset.pref !== value;
+  });
+  if (city.options[city.selectedIndex].hidden) city.value = '';
+}));
+
+$$('.area-direct-navigate').forEach((e) => e.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const city = $('select-city');
+  const opt = city?.options[city?.selectedIndex];
+  if (opt?.dataset.href) location.href = opt.dataset.href;
+}));
+$$('.area-search-navigate').forEach((e) => {
+  const query = new URLSearchParams(location.search);
+  query.forEach((value, name) => {
+    if (!['prefecture', 'city'].includes(name)) e.append($e('input',{type:'hidden',name,value}));
+  });
+});
+
+$$('.details-search-form')?.forEach((form) => form.addEventListener('submit', (ev) => {
+  const form = ev.currentTarget;
+  const data = new FormData(form);
+  if ([...data.values()].every((value) => !value)) {
+    alert('検索項目を選択してください。');
+    ev.preventDefault();
+  }
+}));
+
+$tapIf($1('[data-request-gps]'), (e) => e.addEventListener('click', (ev) => {
+  ev.preventDefault();
+  const target = ev.currentTarget;
+  navigator.geolocation.getCurrentPosition(() => {
+    location.href = target.href;
+  }, (err) => {
+    switch (err.code) {
+    case GeolocationPositionError.PERMISSION_DENIED:
+      alert('位置情報の取得が拒否されました。\n現在地周辺の店舗を検索するには、位置情報を許可してください。');
+      break;
+    case GeolocationPositionError.TIMEOUT:
+      location.href = target.href;
+      break;
+    default:
+      alert(`位置情報の取得時にエラーが発生しました: ${err.message}\nしばらく待ってからもう一度試すか、ブラウザの設定を確認してください。`);
+    }
+  }, { timeout: 100 });
+}));
+
+/** @return {{uniqid:string,lat:string,lng:string}|undefined} */
+function getShopData() {
+  if (getShopData.cache == null) {
+    const e = $('shop-data');
+    getShopData.cache = e && safeParseJson(e.textContent) || false;
+  }
+  return getShopData.cache || undefined;
+}
+
+/** @return {string[]} */
+function getShopHistory() {
+  if (getShopHistory.cache == null) {
+    let history = safeParseJson(localStorage.getItem('shop-history'));
+    if (!Array.isArray(history)) history = [];
+    history = history.filter((uniqid) => typeof uniqid === 'string');
+    getShopHistory.cache = history;
+  }
+  return getShopHistory.cache;
+}
+
+function setShopHistory(history) {
+  localStorage.setItem('shop-history', JSON.stringify(history.slice(0, 10)));
+}
+
+const RX = 6378.137;
+const RY = 6356.752;
+function deg2rad(deg) {
+  return deg * Math.PI / 180;
+}
+function computeDistance(c1, c2) {
+  const lat1 = deg2rad(+c1.lat);
+  const lng1 = deg2rad(+c1.lng);
+  const lat2 = deg2rad(+c2.lat);
+  const lng2 = deg2rad(+c2.lng);
+  const dx = lng2 - lng1;
+  const dy = lat2 - lat1;
+  const mu = (lat1 + lat2) / 2;
+  const E = Math.sqrt(1 - (RY / RX)**2);
+  const W = Math.sqrt(1 - (E * Math.sin(mu))**2);
+  const M = RX * (1 - E**2) / W**3;
+  const N = RX / W;
+  return Math.sqrt((M * dy)**2 + (N * dx * Math.cos(mu))**2) * 1000;
+}

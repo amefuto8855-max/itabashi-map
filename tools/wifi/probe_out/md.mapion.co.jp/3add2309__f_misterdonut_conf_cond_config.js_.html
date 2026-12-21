@@ -1,0 +1,27 @@
+// mayaaとjsの両方で使う
+
+//店舗種別 
+var m_kind_flag = [
+	// (種別がない場合は配列の中身を消して)
+	{ 'name' : 'kind', 'value':'1', 'text' : '店舗'},
+	{ 'name' : 'kind', 'value':'2', 'text' : '店外ATM'},
+	{ 'name' : 'kind', 'value':'3', 'text' : 'ローンプラザ'},
+	{ 'name' : 'kind', 'value':'4', 'text' : '出張所'},
+	{ 'name' : 'kind', 'value':'5', 'text' : '外貨両替ショップ'}
+];
+
+//サービス条件(条件検索と表示用)　 
+var m_cond_flag = [
+	// (サービス条件がない場合は配列の中身を消して)
+	{ 'name' : 'park_flg',  'value':'1', 'text' : '駐車場あり',   'detail' : '専用駐車場と共用駐車場', 'unit': 'exc_park_flg:com_park_flg'},
+	{ 'name' : 'demaekan_flg',  'value':'1', 'text' : '出前館利用可能',   'detail' : '出前館あり'},
+	{ 'name' : 'reserv_flg',  'value':'1', 'text' : 'ネットオーダー利用可能',   'detail' : '予約対象1'},
+	{ 'name' : 'smoke_flg',  'value':'1', 'text' : '喫煙・分煙',   'detail' : '全席禁煙|1|全席禁煙（喫煙ブースあり）|2|分煙（指定たばこ喫煙専用席）|3'},
+	{ 'name' : 'snack_flg',  'value':'1', 'text' : '飲茶',   'detail' : '飲茶あり'},
+	{ 'name' : 'espresso_flg',  'value':'1', 'text' : 'エスプレッソ',   'detail' : 'エスプレッソあり'},
+	{ 'name' : 'drink_flg',  'value':'1', 'text' : 'シェイク',   'detail' : 'シェイクあり'},
+	{ 'name' : 'campaign_flag1',  'value':'1', 'text' : 'ドライブスルー',   'detail' : 'ドライブスルーあり'},
+	{ 'name' : 'service_flg2',  'value':'1', 'text' : 'Uber Eats',   'detail' : 'Uber Eatsあり'},
+	{ 'name' : 'campaign_flag2',  'value':'1', 'text' : 'ドーナツビュッフェ',   'detail' : 'ドーナツビュッフェあり'},
+	{ 'name' : 'campaign_flag3',  'value':'1', 'text' : 'ドーナツポップつめ放題',   'detail' : 'ドーナツポップあり'}
+];

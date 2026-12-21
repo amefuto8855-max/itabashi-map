@@ -1,0 +1,391 @@
+$(window).on('load', function(){
+  set_swiper_store_info('swiper-store-info')
+})
+
+$(document).ready(function(){
+  let domain = '//d3vgbguy0yofad.cloudfront.net'
+  if(location.hostname == 'store2.starbucks.co.jp'){
+    domain = '//dqpw8dh9f7d3f.cloudfront.net'
+  }
+
+  $.ajax({
+    url: domain + '/store/store_related/list.html',
+  })
+  .done(function (response){
+    response = response.replace(/src="\/store\/store_related/g, "src=\"" + domain + '/store/store_related')
+    
+    if(response) {
+      $('#store-related').html(response)
+      set_swiper('swiper')
+    } else {
+      $('.section-wrap').hide();
+    }
+	})
+})
+
+function set_swiper_store_info(cls){
+  const selector = '.' + cls
+  const button_prev = selector + '-button-prev'
+  const button_next = selector + '-button-next'
+
+  const swiper = new Swiper(selector, {
+    loop: false,
+    // Optional parameters
+    direction: 'horizontal',
+    grabCursor: 'true',
+    slidesPerView: 'auto',
+    navigation: {
+      prevEl: button_prev,
+      nextEl: button_next,
+    },
+    watchSlidesProgress: true,
+    watchOverflow: true,
+    on: { // イベントを登録する
+      slideChange: (swiper) => {
+      },
+      onClick: (swiper) => {
+      },
+    },
+    breakpoints: {
+      320: {
+        slidesPerGroup: 1,
+        spaceBetween: 4,
+        freeMode: true,
+      },
+    },
+  });
+}
+
+function sanitize(str){
+  str = String(str)
+  return str.replace(/[\\z\<\>\"\'\.\/\(\)\{\}\;\=\?\!\^\%\&\#\|\[\]\`\$\~\*\_\@\+\-\:\,]/g, '')
+}
+
+function getPrefData(){
+  $pref_data = [];
+  $pref_data.push({"pref_code" : "",  "name" : "" , "selected":true});//配列とpref_codeを揃えるためのダミー
+  $pref_data.push({"pref_code" : "1",  "name" : "北海道"  ,"en_name" : "Hokkaido"});
+  $pref_data.push({"pref_code" : "2",  "name" : "青森県",  "en_name" : "Aomori"});
+  $pref_data.push({"pref_code" : "3",  "name" : "岩手県",  "en_name" : "Iwate"});
+  $pref_data.push({"pref_code" : "4",  "name" : "宮城県",  "en_name" : "Miyagi"});
+  $pref_data.push({"pref_code" : "5",  "name" : "秋田県",  "en_name" : "Akita"});
+  $pref_data.push({"pref_code" : "6",  "name" : "山形県",  "en_name" : "Yamagata"});
+  $pref_data.push({"pref_code" : "7",  "name" : "福島県",  "en_name" : "Fukushima"});
+  $pref_data.push({"pref_code" : "8",  "name" : "茨城県",  "en_name" : "Ibaraki"});
+  $pref_data.push({"pref_code" : "9",  "name" : "栃木県",  "en_name" : "Tochigi"});
+  $pref_data.push({"pref_code" : "10", "name" : "群馬県",  "en_name" : "Gunma"});
+  $pref_data.push({"pref_code" : "11", "name" : "埼玉県",  "en_name" : "Saitama"});
+  $pref_data.push({"pref_code" : "12", "name" : "千葉県",  "en_name" : "Chiba"});
+  $pref_data.push({"pref_code" : "13", "name" : "東京都",  "en_name" : "Tokyo"});
+  $pref_data.push({"pref_code" : "14", "name" : "神奈川県","en_name" : "Kanagawa"});
+  $pref_data.push({"pref_code" : "15", "name" : "新潟県",  "en_name" : "Niigata"});
+  $pref_data.push({"pref_code" : "16", "name" : "富山県",  "en_name" : "Toyama"});
+  $pref_data.push({"pref_code" : "17", "name" : "石川県",  "en_name" : "Ishikawa"});
+  $pref_data.push({"pref_code" : "18", "name" : "福井県",  "en_name" : "Fukui"});
+  $pref_data.push({"pref_code" : "19", "name" : "山梨県",  "en_name" : "Yamanashi"});
+  $pref_data.push({"pref_code" : "20", "name" : "長野県",  "en_name" : "Nagano"});
+  $pref_data.push({"pref_code" : "21", "name" : "岐阜県",  "en_name" : "Gifu"});
+  $pref_data.push({"pref_code" : "22", "name" : "静岡県",  "en_name" : "Shizuoka"});
+  $pref_data.push({"pref_code" : "23", "name" : "愛知県",  "en_name" : "Aichi"});
+  $pref_data.push({"pref_code" : "24", "name" : "三重県",  "en_name" : "Mie"});
+  $pref_data.push({"pref_code" : "25", "name" : "滋賀県",  "en_name" : "Shiga"});
+  $pref_data.push({"pref_code" : "26", "name" : "京都府",  "en_name" : "Kyoto"});
+  $pref_data.push({"pref_code" : "27", "name" : "大阪府",  "en_name" : "Osaka"});
+  $pref_data.push({"pref_code" : "28", "name" : "兵庫県",  "en_name" : "Hyogo"});
+  $pref_data.push({"pref_code" : "29", "name" : "奈良県",  "en_name" : "Nara"});
+  $pref_data.push({"pref_code" : "30", "name" : "和歌山県","en_name" : "Wakayama"});
+  $pref_data.push({"pref_code" : "31", "name" : "鳥取県",  "en_name" : "Tottori"});
+  $pref_data.push({"pref_code" : "32", "name" : "島根県",  "en_name" : "Shimane"});
+  $pref_data.push({"pref_code" : "33", "name" : "岡山県",  "en_name" : "Okayama"});
+  $pref_data.push({"pref_code" : "34", "name" : "広島県",  "en_name" : "Hiroshima"});
+  $pref_data.push({"pref_code" : "35", "name" : "山口県",  "en_name" : "Yamaguchi"});
+  $pref_data.push({"pref_code" : "36", "name" : "徳島県",  "en_name" : "Tokushima"});
+  $pref_data.push({"pref_code" : "37", "name" : "香川県",  "en_name" : "Kagawa"});
+  $pref_data.push({"pref_code" : "38", "name" : "愛媛県",  "en_name" : "Ehime"});
+  $pref_data.push({"pref_code" : "39", "name" : "高知県",  "en_name" : "Kochi"});
+  $pref_data.push({"pref_code" : "40", "name" : "福岡県",  "en_name" : "Fukuoka"});
+  $pref_data.push({"pref_code" : "41", "name" : "佐賀県",  "en_name" : "Saga"});
+  $pref_data.push({"pref_code" : "42", "name" : "長崎県",  "en_name" : "Nagasaki"});
+  $pref_data.push({"pref_code" : "43", "name" : "熊本県",  "en_name" : "Kumamoto"});
+  $pref_data.push({"pref_code" : "44", "name" : "大分県",  "en_name" : "Oita"});
+  $pref_data.push({"pref_code" : "45", "name" : "宮崎県",  "en_name" : "Miyazaki"});
+  $pref_data.push({"pref_code" : "46", "name" : "鹿児島県","en_name" : "Kagoshima"});
+  $pref_data.push({"pref_code" : "47", "name" : "沖縄県",  "en_name" : "Okinawa"});
+  return $pref_data;
+}
+
+function getStoreFlags(){
+  return {
+    mobile_order_and_pay__1: {
+      key: 'mobile_order_and_pay',
+      val: '1',
+      name: 'Mobile Order & Pay',
+      image: '',
+      headline: '',
+      description: '',
+    },
+    public_wireless_service_flg__1: {
+      key: 'public_wireless_service_flg',
+      val: '1', 
+      name: '無線LANサービス',
+    },
+    store_type__3: {
+      key: 'store_type',
+      val: '3', 
+      name: 'ドライブスルー',
+      image: 'drive.png',
+      headline: 'お車でも便利なドライブスルー店舗です。',
+      description: 'ドライブ途中にお車に乗ったままドリンクやフードをオーダーしてピックアップし、そのままスルー。<br>※混雑状況によって一時休止させていただく場合がございます。',
+    },
+    service_area__1: {
+      key: 'service_area',
+      val: '1', 
+      name: 'サービスエリア',
+      image: 'sa.png',
+      headline: 'サービスエリア内にある店舗です。',
+      description: 'ロングドライブの休憩に、ご家族やお友達と。',
+    },
+    station__1: {
+      key: 'station',
+      val: '1', 
+      name: '新幹線駅構内',
+      image: 'station.png',
+      headline: '新幹線駅構内にある店舗です。',
+      description: '旅のお供にどうぞ。',
+    },
+    airport__1: {
+      key: 'airport',
+      val: '1', 
+      name: '空港',
+      image: 'airport.png',
+      headline: '空港にある店舗です。',
+      description: '搭乗前の待ち時間に。',
+    },
+    reserve_flg__1: {
+      key: 'reserve_flg',
+      val: '1', 
+      name: 'スターバックス リザーブⓇ販売店舗',
+      image: 'reserve.png',
+      headline: '魅力的で個性的なストーリーを持った、希少なコーヒー豆「スターバックス リザーブ&reg;」',
+      description: '個性豊かで質が高く、非常に少量しか手に入らないコーヒー豆を「スターバックス リザーブ&reg;」として、世界でも限定された店舗でお届けしています。お取扱いの店舗では、このコーヒー豆を販売するとともに店舗でも味わうことができ、ご注文ごとに挽いて選りすぐりの器具で一杯ずつ抽出いたします。',
+    },
+    tea_cafe__1: {
+      key: 'tea_cafe',
+      val: '1',
+      name: 'STARBUCKS Tea & Cafe',
+      image: 'teavana.png',
+      headline: '日常をあざやかにするティーの楽園、スターバックス ティー & カフェ。',
+      description: '丹念に選びぬいた、茶葉やフルーツ。繊細なおいしさを生み出す、ブレンドの魔法。光あふれる空間で味わう、あなたの気分に寄り添った一杯で、五感がめざめるティー体験をお届けします。',
+    },
+    seasonal3__1: {
+      key: 'seasonal3',
+      val: '1', 
+      name: 'アルコール販売店舗',
+    },
+    book_cafe__1: {
+      key: 'book_cafe',
+      val: '1', 
+      name: 'Book & Cafe',
+      image: 'bc.png',
+      headline: '本を読みながら、ゆっくりコーヒータイムをお楽しみいただけます。',
+      description: '小説や雑誌に囲まれて、充実したひとときを。<br>スターバックス コーヒーで購入したドリンクを片手に、併設された書店で、小説を試し読みしたり、最新の音楽を試聴したり、ご自由にお買い物をお楽しみいただけます。コーヒーの香りとともに出会った小説や音楽には、今までとはちがった発見があるかもしれません。',
+    },
+    regional_landmark_flg__1: {
+      key: 'regional_landmark_flg',
+      val: '1',
+      name: 'リージョナル ランドマーク ストア',
+      image: 'concept.png',
+      headline: '「スターバックス リージョナル ランドマーク ストア」は、日本の各地域の象徴となる場所に建築デザインされ、地域の文化を世界に発信する店舗の総称です。',
+      description: '訪れる人々がその地域の歴史や伝統工芸、文化、産業の素晴らしさを再発見し、その発見を通じて地域へ絆を感じられるよう、様々なローカルのデザインエレメントを織り込んでいます。ぜひ、いつものお店と少し違うスターバックス体験をお楽しみください。',
+    },
+    qrcode__1: {
+      key: 'mobile_payment',
+      val: 'qrcode', 
+      name: 'QRコード決済',
+      display_none: true,
+    },
+    line_pay__1: {
+      key: 'mobile_payment',
+      val: 'line_pay', 
+      name: 'LINE Pay',
+      display_none: true,
+    },
+    smart_cards__1: {
+      key: 'mobile_payment',
+      val: 'smart_cards', 
+      name: '交通系電子マネー',
+      display_none: true,
+    },
+    pay_pay__1: {
+      key: 'mobile_payment',
+      val: 'qrcode', 
+      name: 'PayPay',
+      display_none: true,
+    },
+    starbuckscard_flg__1: {
+      key: 'starbuckscard_flg',
+      val: '1', 
+      name: 'スターバックス カード取扱店舗',
+      display_none: true,
+    },
+    my_fruit_flg__1: {
+      key: 'my_fruit_flg',
+      val: '1', 
+      name: 'My フルーツ³ フラペチーノⓇ取扱店舗',
+      display_none: true
+    },
+    starbuckscard_flg2__1: {
+      key: 'starbuckscard_flg2',
+      val: '1', 
+      name: 'スターバックス カード取扱店舗',
+      display_none: true,
+    },
+    family_friendly_flg__1: {
+      key: 'family_friendly_flg',
+      val: '1',
+      name: 'Family Friendly',
+      image: 'family_friendly.jpg',
+      headline: 'お子様連れのご家族でも気兼ねなく、一杯を通して、心あたたまるひとときを過ごしていただける「子どもも家族も楽しい」スターバックス。',
+      description: 'ベビーカーも通りやすい空間や、お子さま向けの3種類の「キッズ フラペチーノ®」、親子でカスタマイズができる専用の「コンディメントバー」、オリジナルの塗り絵など、親子や家族で楽しめる店舗体験をお届けします。',
+    }
+  }
+}
+
+function httpBuildQuery(params){
+  var query = ""
+  for(var key in params){
+    query += key + "=" + params[key] + "&"
+  }
+
+  if(query === "") return "";
+  return "?"+query.replace(/&$/, "")
+}
+
+function initNavitimeMap(y = 152442.781, x=493172.737){
+  const max_scl = 6
+  const scl = 16
+  let wgs84 //世界測地系の意
+  window.map = window.map ? window.map : {}
+  window.icons = makeIcons()
+
+  // 店舗データとナビタイムライブラリが揃ったら地図表示
+  if(window.selected_store){
+    const lat_lon = window.selected_store.location.split(',')
+    if(!lat_lon[1]) return false
+    y = lat_lon[0] *3600
+    x = lat_lon[1] *3600
+    map = new navitime.geo.LatLng(Math.floor(y*1000), Math.floor(x*1000))
+
+    if(!window.mapObj){
+      window.mapObj = new navitime.geo.Map('gmap', map, scl)
+    }
+
+    mapObj.resizeTo()
+    mapObj.moveTo(map, scl)
+    setMapCenter(window.selected_store.location, window.selected_store.store_id, scl)
+    
+    navitime.geo.util.addListener(mapObj, 'resize', ()=>{
+      const moved = mapObj.moveTo(map, mapObj.getZoom())
+      if(!moved){
+        mapObj.resizeTo()
+      }
+    })
+  }
+  // 何かしら地図を出しておく
+  else{
+    map = new navitime.geo.LatLng(Math.floor(y*1000), Math.floor(x*1000));
+    if(!window.mapObj){
+      window.mapObj = new navitime.geo.Map('gmap', map, max_scl)
+      mapObj.resizeTo()
+    }
+  }
+  setReDisplayMessage()
+  setCustomZoomMenu()
+}
+
+function setMapCenter(location, storeId, centerScl=scl){
+  if (mapObj == false) return false
+  if(typeof location !== 'string') return false
+
+  const lat_lon = location.split(',')
+  if(!lat_lon[1]) return false
+  const y = lat_lon[0] *3600;
+  const x = lat_lon[1] *3600;
+  const map = new navitime.geo.LatLng(Math.floor(y*1000), Math.floor(x*1000));
+  if (storeId){
+      focusStoreId = storeId;
+  }
+  else{
+      focusStoreId = 0;
+  }
+
+  if(window.stores){
+    window.stores.forEach((store) => {
+      detailFlg = (store.fields.store_id == focusStoreId) ? 1 : 0;
+      setMarker(store.fields, detailFlg)
+    })
+  }
+
+  if(mapObj.getZoom() !== scl){
+    mapObj.moveTo(mapObj.getCenter(), scl);
+  }
+  mapObj.panTo(map);
+  
+  if (storeId){
+    _attachMessage(storeId);
+  }
+}
+
+function deep_copy(ary){
+  return JSON.parse(JSON.stringify(ary))
+}
+
+function stb(){
+  return {"status":{"rid":"27nHsLIw3cbRAwrUPwI=","time-ms":1},"hits":{"found":200,"start":0,"hit":[{"id":"200100001735","fields":{"name":"羽田空港第1ターミナル　マーケットプレイス3階店","pref_code":"13","address_1":"東京都","address_2":"大田区","address_5":"東京都 大田区 羽田空港3-3-2 第一旅客ターミナル3階","mon_open":"06:30","mon_close":"20:00","tue_open":"06:30","tue_close":"20:00","wed_open":"06:30","wed_close":"20:00","thu_open":"06:30","thu_close":"20:00","fri_open":"06:30","fri_close":"20:00","sat_open":"06:30","sat_close":"20:00","sun_open":"06:30","sun_close":"20:00","hol_open":"06:30","hol_close":"20:00","en_name":"Haneda Airport Terminal 1 Market Place 3","en_address_1":"Tokyo","en_address_2":"Ota-ku","en_address_5":"Terminal1 3F 3-3-2 Haneda Airport Ota-ku Tokyo","store_type":"1","public_wireless_service_flg":"1","reserve_flg":"0","business_day_mon_thu":"06:30～20:00","business_day_fri":"06:30～20:00","business_day_sat":"06:30～20:00","business_day_sun":"06:30～20:00","business_day_holiday":"06:30～20:00","location_jp":"35.5452777778,139.7875","location":"35.5485191592,139.784295193","store_id":"735"}},{"id":"2001000011612","fields":{"name":"羽田空港第1ターミナル THE HANEDA HOUSE5階店","pref_code":"13","address_1":"東京都","address_2":"大田区","address_5":"東京都 大田区 羽田空港3-3-2 第一旅客ターミナル5階","mon_open":"06:30","mon_close":"21:00","tue_open":"06:30","tue_close":"21:00","wed_open":"06:30","wed_close":"21:00","thu_open":"06:30","thu_close":"21:00","fri_open":"06:30","fri_close":"21:00","sat_open":"06:30","sat_close":"21:00","sun_open":"06:30","sun_close":"21:00","hol_open":"06:30","hol_close":"21:00","en_name":"Haneda Airport Terminal 1 THE HANEDA HOUSE 5F","en_address_1":"Tokyo","en_address_2":"Ota-ku","en_address_5":"Terminal 1 5F 3-3-2 Haneda Airport Ota-ku Tokyo","store_type":"1","public_wireless_service_flg":"1","reserve_flg":"0","business_day_mon_thu":"06:30～21:00","business_day_fri":"06:30～21:00","business_day_sat":"06:30～21:00","business_day_sun":"06:30～21:00","business_day_holiday":"06:30～21:00","location_jp":"35.5448819444,139.787409167","location":"35.5481233666,139.784204386","store_id":"1612"}}]}}
+}
+
+function setReDisplayMessage(){
+  if (mapObj == false) return false
+
+  navitime.geo.util.addListener(mapObj,'dragend',function(){_attachMessage(messageStoreId)})
+  navitime.geo.util.addListener(mapObj,'touchend',function(){_attachMessage(messageStoreId)})
+  navitime.geo.util.addListener(mapObj,'moveend',function(){_attachMessage(messageStoreId)})
+}
+function setCustomZoomMenu(){
+  if(mapObj == false){
+    return false;
+  }
+  
+  const className = "customZoomMenu";
+  _createZoomDiv = function() {
+    var zoomDiv = document.createElement('div');
+    zoomDiv.classList.add(className);
+    
+    var zoomInButton = document.createElement('button');
+    zoomInButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8"><path d="M3.5,7.5v-3H.5a.5.5,0,0,1,0-1h3V.5a.5.5,0,0,1,1,0v3h3a.5.5,0,1,1,0,1h-3v3a.5.5,0,1,1-1,0Z" fill="rgba(0,0,0,0.7)"/></svg>';
+    zoomInButton.type ='button';
+    zoomInButton.setAttribute('onclick', 'zoomTo(1)');
+    var zoomOutButton = document.createElement('button');
+    zoomOutButton = document.createElement('button');
+    zoomOutButton.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 -3 8 8"><rect width="8" height="1" rx="0.5" fill="rgba(0,0,0,0.7)"/></svg>';
+    zoomOutButton.type ='button';
+    zoomOutButton.setAttribute('onclick', 'zoomTo(-1)');
+    
+    zoomDiv.appendChild(zoomInButton);
+    zoomDiv.appendChild(zoomOutButton);
+    return zoomDiv;
+  }
+  
+  _addZoomDiv = function() {
+    if(document.getElementsByClassName(className).length == 0){
+      mapObj._parentDiv.appendChild(_createZoomDiv());
+    }
+  }
+  
+  if(mapObj._zoomBarKey){
+    if(mapObj._controls[mapObj._zoomBarKey].isActive){
+      mapObj.disableZoomBar();
+    }
+  }
+  _addZoomDiv();
+}

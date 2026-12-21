@@ -1,0 +1,1168 @@
+$(document).on('ready',function(){
+  const router = new VueRouter({
+    mode: 'history',
+    routes:[
+      { path:'/pref/:pref_name_en/', name: 'pref', pathToRegexpOptions: { strict: true }},
+      { path:'/concept/:concept/', name: 'concept', pathToRegexpOptions: { strict: true }},
+      { path:'/', name: 'search'},
+      { path:'*', name: 'not_found'},
+    ]
+  })
+
+  Vue.component('flag-kv', {
+    props: ['flagkv', 'domain_info'],
+    data(){
+      return{}
+    },
+    template: `
+      <div
+        v-if="flagkv"
+        class="searching-detail">
+        <div class="searching-detail__img">
+          <img
+            :src="this.domain_info.common_resource + '/common/images/store/concept-icon/' + flagkv.image"
+            :alt="flagkv.name">
+        </div>
+        <div class="searching-detail__info">
+          <div class="searching-detail__info__title" v-html="flagkv.headline"></div>
+          <div class="searching-detail__info__desc" v-html="flagkv.description"></div>
+        </div>
+      </div>`
+  })
+
+  let vu = new Vue({
+    router,
+    el: '#vue-search',
+    data(){
+      return{
+        isSP: true,
+        prefs: getPrefData(),
+        flags: getStoreFlags(),
+        cities: [],
+        stores: [],
+        pre_open_stores: [],
+        total_stores_count: 0,
+        already_gotten_all_stores: false,
+        loading_stores: false,
+        input_pref_code: null,
+        input_city_name : null,
+        input_keyword: null,
+        input_flags: [],
+        input_flags_tmp: [],
+        input_store_ids: [],
+        store_id_pref_city: {},
+        store_id_tmp_stores: [],
+        pankuzu: [],
+        sp_show_more_store_button: false,
+        sp_open_stores_count: 10,
+        is_error: false,
+        // 第0ビット⇒ 0:literal型 1:literal&text型検索
+        // 第1ビット⇒ 0:市区郡絞込 1:市区郡絞込外す
+        // 0:literal型＆市区郡絞込、1:text型＆市区郡絞込、2:literal型＆市区郡なし、3:text型＆市区郡なし
+        zero_re_search_type: 0, 
+      }
+    },
+
+    created: function(){
+      this.isSP = (window.innerWidth < 1024)
+    },
+
+    async mounted(){
+      window.addEventListener('resize', this.resize)
+      window.addEventListener('orientationchange', this.resize)
+      window.setModal()
+      this.activateURL()
+      this.search()
+      this.setPreOpenStores()
+    },
+
+    watch: {
+      $route(to, from) {
+        this.activateURL()
+        this.search(to, from)
+      },
+    },
+
+    computed: {
+      input_pref_name(){
+        if(!this.input_pref_code) return
+        return this.prefs[this.input_pref_code].en_name.toLowerCase()
+      },
+    
+      flagKV(){
+          let flagKV = null
+    
+          for(let i=0; i<this.input_flags.length; i++){
+            const key = this.input_flags[i]
+            const _flagKV = this.flags[key]
+            if(!_flagKV.image) continue
+    
+            // 1つの場合のみKV表示
+            if(flagKV){
+              return null
+            }
+    
+            flagKV = _flagKV
+          }
+    
+          return flagKV
+      },
+    
+      flagNames(){
+        const flag_names = []
+        const _this = this
+        this.input_flags.forEach((full_key) => {
+            if(!_this.flags[full_key]) return true
+            flag_names.push(_this.flags[full_key].name)
+        })
+        return flag_names
+      },
+    
+      flagQuery(){
+        const flag_names = []
+        const _this = this
+        this.input_flags.forEach((full_key) => {
+            if(!_this.flags[full_key]) return true
+            const k = _this.flags[full_key].key
+            const v = _this.flags[full_key].val
+            flag_names.push(k + '=' + v)
+        })
+        return flag_names
+      },
+    
+      prefDict(){
+        const dict = {}
+        this.prefs.forEach((pref)=>{
+          if(!pref.en_name) return
+          dict[pref.en_name.toLowerCase()] = {
+            pref_code: pref.pref_code,
+            pref_name: this.prefs[pref.pref_code].name,
+          }
+        })
+        return dict
+      },
+    
+      prefConditions(){
+        let api_conditions = []
+        api_conditions.push('ver:10000')
+        api_conditions.push('record_type:1')
+    
+        if(this.input_keyword){
+          // APIリクエスト用として、キーワードを空白で分割し、クオテーションで囲う
+          // 完全一致・部分一致用
+          const keyword_array = this.input_keyword
+              .match(/[^\s　]+/g)
+              .map((str, index, array) => {
+                let text_type_keyword = ''
+                // literal型（完全一致・部分一致）でヒットしないため、CloudSearchによる自動分割を追加
+                if(this.checkZeroReSearchType('text_and_literal')){
+                  text_type_keyword = `'${str}'`
+                }
+
+                // 全てひらがなの場合、カタカナに変換
+                //（CloudSearchでカタカナはヒットするが、ひらがなはヒットしないため）
+                if(str.match(/^[\u3041-\u3096ー]+$/)){
+                  str = str.replace(/[\u3041-\u3096]/g, (match) => String.fromCharCode(match.charCodeAt(0) + 0x60))
+                  return `(or ka_address_array:'${str}' ka_name_array:'${str}' ${text_type_keyword})`
+                }
+                else if(str.match(/^[\u3041-\u30FAー]+$/)){
+                  return `(or ka_address_array:'${str}' ka_name_array:'${str}' ${text_type_keyword})`
+                }
+
+                return `(or address_array:'${str}' name_array:'${str}' ${text_type_keyword})`
+          })
+          
+          api_conditions = api_conditions.concat(keyword_array)
+        }
+    
+        if(this.input_flags){
+          const _this = this
+          this.input_flags.forEach((full_key) => {
+            if(!_this.flags[full_key]) return true
+            const key = _this.flags[full_key].key
+            const val = _this.flags[full_key].val
+            api_conditions.push(key + ":'" + val + "'")
+          })
+        }
+    
+        return api_conditions
+      },
+    
+      cityConditions(){
+        const api_conditions = deep_copy(this.prefConditions)
+        if(this.input_pref_code){
+          api_conditions.push("pref_code:" + this.input_pref_code)
+        }
+    
+        return api_conditions
+      },
+    
+      searchConditions(){
+        const api_conditions = deep_copy(this.cityConditions)
+        if(this.input_city_name){
+          api_conditions.push("address_2:'" + this.input_city_name + "'")
+        }
+        return api_conditions
+      },
+    
+      getSearchType(){
+        if(this.input_store_ids.length > 0){
+          return 'store_id'
+        }
+        if(this.$route.name === 'pref'){
+          return 'pref'
+        }
+        if(
+          this.$route.query.keyword !== undefined &&
+          this.$route.query.keyword !== null){
+          return 'keyword'
+        }
+        if(this.flagQuery.length > 0){
+          return 'flag'
+        }
+        return 'default'
+      },
+    
+      isShowMoreStoreButtonSP(){
+        if(!this.isSP) return false
+        return this.sp_open_stores_count < this.stores.length
+      },
+    
+      isNotFound(){
+        if(this.$route.name === 'not_found') return true
+        return false
+      },
+
+      domain_info: function(){
+        switch(window.location.hostname){
+          case 'localhost':
+          case 'store2.starbucks.co.jp':
+          case 'www2.starbucks.co.jp':
+          case 'st2.starbucks.co.jp':
+            return {
+              www_subdomain: 'www2.',
+              store_subdomain:'store2.',
+              common_resource: '//dqpw8dh9f7d3f.cloudfront.net',
+              common_resource2: '//d3hjbu6zcoe45r.cloudfront.net',
+            }
+          case 'dev.starbucks.co.jp':
+          case 'dev2.starbucks.co.jp':
+            return {
+              www_subdomain: 'dev.',
+              store_subdomain:'store2.',
+              common_resource: '//dqpw8dh9f7d3f.cloudfront.net',
+              common_resource2: '//d3hjbu6zcoe45r.cloudfront.net',
+            }
+          default:
+            return {
+              www_subdomain: 'www.',
+              store_subdomain:'store.',
+              common_resource: '//d3vgbguy0yofad.cloudfront.net',
+              common_resource2: '//d3vgbguy0yofad.cloudfront.net',
+            }
+        }
+      },
+
+    },
+
+    methods: {
+      /*
+       * 一連の流れは
+       * 1. イベント発生（初回ロード or 値変更）
+       * 2. URL変更（setURL）
+       * 3. URL解析（activateURL）
+       * 4. APIデータ取得（search）
+       * 5. ブラウザ表示（setStores）
+       * 6. 
+      */
+
+      // URLから条件読み込み
+      activateURL(){
+        // init
+        this.input_store_ids = []
+        this.input_keyword = null
+        this.input_flags = []
+        this.input_pref_code = null
+        this.input_city_name = null
+
+        if(this.$route.name === 'pref'){
+          const pref_name_en = this.$route.params.pref_name_en
+          if(this.prefDict[pref_name_en]){
+            this.input_pref_code = this.prefDict[pref_name_en].pref_code
+            this.input_city_name = this.$route.query.city
+          }
+        }
+
+        if(this.$route.params.concept){
+          const concept = this.$route.params.concept
+          const route = deep_copy(this.$route)
+          let flag = null
+          switch(concept){
+            case 'sa':       flag = {k:'service_area', v:1}; break
+            case 'drive':    flag = {k:'store_type', v:3}; break
+            case 'station':  flag = {k:'station', v:1}; break
+            case 'airport':  flag = {k:'airport', v:1}; break
+            case 'bc':       flag = {k:'book_cafe', v:1}; break
+            case 'reserve':  flag = {k:'reserve_flg', v:1}; break
+            case 'tea_cafe': flag = {k:'tea_cafe', v:1}; break
+            case 'regional_landmark': flag = {k:'regional_landmark_flg', v:1}; break
+          }
+          
+          if(flag){
+            route.query[flag.k] = flag.v
+            this.$router.push(route)
+          }
+        }
+
+        if(this.$route.query.stores){
+          let store_ids = this.$route.query.stores.replace(/[^0-9]/g, " ").split(" ").filter(Boolean)
+          store_ids = store_ids.map((x)=>{return parseInt(x)})
+          store_ids.sort((a, b)=>{return a - b})
+          this.input_store_ids = store_ids
+        }
+
+        this.input_keyword = this.$route.query.keyword
+        
+        Object.keys(this.$route.query).forEach((flag_key,i)=>{
+          const flag_val = this.$route.query[flag_key]
+          const flag_full_key = flag_key+'__'+flag_val
+          if(!this.flags[flag_full_key]) return
+          this.input_flags.push(flag_full_key)
+        })
+
+        this.setSEO()
+      },
+
+      search(to, from){
+        // 店舗一覧
+        switch(this.getSearchType){
+          case 'store_id':
+            this.setStoresByID()
+            break
+          case 'pref':
+          case 'keyword':
+          case 'flag':
+            this.setZeroReSearchType('init')
+            this.setPrefPulldown()
+            this.setStoresByKeywordPrefFlag()
+            break
+          case 'default':
+            this.setStoresByGPS()
+            break
+        }
+      },
+
+      setURL(){
+        const router = {
+          params: { 
+            pref_name_en: this.input_pref_name,
+          },
+          query: {},
+        }
+
+        // name
+        if(this.input_pref_code){
+          router.name = 'pref'
+
+          // 市区町村
+          if(this.input_city_name){
+            router.query.city = this.input_city_name
+          }
+        }
+        else{
+          router.name = 'search'
+        }
+
+        // query
+        if(this.input_keyword !== null &&
+           this.input_keyword !== undefined){
+          router.query.keyword = this.input_keyword
+        }
+        this.input_flags.forEach((key)=>{
+          const keys = key.split('__')
+          router.query[keys[0]] = keys[1]
+        })
+        if(this.input_store_ids.length > 0){
+          router.query.stores = this.input_store_ids.join(',')
+        }
+
+        this.$router.push(router)
+      },
+
+      setSEO(){
+        const flag_names = this.flagNames.join('　')
+        let title = '店舗検索'
+        this.pankuzu = [{
+          name: '店舗検索',
+          link_vue: {name:'search'},
+          url: STORE_HOST,
+        }]
+        
+        if(this.input_keyword ||
+           this.$route.name === 'not_found' ||
+           this.getSearchType === 'store_id'){
+           this.setNoindexCanonical(true)
+        }
+        else{
+          this.setNoindexCanonical(false)
+        }
+
+        switch(this.getSearchType){
+          case 'store_id':
+            title = '対象店舗で検索した結果'
+            this.pankuzu.push({
+              name: '対象店舗で検索した結果',
+              url: location.href,
+            })
+            break
+
+          case 'default':
+            title = '店舗検索'
+            break
+
+          case 'pref':
+            const pref_name_en = this.$route.params.pref_name_en
+            const pref_name = this.prefDict[pref_name_en].pref_name
+            title = pref_name
+            
+            let link_vue = {name:'pref', params:{pref_name_en: pref_name_en}, query:{}}
+            this.pankuzu.push({
+              name: title,
+              link_vue: deep_copy(link_vue),
+              url: STORE_HOST + '/' + pref_name_en + '/',
+            })
+            
+            if(this.input_city_name){
+              link_vue.query.city = this.input_city_name
+              title += this.input_city_name
+              this.pankuzu.push({
+                name: this.input_city_name,
+                link_vue: deep_copy(link_vue),
+                url: STORE_HOST + '/' + pref_name_en + '/?city=' + this.input_city_name,
+              })
+            }
+
+            title += 'の店舗一覧'
+
+            if(this.input_flags.length > 0){
+              this.pankuzu.push({
+                name: flag_names,
+                url: STORE_HOST + '/' + pref_name_en + '/?city=' + this.input_city_name + '&' + this.flagQuery.join('&'),
+              })
+              title += ' (' + flag_names + ')'
+            }
+
+            this.pankuzu[this.pankuzu.length-1].name += 'の店舗一覧'
+            break
+
+          case 'keyword':
+          case 'flag':
+            if(this.input_keyword){
+              if(this.input_flags.length > 0){
+                title = this.input_keyword + 'を含む店舗一覧'
+                title += ' (' + flag_names + ')'
+                this.pankuzu.push({
+                  name: this.input_keyword,
+                  link_vue: {name:'search', query:{keyword: this.input_keyword}},
+                  url: STORE_HOST + '?keyword=' + this.input_keyword,
+                })
+                this.pankuzu.push({
+                  name: flag_names + 'の店舗一覧',
+                  url: STORE_HOST + '?keyword=' + this.input_keyword + '&' + this.flagQuery.join('&'),
+                })
+              }
+              else{
+                title = this.input_keyword + 'を含む店舗一覧'
+                this.pankuzu.push({
+                  name: title,
+                  url: STORE_HOST + '?keyword=' + this.input_keyword,
+                })
+              }
+            }
+            else{
+              if(this.input_flags.length > 0){
+                title = flag_names + 'の店舗一覧'
+                this.pankuzu.push({
+                  name: title,
+                  url:  STORE_HOST + '?' + this.flagQuery.join('&'),
+                })
+              }
+              else if(this.input_keyword === ''){
+                title = '全件検索した結果'
+                this.pankuzu.push({
+                  name: title,
+                  url: STORE_HOST + '?keyword='
+                })
+              }
+            }
+
+            break
+        }
+        
+        title = sanitize(title)
+        $('title').html(title + '｜スターバックス コーヒー ジャパン')
+        this.setPankuzu()
+      },
+
+      setPankuzu(){
+        const itemListElement = [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              '@id': 'https://www.starbucks.co.jp',
+              'name': 'Home',
+            },
+          }
+        ]
+        this.pankuzu.forEach((v,i) => {
+          itemListElement.push({
+            "@type": "ListItem",
+            "position": i + 2,
+            "item": {
+              '@id': v.url,
+              'name': v.name,
+            },
+          })
+        })
+
+        const pankuzu = {}
+        pankuzu['itemListElement'] = itemListElement
+        pankuzu['@context'] = 'http://schema.org'
+        pankuzu['@type'] = 'BreadcrumbList'
+
+        pankuzu_text = JSON.stringify(pankuzu, null, 2)
+        $('#meta_pankuzu').text(pankuzu_text)
+      },
+
+      scrollStores(){
+        // 全件取得済みか
+        if(this.already_gotten_all_stores){
+          return
+        }
+
+        // ローディング中
+        if(this.loading_stores){
+          return
+        }
+
+        // 50番目が見えたら次の100件を取得
+        const half_count = SIZE / 2
+        if(this.stores.length - half_count > 0){
+          const half_point =  $('.searching-result__item').eq(this.stores.length - half_count).offset().top
+
+          if(half_point < 500){ //目分量500px
+            this.setStoresByKeywordPrefFlag(this.stores.length)
+          }
+        }
+      },
+
+      changeCondition(type, opt=null){
+        switch(type){
+          // フラグの一時保存を削除
+          case 'resetStoreTypeFlags':
+            this.input_flags_tmp = this.input_flags
+            return
+          case 'changeStoreTypeFlags':
+            this.input_flags = this.input_flags_tmp
+            break
+          case 'deleteStoreTypeFlags':
+            flag = opt
+            this.input_flags = this.input_flags.filter(n => n !== opt)
+            break
+          case 'changeKeyword':
+            if(!this.input_keyword){
+              this.input_keyword = ''
+            }
+            break
+          case 'changePref':
+            this.input_city_name = null
+            break
+          case 'changeCity':
+            break
+        }
+
+        this.setURL()
+        this.search()
+      },
+
+      clickStore(location, store_id, type){
+        if(this.isSP || type === 'link_to'){
+          const url = '/detail-' + store_id + '/'
+          // window.open(url, '_blank') //アプリで閲覧時に動作不良発生
+          window.location.href = url
+        }
+        else{
+          this.setMapCenter(location, store_id)
+        }
+      },
+
+      clickRemoveKeyword(){
+        this.input_keyword = ''
+        this.changeCondition('changeKeyword')
+      },
+
+      // 都道府県変更
+      setPrefPulldown(){
+        const params = {}
+        params.size = SIZE
+        params['q.parser'] = 'structured'
+        params.q = '(and ' + this.prefConditions.join(" ") + ')'
+        params.fq = '(and data_type:\'' + STR_CS_DATA_TYPE + '\')'
+        params.sort = 'zip_code asc,store_id asc'
+
+        const api_url = BASE_URL + '/facet' + httpBuildQuery(params)
+        axios.get(api_url).then(res => {
+          // reset
+          this.prefs.forEach((pref)=>{
+            
+            if(!pref || !pref.pref_code){
+              pref.count = null
+            }
+            else{
+              pref.count = 0
+            }
+          })
+
+          if(res.data &&
+             res.data.facets &&
+             res.data.facets.pref_code
+          ){
+            const current_prefs = res.data.facets.pref_code.buckets
+            Object.keys(current_prefs).forEach((k)=>{
+              const current_pref = current_prefs[k]
+              this.prefs[current_pref.value].count = current_pref.count
+            })
+          }
+
+          if(
+            this.input_pref_code && 
+            this.prefs[this.input_pref_code].count >= 20){
+              this.setCityPulldonw()
+          }
+          else{
+            this.cities = []
+          }
+        })
+        .catch(e=>{
+          console.log(e)
+          this.is_error = true
+        })
+      },
+
+      // 市町村変更
+      setCityPulldonw(){
+        const params = {}
+        params.size = SIZE
+        params['q.parser'] = 'structured'
+        params.q = '(and ' + this.cityConditions.join(" ") + ')'
+        params.fq = '(and data_type:\'' + STR_CS_DATA_TYPE + '\')'
+        params.sort = 'zip_code asc,store_id asc'
+
+        const api_url = BASE_URL + '/facet' + httpBuildQuery(params)
+        axios.get(api_url).then(res => {
+          const current_cities = res.data.facets.address_2.buckets
+          const cities = [
+            {name:''}
+          ]
+          Object.keys(current_cities).forEach((k)=>{
+            cities.push({
+              name: current_cities[k].value,
+              count: current_cities[k].count,
+            })
+          })
+          this.cities = cities
+        })
+        .catch(e=>{
+          console.log(e)
+          this.is_error = true
+        })
+      },
+
+      // 店舗一覧検索(キーワード・都道府県・フラグ検索)
+      setStoresByKeywordPrefFlag(offset=0){
+        if(offset === 0){
+          this.already_gotten_all_stores = false
+        }
+
+        // 終了時
+        if(this.already_gotten_all_stores){
+          this.scrollTop()
+        }
+        
+        let conditions = this.searchConditions
+        // 市区郡選択を外す
+        if(this.checkZeroReSearchType('exclude_city')){
+          conditions = this.cityConditions
+        }
+
+        const params = {}
+        params.size = SIZE
+        params['q.parser'] = 'structured'
+        params.q = '(and ' + conditions.join(" ") + ')'
+        params.fq = '(and data_type:\'' + STR_CS_DATA_TYPE + '\')'
+        params.sort = 'zip_code asc,store_id asc'
+        params.start = offset
+
+        const api_url = BASE_URL + httpBuildQuery(params)
+        this.loading_stores = true
+        const _this = this
+        axios.get(api_url).then(res => {
+          const data = res.data
+
+          // GAに送信
+          if(this.input_keyword){
+            const ga_kw_list = [
+              this.input_keyword,
+              this.input_pref_name,
+              this.input_city_name,
+              this.flagNames.join('|'),
+            ]
+            ga_kw_list_str = ga_kw_list.join(',')
+            if(typeof trackingWrapper === 'function'){
+              trackingWrapper("send", "event", "Store_Search", "click", ga_kw_list_str, data.hits.found)
+            }
+          }
+
+          // 市区町村選択状態で0件の場合、市区町村を外して再検索
+          if( data &&
+              data.hits &&
+              data.hits.found === 0 &&
+              _this.checkZeroReSearchType('continue')){
+            // 検索タイプの次の優先順位が低い状態で再検索
+            _this.setZeroReSearchType('next')
+            _this.setPrefPulldown()
+            _this.setStoresByKeywordPrefFlag(0)
+            return
+          }
+
+          // 終了条件
+          if(!data ||
+             !data.hits ||
+             !data.hits.hit ||
+              data.hits.hit.length === 0 ||
+              data.hits.found <= offset){
+            _this.already_gotten_all_stores = true
+          }
+
+          _this.setStores(data.hits, offset)
+          _this.loading_stores = false
+        })
+        .catch(e=>{
+          console.info(e)
+          this.is_error = true
+          if(location.hostname === 'localhost'){
+            const data = stb()
+            _this.setStores(data.hits, offset)
+            _this.loading_stores = false
+          }
+        })
+      },
+
+      setStoresByGPS(){
+        const offset = 0
+        const limit = 20
+        this.cities = [] // init
+
+        //現在地取得
+        const _this = this
+        navigator.geolocation.getCurrentPosition((position) => {
+          if(!position || !position.coords){
+            return 
+          }
+
+          let x = position.coords.longitude;
+          let y = position.coords.latitude;
+          let _gpsX = x
+          let _gpsY = y
+
+          //バージョン情報など
+          const api_conditions = [];
+          api_conditions.push('ver:10000')
+          api_conditions.push('record_type:1')
+
+          const params = {}
+          params.size = 20 // GPSは20件
+          params['q.parser'] = 'structured'
+          params.q = '(and ' + api_conditions.join(" ") + ')'
+          params.fq = '(and data_type:\'' + STR_CS_DATA_TYPE + '\')'
+          params['expr.distance'] = 'haversin('+_gpsY+','+_gpsX+',location_jp.latitude,location_jp.longitude)'
+          params.sort = 'distance asc'
+
+          const api_url = BASE_URL + httpBuildQuery(params)
+
+          this.loading_stores = true
+          axios.get(api_url).then(res => {
+            const data = res.data
+            _this.setStores(data.hits, offset, limit)
+            _this.loading_stores = false
+          })
+          .catch(e=>{
+            console.info(e)
+            this.is_error = true
+          })
+        },
+        // GPS取得できない場合
+        ()=>{
+            // 日本地図を表示
+            if(!window.showMap){
+              window.setMapApiUrl()
+            }
+        })
+      },
+
+      setStoresByID(offset=0){
+        // 取得済みの場合、再取得しない
+        if(this.already_gotten_all_stores){
+          // 表示店舗内容変更
+          this.resetStoresByID()
+          return
+        }
+
+        //バージョン情報など
+        const api_conditions = [];
+        api_conditions.push('ver:10000')
+        api_conditions.push('record_type:1')
+
+        const limit = 100
+        let store_ids_part = this.input_store_ids.slice(offset, offset + limit)
+        store_ids_part = store_ids_part.map(v=>{return 'store_id:' + v})
+        let or_string_part = '(or ' + store_ids_part.join(' ') + ')'
+        api_conditions.push(or_string_part)
+
+        const params = {}
+        params.size = SIZE
+        params['q.parser'] = 'structured'
+        params.q = '(and ' + api_conditions.join(" ") + ')'
+        params.fq = '(and data_type:\'' + STR_CS_DATA_TYPE + '\')'
+        params.sort = 'store_id asc'
+
+        const api_url = BASE_URL + httpBuildQuery(params)
+
+        const _this = this
+        axios.get(api_url).then(res => {
+          const data = res.data
+
+          _this.setStores(data.hits, offset, limit)
+          _this.store_id_tmp_stores = _this.store_id_tmp_stores.concat(data.hits.hit)
+          setMarkerStores(data.hits.hit)
+
+          // 次の100件を取得
+          if(data.hits.hit.length > 0 && this.input_store_ids.length > offset + limit){
+            _this.setStoresByID(offset + limit)
+          }
+          // 終了
+          else{
+            // reset prefs
+            _this.store_id_tmp_stores.forEach((store) => {
+              const pref_code = store.fields.pref_code
+              const city_name = store.fields.address_2
+  
+              if(!_this.store_id_pref_city[pref_code]){
+                _this.store_id_pref_city[pref_code] = {
+                  cities: {},
+                  count: 0,
+                }
+              }
+              if(!_this.store_id_pref_city[pref_code].cities[city_name]){
+                _this.store_id_pref_city[pref_code].cities[city_name] = 0
+              }
+              _this.store_id_pref_city[pref_code].count ++
+              _this.store_id_pref_city[pref_code].cities[city_name] ++
+            })
+  
+            _this.total_stores_count = 0
+            _this.prefs.forEach((pref,i)=>{
+              if(!pref || !pref.pref_code){
+                _this.prefs[i].count = null
+              }
+              else{
+                if(_this.store_id_pref_city[i]){
+                  const count = this.store_id_pref_city[i].count
+                  _this.prefs[i].count = count
+                  _this.total_stores_count += count
+                }
+                else{
+                  _this.prefs[i].count = 0
+                }
+              }
+            })
+
+            _this.resetStoresByID()
+            _this.already_gotten_all_stores = true
+          }
+        })
+        .catch(e=>{
+          console.info(e)
+          this.is_error = true
+        })
+      },
+
+      resetStoresByID(){
+        const stores = []
+        let already_set_map_center = false
+
+        for(let i=0; i<this.store_id_tmp_stores.length; i++){
+          const store = this.store_id_tmp_stores[i]
+          const pref_code = store.fields.pref_code
+          if(!this.input_pref_code ||
+              this.input_pref_code === pref_code){
+
+              if(!already_set_map_center){
+                this.setMapCenter(store.fields.location, store.fields.store_id)
+                already_set_map_center = true
+              }
+              
+              stores.push(store)
+          }
+        }
+
+        this.stores = stores
+        this.scrollTop()
+      },
+
+      // APIで取得した店舗を店舗一覧エリアに入れる
+      setStores(stores_result, offset, limit=null){
+        if(!stores_result ||
+           !stores_result.hit){
+            return
+        }
+
+        let stores = stores_result.hit
+        const total_stores_count = stores_result.found
+
+        // 表示店舗数制限
+        if(limit){
+          stores = stores.slice(0,limit)
+        }
+
+        // 地図に星を表示
+        setMarkerStores(stores)
+
+        // API初回取得時
+        if(offset === 0){
+          this.stores = stores
+          this.total_stores_count = total_stores_count
+          this.sp_open_stores_count = 10
+          if(stores.length > 0){
+            // window.selected_store = {
+            //   location: stores[0].fields.location,
+            //   store_id: stores[0].fields.store_id,
+            // }
+
+            // 地図が表示されていない場合は地図初期化
+            if(!window.showMap){
+              window.setMapApiUrl()
+            }
+
+            this.setMapCenter(stores[0].fields.location, stores[0].fields.store_id)
+          }
+          else{
+            // 日本地図を表示
+            if(!window.showMap){
+              window.setMapApiUrl()
+            }
+          }
+
+          this.scrollTop()
+        }
+        // 100件越えの場合は配列の後ろにつける
+        else{
+          this.stores = this.stores.concat(stores)
+        }
+      },
+      
+      // ゼロ件ヒット時の再検索条件フラグ
+      checkZeroReSearchType(type){
+        if(type === 'continue' && this.zero_re_search_type < 0b11){
+          return true
+        }
+
+        // テキスト検索 + リテラル検索
+        if(type === 'text_and_literal' && this.zero_re_search_type & 0b1){
+          return true
+        }
+
+        // 市区郡除外検索
+        if(type === 'exclude_city' && this.zero_re_search_type & 0b10){
+          return true
+        }
+
+        return false
+      },
+
+      // ゼロ件ヒット時の再検索条件フラグを変更
+      setZeroReSearchType(type){
+        if(type === 'init'){
+          if(this.input_city_name){
+            this.zero_re_search_type = 0
+          }
+          else{
+            this.zero_re_search_type = 0b10
+          }
+        }
+
+        else if(type === 'next'){
+          this.zero_re_search_type += 1
+        }
+      },
+
+      setMapCenter(location, storeId, centerScl=16){
+        window.stores = this.stores
+        window.selected_store = {
+          location: location,
+          store_id: storeId,
+        }
+        window.setMapCenter(location, storeId, centerScl)
+      },
+
+      setPreOpenStores(){
+        let api_url = '/data/latest/pre_open_store.json'
+
+        axios.get(api_url).then(res => {
+          this.pre_open_stores = res.data
+        })
+        .catch(e=>{
+          console.info(e)
+        })
+      },
+
+      formatOpenDate(date){
+        return date.replace(/-/g, '.') + '.'
+      },
+
+      getPrefPulldownValue(pref_name, pref_count, pref_code=1){
+        if(!pref_code) {
+          return ''
+        }
+        if(typeof pref_count === 'number'){
+          return pref_name + ' (' + pref_count + ')'
+        }
+        else{
+          return pref_name
+        }
+      },
+
+      getCityPulldownValue(city_name, city_count){
+        if(typeof city_count === 'number'){
+          return city_name + ' (' + city_count + ')'
+        }
+        else{
+          return city_name
+        }
+      },
+
+      isTemporaryClosed(store_info){
+        const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "hol"]
+        for(let i=0; i<week.length; i++){
+          const open_hour = week[i] + '_open'
+          if(store_info[open_hour]){
+            return false
+          }
+        }
+        return true
+      },
+
+      setNoindexCanonical(need_noindex=true ){
+        if(need_noindex){
+          if($('[content="noindex"]').length === 0){
+            $('head').append('<meta name="robots" content="noindex">')
+          }
+
+          $('[rel="canonical"]').remove()
+        }
+        else{
+          if (2 <= this.flagQuery.length) {
+            $('head').append('<meta name="robots" content="noindex">')
+          } else {
+            $('[content="noindex"]').remove()
+          }
+
+          let query = this.flagQuery.join('&')
+          if(this.$route.query.city){
+            let city = 'city=' + sanitize(this.$route.query.city)
+            query = query ? query + '&' + city : city
+          }
+          query = query ? '?' + query : ''
+          let canonical = STORE_HOST + this.$route.path + query
+          if($('[rel="canonical"]').length === 0){
+            $('head').append('<link rel="canonical" href="'+canonical+'">')
+          }
+          else{
+            $('[rel="canonical"]').attr('href', canonical)
+          }
+        }
+      },
+
+      openMoreStoreList(){
+        this.sp_open_stores_count += 10
+
+        // 50までいったら次取得
+        // ただし店舗ID検索では全量取得済みなので追加取得しない
+        const half_count = SIZE / 2
+        if(this.sp_open_stores_count % SIZE > half_count && this.getSearchType !== 'store_id'){
+          this.setStoresByKeywordPrefFlag(this.stores.length)
+        }
+      },
+
+      isShownStore(i, pref_code, city_name){
+        if(!this.isSP) return true        
+        return i <= this.sp_open_stores_count
+      },
+
+      scrollTop(){
+        $('.searching-result__items').scrollTop(0)
+      },
+
+      resize(){
+        if(window.innerWidth < 1024){
+          this.isSP = true
+        }
+        else{
+          this.isSP = false
+          if(!window.showMap){
+            window.setMapApiUrl()
+          }
+        }
+      }
+    }
+  })
+})
+
+window.addEventListener('load', ()=>{
+  const { hash } = location
+  // フラグメント識別子が２つのidのどちらでもない場合は早期リターンを実施
+  if( !(hash ==="#selectbox-city" | hash === "#result-total") || checkSP(true) ) return
+  
+  window.scrollTo({top:0, behavior: 'auto'})
+})
+
+/**
+ * 
+ * @param {string} selector スクロールさせたい要素のセレクタ（複数ある場合は最初の要素が対象になる）
+ * @return {void}
+ */
+function scrollToElement (selector){
+  window.scrollTo({top: document.querySelector(selector)?.getBoundingClientRect().top , behavior: 'auto'})
+}
+
+/**
+ * SPかどうかを判定する関数
+ * @argument {boolean} exclude_landscape_tablet 横向きのタブレットを除外するか（PCとして扱うか）
+ * @returns {boolean}　スマホならtrue、PCはfalse
+ */
+function checkSP(exclude_landscape_tablet = false){
+  // navigator.userAgentは廃止予定のため、スマホの判定にはnavigator.userAgentData.mobileを使用する
+   
+  if( navigator.userAgentData ){
+    return navigator.userAgentData.mobile
+  }
+
+  // navigator.userAgentDataはchromiumベースのブラウザしか対応していない（実装日現在）ため、以下の式が評価されるのは必然的にFirefoxかSafariになる
+  // また、横向きタブレットでは処理させたくないので、画面の幅とアス比で判定しfalseを返すようにする
+  
+  const can_touch = 'ontouchstart' in window
+  const is_tablet_landscape = 1024 <= window.innerWidth && 1 > window.innerWidth / window.innerHeight
+  
+  return can_touch && !(exclude_landscape_tablet && is_tablet_landscape)
+}
