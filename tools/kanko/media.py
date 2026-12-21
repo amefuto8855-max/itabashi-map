@@ -27,7 +27,7 @@ WP_HOST, CM_HOST, UP_HOST = "https://ja.wikipedia.org", "https://commons.wikimed
 JST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(JST).date()
 WAIT = 1.0  # 1ページごとにあける秒数
-BUDGET = 40 * 60  # 読む時間の上限（秒）
+BUDGET = 75 * 60  # 読む時間の上限（秒）。寺・神社・公園などを足して、まだ読んでいない記事が多いので長めにする
 RETRY_NG_DAYS = 30  # 読めなかったものを読み直すまでの日数
 T0 = time.time()
 LOG = []

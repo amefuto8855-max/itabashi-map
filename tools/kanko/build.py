@@ -82,6 +82,12 @@ def clean(s):
     return re.sub(r"\s{2,}", " ", s).strip()
 
 
+# 旧字体・異体字（新しく足す場所が、すでにある場所と同じかを見るときだけ、新字体にそろえる。「新宿末廣亭」と「末広亭」など）
+OLD_KANJI = str.maketrans({"廣": "広", "澤": "沢", "濱": "浜", "邊": "辺", "邉": "辺", "髙": "高", "﨑": "崎", "國": "国", "齋": "斎", "齊": "斉",
+                           "櫻": "桜", "藏": "蔵", "瀧": "滝", "眞": "真", "惠": "恵", "舘": "館", "圓": "円", "嶋": "島", "龜": "亀", "壽": "寿",
+                           "德": "徳", "彌": "弥", "淺": "浅", "寶": "宝", "萬": "万", "會": "会", "來": "来", "與": "与", "辨": "弁", "應": "応"})
+
+
 def nk(s, keep=False):
     """名前を比べるための形（かっこの中・記号・空白をのぞく。keep=True のときは、かっこの中も残す）"""
     s = unicodedata.normalize("NFKC", s or "")
@@ -166,6 +172,12 @@ TOURIST = {"Q570116", "Q2319498"}
 GARDEN_CORE = {"Q10926872"}  # 国民公園
 WEAK_SITE = {"Q16560", "Q4989906", "Q5003624", "Q179700", "Q35112127", "Q53060", "Q12280"}  # 宮殿・碑・像・歴史的建造物・門・橋
 WEAK_MEISHO = {"Q24354", "Q132510", "Q37654", "Q54050"}  # 劇場・市場・丘
+# よく知られていなくても、日本語版ウィキペディアに記事があれば入れる種類：寺・神社・公園と、劇場・寄席・市場・丘などの名所、碑・像・門・古い家。
+# 橋・教会・墓地・ギャラリーは、これまでどおり、よく知られているもの（文化財などの指定・観光地の種類・ほかの言語の記事がある）だけ
+WIDE = {("寺社", "寺"), ("寺社", "神社"), ("庭園・公園", "公園"), ("名所", ""), ("史跡・文化財", "碑・像・石造物"), ("史跡・文化財", "門"),
+        ("史跡・文化財", "歴史的な建物")}
+RE_WIDE_NG_NAME = re.compile(r"食肉市場")  # 見学する場所ではないもの
+RE_WIDE_NG_TYPE = re.compile(r"クラブハウス|clubhouse", re.I)  # 会員制の施設（一般の人は入れない）
 RE_VIEW = re.compile(r"展望|observation", re.I)
 RE_SITE = re.compile(r"史跡|遺跡|古墳|貝塚|城跡|^城$|日本の城|平城|山城|castle|historic site|archaeological site|kofun|shell midden|hirajiro", re.I)
 RE_OBJECT = re.compile(r"絵画|太刀|打刀|短刀|刀剣|古典籍|古文書|考古資料|絵巻|手鑑|工芸品|著作物|典籍|書跡|彫刻|仏像|陶磁器|茶碗|埴輪|鏡$|硯|香炉|水瓶|水注|屏風|出土品|蒔絵|文書$"
@@ -491,6 +503,7 @@ def main():
         d = det.get(o["id"], {})
         o["name"] = re.sub(r"\s*[(（][^)）]*(区|市|東京都)[)）]$", "", clean(d.get("label") or o.get("label") or ""))
         o["name"] = re.sub(r"\s*\(([^)]+)\)$", r"（\1）", o["name"])
+        o["name"] = re.sub(r"^(.{2,}?)(.+\1)$", r"\2", o["name"])  # 「氷川神社大蔵氷川神社」のように、名前が重なっている項目
         title = urllib.parse.unquote(o.get("article", "").split("/wiki/", 1)[-1]).replace("_", " ")
         m = re.match(re.escape(o["name"]) + r" \((.+)\)$", title)
         if m:
@@ -502,6 +515,8 @@ def main():
         o["kind"], o["core"], o["shurui"] = wd_kind(o, classes)
         o["tour"] = any(set(classes.get(t, {}).get("roots", [])) & TOURIST for t in o["types"])
         o["famous"] = bool(o["heritage"]) or o["tour"] or o.get("sitelinks", 0) >= SITELINKS_MIN
+        o["wide"] = ((o["kind"], o["shurui"]) in WIDE and not RE_WIDE_NG_NAME.search(o["name"])
+                     and not any(RE_WIDE_NG_TYPE.search(classes.get(t, {}).get("ja", "") + "|" + classes.get(t, {}).get("en", "")) for t in o["types"]))
         o["closed"] = closed(o, classes) and not o["heritage"]
         wd[o["id"]] = o
     # 同じ場所の項目が2つあるとき（名前が同じで300m以内）は、ウィキペディアの言語数が多いほうだけにする
@@ -516,12 +531,29 @@ def main():
                 del wd[o["id"]]
             else:
                 keep.append(o)
+    # 新しく足す種類（WIDE）だけで入る項目は、旧字体をそろえた名前が同じ場所が100m以内にあれば入れない（同じ場所のピンが2つにならないように）
+    fold = lambda n: nk(n).translate(OLD_KANJI)  # noqa: E731
+    base = [o for o in wd.values() if o["kind"] and not o["closed"] and (o["core"] or o["famous"])]
+    base_pts = [(o["pos"], fold(o["name"])) for o in base]
+    for r in load_ward_lists()[1]:
+        if r["pos"]:
+            base_pts.append((r["pos"], fold(r["name"])))
+    bgrid = Grid([p for p, _ in base_pts])
+    n_dup = 0
+    for i, o in list(wd.items()):
+        if o["kind"] and not o["closed"] and o["wide"] and not (o["core"] or o["famous"]):
+            f = fold(o["name"])
+            if any(base_pts[k][1] and (base_pts[k][1] in f or f in base_pts[k][1]) and fold(o["name"]) != "" and meters(o["pos"], base_pts[k][0]) <= 100
+                   and min(len(f), len(base_pts[k][1])) >= 3 for k in bgrid.near(o["pos"])):
+                o["wide"] = False
+                n_dup += 1
+    print("新しく足す種類の項目のうち、すでにある場所と同じとみて入れないもの", n_dup)
     wd_list = list(wd.values())
     wgrid = Grid([o["pos"] for o in wd_list])
     wd_by_name = {}
     for o in wd_list:
         wd_by_name.setdefault(nk(o["name"]), []).append(o)
-    picked = {i for i, o in wd.items() if o["kind"] and not o["closed"] and (o["core"] or o["famous"])}
+    picked = {i for i, o in wd.items() if o["kind"] and not o["closed"] and (o["core"] or o["famous"] or o["wide"])}
     print("Wikidata で観光の種類が決まった項目", len(picked))
 
     # ---- 区の一覧と Wikidata を合わせる ----
