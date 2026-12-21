@@ -1,0 +1,4150 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<meta charset="utf-8">
+<title>東京都から探す | 店舗検索｜株式会社ドトールコーヒー</title>
+        <link rel="canonical"  href="https://shop.doutor.co.jp/doutor/address/list?search=address&address=13">
+            <meta name="description"  content="【店舗検索｜株式会社ドトールコーヒー】東京都から各店舗を検索できます。住所、電話番号、地図、詳細情報などを確認できます。">
+            
+
+    
+    <meta name="google-site-verification" content="sl5dCjfj_pYAcFuxATu9NoI_yW0-In0Pen9R1Uu5HnU" />
+    <link rel="shortcut icon" href="https://www.doutor.co.jp/common/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="" />
+    <link rel="apple-touch-icon-precomposed" href="" />
+
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-52W6C');</script><!-- End Google Tag Manager -->
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-55797392-1', 'auto');
+      ga('set', 'dimension1', '20.169.58.148');
+      ga('require', 'displayfeatures');
+      ga('send', 'pageview');
+
+        </script>
+</head>
+
+    <link rel="stylesheet" href="//shop.doutor.co.jp/doutor/resources/css/bootstrap/3.2.0/css/bootstrap.min.css"></link>
+    <link rel="stylesheet"href="//shop.doutor.co.jp/doutor/resources/css/common.css"></link>
+    <link rel="stylesheet"href="//shop.doutor.co.jp/doutor/resources/css/font/pkg-icons.css?201902270900"></link>
+        <style>
+    /* スタイルリセット ------------------------------------------------------------ */
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+}
+
+dt {
+    font-weight: normal;
+}
+
+/* レスポンシブ向けにデフォルトスタイル調整 ---------------------------------------------- */
+
+@media screen and (max-width:768px) {
+    /* スマホのルートフォントサイズを変更 */
+    /* 基本的にremでフォントサイズを調整するためです。 */
+    /* bootstrapでルートフォントサイズが10pxにされるので調整 */
+    html {
+        font-size: 14px !important;
+    }
+
+    /* スマホの場合、リンクをデフォルトで黒にします。 */
+    a {
+         color: rgba(0, 0, 0, 0.87);
+     }
+
+    /* リスト内のaタグは親DOMいっぱいにします。 */
+    li>a {
+        width: 100%;
+        display: block;
+   }
+}
+
+@media screen and (min-width:769px) {
+    html {
+        font-size: 16px !important;
+    }
+}
+
+/* citrusのテンプレートでbodyの文字サイズ(14px)が強要されるためデフォルトフォントサイズを変更します */
+body {
+    font-size: 1rem !important;
+}
+
+input[type="text"] {
+    font-size: 1rem;
+}
+
+/* 余計なbootstrapのスタイル初期化 */
+.list-group-item:first-child, .list-group-item:last-child {
+    border-radius: 0 !important;
+}
+
+.container {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+/* bootstrapを新デザイン向けに拡張 */
+@media screen and (max-width: 768px) {
+    .list-group-item {
+        border: none;
+    }
+}
+
+/* カルーセル使用時、縁の強調色を取り除きます */
+.slick-slide {
+    outline: none;
+}
+
+/* IEのバツ印を非表示 */
+input::-ms-clear {
+    visibility:hidden
+}
+
+/* ユーティリティー ------------------------------------------------------------- */
+
+/* フォントに関するスタイル */
+.copper-font-small {
+    font-size: .8rem;
+    font-weight: normal;
+}
+
+.copper-font-normal {
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.copper-font-large {
+    font-size: 1.2rem;
+}
+
+.copper-font-base-color {
+    color: rgba(61,41,0,1);
+}
+
+.copper-font-sub {
+    font-size: .8rem;
+    color: rgba(0, 0, 0, 0.54);
+}
+
+/* DOM間の隙間に関するスタイル */
+.copper-top-bottom-padding {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+
+.copper-top-bottom-padding-large {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+/* 「◯◯件」で使用するスタイル */
+.copper-count-label {
+    display: inline-block;
+    padding: .2rem .4rem;
+    margin: 0 .5rem;
+    background-color: rgba(230,230,230,1);
+    border-radius: 1rem;
+    color: rgba(0, 0, 0, 0.87);
+}
+
+/* リストのカラムで使うスタイル */
+.copper-list-items {
+  /* bootstrapの余計なpaddingを防ぎます */
+   padding: 1rem !important;
+   border-bottom: solid 1px #e1e1e1;
+}
+
+.copper-list-items>div {
+    max-width: 90vw;
+}
+
+.copper-list-items dl>dd {
+    padding: .3rem 0;
+}
+
+.copper-list-items dl>dt>a {
+    display: inline-block;
+}
+
+/* SP向け矢印つきリスト */
+@media screen and (max-width:768px) {
+    .copper-sp-list-arrow {
+        /* bootstrapの余計なpaddingを防ぎます */
+        padding: 1rem 1rem !important;
+        border-bottom: solid 1px #e1e1e1;
+        position: relative;
+    }
+
+    .copper-sp-list-arrow:after {
+        content: '';
+        position: absolute;
+        right: 20px;
+        width: .8rem;
+        height: .8rem;
+        border-left: 2px solid rgba(61,41,0,1);
+        border-bottom: 2px solid rgba(61,41,0,1);
+        -webkit-transform: rotate(225deg);
+        -ms-transform: rotate(225deg);
+        transform: rotate(225deg);
+        box-sizing: border-box;
+        top: calc(50% - .4rem);
+        bottom: calc(50% - .4rem);
+    }
+}
+
+/* PC向け矢印付きリスト */
+.copper-pc-list-arrow {
+    /* bootstrapの余計なpaddingを防ぎます */
+    padding: 1rem 1rem !important;
+    border-bottom: solid 1px #e1e1e1;
+    position: relative;
+}
+
+.copper-pc-list-arrow:after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    width: .8rem;
+    height: .8rem;
+    border-left: 2px solid rgba(61,41,0,1);
+    border-bottom: 2px solid rgba(61,41,0,1);
+    -webkit-transform: rotate(225deg);
+    -ms-transform: rotate(225deg);
+    transform: rotate(225deg);
+    box-sizing: border-box;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+/* リストでボトムをドットにする */
+.copper-list-dotted:not(:last-child) {
+    border-bottom: 1px dotted #e1e1e1;
+}
+
+/* リストで結果が無しのスタイル */
+.copper-list-none {
+    color: rgba(0, 0, 0, 0.54);
+    display: flex;
+    align-items: center;
+}
+
+/* baseColor背景色のボタン */
+.copper-btn-back-baseColor {
+    font-weight: normal;
+    color: rgba(255,255,255,1);
+    padding: .7rem 0;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background-color: rgba(61,41,0,1);
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    min-width: 30%;
+}
+
+.copper-btn-back-baseColor:hover {
+    color: rgba(255,255,255,1);
+}
+
+/* 縁がbaseColorのボタン */
+.copper-btn-border-baseColor {
+    font-weight: normal;
+    color: rgba(61,41,0,1);
+    padding: .7rem 0;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background-color: #ffffff;
+    border: solid 1px rgba(61,41,0,1);
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    min-width: 30%;
+}
+
+.copper-btn-border-baseColor:hover {
+    color: rgba(61,41,0,1);
+}
+
+@media screen and (max-width:768px) {
+    .copper-btn-border-baseColor {
+        width: 90%;
+    }
+
+    .copper-btn-back-baseColor {
+        width: 90%;
+    }
+}
+
+/* 矢印マークのスタイル */
+.copper-arrow-mark {
+   border-radius: 50%;
+   width:1rem;
+   height:1rem;
+}
+
+.copper-arrow-mark.inactive {
+    background-color: rgba(230,230,230,1);
+}
+
+.copper-arrow-mark.active {
+    position:relative;
+}
+
+.copper-arrow-mark.active:before, .copper-arrow-mark.active:after {
+    content:"";
+    display:block;
+    position:absolute;
+}
+
+.copper-arrow-mark.active:before {
+    width:1rem;
+    height:1rem;
+    border-radius:.5rem;
+    background:rgba(249,190,0,1);
+}
+
+.copper-arrow-mark.active:after {
+    border-left:2px solid #fff;
+    border-bottom:2px solid #fff;
+    width: .4rem;
+    height: .4rem;
+    -webkit-transform: rotate(-135deg);
+    -ms-transform: rotate(-135deg);
+    transform: rotate(-135deg);
+    left: .25rem;
+    top: .32rem;
+}
+.copper-arrow-mark.active.alternative:before {
+	width:1rem;
+    height:1rem;
+    border-radius:.5rem;
+	background-color: #fff;
+}
+.copper-arrow-mark.active.alternative:after {
+    border-left:2px solid rgba(61,41,0,1);
+    border-bottom:2px solid rgba(61,41,0,1);
+    width: .4rem;
+    height: .4rem;
+    -webkit-transform: rotate(-135deg);
+    -ms-transform: rotate(-135deg);
+    transform: rotate(-135deg);
+}
+
+/* チェックマークのスタイル */
+.copper-check-mark {
+   border-radius: 50%;
+   min-width:1rem;
+   height:1rem;
+}
+
+.copper-check-mark.inactive {
+    background-color: rgba(230,230,230,1);
+}
+
+.copper-check-mark.active {
+    position:relative;
+}
+
+.copper-check-mark.active:before, .copper-check-mark.active:after {
+    content:"";
+    display:block;
+    position:absolute;
+}
+
+.copper-check-mark.active:before {
+    width:1rem;
+    height:1rem;
+    border-radius:.5rem;
+    background: rgba(61,41,0,1);
+}
+
+.copper-check-mark.active:after {
+    border-left:2px solid #fff;
+    border-bottom:2px solid #fff;
+    width: .5rem;
+    height: .3rem;
+    -webkit-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    left: .25rem;
+    top: .32rem;
+}
+
+.copper-check-mark>input[type=checkbox] {
+    display: none;
+}
+
+/*!* スマホはチェックマークの位置を変えます *!*/
+/*@media screen and (max-width: 768px) {*/
+/*    .copper-check-mark {*/
+/*        display: none;*/
+/*        position: absolute;*/
+/*        top: 0;*/
+/*        left: 3rem;*/
+/*        !* transformで微調整。画像の右角に合わせます *!*/
+/*       transform: translate(.5rem, -0.4rem);*/
+/*    }*/
+
+/*    .copper-check-mark.active {*/
+/*        display: inline;*/
+/*        position:absolute;*/
+/*    }*/
+
+/*    !*  画像アイコンがない時用  *!*/
+/*    .copper-check-mark.no-icon {*/
+/*        display: inline-block;*/
+/*          border-radius: 50%;*/
+/*          width:1rem;*/
+/*          height:1rem;*/
+/*        top: auto;*/
+/*        left: auto;*/
+/*        transform: none;*/
+/*    }*/
+/*}*/
+
+/* ドロップダウンメニュー */
+.copper-select-wrapper {
+    width: 100%;
+    padding: 0 2rem;
+    position:relative;
+    /*  様々なデバイスやブラウザselectボックス内のテキストを中央寄せするためのスタイル  */
+    text-align: center;
+    text-align: -webkit-center;
+}
+
+.copper-area-dropdown {
+    background: #fff;
+    padding: .8rem 0;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    /*  様々なデバイスやブラウザselectボックス内のテキストを中央寄せするためのスタイル  */
+    text-align: center;
+    text-align-last: center;
+    /* 各ブラウザのselect要素の標準CSSをリセット */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* IEの矢印を非表示 */
+.copper-area-dropdown::-ms-expand {
+    display: none;
+}
+
+.copper-dropdown-icon {
+    position: absolute;
+    height: .7em;
+    width: .7em;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    transform: translateX(-3.5rem);
+    cursor: pointer;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.copper-dropdown-icon:after {
+    content: '';
+    border-top: .5rem solid rgba(0, 0, 0, 0.87);;
+    border-right: .5rem solid transparent;
+    border-bottom: .5rem solid transparent;
+    border-left: .5rem solid transparent;
+    position: absolute;
+}
+
+/*  インフォメーションアイコン  */
+.copper-information-icon {
+     display: inline-block;
+     width: 1rem;
+     height: 1rem;
+     border: 1px solid rgba(61,41,0,1);
+     border-radius: 50%;
+     position: relative;
+     cursor: pointer;
+     /* アイコン横のテキストと高さをあわせる */
+     box-sizing: initial;
+     vertical-align: text-bottom;
+}
+
+.copper-information-icon:before {
+      content: "";
+      position: absolute;
+      top: .15rem;
+      left: 0;
+      right: 0;
+      margin: auto;
+      border: solid 1px rgba(61,41,0,1);
+      width: 0;
+}
+
+.copper-information-icon:after {
+      content: "";
+      border: solid 1px rgba(61,41,0,1);
+      width: 0;
+      height: .42rem;
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: auto;
+      top: .45rem;
+}
+
+.copper-panel {
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 1rem .5rem;
+}
+
+.copper-panel:not(:last-child) {
+    margin-bottom: .5rem;
+}
+
+/* pkg-iconをカスタム */
+.pkg-icons {
+    color: rgba(61,41,0,1);
+}
+
+/* baseColorのボタン内は白 */
+.copper-btn-back-baseColor .pkg-icons {
+    color: #ffffff;
+}
+
+/*
+    円形のborderを引いたアイコン
+    usage
+    <i class="pkg-icons pkg-icons-train copper-icon-circle"></i>
+ */
+
+.copper-icon-circle.pkg-icons:before {
+    position: absolute;
+}
+
+.copper-icon-circle {
+    border: 1px solid #e1e1e1;
+    border-radius: 50%;
+    height: 2rem;
+    width: 2rem;
+    background-color: #ffffff;
+}
+
+/* そのままだと使えないので位置を微調整 */
+.copper-icon-circle.pkg-icons-train:before {
+    transform: translate(73%, 50%);
+}
+
+.copper-icon-circle.pkg-icons-bus:before {
+    transform: translate(73%, 50%);
+}
+
+.copper-icon-circle.pkg-icons-car:before {
+    transform: translate(50%, 45%);
+}
+
+.copper-icon-circle.pkg-icons-spot:before {
+    transform: translate(100%, 50%);
+}
+
+.copper-icon-circle.pkg-icons-shop:before {
+    transform: translate(49%, 41%);
+}
+
+/*
+    検索ボックス
+    usage
+    <div class="copper-input-text-search-with-icons">
+        <input type="text">
+        <i class="pkg-icons pkg-icons-search copper-input-text-search-icon"></i>
+        <img class="copper-input-text-clear-icon" src="//shop.doutor.co.jp/doutor/resources/img/common/close_black.png" alt="クリア">
+    </div>
+ */
+
+.copper-input-text-search-with-icons {
+    position: relative;
+}
+
+.copper-input-text-search-with-icons input[type="text"] {
+    padding-left: 1.5rem;
+}
+
+.copper-input-text-search-with-icons input[type="text"]:has(~ .copper-input-text-clear-icon) {
+    padding-right: 1.8rem;
+}
+
+.copper-input-text-search-icon {
+    position: absolute;
+    top: 0;
+    width: 1rem;
+    height: 1rem;
+    bottom: 0;
+    margin: auto;
+    left: .5rem;
+}
+
+.copper-input-text-clear-icon {
+        display: none;
+      position: absolute;
+      width: 1rem;
+      height: 1rem;
+      top: 0;
+      right: .5rem;
+      bottom: 0;
+      margin: auto;
+}
+
+/*
+    ウィジェットタイトルアイコン
+    usage
+    <div class="copper-title-icon">
+        <span class="pkg-icons pkg-icons-search"></span>
+    </div>
+ */
+.copper-title-icon {
+    position: relative;
+    display: inline-block;
+    align-items: center;
+    background-color: rgba(61,41,0,1);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    margin-right: .5rem;
+}
+
+div>.copper-title-icon {
+    display: flex;
+    align-items: center;
+}
+
+.copper-title-icon>span {
+    position: absolute;
+    color: #ffffff;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    margin: auto;
+    width: 50%;
+    height: 50%;
+}
+
+/* 個々のアイコンで位置を微調整します */
+.copper-title-icon>.pkg-icons-search:before {
+    position: absolute;
+    transform: translate(-0.2rem, -0.2rem);
+}
+
+.copper-title-icon>.pkg-icons-arrow-right-crossbar:before {
+    position: absolute;
+    transform: translate(-0.1rem, -0.1rem);
+}
+
+/* ウィジェットタイトルのtitleや注記文言エリア */
+.copper-title-sentence {
+    flex-shrink: 30;
+    display: inline-block;
+}
+
+/* フッターのPowerd by NAVITIME は一律真ん中に表示 */
+#w_255_poweredby_1_1-content {
+    display: flex;
+    justify-content: center;
+}
+
+/* - spot/list/mapとspot/routeの地図画面で使用 ----------------------------------- */
+.widgets-on-detailmap {
+    /* 高さは地図と同じ */
+    height: ${variables.w_7_detailmap_1_1_height};
+    width: ${variables.w_7_detailmap_1_1_leftPanelWidth};
+    position: absolute;
+    z-index: 100;
+    top: 0;
+    overflow: scroll;
+    background-color: #fff;
+}
+
+.widgets-on-detailmap>div {
+    /* widget templateで強制的にheight100%になるのを防ぐ */
+    height: auto !important;
+}
+
+.show-sidemenu-button,
+.hide-sidemenu-button {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(61,41,0,1);
+    color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.24);
+    width: 6rem;
+    height: 2.5rem;
+    cursor: pointer;
+    bottom: 2rem;
+    z-index: 1000;
+}
+
+.show-sidemenu-button {
+    position: absolute;
+    left: 3vw;
+}
+
+.hide-sidemenu-button {
+    position: fixed;
+    left: calc(80% - 6rem - 3vw);
+}
+
+.show-sidemenu-button>.pkg-icons {
+    color: #ffffff;
+}
+
+.hide-sidemenu-button-icon-area {
+    width: 1rem;
+    height: 1rem;
+    display: inline-block;
+    position: relative;
+    margin-right: .3rem;
+}
+
+.hide-sidemenu-button-icon {
+    width: 1rem;
+    height: 1px;
+    border-bottom: 2px #fff solid;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    margin: auto;
+    -webkit-transform:rotate(45deg);
+    -ms-transform:rotate(45deg);
+    transform:rotate(45deg);
+}
+
+.hide-sidemenu-button-icon:before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 1rem;
+    height: 1px;
+    border-top: 2px #fff solid;
+    -webkit-transform:rotate(-90deg);
+    -ms-transform:rotate(-90deg);
+    transform:rotate(-90deg);
+}
+
+.detailmap-cover {
+    display: none;
+}
+
+/* タブレット */
+@media screen and (max-width:991px) {
+    .widgets-on-detailmap {
+        width: 80%;
+        display: none;
+        z-index: 4500;
+    }
+    .show-sidemenu-button,
+    .hide-sidemenu-button {
+        display: inline-flex;
+    }
+    .detailmap-cover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        height: 100%;
+        width: 100%;
+    }
+}
+
+/* 地図吹き出しカスタマイズ */
+.ntgeo-infowindow-tail {
+    display: none !important;
+}
+
+.ntgeo-infowindow {
+    padding: 0 !important;
+    width: 23rem;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    /* ntgeo-infowindow-tailを非表示分、位置調整 */
+    -webkit-transform: translate(-23px,0);
+    -ms-transform: translate(-23px,0);
+    transform: translate(-23px,0);
+}
+
+/* gaIA用地図吹き出しカスタマイズ */
+.gia-object-infowindow {
+    padding: 0 !important;
+    width: 23rem;
+    height: auto !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    font-size: 13px;
+    max-width: none !important;
+    box-shadow: 4px 4px 10px #777;
+    -webkit-box-shadow: 4px 4px 10px #777;
+    -moz-box-shadow: 4px 4px 10px #777;
+    -o-box-shadow: 4px 4px 10px #777;
+    -ms-box-shadow: 4px 4px 10px #777;
+}
+
+.infowindow-wrap {
+    width: 100%;
+    border-radius: 8px;
+    /*box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.24);*/
+}
+
+.infowindow-wrap>p {
+    margin: 0;
+    background-color: rgba(61,41,0,1);
+    color: #ffffff;
+    font-size: 1rem;
+    padding: 1rem;
+    /* クローズアイコンと被らないようにします */
+    padding-right: calc(1rem + 20px) !important;
+}
+
+.infowindow-body {
+    padding: 1rem;
+}
+
+.infowindow-btn {
+    margin: 0;
+    border: 1px solid rgba(61,41,0,1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infowindow-btn>i {
+    margin-left: .25rem;
+}
+
+.infowindow-btn>a {
+    color: rgba(61,41,0,1);
+    display: inline-block;
+    margin-right: .25rem;
+}
+
+/* gaIA用地図クローズボタンカスタマイズ */
+.gia-object-infowindow__close-btn {
+    width: 20px !important;
+    height: 20px !important;
+    top: 15px !important;
+    right: 15px !important;
+    background-position: center;
+    background-image: url("//shop.doutor.co.jp/doutor/resources/img/common/close_white.png") !important;
+    outline: none;
+    /* buttonタグ内の×マークを非表示 */
+    text-indent: -999px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ntgeo-close {
+    width: 20px !important;
+    height: 20px !important;
+    background-position: center;
+    background-image: url("//shop.doutor.co.jp/doutor/resources/img/common/close_white.png") !important;
+}
+
+@media screen and (max-width:768px) {
+    .ntgeo-infowindow {
+        width: 90vw;
+        -webkit-transform: translate(-23px,50vh);
+        -ms-transform: translate(-23px,50vh);
+        transform: translate(-23px,50vh);
+    }
+
+    .gia-object-infowindow__tail {
+        width: 0 !important;
+        height: 0 !important;
+    }
+}
+
+/* オートコンプリートをスクロールバーにします */
+.ui-autocomplete {
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 5000;
+    -ms-overflow-style: none;    /* IE, Edge 対応 */
+    scrollbar-width: none;       /* Firefox 対応 */
+}
+
+.ui-autocomplete::-webkit-scrollbar {
+    /* Chrome, Safari 対応 */
+    display:none;
+}
+
+/* 印刷ページ 全体のレイアウト */
+.print-wrap {
+    width: 960px;
+    padding: 40px 60px;
+}
+
+    #w_7_structuredmuhmg_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_structuredmuhmg_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_structuredmuhmg_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_structuredmuhmg_1_1-widget {
+                            }
+
+    #w_7_structuredmuhmg_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_structuredmuhmg_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_structuredmuhmg_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_headerfooter_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_headerfooter_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_headerfooter_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_headerfooter_1_1-widget {
+                            }
+
+    #w_7_headerfooter_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_headerfooter_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_headerfooter_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_1_breadcrumbs_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            padding-right: 15vw;
+        padding-left: 15vw;
+            }
+
+#w_1_breadcrumbs_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_1_breadcrumbs_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_1_breadcrumbs_1_1-widget {
+                    padding-right: calc((100vw - 960px) / 2);
+            padding-left: calc((100vw - 960px) / 2);
+                            }
+
+    #w_1_breadcrumbs_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_1_breadcrumbs_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_1_breadcrumbs_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_arealist_2_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            padding-right: 15vw;
+        padding-left: 15vw;
+            }
+
+#w_7_arealist_2_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0 0 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_arealist_2_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_arealist_2_1-widget {
+                    padding-right: calc((100vw - 960px) / 2);
+            padding-left: calc((100vw - 960px) / 2);
+                            }
+
+    #w_7_arealist_2_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_arealist_2_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_arealist_2_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_arealist_2_1-widget-title {
+    border: none;
+}
+
+#w_7_arealist_2_1-show-by-map {
+    width:180px;
+height:auto;
+    padding:.5rem 1rem;
+margin:0px 0px 0px 0px;
+background-color:rgba(61,41,0,1);
+box-shadow:none;
+    text-align:left;
+    border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:7px;;
+}
+
+#w_7_arealist_2_1-title-text {
+    padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+	font-size: 1.4rem;
+	font-weight: bold;
+}
+
+.w_7_arealist_2_1-show-by-map-text {
+    padding:0px 0px 0px 0px;
+margin:0 0 0 12px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+    font-size:14px;
+font-weight:normal;
+color:#fff;
+text-decoration:none;
+}
+
+.w_7_arealist_2_1-address-list {
+    padding:0px 0px 0px 0px;
+margin:0 0 8px 0;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+    border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+}
+
+.w_7_arealist_2_1-address-list-item {
+    min-height: 80px;
+    padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+}
+
+.w_7_arealist_2_1-address-list-item-title {
+    align-items: center;
+    justify-content: center;
+    font-size:1em;
+font-weight:bold;
+color:#333333;
+text-decoration:none;
+    border-style:solid;
+border-color:#e1e1e1;
+border-width:1px;
+border-radius:8px 0 0 8px;
+}
+
+.w_7_arealist_2_1-address-list-item-element {
+    padding:10px 0 10px 40px;
+margin:0px 0px 0px 0px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+    border-style:solid;
+border-color:#e1e1e1;
+border-width:1px;
+border-radius:0 8px 8px 0;
+}
+
+.w_7_arealist_2_1-address-detail-lists {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    height: 100%;
+	padding:0 40px;
+margin:0px 0px 0px 0px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+}
+
+.w_7_arealist_2_1-address-detail-lists li {
+	min-width: 12em;
+}
+
+.w_7_arealist_2_1-address-name {
+    font-size:1em;
+font-weight:normal;
+color:#428bca;
+text-decoration:none;
+	display: flex;
+	align-items: center;
+}
+
+.copper-count-label {
+	flex-shrink: 0;
+}
+
+@media screen and (min-width: 769px) {
+	#w_7_arealist_2_1-title-text {
+	    flex: 1;
+	}
+	#w_7_arealist_2_1-show-by-map {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    min-width: auto;
+    }
+	.w_7_arealist_2_1-address-list-item {
+    	display: flex;
+	}
+
+	.w_7_arealist_2_1-address-list-item-title {
+		padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+background-color:#e1e1e1;
+box-shadow:none;
+    	display: flex;
+	}
+	.w_7_arealist_2_1-address-list-item-element {
+	    flex: 1;
+	}
+}
+@media screen and (max-width: 768px) {
+	.w_7_arealist_2_1-initial-char {
+	    padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+background-color:#e1e1e1;
+box-shadow:none;
+	}
+	.w_7_arealist_2_1-address-name {
+	    padding:0px 0px 0px 0px;
+margin:0px 0px 0px 0px;
+background-color:rgba(255, 255, 255, 0);
+box-shadow:none;
+	}
+	#w_7_arealist_2_1-show-by-map div{
+		display: inline-block;
+	}
+	#w_7_arealist_2_1-show-by-map span {
+	    color: rgba(61,41,0,1)
+	}
+	.w_7_arealist_2_1-address-detail-lists li {
+		width: 100%;
+	}
+}#w_7_prefecture_descend_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            padding-right: 15vw;
+        padding-left: 15vw;
+            }
+
+#w_7_prefecture_descend_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0 0 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_prefecture_descend_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_prefecture_descend_1_1-widget {
+                    padding-right: calc((100vw - 960px) / 2);
+            padding-left: calc((100vw - 960px) / 2);
+                            }
+
+    #w_7_prefecture_descend_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_prefecture_descend_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_prefecture_descend_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_template_html_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_template_html_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_template_html_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_template_html_1_1-widget {
+                            }
+
+    #w_7_template_html_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_template_html_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_template_html_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_qrfooter_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_qrfooter_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_qrfooter_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(61,41,0,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_qrfooter_1_1-widget {
+                            }
+
+    #w_7_qrfooter_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_qrfooter_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_qrfooter_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_qrfooter_1_1-widget-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(80px * 1.5);
+}
+
+#w_7_qrfooter_1_1-widget-body>div {
+    display: inline-block;
+    margin: 0 2rem 0 2rem;
+}
+
+#w_7_qrfooter_1_1-content {
+    position: relative;
+    font-size:1em;
+font-weight:normal;
+color:#ffffff;
+text-decoration:none;
+}
+
+#w_7_qrfooter_1_1-content>p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.w_7_qrfooter_1_1-qr-description {
+    font-size:.8rem;
+font-weight:normal;
+color:#ffffff;
+text-decoration:none;
+}
+
+/* テキストを常に中心にするため、その他の要素はテキストの相対位置とする */
+#w_7_qrfooter_1_1-qr-img-wrapper {
+    position: absolute;
+    top: -1.3rem;
+    right: -15rem;
+    padding: .6rem;
+    background-color: #ffffff;
+}#w_7_link_3_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_link_3_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_link_3_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_link_3_1-widget {
+                            }
+
+    #w_7_link_3_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_link_3_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_link_3_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_255_poweredby_2_1-content {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 10vh;
+	flex-direction: row;
+}
+
+#w_255_poweredby_2_1-poweredby {
+		margin-right: 1rem;
+		vertical-align: bottom;
+}
+
+#w_255_poweredby_2_1-image{
+	width: 128px;
+	height: auto; 
+	max-width: 256px; 
+	min-width: 32px;
+}
+
+#w_7_eventtag_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_eventtag_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_eventtag_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_eventtag_1_1-widget {
+                            }
+
+    #w_7_eventtag_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_eventtag_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_eventtag_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+#w_7_hmd_breadcrumb_1_1-widget {
+    background-color: rgba(255,255,255,0);
+
+            }
+
+#w_7_hmd_breadcrumb_1_1-widget-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+        border-style:none;
+border-color:rgba(61,41,0,1);
+border-width:2px;
+border-radius:4px;
+    padding:1rem 0;
+margin:0px 0px 0px 0px;
+background-color:rgba(255,255,255,0);
+box-shadow:none;
+    font-size:1.4rem;
+font-weight:bold;
+color:rgba(51,51,51,1);
+text-decoration:none;
+            border-bottom: solid #e1e1e1 1px;
+    }
+
+
+#w_7_hmd_breadcrumb_1_1-widget-body {
+           padding: 1rem 0;
+       background-color: rgba(255,255,255,1);
+    box-sizing: border-box;
+           border-bottom: solid #e1e1e1 1px;
+          }
+
+@media screen and (max-width: 1370px) {
+    #w_7_hmd_breadcrumb_1_1-widget {
+                            }
+
+    #w_7_hmd_breadcrumb_1_1-widget-body {
+                    }
+}
+
+@media screen and (max-width: 960px) {
+    #w_7_hmd_breadcrumb_1_1-widget {
+        padding-left: 0;
+        padding-right: 0;
+        min-width: 960px;
+    }
+
+    #w_7_hmd_breadcrumb_1_1-widget-body {
+        transform: none;
+        min-width: 960px;
+    }
+}
+
+
+    body {
+        font-size: 14px;
+    }
+    h1 {
+                font-size: 35.98px;
+    }
+    h2 {
+                font-size: 29.96px;
+    }
+    h3 {
+                font-size: 23.939999999999998px;
+    }
+    h4 {
+                font-size: 17.92px;
+    }
+    h5 {
+                font-size: 14px;
+    }
+    h6 {
+                font-size: 11.9px;
+    }
+
+    .container {
+            width: 100%;
+                padding: 0px;
+        }
+
+    .row {
+        margin-right: 0px;
+        margin-left: 0px;
+    }
+    .col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 {
+        padding-right: 0px;
+        padding-left: 0px;
+        min-height: 0px;
+    }
+
+    #header-base {
+        width: 100%;
+        text-align: center;
+        text-align: -webkit-center;
+        text-align: -moz-center;
+    }
+
+    #header {
+        /* line-height: 0; */
+            }
+
+    #footer-base {
+        width: 100%;
+        text-align: center;
+        text-align: -webkit-center;
+        text-align: -moz-center;
+    }
+
+    #footer {
+        /* line-height: 0; */
+            }
+
+    
+    
+    body {
+                    background-color: ;
+                            background-image: ;
+                            background-position: ;
+                            background-repeat: ;
+                            background-size: ;
+            }
+
+    #main-container {
+                    background-color: ;
+                            background-image: ;
+                            background-position: ;
+                            background-repeat: ;
+                            background-size: ;
+            }
+
+    </style>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52W6C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager -->
+    <noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-M59VSW"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>
+    var ctDevice = "PC";
+    var ctLang = "ja";
+    function getCookieByRegexp(pattern) {
+      var ctSeq = ""
+      var _cookies = document.cookie;
+      var matchArray
+      while ((matchArray = pattern.exec(_cookies)) !== null) {
+        ctSeq = matchArray[1];
+      }
+      return ctSeq;
+    };
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-M59VSW');</script>
+    <!-- End Google Tag Manager -->
+
+    <!--[if lt IE 9]>
+        <script src="//shop.doutor.co.jp/doutor/resources/js/html5shiv.min.js"></script>
+        <script src="//shop.doutor.co.jp/doutor/resources/js/es5-shim.min.js"></script>
+        <script src="//shop.doutor.co.jp/doutor/resources/js/json3.min.js"></script>
+        <script src="//shop.doutor.co.jp/doutor/resources/js/html5jp/dom/getElementsByClassName.js"></script>
+        <script defer="defer" src="//shop.doutor.co.jp/doutor/resources/js/sie.js"></script>
+    <![endif]-->
+    <!--[if (gte IE 9)|!(IE)]><!-->
+        <script src="//shop.doutor.co.jp/doutor/resources/js/jquery/3.7.1/jquery-3.7.1.min.js" charset="utf-8"></script>
+    <!--<![endif]-->
+    <script src="//shop.doutor.co.jp/doutor/resources/js/iframeResizer.contentWindow.min.js"></script>
+    <script src="//shop.doutor.co.jp/doutor/resources/js/xdrjs/xdr.js"></script>
+    <script src="//shop.doutor.co.jp/doutor/resources/js/jquery.inview/1.1.2/jquery.inview.min.js"></script>
+    <script src="//shop.doutor.co.jp/doutor/resources/js/intersectionObserver.min.js"></script>
+
+        <script src="//shop.doutor.co.jp/doutor/resources/js/qrcodejs/qrcode.min.js"></script>
+    
+<div id="header-base">
+    <div id="header">
+        <div align="center" style="width:1200px"><a href="https://www.doutor.co.jp/dcs" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_DCS.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><!--<a href="https://pkg.navitime.co.jp/doutor/spot/list?category=02&limit=20" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_DK.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/lex" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_DS.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a>--><a href="https://www.doutor.co.jp/exc" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_EXC.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/lex/" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/category_image/20230315SL_LEX.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/col" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_COL.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/thefarm" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_DCN.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://kannocoffee.com"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_KNNO.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/fukuro" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_FUKURO.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><!--<a href="https://www.instagram.com/pan_no_tajima" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/20230315SL_PT.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a>--><a href="https://www.cafe-la-mille.com/" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/cafelamille.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.les-deux.co.jp/nns/" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/ninas.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.doutor.co.jp/muk/" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/maukameadows.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a><a href="https://www.auxbacchanales.com/" target="_blank"><img src="https://image.pkg.navitime.co.jp/citrus/519/other_image/auxbacchanales.png" height="80px" style="margin:10px 5px;" onMouseOut="this.style.opacity=1.0" onMouseOver="this.style.opacity=0.7"></a></div>
+    </div>
+</div>
+
+<div class="container" id="main-container">
+    
+    <div id="w_7_headerfooter_1_1-widget" class="widget row" style="width: 100%; height: 100%;">
+    
+    </div>
+
+    <div id="w_1_breadcrumbs_1_1-widget" class="widget row" style="width: 100%; height: 100%;">
+    
+                <div id="w_1_breadcrumbs_1_1-widget-body" class="widget-body col-xs-12 col-sm-12">
+                <ol itemscope itemtype="http://schema.org/BreadcrumbList" class="list-unstyled list-inline no-margin">
+                                                    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                <a itemprop="item" href="//shop.doutor.co.jp/doutor/?lang=ja">
+                    <span itemprop="name">
+                                                    検索トップ
+                                            </span>
+                </a>
+                <meta itemprop="position" content="1" />
+            </li>
+        
+                        &gt;
+                            <li >
+                <span>
+                    東京都
+                </span>
+            </li>
+        
+                </ol>
+        </div>
+    </div>
+
+    <div id="w_7_arealist_2_1-widget" class="widget row" style="width: 100%; height: 100%;">
+                    <div id="w_7_arealist_2_1-widget-title" class="widget-title col-xs-12 col-sm-12">
+            
+                                <div id="w_7_arealist_2_1-title-text">東京都の市区町村から探す</div>
+            <button id="w_7_arealist_2_1-show-by-map" class="copper-btn-back-baseColor copper-font-normal">
+        <img src="//shop.doutor.co.jp/doutor/resources/img/common/icon_map.svg">
+        <div class="w_7_arealist_2_1-show-by-map-text copper-font-small">店舗を地図で表示</div>
+    </button>
+                                    
+                            
+            
+        </div>
+        
+                <div id="w_7_arealist_2_1-widget-body" class="widget-body col-xs-12 col-sm-12">
+        
+    <ul>
+                                    <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">あ 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13207&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">昭島市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13228&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">あきる野市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13121&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">足立区</div>
+                                                <span class="copper-count-label">7件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13118&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">荒川区</div>
+                                                <span class="copper-count-label">5件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13119&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">板橋区</div>
+                                                <span class="copper-count-label">9件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13225&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">稲城市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13123&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">江戸川区</div>
+                                                <span class="copper-count-label">12件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                        <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13111&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">大田区</div>
+                                                <span class="copper-count-label">12件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                    </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">か 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13122&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">葛飾区</div>
+                                                <span class="copper-count-label">5件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13117&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">北区</div>
+                                                <span class="copper-count-label">6件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13221&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">清瀬市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13215&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">国立市</div>
+                                                <span class="copper-count-label">3件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                    <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13108&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">江東区</div>
+                                                <span class="copper-count-label">10件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13210&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">小金井市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13214&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">国分寺市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13211&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">小平市</div>
+                                                <span class="copper-count-label">2件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13219&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">狛江市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">さ 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13109&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">品川区</div>
+                                                <span class="copper-count-label">25件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13113&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">渋谷区</div>
+                                                <span class="copper-count-label">31件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13104&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">新宿区</div>
+                                                <span class="copper-count-label">40件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13115&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">杉並区</div>
+                                                <span class="copper-count-label">16件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13107&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">墨田区</div>
+                                                <span class="copper-count-label">15件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13112&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">世田谷区</div>
+                                                <span class="copper-count-label">21件</span>
+                                            </a>
+                                        </li>
+                                                                                                </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">た 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13106&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">台東区</div>
+                                                <span class="copper-count-label">16件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13202&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">立川市</div>
+                                                <span class="copper-count-label">4件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13224&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">多摩市</div>
+                                                <span class="copper-count-label">7件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13102&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">中央区</div>
+                                                <span class="copper-count-label">31件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13208&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">調布市</div>
+                                                <span class="copper-count-label">6件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13101&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">千代田区</div>
+                                                <span class="copper-count-label">54件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13116&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">豊島区</div>
+                                                <span class="copper-count-label">16件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                    </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">な 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13114&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">中野区</div>
+                                                <span class="copper-count-label">7件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13303&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">西多摩郡瑞穂町</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13229&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">西東京市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13120&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">練馬区</div>
+                                                <span class="copper-count-label">12件</span>
+                                            </a>
+                                        </li>
+                                                                                                </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">は 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13201&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">八王子市</div>
+                                                <span class="copper-count-label">9件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                    <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13227&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">羽村市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13222&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">東久留米市</div>
+                                                <span class="copper-count-label">2件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13213&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">東村山市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13220&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">東大和市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13212&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">日野市</div>
+                                                <span class="copper-count-label">2件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13206&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">府中市</div>
+                                                <span class="copper-count-label">6件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13218&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">福生市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13105&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">文京区</div>
+                                                <span class="copper-count-label">8件</span>
+                                            </a>
+                                        </li>
+                                                                                                </ul>
+                        </dd>
+                    </dl>
+                </li>
+                                                <li class="w_7_arealist_2_1-address-list">
+                    <dl class="w_7_arealist_2_1-address-list-item row">
+                        <dt class="w_7_arealist_2_1-address-list-item-title copper-font-large col-md-2 col-sm-2 col-xs-12">
+                        	<div class="w_7_arealist_2_1-initial-char copper-font-large">ま 行</div>
+                        </dt>
+                        <dd class="w_7_arealist_2_1-address-list-item-element col-md-10 col-xs-12">
+                            <ul class="w_7_arealist_2_1-address-detail-lists">
+                                                                                                            <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13209&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">町田市</div>
+                                                <span class="copper-count-label">9件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                    <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13204&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">三鷹市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13103&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">港区</div>
+                                                <span class="copper-count-label">38件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                                                                                    <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13203&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">武蔵野市</div>
+                                                <span class="copper-count-label">9件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13223&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">武蔵村山市</div>
+                                                <span class="copper-count-label">1件</span>
+                                            </a>
+                                        </li>
+                                                                                                                                                <li>
+                                            <a target="_self" class="copper-sp-list-arrow w_7_arealist_2_1-address-name" href="//shop.doutor.co.jp/doutor/spot/list/map?address=13110&search=address">
+                                                <div class="w_7_arealist_2_1-address-name-label">目黒区</div>
+                                                <span class="copper-count-label">18件</span>
+                                            </a>
+                                        </li>
+                                                                                                </ul>
+                        </dd>
+                    </dl>
+                </li>
+                        </ul>
+    </div>
+    </div>
+
+
+
+    <div id="w_7_qrfooter_1_1-widget" class="widget row" style="width: 100%; height: 100%;">
+    
+                <div id="w_7_qrfooter_1_1-widget-body" class="widget-body col-xs-12 col-sm-12">
+        <div id="w_7_qrfooter_1_1-content">
+        <p>スマートフォンでも店舗検索できます！</p>
+        <p class="w_7_qrfooter_1_1-qr-description">お出かけ先での検索に是非ご利用ください。</p>
+        <div id="w_7_qrfooter_1_1-qr-img-wrapper">
+            <div id="w_7_qrfooter_1_1-qr-img"></div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+
+    <div id="w_255_poweredby_2_1-widget" class="widget row" style="width: 100%; height: 100%;">
+    
+                <div id="w_255_poweredby_2_1-widget-body" class="widget-body col-xs-12 col-sm-12">
+        
+        
+<div id="w_255_poweredby_2_1-content">
+            <i id="w_255_poweredby_2_1-poweredby">Powered by</i>
+        <span>
+            <a href="https://location-cloud.navitime.co.jp/?frm=pwd&utm_source=doutor&utm_medium=banner&utm_campaign=store_locator" target="_blank" rel="noreferrer noopener"><img src="//shop.doutor.co.jp/doutor/resources/img/common/navitime_logo.gif" onclick="gaTrackEvent('w_255_poweredby_2_1', document.title, 'パワードバイから遷移/パワードバイ');" alt="店舗検索システム・MEOのNAVITIME Location Cloud" id="w_255_poweredby_2_1-image"/></a>
+        </span>
+</div>
+    </div>
+    </div>
+
+
+
+</div>
+
+<div id="footer-base">
+    <div id="footer">
+        <iframe height="250px" width="100%" src="//images.pkg.navitime.co.jp/citrus/519/header_footer_20230315/footer.html" border="0" scrolling="no" frameborder="0"></iframe><style>#footer-base{margin-bottom:0px !important;}</style>
+    </div>
+</div>
+
+    <script>
+    //TODO:gaTrackEvent を common.js に移植する。現状では、その他の関数の呼びこみタイミングの関係からcommon.js には移植できない。
+    /*
+     * ga でイベントを取得する
+     * カテゴリ名とアクション名は必須
+     *
+     * @param category カテゴリ名
+     * @param action アクション名
+     * @param label ラベル名
+     * @param value 値
+     */
+    function gaTrackEvent(widget, category, action, label, value) {
+        var argLength = arguments.length;
+        if (argLength < 2 || argLength > 4){
+            return;
+        }
+
+        if (!category || !action) {
+            return;
+        }
+
+        var params = [];
+        $.each(arguments, function(i,val){
+            if (val) {
+                if (i == 2) {
+                    params.push(decodeURIComponent(val))
+                }
+                else {
+                    params.push(val);
+                }
+            }
+        });
+        var send = ['send', 'event'];
+        var clientSend = ['clientTracker.send', 'event'];
+        ga.apply(this, send.concat(params));
+        ga.apply(this, clientSend.concat(params));
+
+        // Google Tag Manager Event
+        dataLayer.push({'widget': widget, 'category': category, 'action': action, 'label': label, 'event': 'citrus-event'});
+    }
+
+    </script>
+</body>
+
+    <script>
+        $(window).on('load', function() {
+            
+
+var commonVar = {
+        $backdrop: null,
+        scrollTop: null
+};
+
+if (window.addEventListener) {
+    window.addEventListener("message", setScrollTop, false);
+} else {
+    window.attachEvent("onmessage", setScrollTop, false);
+}
+
+// theme毎で共通の関数等を定義する際は絶対に下記のオブジェクト内で定義すること
+var themeUtil = {
+    name: "copper"
+};
+
+// IEだとProxyが使えないためtry~catchをしています
+try {
+    var handler = {
+        // getterをフックしてthemeUtilで関数が定義されているかチェックします
+        get: function(target, property, receiver) {
+            if (typeof target[property] === "undefined") {
+                // あるテーマに依存する関数や値をウィジェットに定義した場合、他のテーマでそのウィジェットを使用すると未定義ゆえエラーを吐く
+                // 例：テーマAのtheme.jsでf(A)を定義し、ウィジェットAで使用。テーマBでウィジェットAを使うとf(A)が定義されていないのでエラー
+                // 開発者には他のテーマに依存する未定義の関数・値に対して明示的に対応を促します。
+                // 未定義でもエラーなく動作するように改造できますが、IEがProxy未対応のため開発者が手動で対応する方がいいです。
+                console.log(target.name + "では" + property + "は定義されていません。theme.jsで定義するか、ウィジェット内でエラーハンドリングしてください");
+            } else {
+                if (typeof target[property] === "function") {
+                    return function () {
+                        target[property].apply(target, arguments);
+                    };
+                } else {
+                    return Reflect.get(target, property);
+                }
+            }
+        }
+    };
+    themeUtil = new Proxy(themeUtil, handler);
+} catch (e) {
+    // 処理は続行。
+}
+
+function setScrollTop(e) {
+    commonVar.scrollTop = e.data;
+}
+
+function getScrollTop() {
+    return commonVar.scrollTop;
+}
+
+/**
+ * ルート検索を行います
+ * @param  {navitime.geo.LatLng} start スタート地点
+ * @param  {navitime.geo.LatLng} goal ゴール地点
+ * @param  {null} via 経由地
+ * @param  {string} move 移動手段
+ * @param  {boolean} viaType 経由地指定検索モード
+ * @param  {String} traffic 渋滞情報の考慮
+ * @param  {String} restriction 規制情報の考慮
+ */
+function searchRoute(start, goal, via, move, viaType, traffic, restriction) {
+    var deferred = new $.Deferred(),
+        data = {
+            goal: goal.lat + ',' + goal.lng,
+            limit: 1,
+            datum: 'wgs84'
+        };
+
+    if (start instanceof GIA.value.LatLng) {
+        data['start'] = start.lat + ',' + start.lng;
+    } else if (start.indexOf(',') > 0 || start.match(/[0-9]{8}/)) {
+        data['start'] = start;
+    } else {
+        return;
+    }
+
+    if (typeof via !== "undefined" && via) {
+        data['via'] = via;
+        data['via-type'] = typeof viaType === "undefined" ? 0 : viaType;
+    }
+
+    if (typeof move !== "undefined" && move === "walk" || move === "car") {
+        data[move] = "only";
+    }
+
+    if (traffic) {
+        data['use-traffic'] = traffic;
+    }
+    if (restriction) {
+        data['additional-traffic-restriction'] = restriction;
+        //mapdeelerとの差分解消
+        data['move-priority'] = "car_recommend";
+    }
+
+    getJsonData("//shop.doutor.co.jp/doutor/api/proxy1/route", data, function(json) {
+        deferred.resolve(json.items[0]);
+    });
+
+    return deferred.promise();
+}
+
+function viewLoading(divName) {
+
+    $('.modal-backdrop').parent().remove();
+    subModal = false;
+    if (divName === undefined || divName == null) {
+        commonVar.$backdrop = $('<div><div class="modal-backdrop"></div><div class="modal-loading"><img src="//shop.doutor.co.jp/doutor/resources/img/common/loading.gif" /></div></div>').appendTo(document.body);
+    } else {
+        var div = $(divName);
+        div.css('position', 'relative');
+
+        var cover = "style='position: absolute; width:" + div.outerWidth() + "px; height: " + div.outerHeight() + "px; left: 0px; top: 0px;'";
+        var modal = "style='position: absolute; left: " + (div.outerWidth() / 2 * 1) + "px; top: " + (div.outerHeight() / 2 * 1) + "px;'";
+
+        commonVar.$backdrop = $('<div><div class="modal-backdrop" ' + cover + '></div><div class="modal-loading" '
+                                    + modal + '><img src="//shop.doutor.co.jp/doutor/resources/img/common/loading.gif" /></div></div>').appendTo(div);
+    }
+}
+
+function clearLoading() {
+    $(commonVar.$backdrop).fadeOut(300, function () {
+        $('.modal-backdrop').parent().remove();
+    });
+}
+
+function getCurrentPosition(isErrorMessage) {
+    var deferred = new $.Deferred();
+    // エラー時のメッセージを表示するかしないか(デフォルト：表示する)
+    if (typeof isErrorMessage === 'undefined' || isErrorMessage === null) {
+        isErrorMessage = true;
+    }
+    navigator.geolocation.getCurrentPosition(function(position) {
+        deferred.resolve(position.coords);
+    }, function(error) {
+        if (isErrorMessage == true) {
+            geolocationError(error);
+        }
+        deferred.resolve(null);
+    }, {
+        enableHighAccuracy: true
+    });
+    return deferred.promise();
+}
+
+function watchCurrentPosition(callback) {
+    if (typeof callback !== 'function') {
+        throw new TypeError(callback + " is not a function");
+    }
+
+    return navigator.geolocation.watchPosition(function(position) {
+        callback(position);
+    }, function(error) {
+        geolocationError(error);
+    });
+}
+
+function geolocationError(error) {
+    switch(error.code) {
+    case 1:
+        alert('位置情報の利用が許可されていません。\n設定をご確認ください。');
+        break;
+    case 2:
+        alert('位置情報を受信できませんでした。\n電波の良い場所で再度お試しください。');
+        break;
+    case 3:
+        alert('位置情報を受信できませんでした。\n電波の良い場所で再度お試しください。');
+        break;
+    default:
+        alert('位置情報を受信できませんでした。\n電波の良い場所で再度お試しいただくか、設定をご確認ください。');
+        break;
+    }
+}
+
+function calculateDistance(from, to) {
+    var x = from.lon - to.lon,
+        y = from.lat - to.lat;
+    return Math.sqrt(x * x + y * y) * 111.263 * 1000;
+}
+
+function getRequestParameter() {
+    var parameter = window.location.search,
+        result = {};
+    if (parameter.length < 1) {
+        return result;
+    }
+
+    var query = parameter.substring('1'),
+        queries = query.split('&');
+
+    $.each(queries, function(i, r) {
+        var element = r.split('='),
+            key = decodeURIComponent(element[0]),
+            value = decodeURIComponent(element[1]);
+
+        escapeHtml(key);
+        escapeHtml(value);
+        result[key] = value;
+    });
+
+    return result;
+}
+
+function setButtonClickable(element, clickable) {
+    element = element instanceof jQuery ? element : $(element);
+    if (clickable) {
+        element.removeAttr('disabled');
+    } else {
+        element.attr('disabled', 'disabled');
+    }
+}
+
+// jsRender用のコンバータ
+if ($.views && $.views.converters) {
+    var param = getRequestParameter(),
+        lang = param['lang'] ? param['lang'] : 'ja',
+        units = {
+            hour: {
+                "ja": '時間',
+                "en": ' h ',
+                "ko": ' 시간 ',
+                "zh-cn": ' 小时 ',
+                "zh-tw": ' 时间 '
+            },
+            minute: {
+                "ja": '分',
+                "en": ' min',
+                "ko": ' 분',
+                "zh-cn": ' 分钟',
+                "zh-tw": ' 分鐘'
+            },
+            aimTrain: {
+                "ja": '方車両',
+                "en": '',
+                "ko": '',
+                "zh-cn": '',
+                "zh-tw": ''
+            },
+            numberOfTrain: {
+                "ja": '両目',
+                "en": 'car',
+                "ko": ' 자동차',
+                "zh-cn": ' 辆车',
+                "zh-tw": ' 輛車'
+            },
+            forward: {
+                "ja": '直進',
+                "en": 'Forward',
+                "ko": '직진',
+                "zh-cn": '直行',
+                "zh-tw": '直行'
+            },
+            rightForward: {
+                "ja": '右前方向',
+                "en": 'Right forward',
+                "ko": '오른쪽 앞으로',
+                "zh-cn": '右前',
+                "zh-tw": '右前'
+            },
+            right: {
+                "ja": '右方向',
+                "en": 'Right',
+                "ko": '오른쪽 방향',
+                "zh-cn": '右方',
+                "zh-tw": '右方'
+            },
+            rightBackword: {
+                "ja": '右後方向',
+                "en": 'Right backword',
+                "ko": '우후방향',
+                "zh-cn": '右后',
+                "zh-tw": '右後'
+            },
+            backword: {
+                "ja": '後方',
+                "en": 'Backword',
+                "ko": '후방',
+                "zh-cn": '落后',
+                "zh-tw": '落後'
+            },
+            leftForward: {
+                "ja": '左前方向',
+                "en": 'Left forward',
+                "ko": '왼쪽 앞 방향',
+                "zh-cn": '左前',
+                "zh-tw": '左前'
+            },
+            left: {
+                "ja": '左方向',
+                "en": 'Left',
+                "ko": '왼쪽 방향',
+                "zh-cn": '左方',
+                "zh-tw": '左方'
+            },
+            leftBackword: {
+                "ja": '左後方',
+                "en": 'Left backword',
+                "ko": '좌후 방향',
+                "zh-cn": '左后',
+                "zh-tw": '左後'
+            }
+        };
+    $.views.converters({
+        distanceConverter: function(value) {
+            if (value !== 0 && !value) {
+                return '';
+            }
+            if (value >= 1000) {
+                return Math.floor(value / 100) / 10 + 'km';
+            }
+            return value + 'm';
+        },
+        timeConverter: function(value) {
+            if (value !== 0 && !value) {
+                return '';
+            }
+            if (value >= 60) {
+                var m = value % 60,
+                    h = (value - m) / 60;
+                return h + units.hour[lang] + m + units.minute[lang];
+            }
+            return value + units.minute[lang];
+        },
+        timeTextConverter: function(value) {
+            var prefix = '約';
+            switch (lang) {
+                case 'en':
+                    prefix = 'About ';
+                    break;
+                case 'ko':
+                    prefix = '약 ';
+                    break;
+                case 'zh-cn':
+                    prefix = '约 ';
+                    break;
+                case 'zh-tw':
+                    prefix = '關於 ';
+                    break;
+                default:
+                    prefix = '約'
+                    break;
+            }
+            return prefix + $.views.converters.timeConverter(value);
+        },
+        getoffConverter: function(value) {
+            if (value.indexOf('前') !== -1 ||
+                    value.indexOf('中') !== -1 ||
+                    value.indexOf('後') !== -1) {
+                return value + units.aimTrain[lang];
+            }
+
+            return value + units.numberOfTrain[lang];
+        },
+        walkConverter: function(value) {
+            return numeral(Math.round(parseInt(value) / 0.7) ).format('0,0');         },
+        walkReverseConverter: function(value) {
+            return numeral(Math.round(parseInt(value) * 0.7) / 1000).format('0,0.0');
+        },
+        walkDespConverter: function(value) {
+            return value.replace(/＼/g, '<br>');         },
+        walkDespUrlConverter: function(value) {
+            return value.replace(/＼(https*:\/\/.+)(＼|$)/g, '＼<a href="$1">$1<\/a>$2').replace(/＼/g, '<br>');         },
+        kilometerConverter: function(meter) {
+            return numeral(parseInt(meter) / 1000).format('0,0.0');
+        },
+        moneyConverter: function(value) {
+            return numeral(value).format('0,0');
+        },
+        stationConverter: function(value) {
+            var valueSplit = value.split(' ');
+            return valueSplit[2] + ' / ' + valueSplit[1]
+        },
+        stationLinksConverter: function(details) {
+            return details.map(function(detail) {
+                return detail.link.name;
+            }).join('<br>');
+        },
+        busstopConverter: function(value) {
+            var valueSplit = value.split(' ');
+            if (valueSplit.length == 4) {
+                return valueSplit[3] + ' <br> ' + valueSplit[1] + valueSplit[2];
+            } else {
+                return valueSplit[2] + ' <br> ' + valueSplit[1];
+            }
+        },
+        busstopLinksConverter: function(details) {
+            return details.map(function(detail) {
+                return detail.link.name;
+            }).join('<br>');
+        },
+        icNameConverter: function(value) {
+            var valueList =  value.split(' ');
+
+            if (valueList.length < 2) {
+                return valueList[0];
+            }
+
+            return valueList[1] + ' / ' +  valueList[0];
+        },
+        getMoveTypeImages: function(value, carType) {
+            var moveTypes = [];
+            $.each(value, function(i, r) {
+                if (r.type == 'point') {
+                    return true;
+                }
+                var path = null;
+                if (r.move.match(/.*train.*/) || r.move.match(/.*express.*/)) {
+                    path = '<span class="pkg-icons pkg-icons-train"></span>';
+                } else if (r.move.match(/.*bus.*/)){
+                    path = '<span class="pkg-icons pkg-icons-bus"></span>';
+                } else if (r.move.match(/.*flight*./)){
+                    path = '<span class="pkg-icons pkg-icons-plane"></span>';
+                } else {
+                    if (carType == 'largeCar') {
+                        path = '<span class="pkg-icons pkg-icons-bus"></span>';
+                    } else if (carType == 'largeTruck') {
+                        path = '<span class="pkg-icons pkg-icons-truck"></span>';
+                    } else {
+                        path = '<span class="pkg-icons pkg-icons-' + r.move + '"></span>';
+                    }
+                }
+                if ($.inArray(path, moveTypes) < 0) {
+                    moveTypes.push(path);
+                }
+            });
+            return moveTypes.join('');
+        },
+        getMoveTypeImage: function(move) {
+            if (move.match(/.*train.*/) || move.match(/.*express.*/)) {
+                return '<span class="pkg-icons pkg-icons-train"></span>';
+            } else if (move.match(/.*bus.*/)){
+                return '<span class="pkg-icons pkg-icons-bus"></span>';
+            } else if (move.match(/.*flight*./)){
+                return '<span class="pkg-icons pkg-icons-plane"></span>';
+            }
+            return '<span class="pkg-icons pkg-icons-' + move + '"></span>';
+        },
+        getDirectionImage: function(value) {
+            if (value == 0) {
+                return 'rt_dir_straight.gif';
+            } else if (value == 1 || value == 2 || value == 3) {
+                return 'rt_dir_s_right.gif';
+            } else if (value == 4) {
+                return 'rt_dir_right.gif';
+            } else if (value == 5 || value == 6 || value == 7) {
+                return 'rt_dir_h_right.gif';
+            } else if (value == 8) {
+                return 'rt_dir_uturn.gif';
+            } else if (value == 9 || value == 10 || value == 11) {
+                return 'rt_dir_h_left.gif';
+            } else if (value == 12) {
+                return 'rt_dir_left.gif';
+            } else if (value == 13|| value == 14 || value == 15) {
+                return 'rt_dir_s_left.gif';
+            }
+        },
+        getIcUpDown: function(value) {
+            var valueList =  value.split(' ');
+
+            if (valueList.length < 4) {
+                return '';
+            }
+
+            return valueList[2];
+        },
+        getIcInOut: function(value) {
+            var valueList =  value.split(' ');
+
+            if (valueList.length < 4) {
+                return '';
+            }
+
+            return valueList[3];
+        },
+        tapBoxMaker: function(value) {
+            var x1 = value[0].x,
+                y1 = value[0].y,
+                x2 = x1 + value[0].w,
+                y2 = y1 + value[0].h;
+
+            return x1 + ',' + y1 + ',' + x2 + ',' + y2;
+        },
+        tapBoxMakerRailMap: function(value) {
+            var x1 = value.x / 2,
+                y1 = value.y / 2,
+                x2 = x1 + value.w / 2,
+                y2 = y1 + value.h / 2;
+
+            return x1 + ',' + y1 + ',' + x2 + ',' + y2;
+        },
+        walkDirectionConverter: function(value) {
+            if (value === 'forward') {
+                return units.forward[lang];
+            } else if (value === 'right_forward') {
+                return units.rightForward[lang];
+            } else if (value === 'right') {
+                return units.right[lang];
+            } else if (value === 'right_backward') {
+                return units.rightBackword[lang];
+            } else if (value === 'backward') {
+                return units.backword[lang];
+            } else if (value === 'left_backward') {
+                return units.leftBackword[lang];
+            } else if (value === 'left') {
+                return units.left[lang];
+            } else if (value === 'left_forward') {
+                return units.leftForward[lang];
+            } else {
+                return '';
+            }
+        },
+        prefectureConverter: function(value) {
+            if (lang === 'ja') {
+                if (value === '北海道') {
+                    return value;
+                }
+                return value.slice(0, -1);
+            } else {
+                return value.split(' Pref.')[0].split(' Met.')[0];
+            }
+        },
+        getRoutePriorityName: function(value) {
+            if (value === 'toll_road') {
+                return "有料道路優先";
+            } else if (value === 'free_road') {
+                return "無料道路優先";
+            } else if (value === 'distance') {
+                return "距離優先";
+            } else if (value === 'fuel') {
+                return "燃費優先";
+            } else if (value === 'landscape') {
+                return "景観優先";
+            } else {
+                return '';
+            }
+        },
+        dateTimeConvert: function(value) {
+        	var date = new Date(value);
+        	var hour = date.getHours();
+        	var min = ("0" + date.getMinutes()).slice(-2)
+        	return hour + ':' + min;
+        },
+        decimalConverter: function(val, num) {
+            if (typeof val === 'string') {
+                val = parseInt(val);
+            }
+            return val.toFixed(num);
+        },
+        dateFormatter: function(date, format) {
+            moment.lang('ja', {
+                weekdaysShort: ["日","月","火","水","木","金","土"]
+            });
+            return moment(date).format(format);
+        }
+   });
+}
+
+if ($.views && $.views.helpers) {
+    $.views.helpers({
+        // 詳細項目グループのフラグのvalueを判定
+        detailFlagGroupHasValue: function(group) {
+            if (!group.details) {
+                return false;
+            }
+            return group.details.some(function(flag) {
+               // Oliveでの登録の仕方によってvalueにはfalsyな値が入るため、truthyな判定とします
+               return flag.value;
+            });
+        },
+        /**
+         * Lordの営業時間JSONから営業中テキストを作成する
+         * LordBusinessHourUtilとほぼ同じ機能です
+         *
+         * @param businessHoursJson Lordの営業時間JSON
+         * @param holidayListRecord HolidayListBean.itemsJson
+         * @param useDateTextIfHoliday 祝日の場合に「MM/DD(曜日)」形式で表示するかどうか
+         * @returns {string} 営業中テキスト
+         */
+        createLordBusinessHourOpenText: function(businessHoursJson, holidayListRecord, useDateTextIfHoliday) {
+            if (!businessHoursJson || !holidayListRecord) {
+                return '';
+            }
+
+            var businessHours = JSON.parse(businessHoursJson);
+
+            var normalDisplayValue = businessHours['normal_display_value'];
+            var displaySpecialHours = businessHours['display_special_hours'];
+            var holidayDisplayValue = businessHours['holiday_display_value'];
+
+            // 特別営業時間Mapを作成
+            var specialHoursMap = {};
+
+            $.each(displaySpecialHours, function(i, specialHour) {
+                var datePart = specialHour.substring(specialHour.indexOf('[') + 1, specialHour.indexOf(']'));
+                var timePart = specialHour.replace(datePart, '')
+                    .replace('[', '')
+                    .replace(']', '')
+                    .replace('"', '');
+                specialHoursMap[datePart] = timePart;
+            });
+
+            // 前日＋当日から1週間の日付Map
+            moment.lang('en');
+            var tempDate = moment().add(-1, 'days');
+            var dateDayOfWeekMap = {};
+
+            for (var i = 0; i < 8; i++) {
+                var formattedDate = tempDate.format('YYYY-MM-DD');
+                var dayOfWeek = tempDate.format('dddd').toLowerCase();
+                dateDayOfWeekMap[formattedDate] = dayOfWeek;
+                tempDate.add(1, 'days');
+            }
+
+            // HolidayListRecordから祝日の日付リストを作成
+            var holidayList = [];
+
+            $.each(holidayListRecord, function(i, holiday) {
+                holidayList.push(holiday['date']);
+            });
+
+            // 直近1週間の表示用リスト
+            var weekBusinessHourList = [];
+
+            /**
+             * 日付文字列から「MM/DD(曜日)」文字列を作成します
+             * @param date 日付文字列(yyyy-MM-ddなど)
+             * @returns {string} MM/DD(曜日)
+             */
+            function createDateAndDayOfWeekText(date) {
+                moment.lang('ja', {
+                    weekdaysShort: ['日', '月', '火', '水', '木', '金', '土']
+                });
+                var dowText = moment(date).format('ddd');
+
+                return date.substring(5).replace('-', '/') + '(' + dowText + ')';
+            }
+
+            /**
+             * 営業時間の文字列から1日の営業時間オブジェクトを作成します
+             * @param timePart 営業時間の文字列（例：「07:00-12:00, 13:00-18:00」 / 「定休日」）
+             * @returns {object} isClosedとrangeListを持つMap
+             */
+            function createDayBusinessHour(timePart) {
+                var result = {};
+
+                var rangeList = [];
+                var rangeTextList = timePart.split(', ');
+
+                $.each(rangeTextList, function(i, rangeText) {
+                    if (rangeText.includes('定休日')) {
+                        result.isClosed = true;
+                        return false;
+                    }
+
+                    var range = {};
+                    range.start = rangeText.split('-')[0];
+                    range.end = rangeText.split('-')[1];
+
+                    rangeList.push(range);
+                });
+
+                if (result.isClosed) {
+                    return result;
+                }
+
+                result.rangeList = rangeList;
+                result.isClosed = false;
+
+                return result;
+            }
+
+            // weekBusinessHourListに整形した営業時間を詰める
+            $.each(Object.keys(dateDayOfWeekMap), function(i, date) {
+                // 前日分は最終日分とキーが重複するのでプレフィックスを付ける(表示側で外す)
+                var prefix = i === 0 ? '!' : '';
+
+                // 特別営業時間が存在する場合はその日付(MM/DD(曜日))と営業時間をセット
+                if (specialHoursMap[date]) {
+                    weekBusinessHourList.push([
+                        createDateAndDayOfWeekText(date),
+                        createDayBusinessHour(specialHoursMap[date])
+                    ]);
+                    return true;
+                }
+
+                var dowName = dateDayOfWeekMap[date];
+                // その日がその月の何回目のその曜日か
+                var todayOrdinal = Math.floor((moment(date).date() + 6) / 7);
+
+                if (holidayList.includes(date)) {
+                    // 祝日の場合は祝日営業時間をセット
+                    // 「<第1週>」データを考慮
+                    var ordinalList = holidayDisplayValue[dowName].split('\n');
+                    var title = "";
+
+                    // 祝日の行を日付で表示するか曜日で表示するか
+                    if (useDateTextIfHoliday) {
+                        title = createDateAndDayOfWeekText(date);
+                    } else {
+                        title = prefix + dowName;
+                    }
+
+                    if (ordinalList.length === 1) {
+                        weekBusinessHourList.push([
+                            title,
+                            createDayBusinessHour(ordinalList[0])
+                        ]);
+                    } else {
+                        var exists = false;
+
+                        for (var j = 1; j < ordinalList.length; j++) {
+                            // その回目に対応する営業時間があれば使う
+                            if (ordinalList[j].startsWith('<第' + todayOrdinal + '週>')) {
+                                weekBusinessHourList.push([
+                                    title,
+                                    createDayBusinessHour(ordinalList[j].split('>')[1].trim())
+                                ]);
+                                exists = true;
+                                break;
+                            }
+                        }
+
+                        // 該当しない場合は普通の営業時間を使う
+                        if (!exists) {
+                            weekBusinessHourList.push([
+                                title,
+                                createDayBusinessHour(ordinalList[0])
+                            ]);
+                        }
+                    }
+                } else {
+                    // それ以外の場合は通常営業時間をセット
+                    // 「<第1週>」データを考慮
+                    var ordinalList = normalDisplayValue[dowName].split('\n');
+
+                    if (ordinalList.length === 1) {
+                        weekBusinessHourList.push([
+                            prefix + dowName,
+                            createDayBusinessHour(ordinalList[0])
+                        ]);
+                    } else {
+                        var exists = false;
+
+                        for (var j = 1; j < ordinalList.length; j++) {
+                            // その回目に対応する営業時間があれば使う
+                            if (ordinalList[j].startsWith('<第' + todayOrdinal + '週>')) {
+                                weekBusinessHourList.push([
+                                    prefix + dowName,
+                                    createDayBusinessHour(ordinalList[j].split('>')[1].trim())
+                                ]);
+                                exists = true;
+                                break;
+                            }
+                        }
+
+                        // 該当しない場合は普通の営業時間を使う
+                        if (!exists) {
+                            weekBusinessHourList.push([
+                                prefix + dowName,
+                                createDayBusinessHour(ordinalList[0])
+                            ]);
+                        }
+                    }
+                }
+            });
+
+            var currentTime = moment();
+
+            // 現在時刻が6時までの場合は、前日の営業時間が日またぎかつ営業中かどうか判定する
+            if (currentTime.hour() < 6 || currentTime.hour() === 6 && currentTime.minute() === 0) {
+                var yesterdayBusinessHour = weekBusinessHourList[0][1];
+
+                // 休みの日は判定せず先に進む
+                if (!yesterdayBusinessHour.isClosed) {
+                    var yesterdayRangeList = yesterdayBusinessHour.rangeList;
+
+                    var yesterdayLastStartTime = yesterdayRangeList[yesterdayRangeList.length - 1].start;
+                    var yesterdayLastStartHour = parseInt(yesterdayLastStartTime.split(':')[0]);
+                    var yesterdayLastStartMin = parseInt(yesterdayLastStartTime.split(':')[1]);
+
+                    var yesterdayLastEndTime = yesterdayRangeList[yesterdayRangeList.length - 1].end;
+                    var yesterdayLastEndHour = parseInt(yesterdayLastEndTime.split(':')[0]);
+                    var yesterdayLastEndMin = parseInt(yesterdayLastEndTime.split(':')[1]);
+
+                    var isYesterday = false;
+
+                    if (yesterdayLastEndHour >= 24) {
+                        // 24時を超える場合(30時間制)は24を引いて前日からの日またぎとして判定
+                        yesterdayLastEndHour -= 24;
+                        isYesterday = true;
+                    } else if (yesterdayLastEndHour < yesterdayLastStartHour || yesterdayLastEndHour === yesterdayLastStartHour && yesterdayLastEndMin < yesterdayLastStartMin) {
+                        // end＞startの場合(24時間制)は前日からの日またぎとして判定
+                        isYesterday = true;
+                    }
+
+                    if (isYesterday) {
+                        var endDateTime = moment(
+                            moment().format('YYYY-MM-DD') + ' '
+                            + String(yesterdayLastEndHour).padStart(2, '0') + ':' + String(yesterdayLastEndMin).padStart(2, '0')
+                        );
+
+                        if (!currentTime.isAfter(endDateTime)) {
+                            return yesterdayLastEndTime;
+                        }
+                    }
+                }
+            }
+
+            // 前日の営業時間は関係ないことが確定したので削除する
+            weekBusinessHourList.shift();
+
+            // 当日の営業時間(weekBusinessHourListの先頭)を使って営業中かどうか判定する
+            var todayBusinessHour = weekBusinessHourList[0][1];
+
+            // 休みの日は判定せず終了
+            if (todayBusinessHour.isClosed) {
+                return '';
+            }
+
+            var todayBusinessHourRangeList = todayBusinessHour.rangeList;
+            var isOpen = false;
+
+            $.each(todayBusinessHourRangeList, function(i, range) {
+                var startTimeStr = range.start;
+                var startHour = parseInt(startTimeStr.split(':')[0]);
+                var startMin = parseInt(startTimeStr.split(':')[1]);
+
+                var endTimeStr = range.end;
+                var endHour = parseInt(endTimeStr.split(':')[0]);
+                var endMin = parseInt(endTimeStr.split(':')[1]);
+
+                // 日またぎ営業かどうか
+                var isEndTomorrow = false;
+
+                if (endHour >= 24) {
+                    // 24時を超える場合(30時間制)は24を引いて翌日として判定
+                    endHour -= 24;
+                    isEndTomorrow = true;
+                } else if (endHour < startHour || endHour === startHour && endMin < startMin) {
+                    // end＞startの場合(24時間制)は翌日として判定
+                    isEndTomorrow = true;
+                }
+
+                var startDateTime = moment(
+                    moment().format('YYYY-MM-DD') + ' '
+                    + String(startHour).padStart(2, '0') + ':' + String(startMin).padStart(2, '0')
+                );
+                var endDateTime = moment(
+                    moment().add(isEndTomorrow ? 1 : 0, 'days').format('YYYY-MM-DD') + ' '
+                    + String(endHour).padStart(2, '0') + ':' + String(endMin).padStart(2, '0')
+                );
+
+                if (!currentTime.isBefore(startDateTime) && !currentTime.isAfter(endDateTime)) {
+                    isOpen = true;
+                    return false;
+                }
+            });
+
+            // 営業終了時刻(その日の最後の時間範囲の終了時刻)を取得
+            if (isOpen) {
+                return todayBusinessHourRangeList[todayBusinessHourRangeList.length - 1].end;
+            }
+
+            return '';
+        }
+    })
+}
+
+if (jQuery.when.all === undefined) {
+    jQuery.when.all = function(deferreds) {
+        var deferred = new jQuery.Deferred();
+        $.when.apply(jQuery, deferreds).then(
+            function() {
+                deferred.resolve(Array.prototype.slice.call(arguments));
+            },
+            function() {
+                deferred.fail(Array.prototype.slice.call(arguments));
+            });
+
+        return deferred;
+    }
+}
+
+function appendPagenation(element, pagerTmpl, page, totalCount, limit) {
+    if (limit >= totalCount) {
+        element.empty();
+        return;
+    }
+
+    var pages = Math.ceil(totalCount / limit),
+        currentPage = page,
+        displayStartPage = 0,
+        displayEndPage = 0,
+        displayMax = (pages < 10) ? pages : 10;
+
+    if (displayMax < 10) {
+        displayStartPage = 1;
+        displayEndPage = displayMax;
+    } else if (pages === 10) { // ページの数が 10までの場合は displayStartPage を 1から始めます
+        displayStartPage = 1;
+        displayEndPage = pages;
+    } else {
+        if (currentPage < 1) { // 不正なページが指定されたときは 1 として処理する
+            currentPage = 1;
+            displayStartPage = 1;
+            displayEndPage = displayMax;
+        } else if (currentPage - 4 <= 0) {    // 現在のページが表示ページ数の半分以下の位置にあるとき
+            displayStartPage = 1;
+            displayEndPage = displayMax;
+        } else if (currentPage + 5 > pages) {    // 現在のページが表示ベース数の半分以上の位置にあり、かつ表示ページが最終位置のとき
+            displayStartPage = pages - 10;
+            displayEndPage = pages;
+        } else {
+            displayStartPage = currentPage - 4;
+            displayEndPage = currentPage + 5;
+        }
+    }
+
+    var urls = location.href.split('?'),
+        requests = location.search.substring( 1 ).split('&'),
+        params = [];
+    requests.forEach(function(param) {
+        if (param.indexOf("page=") === -1) {
+            params.push(escapeHtml(param));
+        }
+    });
+
+    element.empty();
+    if (currentPage !== displayStartPage) {
+        var span = $("<span></span>"),
+        anchor = $("<a></a>");
+        anchor.attr("onclick", "gaTrackEvent('prev-pager', document.title, 'ページの移動/ページャ', '前へ');");
+        span.addClass("previous-pager");
+        anchor.attr("href", urls[0] + "?page=" + (currentPage - 1) + "&" + params.join("&"))
+        .html("&lt;&lt;");
+        span.append(anchor);
+        element.append(span);
+    }
+
+    for (var i = displayStartPage; i <= displayEndPage; i++) {
+        var content = pagerTmpl.render({
+            isCurrent: currentPage === i,
+            page: i,
+            url: urls[0] + "?page=" + i + "&" + params.join("&")
+        });
+        element.append(content);
+    }
+
+    if (currentPage !== pages) {
+        var span = $("<span></span>"),
+            anchor = $("<a></a>");
+        anchor.attr("onclick", "gaTrackEvent('next-pager', document.title, 'ページの移動/ページャ', '次へ');");
+        span.addClass("next-pager");
+        anchor.attr("href", urls[0] + "?page=" + (currentPage + 1) + "&" + params.join("&"))
+                .html("&gt;&gt;");
+        span.append(anchor);
+        element.append(span);
+    }
+}
+
+// デフォルト検索条件を反映します
+// 参照渡しでパラメータを更新します
+function addDefaultCondition(defaultConditions, param) {
+    $.each(defaultConditions, function(type, condition) {
+        if (type === 'details') {
+            addDetailDefaultCondition(param, condition);
+        } else if (type === 'categories') {
+            addCategoryDefaultCondition(param, condition);
+        }
+    });
+}
+
+// 詳細項目のデフォルト検索条件を反映します
+// 参照渡しでパラメータを更新します
+function addDetailDefaultCondition(param, defaultDetails) {
+    $.each(defaultDetails, function(i, detail) {
+        if (detail.type === 'date') {
+            param['c_' + detail.parameter] = detail.value;
+            return
+        }
+        if (detail.value !== 'either') {
+            param['c_' + detail.parameter] = detail.value === 'true' ? 1 : 0;
+        }
+    });
+}
+
+// カテゴリ項目のデフォルト検索条件を反映します
+// 参照渡しでパラメータを更新します
+function addCategoryDefaultCondition(param, defaultCategories) {
+    var categories = [],
+        excludeCategories = [];
+
+    if (param['category']) {
+        categories = param['category'].split('.');
+    }
+
+    $.each(defaultCategories, function(i, category) {
+        if ((category.value === true || category.value === 'true')
+                && $.inArray(category.code, categories) === -1) {
+            categories.push(category.code);
+        } else if ((category.value === false || category.value === 'false')
+                && $.inArray(category.code, excludeCategories) === -1) {
+            excludeCategories.push(category.code);
+        }
+    });
+
+    if (categories.length !== 0) {
+        param['category'] = categories.join('.');
+        if (param['exclude-category']) {
+            delete param['exclude-category'];
+        }
+    } else {
+        param['exclude-category'] = excludeCategories.join('.');
+    }
+}
+
+// dc パラメータの条件を反映します
+// 参照渡しでパラメータを更新します。
+function addDcCondition(dcCondition, param) {
+    $.each(dcCondition, function(key, value) {
+        if (key.indexOf('category') > -1) {
+            addCategoryDcCondition(param, value);
+        }
+        if (key.indexOf('c_') > -1) {
+            param[key] = value;
+        }
+    });
+}
+
+// カテゴリ項目の dc パラメータ条件を反映します
+// 参照渡しでパラメータを更新します。
+function addCategoryDcCondition(param, dcCategory) {
+    var categories = [];
+
+    if (param['category']) {
+        categories = param['category'].split('.');
+    }
+
+    $.each(dcCategory.split('.'), function(i, category) {
+        if ($.inArray(category, categories) === -1) {
+            categories.push(category);
+        }
+    });
+
+    param['category'] = categories.join('.');
+}
+
+// FIXME: 処理がわかりにくいので早急にリファクタする
+function reflectDefaultCondition(details, defaultCondition) {
+    var flags = details.flags;
+    if (!flags) {
+        return;
+    }
+    $.each(flags, function(flagIndex, flagValue) {
+        if (!defaultCondition.details) {
+            return;
+        }
+        if (!flagValue) {
+            return;
+        }
+        $.each(defaultCondition.details, function(defaultIndex, defaultValue) {
+            if (flagValue.code !== defaultValue.code) {
+                return true;
+            }
+
+            if (!defaultValue.visible) {
+                delete flags[flagIndex];
+            }
+        });
+    });
+}
+
+function addSortParameter(param) {
+            param['sort'] = 'default';
+        if ('958148355' !== '') {
+        param['random-seed'] = '958148355';
+    }
+}
+
+$('.widget-title').on('click', function() {
+    var _this = $(this),
+        _children = _this.children();
+    changeToggleIcon(_children);
+    if (_children.hasClass('pkg-icons-arrow-open-down') || _children.hasClass('pkg-icons-arrow-open-up')) {
+        _this.next().slideToggle();
+    }
+});
+
+function changeToggleIcon(element) {
+    $.each(element, function(i, r) {
+        if ($(r).hasClass('pkg-icons-arrow-open-down')) {
+            $(r).removeClass('pkg-icons-arrow-open-down')
+                .addClass('pkg-icons-arrow-open-up');
+        } else if ($(r).hasClass('pkg-icons-arrow-open-up')) {
+            $(r).removeClass('pkg-icons-arrow-open-up')
+                .addClass('pkg-icons-arrow-open-down');
+        } else {
+            return true;
+        }
+    });
+}
+
+function getDeviceType() {
+            return 'pc';
+    }
+
+$(document).on('click', '.label-condition-checkbox', function() {
+    var target = $(this).parent().find('.checkbox-condition').children();
+    target.prop('checked', !target.prop('checked')).trigger('change');
+});
+
+function changeAroundPinZIndex(index) {
+    $.each(navitimeMap.parts.pins.aroundPins, function(i, aroundPin) {
+        if (i === index) {
+            aroundPin.pin.setZIndex(100);
+        } else {
+            aroundPin.pin.setZIndex(90);
+        }
+    });
+}
+
+function getJsonData(url, data, callback, headers) {
+    var deferred = $.Deferred(),
+        requestParam = getRequestParameter();
+
+    // 名前が空のパラメータはTomcat11以降400で拒否されるため除去する
+    delete data[''];
+
+    if (requestParam['lang']) {
+        data['lang'] = requestParam['lang'];
+    }
+    if (requestParam['_debug']) {
+        data['_debug'] = requestParam['_debug'];
+    }
+    if (requestParam['_draft']) {
+        data['_draft'] = requestParam['_draft'];
+        // 署名の値は外部へ中継する口（thirdPartyPath 等）に渡さない
+        // getRequestParameter は値の 2 つ目以降の '=' を落とし、署名末尾の '=' が欠けるため使わない
+        var signatureMatch = /[?&]signature=([^&]*)/.exec(window.location.search);
+        if (signatureMatch && /\/api\/(proxy2|proxy_hmd)(\/|$)/.test(url)) {
+            data['signature'] = decodeURIComponent(signatureMatch[1]);
+        }
+    }
+    if (requestParam['basis-time'] && !data['basis-time']) {
+        data['basis-time'] = requestParam['basis-time'];
+    }
+            if (requestParam['_draft'] !== 'data') {
+            data['ex-code'] = 'only.prior';
+        }
+            
+     // IE8, 9 は CORS に対応できないため、下記処理で対応する
+     $.ajaxPrefilter(function (options, originalOptions, jqXHR) {
+         if(originalOptions.type.toLowerCase() == 'get' && options.url.indexOf('api/proxy1') === -1){
+           var now = new Date();
+           var datetimeFormat = "" + now.getFullYear()  + ('0' + (now.getMonth() + 1)).slice(-2)  +('0' + now.getDate()).slice(-2);
+           options.data = jQuery.param($.extend(originalOptions.data||{}, {
+             timeStamp: datetimeFormat
+           }));
+         }
+       });
+
+     var ajaxOptions = {
+         type: 'get',
+         dataType: 'json',
+         url : url,
+         data: data,
+         success : function( json ){
+             // $.when() 使用時など、callback 関数がない場合は取得したデータを返却する
+             if (!callback) {
+                 deferred.resolve(json);
+             } else {
+                 deferred.resolve(callback(json));
+             }
+         },
+         error : function( json ){
+             deferred.reject();
+         }
+       };
+
+     if (headers) {
+         ajaxOptions.headers = headers;
+     }
+
+     $.ajax(ajaxOptions);
+
+    return deferred.promise();
+}
+
+function isInvisibleCategory(invisibleCategories, cateCode) {
+    var invisibleFlag = false;
+
+    $.each(invisibleCategories, function(i, invisibleCate) {
+        if (invisibleCate.length !== 2 && invisibleCate.length !== 4 && invisibleCate.length !== 7) {
+            return true;
+        }
+
+        if (cateCode.indexOf(invisibleCate) === 0) {
+            invisibleFlag = true;
+            return;
+        }
+    });
+
+    if (invisibleFlag) {
+        return true;
+    }
+
+    return;
+}
+
+//カテゴリコードから該当の並び順を取得します。
+function getCategoryListNo(categories, code) {
+	var listNo = 0,
+		category = getCategoryObj(categories, code);
+	if (category && category['list_no']){
+		listNo = category['list_no'];
+	}
+	return listNo;
+};
+
+//カテゴリコードから該当のカテゴリオブジェクトを取得します。
+function getCategoryObj(categories, code){
+	var categoryObj;
+	$.each(categories, function(i, category) {
+		if (category.code == code) {
+			categoryObj = category;
+			return false;
+		} else if (category.children) {
+			var result = getCategoryObj(category.children, code);
+			if (result) {
+				categoryObj = result;
+			}
+		}
+	});
+	return categoryObj;
+}
+
+function escapeHtml(str) {
+    str = str.replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    return str;
+}
+
+function unescapeHtml(str) {
+    str = str.replace('&amp;', '&')
+            .replace('&lt;', '<')
+            .replace('&gt;', '>')
+            .replace('&quot;', '"')
+            .replace('&#39;', "'");
+    return str;
+}
+
+function unescapeAllHtml(str) {
+    str = str.replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+    return str;
+}
+
+function selectMultiJson(multiJson, widgetName) {
+    if (typeof multiJson[widgetName] === 'undefined') {
+        return {};
+    }
+
+    return multiJson[widgetName];
+}
+
+function addRefererParam(url, referer) {
+    if (typeof url === 'undefined' || url === null
+            || typeof referer === 'undefined' || referer === null) {
+        return url;
+    }
+
+    // url は String ではなく location Object として渡される可能性があるので、String 型に変換して処理します
+    if (url.toString().indexOf("?") === -1) {
+        url = url + "?_from=" + referer;
+    } else {
+        url = url + "&_from=" + referer;
+    }
+    return url;
+}
+
+/**
+ * cookieの自動json化オプションを設定します
+ * @param  {boolean}    value      cookieをjson化するかどうか
+ */
+function setJsonCookie(value){
+    $.cookie.json = value
+}
+
+/**
+ * cookieの値を取り出します
+ * @param   {String}   name       取得するcookieの名称
+ * @return  {Object}   取得した値
+ */
+function getCookie(name){
+    return $.cookie(name);
+}
+
+/**
+ * cookieに値を追加します
+ * @param  {String}   name       cookieに保存する名称
+ * @param  {Object}   value      cookieの値
+ * @param  {Object}   options    pathや有効期限などの設定値
+ */
+function addCookie(name, value, options){
+    $.cookie(name, value, options);
+    return;
+}
+
+/**
+ * 頭文字毎にソートした住所データを作成します
+ * @param  {Object}   address      APIから返却された住所リスト(items)
+ * @return  {Object}   ソートされたデータ
+ */
+function createAddressInitialData(addresses){
+    var param = getRequestParameter(),
+        obj = {};
+    var lang = param['lang'] ? param['lang'] : 'ja';
+
+    if (!lang || lang === 'ja') {
+    	obj.addressList = {
+            a: [],
+            k: [],
+            s: [],
+            t: [],
+            n: [],
+            h: [],
+            m: [],
+            y: [],
+            r: [],
+            w: []
+        },
+        initialList = {
+            a: ['あ', 'い', 'う', 'え', 'お'],
+            k: ['か', 'き', 'く', 'け', 'こ', 'が', 'ぎ', 'ぐ', 'げ', 'ご'],
+            s: ['さ', 'し', 'す', 'せ', 'そ', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ'],
+            t: ['た', 'ち', 'つ', 'て', 'と', 'だ', 'ぢ', 'づ', 'で', 'ど'],
+            n: ['な', 'に', 'ぬ', 'ね', 'の'],
+            h: ['は', 'ひ', 'ふ', 'へ', 'ほ', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ'],
+            m: ['ま', 'み', 'む', 'め', 'も'],
+            y: ['や', 'ゐ', 'ゆ', 'ゑ', 'よ'],
+            r: ['ら', 'り', 'る', 'れ', 'ろ'],
+            w: ['わ', 'を', 'ん']
+        };
+    } else {
+        obj.addressList = {
+                a: [],
+                b: [],
+                c: [],
+                d: [],
+                e: [],
+                f: [],
+                g: [],
+                h: [],
+                i: [],
+                j: [],
+                k: [],
+                l: [],
+                m: [],
+                n: [],
+                o: [],
+                p: [],
+                q: [],
+                r: [],
+                s: [],
+                t: [],
+                u: [],
+                v: [],
+                w: [],
+                x: [],
+                y: [],
+                z: []
+            };
+    }
+
+    if (!lang || lang === 'ja') {
+        $.each(addresses, function(i, r) {
+            var initial = r.address.ruby.substr(0, 1);
+
+            if ($.inArray(initial, initialList.a) > -1 ) {
+                obj.addressList.a.push(r);
+            } else if ($.inArray(initial, initialList.k) > -1 ) {
+            	obj.addressList.k.push(r);
+            } else if ($.inArray(initial, initialList.s) > -1 ) {
+            	obj.addressList.s.push(r);
+            } else if ($.inArray(initial, initialList.t) > -1 ) {
+            	obj.addressList.t.push(r);
+            } else if ($.inArray(initial, initialList.n) > -1 ) {
+            	obj.addressList.n.push(r);
+            } else if ($.inArray(initial, initialList.h) > -1 ) {
+            	obj.addressList.h.push(r);
+            } else if ($.inArray(initial, initialList.m) > -1 ) {
+            	obj.addressList.m.push(r);
+            } else if ($.inArray(initial, initialList.y) > -1 ) {
+            	obj.addressList.y.push(r);
+            } else if ($.inArray(initial, initialList.r) > -1 ) {
+            	obj.addressList.r.push(r);
+            } else if ($.inArray(initial, initialList.w) > -1 ) {
+            	obj.addressList.w.push(r);
+            }
+        });
+
+        obj.existInitials = [];
+        $.each(initialList, function(i, r) {
+            if (obj.addressList[i].length > 0) {
+                obj.existInitials.push({
+                    initial_view: r[0],
+                    initial_en: i
+                });
+            }
+        });
+
+    } else {
+        $.each(addresses, function(i, r) {
+            var initial = r.address.name.substr(0, 1).toLowerCase();
+
+            obj.addressList[initial].push(r);
+        });
+
+        obj.existInitials = [];
+        $.each(obj.addressList, function(i, r) {
+            if (r.length > 0) {
+                obj.existInitials.push({
+                    initial_view: i.toUpperCase(),
+                    initial_en: i
+                });
+            }
+        });
+
+    }
+
+    $.each(obj.addressList, function(i, r) {
+        if (i.length > 0) {
+        	obj.addressList[i] = sortByRuby(r);
+        }
+    })
+
+	return obj;
+}
+
+/**
+ * 住所をふりがなでソートします。英語の時は名前でソートします
+ * @param  {Object}   address     住所リスト
+ * @return  {Object}   ソートされたデータ
+ */
+function sortByRuby(addressList) {
+    var temp = {},
+        rubyList = [],
+        sorted = [],
+        param = getRequestParameter();
+    var lang = param['lang'] ? param['lang'] : 'ja';
+
+    $.each(addressList, function(i, address) {
+        var ruby = null;
+        if (!lang || lang === 'ja') {
+            ruby = address.address.ruby;
+        } else {
+            ruby = address.address.name;
+        }
+        temp[ruby] = address;
+        rubyList.push(ruby);
+    });
+
+    rubyList.sort();
+
+    $.each(rubyList, function(i, ruby) {
+        sorted.push(temp[ruby]);
+    });
+
+    return sorted;
+}
+
+/**
+ * アクセスログを出力します。
+ * @param  {String}   parameters    集計用パラメータ
+ */
+window.sendAccessLog = function (parameters) {
+    $.ajax({
+        type: "HEAD",
+        url: "//pkg.navitime.co.jp/citrus/log/log.html?" + $.param(parameters),
+        cache: false,
+        async: false
+    });
+
+    // TDIM
+    fireGTMEvent(parameters, 'citrus-event-search');
+};
+
+/**
+ * GTM カスタムイベントを発行します。
+ * @param  {Object}   parameters    パラメータ
+ * @param  {String}   event         イベント名
+ */
+function fireGTMEvent(parameters, event) {
+    dataLayer.push({'params': parameters, 'event': event});
+}
+
+/**
+ * CV計測用のGTMイベントを発行します。
+ * @param {Object} parameters パラメータ
+ */
+function fireGTMCVEvent(parameters) {
+    // impはほぼ同時に複数起こりやすくTDへの送信で欠落しやすいのでランダムに遅らせる
+    if (parameters.action === 'imp') {
+        setTimeout(function() {
+            fireGTMEvent(parameters, 'citrus-event-log');
+        }, Math.random() * 1000);
+    } else {
+        fireGTMEvent(parameters, 'citrus-event-log');
+    }
+
+    // 計測確認用ログをeventcheck=trueというパラメータがあるとき出力
+    if (getRequestParameter()['eventcheck'] === 'true') {
+        console.log(parameters.action + ': ' + parameters.label);
+        console.log(parameters);
+    }
+}
+
+/**
+ * テキストの前後・内部の空白をトリミング・正規化します。
+ * @param text  テキスト
+ */
+function trimAndNormalize(text) {
+    if (!text) {
+        return '';
+    }
+
+    return text.trim().replace(/\s\s+/g, ' ')
+}
+
+/**
+ * 詳細テキスト内のボタンクリック時にモーダルを表示します。
+ * @param
+ */
+function openModalForDetailText() {
+    $('.detail-text-open-modal').on('click', function(e) {
+        e.preventDefault();
+        var closest = $(this).closest('[code]');
+        var code = '';
+        if (closest.length > 0) {
+            code = closest.attr('code');
+        }
+        $('.detail-text-modal-container[code=' + code + ']').css('display', 'flex');
+
+        if(getDeviceType() !== 'sp') {
+            $('.detail-text-modal-contents').children().each(function () {
+                if ($(this).children().length === 0) {
+                    $(this).wrap('<div>').wrap('<div>');
+                }
+                $(this).children().wrap('<div>').wrap('<div>');
+            });
+        }
+    });
+    $('.detail-text-modal-close').on('click', function(e) {
+        e.preventDefault();
+        $('.detail-text-modal-container').css('display', 'none');
+    });
+}
+
+function getAttributeValue(htmlString, tagName, attributeName) {
+    if (htmlString === undefined || htmlString === null) {
+        return null;
+    }
+    // HTML文字列をDOMに変換
+    var $doc = $($.parseHTML(htmlString));
+
+    // 指定されたタグを取得
+    var $element = $doc.filter(tagName);
+
+    // 属性の値を取得
+    if ($element.length > 0) {
+        return $element.attr(attributeName);
+    }
+
+    return htmlString;
+}
+
+/**
+ * 駐車場の状態を判定する関数
+ * @param {number} availableSpaces - 空き台数
+ * @param {number} totalCapacity - 総収容台数
+ * @returns {string} 'full' | 'crowded' | 'available'
+ */
+function getParkingStatus(availableSpaces, totalCapacity) {
+    if (availableSpaces === 0) {
+        return 'full';
+    }
+    const availableRate = availableSpaces / totalCapacity;
+    if (availableRate <= 0.3) {
+        return 'crowded';
+    }
+    return 'available';
+}
+
+// 都度かえるくんで設定するのも手間なので定義しておく
+// スクロールボタンを追加
+$('body').append("<div id='w_7_scroll_1_1_wrapper' style='cursor: pointer; position: fixed;z-index: 900;right: -100px;bottom: 32px;width: 40px;height: 40px;border-radius: 50%;background-color: #e6e6e6;' />");
+$('#w_7_scroll_1_1_wrapper').append("<span style='position: absolute;top: 0;bottom: 0;right: 0;left: 0;margin: auto;width: 1rem;height: 1rem;border-left: 2px solid #fff;border-bottom: 2px solid #fff;-webkit-transform: rotate(135deg);transform: rotate(135deg);box-sizing: border-box;' />");
+
+var scrollBtn = $('#w_7_scroll_1_1_wrapper');
+$(window).scroll(function () {
+    if ($(this).scrollTop() > 100) {scrollBtn.stop().animate({'right' : '0'}, 250);
+    } else {
+        scrollBtn.stop().animate({'right' : '-100px'}, 250);
+    }
+});
+scrollBtn.click(function () {
+    $('body,html').animate({scrollTop: 0}, 500);
+    return false;
+});
+
+
+var clearIcon = $('.copper-input-text-clear-icon');
+if (clearIcon.length > 0) {
+    var searchTextArea =  clearIcon.parent().find('input[type="text"]');
+    if (searchTextArea.length > 0) {
+
+        // フォームに文字がある時のみ表示
+        searchTextArea.on('input', function() {
+            if (!searchTextArea.val()) {
+                clearIcon.hide();
+                return;
+            }
+            clearIcon.show();
+        });
+
+        // 検索ボックスで✕ボタン押下時、入力文字をクリア
+        clearIcon.on('click', function () {
+            searchTextArea.val("");
+            clearIcon.hide();
+        });
+    }
+}
+
+// サイドメニューの出し入れを実装
+if (getDeviceType() !== "pc") {
+    $('.detailmap-cover').on('touchstart', function () {
+        $(this).hide();
+        $('.widgets-on-detailmap').hide();
+        $('.show-sidemenu-button').show();
+    });
+    $('.hide-sidemenu-button').on('touchstart', function () {
+        $('.widgets-on-detailmap').hide();
+        $('.show-sidemenu-button').show();
+    });
+    $('.show-sidemenu-button').on('touchstart', function () {
+        $(this).hide();
+        $('.detailmap-cover').show();
+        // PCのブラウザ上だと早く出過ぎてクリックイベントが反応してしまうので少しずらす
+        setTimeout(function () {
+            $('.widgets-on-detailmap').show();
+        }, 200);
+    });
+}
+
+/**
+ * opacityでスタイリングしたチェックボックスの切り替えイベントを実装します。
+ * 使用する際はチェックボックス(inputタグ)をcopper-check-markクラスでラップしてください。
+ * @param {String} opacityでの切り替えイベントを実装したい対象DOMセレクタ
+ * @return {void}
+ */
+themeUtil.setChangeEventOnOpacityToggle = function(targetSelector) {
+    $('.copper-check-mark>input').on('change', function () {
+        var tCheckMark = $(this).parent();
+        tCheckMark.closest(targetSelector).toggleClass('copper-inactive');
+        if (tCheckMark.hasClass('inactive')) {
+            tCheckMark.removeClass('inactive');
+            tCheckMark.addClass('active');
+        } else {
+            tCheckMark.removeClass('active');
+            tCheckMark.addClass('inactive');
+        }
+    })
+};
+
+/**
+ * 設定されている値を参照して、checkボックス反映を行います。
+ * 使用する際はチェックボックス(inputタグ)をcopper-check-markクラスでラップしてください。
+ * @param {String} opacityでの切り替えイベントを実装したい対象DOMセレクタ
+ * @return {void}
+ */
+themeUtil.deployEventOnOpacity = function(inputName, checkValues, allValues) {
+    $.each(allValues, function(i, val) {
+        var isCheck = checkValues.includes(val);
+        var inputclass = `[name=${inputName}][value=${val}]`;
+        $(`.copper-check-mark>${inputclass}`).prop('checked', isCheck);
+        var tCheckMark = $(`.copper-check-mark>${inputclass}`).parent();
+        if (isCheck) {
+            if (tCheckMark.hasClass('inactive')) {
+                tCheckMark.removeClass('inactive');
+                tCheckMark.addClass('active');
+            }
+        } else {
+            if (tCheckMark.hasClass('active')) {
+                tCheckMark.removeClass('active');
+                tCheckMark.addClass('inactive');
+            }
+        }
+    })
+};
+/**
+ * inputのcheckedの状態でopacityでスタイリングしたチェックボックスを切り替えます。
+ * 使用する際はチェックボックス(inputタグ)をcopper-check-markクラスでラップしてください。
+ * @param {String} opacityでの切り替えを実装したい対象DOMセレクタ内のinputタグ
+ * @return {void}
+ */
+themeUtil.changeOpacityToggleChecked = function(targetSelector) {
+    var tCheckMark = $(targetSelector).parent();
+    if($(targetSelector).prop('checked') == true) {
+        if(tCheckMark.hasClass('inactive')) {
+            if (!tCheckMark.parents('.copper-inactive').length) {
+                return
+            }
+            tCheckMark.parents('.copper-inactive').toggleClass('copper-inactive');
+            tCheckMark.removeClass('inactive');
+            tCheckMark.addClass('active');
+        }
+    } else {
+        if(tCheckMark.hasClass('active')) {
+            tCheckMark.removeClass('active');
+            tCheckMark.addClass('inactive');
+        }
+    }
+};
+
+/**
+ * 対象DOMの直下をDOMをaタグでラップさせます。
+ * 店舗情報の行など、PCとスマホでリンクの範囲が違いをカバーします。
+ * @param {String} 対象DOMのセレクタ
+ * @param {String} 対象DOMの直下に移動し、ラップさせたいaタグのセレクタ
+ * @return {void}
+ */
+themeUtil.changeDomToLink = function(targetSelector, aSelector) {
+    var cloneADom = $(aSelector).clone(true);
+
+    // aタグ内の文字は元の位置に保持しておくための処理
+    cloneADom.text("");
+    var originParent = $(aSelector).parent();
+    var originText = $(aSelector).text();
+
+    $(aSelector).remove();
+    $(targetSelector).wrapInner(cloneADom);
+    originParent.append(originText);
+};
+
+/**
+ * 移動手段アイコンに右矢印アイコンを挿入します。
+ * @param {String} アイコンをラップしているDOMのセレクタ
+ * @param {String} 矢印アイコンに付加したいクラス名
+ * @return {void}
+ */
+themeUtil.moveIconsFix = function(wrapIconSelector, addClassName) {
+    var moveTypes = $(wrapIconSelector);
+    if (moveTypes.length === 0) {
+        return;
+    }
+    moveTypes.each(function(i, moveType) {
+        var moveIcons = $(moveType).children();
+        if (moveIcons.length < 2) {
+            return true;
+        }
+        var cloneMoveType = $(moveType).clone(true).empty();
+        moveIcons.each(function(j, moveIcon) {
+            cloneMoveType.append(moveIcon);
+            if (j === moveIcons.length - 1) {
+                return false;
+            }
+            if (addClassName) {
+                cloneMoveType.append($('<i class="pkg-icons pkg-icons-arrow-right ' + addClassName + '"></i>'));
+            } else {
+                cloneMoveType.append($('<i class="pkg-icons pkg-icons-arrow-right"></i>'));
+            }
+
+        });
+        $(moveType).after(cloneMoveType);
+        $(moveType).remove();
+    });
+};(function($) {
+    $('#w_7_arealist_2_1-show-by-map').on('click', function() {
+        var param = {};
+
+                        var href = '//shop.doutor.co.jp/doutor/spot/list/map?address=13&search=address' + '';
+        if (!!$.param(param)) {
+            href += '&' + $.param(param);
+        }
+        window.location.href = href;
+    });
+})(jQuery);
+(function($) {
+    var url = location.href,
+        customizedUrl = "";
+    if (customizedUrl) {
+        url = customizedUrl;
+    }
+
+    // パン屑パラメータ削除
+    url = replaceUrl(url, "bc=", "&", "");
+
+    if (url.indexOf("/print") !== -1) {
+        // URLを店舗詳細ページへ変更
+        url = replaceUrl(url, "/print", "?", "/detail");
+        
+        // パラメータのcode以外を削除
+        var codeSstart = url.indexOf("code");
+        if (codeSstart !== -1) {
+            var codeEnd = url.indexOf("&", codeSstart);
+            var codeParam = "";
+            if (codeEnd === -1) {
+                codeParam = url.substring(codeSstart);
+            } else {
+                codeParam = url.substring(codeSstart, codeEnd);
+            }
+            url = url.split('?')[0] + '?' + codeParam;
+        }
+    }
+
+    new QRCode(document.getElementById("w_7_qrfooter_1_1-qr-img"), {
+        text: addRefererParam(url, 'qr'),
+        width: 80,
+        height: 80,
+        correctLevel : QRCode.CorrectLevel.L
+    });
+    
+    function replaceUrl(url, baseWord, endWord, replaceWord) {
+        var start = url.indexOf(baseWord);
+        if (start !== -1) {
+            var end = url.indexOf(endWord, start);
+            var param = "";
+            if (end === -1) {
+                param = url.substring(start);
+            } else {
+                param = url.substring(start, end);
+            }
+            url = url.replace(param, replaceWord);
+        }
+        return url;
+    }
+
+})(jQuery);
+
+        
+    });
+    </script>
+
+</html>

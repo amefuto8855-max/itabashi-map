@@ -1,0 +1,24 @@
+# ok
+User-agent: *
+Allow: /
+
+# --- AI検索クローラー（明示許可） ---
+# 注意: robots.txt は最も具体的にマッチしたグループ1つだけが適用される。
+# 将来 User-agent: * に Disallow を追加する場合、以下の各グループにも
+# 同じ Disallow をミラーしないと、これらのボットには適用されない。
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://shop.pronto.co.jp/sitemap.xml

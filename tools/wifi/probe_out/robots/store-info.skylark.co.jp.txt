@@ -1,4 +1,0 @@
-# ok
-User-agent: *
-Allow: /
-Sitemap: https://store-info.skylark.co.jp/sitemap.xml

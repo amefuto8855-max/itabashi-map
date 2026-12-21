@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>店舗案内結果 | 店舗案内 | モスバーガー公式サイト</title>
+<script src="/common/js/gtm.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="モスバーガーの店舗案内ページ。店舗案内結果の選択画面です。">
+<meta name="keywords" content="モス,モスバーガー,MOS,MOS BURGER,店舗案内,店舗,店舗詳細,店舗案内">
+<meta property="og:title" content="店舗案内結果 | 店舗案内 | モスバーガー公式サイト">
+<meta property="og:description" content="モスバーガーの店舗案内ページ。店舗案内結果の選択画面です。">
+<meta property="og:image" content="https://www.mos.jp/apple-touch-icon-precomposed.png">
+<meta property="fb:app_id" content="333980463434050">
+<meta property="og:site_name" content="モスバーガー">
+<meta property="og:type" content="company">
+<meta property="og:local" content="ja_JP">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/x-icon" href="https://www.mos.jp/favicon.ico">
+<link rel="apple-touch-icon-precomposed" href="https://www.mos.jp/apple-touch-icon-precomposed.png">
+<link rel="stylesheet" href="/common/js/libs/swiper/swiper-bundle.min.css">
+<link rel="stylesheet" href="/common/css/default.css">
+<link rel="stylesheet" href="/common/css/style.css?v3">
+<link rel="preload" href="/data/shop/shop.json" as="fetch">
+<script src="/common/js/libs/jquery-3.6.0.min.js"></script>
+</head>
+<body id="page-shop">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6ZLXVD"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="header"></div>
+<main id="main-container">
+  <div class="lower-nav shop">
+    <div class="button-toggle sp">店舗検索</div>
+    <nav>
+      <ul>
+        <li><a href="/shop/">店舗検索TOP</a></li>
+        <li><a href="https://global.mos.jp/" class="blank" target="_blank">海外のモス<i></i></a></li>
+        <li><a href="/shop/group/">グループ店舗紹介</a></li>
+        <li><a href="https://mos-recruit.net/jobfind-pc/" class="blank" target="_blank">アルバイト・パート募集<i></i></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div id="view" class="noactive">
+    <component-breadcrumbs></component-breadcrumbs>
+    <component-pref></component-pref>
+    <component-city></component-city>
+    <component-result-head></component-result-head>
+    <component-result-shop></component-result-shop>
+    <component-result-group></component-result-group>
+    <component-result-not></component-result-not>
+    <component-result-icon></component-result-icon>
+    <div class="shop-result-banner" :class="{active:isResult}">
+      <div class="wrap">
+        <ul class="shop-banner-list">
+          <li><a href="/service/mosca/"><img src="/common/shop/image/mosca_2.png" alt="便利でおとく。ギフトにもなるモスカード。"></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+<section id="net_app_web"></section>
+<footer></footer>
+<script src="/common/js/libs/swiper/swiper-bundle.min.js"></script>
+<script src="/common/js/libs/jquery.cookie.js"></script>
+<script src="/common/js/libs/vue.global.prod.js"></script>
+<script src="/common/js/libs/axios/axios.min.js"></script>
+<script src="/common/js/script.js"></script>
+<script src="/common/shop/js/search.js"></script>
+</body>
+</html>

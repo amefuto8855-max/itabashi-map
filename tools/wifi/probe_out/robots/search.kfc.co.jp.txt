@@ -1,4 +1,0 @@
-# ok
-User-agent: *
-Allow: /
-Sitemap: https://search.kfc.co.jp/sitemap.xml
