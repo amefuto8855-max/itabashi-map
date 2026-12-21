@@ -1,8 +1,4 @@
-https://shop.tullys.co.jp/tokyo
-https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/toshima-ku/
-https://www.ginza-renoir.co.jp/shopsearch/javascripts/utils.js
-https://shop.pronto.co.jp/all/?keywords=%E8%B1%8A%E5%B3%B6%E5%8C%BA
-https://shop.pronto.co.jp/all/?service=1384272c-059e-11ee-9797-0a58a9feac02
-https://search.freshnessburger.co.jp/all/?equipment=164488d4-7b31-11ef-a45f-0a58a9feac02
-https://eu.komeda.co.jp/v1/hp/shop/373
-https://c-united.co.jp/store/request_search/?bounds=35.74,35.78,139.64,139.70
+https://www.ginza-renoir.co.jp/shopsearch/shopsearch.json
+https://shop.pronto.co.jp/detail/46/
+https://search.freshnessburger.co.jp/detail/3031509/
+https://shop.tullys.co.jp/saitama
