@@ -1,0 +1,179 @@
+# ok
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>FRESHNESS BURGER フレッシュネスバーガー</title>
+<meta name="description" content="大人がくつろげるバーガーカフェ。素材にこだわるのはもちろんのこと、その素材をきちんと扱おうと、商品はできるだけ手作りしています。安心して食べられたり、ヘルシーだったり、作った人の気持ちが伝わってきたり、味覚だけでなく、心も満たされるのがFRESHNESS BURGERの「おいしさ」です。">
+<meta name="viewport" content="width=device-width">
+<meta property="og:image" content="https://www.freshnessburger.co.jp/images/ogp.png">
+<meta property="og:url" content="https://www.freshnessburger.co.jp/robots.txt">
+<meta property="og:title" content="FRESHNESS BURGER フレッシュネスバーガー"> 
+<meta property="og:description" content="大人がくつろげるバーガーカフェ。素材にこだわるのはもちろんのこと、その素材をきちんと扱おうと、商品はできるだけ手作りしています。安心して食べられたり、ヘルシーだったり、作った人の気持ちが伝わってきたり、味覚だけでなく、心も満たされるのがFRESHNESS BURGERの「おいしさ」です。"> 
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="shortcut icon" href="/images/favicon.ico">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<link href="https://fonts.googleapis.com/css?family=Lato:900|Noto+Sans+JP:400,700&display=swap&subset=japanese" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?ver=260708_110216">
+<link rel="stylesheet" href="/css/style2.css?ver=260423_175431">
+<link rel="stylesheet" href="/css/style3.css?ver=251001_110450">
+<script src="/js/jquery.js" type="text/javascript" ></script>
+<script src="/js/velocity.js?ver=190612" type="text/javascript" ></script>
+<script src="/js/functions.js?ver=250624_121628" type="text/javascript" ></script>  
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W7HZCPC');</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body class="  robots.txt" data-slug="robots.txt">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W7HZCPC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
+<div id="container">
+<header id="header"><div class="header_inner">
+  <h1 class="header_logo"><a href="/" class="header_logo_link"><img class="header_logo_img" src="/images/header_logo.png" width="150" height="46" alt="FRESHNESS BURGER フレッシュネスバーガー"></a></h1>
+  <div class="header_nav">
+    <div class="header_nav_links">
+       <a class="header_nav_link header_nav_link-menu" href="/menu">メニュー</a>
+       <a class="header_nav_link header_nav_link-brandnews" href="/brandnews">ニュース</a>
+       <a class="header_nav_link header_nav_link-story" href="/story">ストーリー</a>
+              <a class="header_nav_link header_nav_link-shop" href="https://search.freshnessburger.co.jp/"><span class="header_nav_link_txt">ショップ</span></a>
+       <a class="header_nav_link header_nav_link-recruit" href="https://freshnessburger-job.net/jobfind-pc/" target="_blank"><span class="header_nav_link_txt">アルバイト募集</span></a>
+    </div>
+  </div>
+  <a class="nav_btn"><span class="nav_btn_txt">SERVICE</span></a>
+</div></header>
+<nav class="overlay_nav"><div class="overlay_nav_inner">
+			<div class="overlay_nav_items overlay_nav_items-main">
+				<a class="overlay_nav_item overlay_nav_item-top" href="/">トップ</a>
+				<a class="overlay_nav_item overlay_nav_item-store" href="https://search.freshnessburger.co.jp/">店舗検索</a>
+				<a class="overlay_nav_item overlay_nav_item-menu" href="/menu">メニュー</a>
+			</div>
+			<div class="overlay_nav_items overlay_nav_items-main">
+				<a class="overlay_nav_item overlay_nav_item-story" href="/story">ブランドストーリー</a>
+				<a class="overlay_nav_item overlay_nav_item-kodawari" href="/kodawari">4つのこだわり</a>
+				<a class="overlay_nav_item overlay_nav_item-recruit" href="https://freshnessburger-job.net/jobfind-pc/" target="_blank">アルバイト募集</a>
+							</div>
+			<div class="overlay_nav_items-subs">
+        <div class="overlay_nav_items overlay_nav_items-sub">
+          <a class="overlay_nav_item" href="/brandnews">ブランドニュース</a>
+                    <a class="overlay_nav_item" href="/gift?utm_source=hp&utm_medium=giftee">eGift</a>
+                    <a class="overlay_nav_item" href="/app">アプリについて</a>
+          <a class="overlay_nav_item" href="/card">フレッシュネスCWGカード</a>
+          <a class="overlay_nav_item" href="https://search.freshnessburger.co.jp/all/?delivery=UberEats">デリバリー</a>
+          <a class="overlay_nav_item" href="/qa">よくある質問</a>
+          <a class="overlay_nav_item" href="/payment/">各種決済サービス</a>
+        </div>
+        <div class="overlay_nav_items overlay_nav_items-sub">
+          <a class="overlay_nav_item" href="/corporate/recruit" target="_blank">採用情報</a>
+          <a class="overlay_nav_item" href="/corporate/fc" target="_blank">フランチャイズ募集</a>
+          <a class="overlay_nav_item" href="/corporate/housing" target="_blank">物件募集</a>
+          <a class="overlay_nav_item" href="/corporate/aboutsite" target="_blank">サイトのご利用について</a>
+          <a class="overlay_nav_item" href="/corporate/privacy" target="_blank">プライバシーポリシー</a>
+          <a class="overlay_nav_item" href="/corporate/socialmediapolicy" target="_blank">ソーシャルメディアポリシー</a>
+          <a class="overlay_nav_item" href="/corporate/contact" target="_blank">お問い合わせ</a>
+          <a class="overlay_nav_item" href="/junglecafe" target="_blank">ジャングルカフェ店メニュー</a>
+          <a class="overlay_nav_item" href="https://www.freshness-bakery.com/" target="_blank">FRESHNESSパン工房</a>
+          <a class="overlay_nav_item" href="https://cheesenessburger.com/" target="_blank">Cheeseness Burger</a>
+          <a class="overlay_nav_item" href="/corporate" target="_blank">コーポレートサイト</a>
+        </div>
+			</div>
+</div></nav>
+
+<div class="bread">
+  <ol class="bread_list" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li class="bread_list_item" itemprop="itemListElement" itemscope
+        itemtype="https://schema.org/ListItem">
+      <a class="bread_list_item_link" href="/" itemprop="item"><span class="bread_list_item_link_txt" itemprop="name">トップ</span></a>
+      <meta itemprop="position" content="1" />
+    </li>
+     <li class="bread_list_item" itemprop="itemListElement" itemscope
+        itemtype="https://schema.org/ListItem">
+      <a class="bread_list_item_link" href="/robots.txt" itemprop="item"><span class="bread_list_item_link_txt" itemprop="name"></span></a>
+      <meta itemprop="position" content="2" />
+    </li>     
+    
+  </ol>
+</div><!-- /.bread-->
+<article class="contents">
+  <div class="contents_header" style="display: flex;justify-content: center;align-items: center; letter-spacing: 2px;">
+    <h1>NOT FOUND<!--10.0.0.6--></h1>
+  </div>
+  <div class="post_contents">
+    <p class="lead" style="text-align: center">ページがみつかりませんでした。<br>申し訳ありませんがトップページより<br>コンテンツをお探しください。</p>
+    <div class="btns">
+      <a  class="btn" href="./">トップページへ</a>
+    </div>
+  </div>
+	<div class="other_contents">
+		<div class="other_contents_bnrs">
+			<a class="other_contents_bnr more_bnr" href="/story">
+				<img class="other_contents_bnr_img" src="/images/bnr_story.jpg" width="385" height="236" alt="日本生まれのこだわりハンバーガー">
+			</a><a class="other_contents_bnr more_bnr" href="/kodawari">
+				<img class="other_contents_bnr_img" src="/images/bnr_kodawari.jpg" width="385" height="236" alt="4つのこだわり">
+			</a>
+		</div>
+	</div><!-- .other_contents -->
+</article><footer id="footer">
+  <div class="footer_bnrs">
+    <div class="footer_bnr footer_bnr-footer_sns"><span class="footer_bnr_txt">SNSもチェック！</span><div class="footer_bnr_btns"><a class="btn_icon_insta" href="https://www.instagram.com/freshness_1992/" target="_blank"></a><a class="btn_icon_tw" href="https://x.com/Freshness_1992" target="_blank"></a></div></div>
+  </div>
+	<nav class="footer_nav">
+		<div class="footer_nav_items_wrapper">
+			<div class="footer_nav_items">
+				<a class="footer_nav_item_t" href="/">トップ</a>
+				<a class="footer_nav_item_t" href="https://search.freshnessburger.co.jp/">店舗検索</a>
+				<a class="footer_nav_item_t" href="/brandnews">ブランドニュース</a>
+			</div>
+      <div class="footer_nav_items">
+				<a class="footer_nav_item_t" href="/menu">メニュー</a>
+				<a class="footer_nav_item_a" href="/menu/hamburger">ハンバーガー</a>
+				<a class="footer_nav_item_a" href="/menu/set">セットメニュー</a>
+				<a class="footer_nav_item_a" href="/menu/sidemenu">サイドメニュー</a>
+				<a class="footer_nav_item_a" href="/menu/beverage">ドリンク</a>
+				<a class="footer_nav_item_a" href="/menu/sweets">スイーツ</a>
+				<a class="footer_nav_item_a" href="/menu/frebar">フレバル</a>
+				<a class="footer_nav_item_a" href="/menu/kids">キッズセット</a>
+				<a class="footer_nav_item_a" href="/menu/morning">モーニングメニュー</a>
+			</div>
+			<div class="footer_nav_items">
+				<a class="footer_nav_item_t" href="/story">ブランドストーリー</a>
+				<a class="footer_nav_item_t" href="/kodawari">4つのこだわり</a>
+				<a class="footer_nav_item_a" href="/kodawari/patty">こだわりのパティ</a>
+				<a class="footer_nav_item_a" href="/kodawari/vegetable">こだわりの野菜</a>
+				<a class="footer_nav_item_a" href="/kodawari/potato">こだわりの国産フライドポテト</a>
+				<a class="footer_nav_item_a" href="/kodawari/coffee">こだわりの本格コーヒー</a>
+								<a class="footer_nav_item_t" href="/qa">よくある質問</a>
+				<a class="footer_nav_item_t" href="/corporate/contact" target="_blank">お問い合わせ</a>
+				<a class="footer_nav_item_t" href="/payment/">各種決済サービス</a>
+			</div>
+			<div class="footer_nav_items footer_nav_items-sub">
+				<a class="footer_nav_item_t" href="/app">公式アプリ</a>
+								<a class="footer_nav_item_t" href="/gift?utm_source=hp&utm_medium=giftee">eGift</a>
+								<a class="footer_nav_item_t" href="/card">フレッシュネスCWGカード</a>
+				<a class="footer_nav_item_t" href="https://search.freshnessburger.co.jp/all/?delivery=UberEats" target="_blank">デリバリー</a>
+				<a class="footer_nav_item_t" href="/corporate/aboutsite" target="_blank">サイトのご利用について</a>
+				<a class="footer_nav_item_t" href="/corporate/privacy" target="_blank">プライバシーポリシー</a>
+				<a class="footer_nav_item_t" href="/corporate/socialmediapolicy" target="_blank">ソーシャルメディアポリシー</a><br class="forSP">
+				<a class="footer_nav_item_t" href="/junglecafe" target="_blank" style="font-weight: bold">ジャングルカフェ店メニュー</a><br class="forSP">
+				<a class="footer_nav_item_t" href="https://www.freshness-bakery.com/" target="_blank" style="font-weight: bold">FRESHNESSパン工房</a><br class="forSP">
+				<a class="footer_nav_item_t" href="https://cheesenessburger.com/" target="_blank" style="font-weight: bold">Cheeseness Burger</a>
+    		<a class="footer_nav_item_corp" href="/corporate/" target="_blank">コーポレートサイト</a>
+			</div>
+		</div>
+	</nav>
+	<div id="copyright">&copy; FRESHNESS</div>
+</footer><!--/#footer-->
+</div><!--/#container-->
+
+</body>
+</html>

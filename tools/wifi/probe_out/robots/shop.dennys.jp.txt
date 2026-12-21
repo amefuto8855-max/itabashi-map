@@ -1,0 +1,4 @@
+# ok
+User-agent: *
+Allow: /
+Sitemap: https://shop.dennys.jp/sitemap.xml

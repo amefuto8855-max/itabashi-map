@@ -1,0 +1,3 @@
+# ok
+User-Agent: Googlebot
+Sitemap: https://www.tullys.co.jp/sitemap.xml

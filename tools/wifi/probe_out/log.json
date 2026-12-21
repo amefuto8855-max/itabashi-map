@@ -1,0 +1,186 @@
+[
+ {
+  "url": "https://map.mcdonalds.co.jp/map/13646",
+  "status": 200,
+  "final": "https://map.mcdonalds.co.jp/map/13646",
+  "type": "text/html; charset=utf-8",
+  "bytes": 39399,
+  "file": "map.mcdonalds.co.jp/72cea3a4__map_13646_.html"
+ },
+ {
+  "url": "https://store.starbucks.co.jp/detail-1361/",
+  "status": 200,
+  "final": "https://store.starbucks.co.jp/detail-1361/",
+  "type": "text/html",
+  "bytes": 56415,
+  "file": "store.starbucks.co.jp/98440ce7__detail-1361__.html"
+ },
+ {
+  "url": "https://store.starbucks.co.jp/",
+  "status": 200,
+  "final": "https://store.starbucks.co.jp/",
+  "type": "text/html",
+  "bytes": 60180,
+  "file": "store.starbucks.co.jp/cde71861___.html"
+ },
+ {
+  "url": "https://search.kfc.co.jp/map/3088",
+  "status": 200,
+  "final": "https://search.kfc.co.jp/map/3088",
+  "type": null,
+  "bytes": 45680,
+  "file": "search.kfc.co.jp/74ba7d10__map_3088_.html"
+ },
+ {
+  "url": "https://shop.dennys.jp/map/21974/",
+  "status": 200,
+  "final": "https://shop.dennys.jp/map/21974/",
+  "type": null,
+  "bytes": 58277,
+  "file": "shop.dennys.jp/1da7fb0d__map_21974__.html"
+ },
+ {
+  "url": "https://store-info.skylark.co.jp/yumean/map/130527/",
+  "status": 200,
+  "final": "https://store-info.skylark.co.jp/yumean/map/130527/",
+  "type": null,
+  "bytes": 271538,
+  "file": "store-info.skylark.co.jp/3a989dcd__yumean_map_130527__.html"
+ },
+ {
+  "url": "https://store-info.skylark.co.jp/",
+  "status": 200,
+  "final": "https://store-info.skylark.co.jp/",
+  "type": null,
+  "bytes": 95045,
+  "file": "store-info.skylark.co.jp/01664bb1___.html"
+ },
+ {
+  "url": "https://c-united.co.jp/store/detail/065062/",
+  "status": 200,
+  "final": "https://c-united.co.jp/store/detail/065062/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 15678,
+  "file": "c-united.co.jp/5322b1e9__store_detail_065062__.html"
+ },
+ {
+  "url": "https://c-united.co.jp/store/detail/066028/",
+  "status": 200,
+  "final": "https://c-united.co.jp/store/detail/066028/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 15732,
+  "file": "c-united.co.jp/e8564ca2__store_detail_066028__.html"
+ },
+ {
+  "url": "https://c-united.co.jp/store/",
+  "status": 404
+ },
+ {
+  "url": "https://www.doutor.co.jp/dcs/",
+  "status": 200,
+  "final": "https://www.doutor.co.jp/dcs/",
+  "type": "text/html;charset=utf-8",
+  "bytes": 44828,
+  "file": "www.doutor.co.jp/71beed2a__dcs__.html"
+ },
+ {
+  "url": "https://shop.doutor.co.jp/",
+  "status": 200,
+  "final": "https://shop.doutor.co.jp/doutor/",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 340422,
+  "file": "shop.doutor.co.jp/d2906e3a___.html"
+ },
+ {
+  "url": "https://www.mos.jp/shop/",
+  "status": 200,
+  "final": "https://www.mos.jp/shop/",
+  "type": "text/html",
+  "bytes": 18075,
+  "file": "www.mos.jp/0f7da75c__shop__.html"
+ },
+ {
+  "url": "https://www.komeda.co.jp/search/",
+  "status": 200,
+  "final": "https://www.komeda.co.jp/shop/",
+  "type": "text/html",
+  "bytes": 32128,
+  "file": "www.komeda.co.jp/578907be__search__.html"
+ },
+ {
+  "url": "https://www.tullys.co.jp/store/",
+  "status": 404
+ },
+ {
+  "url": "https://www.ginza-renoir.co.jp/",
+  "status": 200,
+  "final": "https://www.ginza-renoir.co.jp/",
+  "type": "text/html",
+  "bytes": 31750,
+  "file": "www.ginza-renoir.co.jp/cb8d2a44___.html"
+ },
+ {
+  "url": "https://www.saint-marc-hd.com/saintmarccafe/",
+  "status": 200,
+  "final": "https://www.saint-marc-hd.com/saintmarccafe/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 84947,
+  "file": "www.saint-marc-hd.com/ec047e61__saintmarccafe__.html"
+ },
+ {
+  "url": "https://www.pronto.co.jp/",
+  "status": 200,
+  "final": "https://www.pronto.co.jp/",
+  "type": "text/html;charset=utf-8",
+  "bytes": 26590,
+  "file": "www.pronto.co.jp/5290b938___.html"
+ },
+ {
+  "url": "https://www.pokkacreate.co.jp/",
+  "robots": "NG"
+ },
+ {
+  "url": "https://www.misterdonut.jp/",
+  "status": 200,
+  "final": "https://www.misterdonut.jp/",
+  "type": null,
+  "bytes": 52606,
+  "file": "www.misterdonut.jp/ac351172___.html"
+ },
+ {
+  "url": "https://www.hoshinocoffee.com/",
+  "status": 200,
+  "final": "https://www.hoshinocoffee.com/",
+  "type": "text/html",
+  "bytes": 24597,
+  "file": "www.hoshinocoffee.com/354da1d5___.html"
+ },
+ {
+  "url": "https://www.ueshima-coffee-ten.jp/",
+  "status": 200,
+  "final": "https://www.ueshima-coffee-ten.jp/",
+  "type": "text/html; charset=utf-8",
+  "bytes": 40280,
+  "file": "www.ueshima-coffee-ten.jp/6975dc28___.html"
+ },
+ {
+  "url": "https://www.royalhost.jp/",
+  "status": 200,
+  "final": "https://www.royalhost.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 26004,
+  "file": "www.royalhost.jp/94b7d7a9___.html"
+ },
+ {
+  "url": "https://www.coco-s.co.jp/",
+  "robots": "NG"
+ },
+ {
+  "url": "https://www.freshnessburger.co.jp/",
+  "status": 200,
+  "final": "https://www.freshnessburger.co.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 33805,
+  "file": "www.freshnessburger.co.jp/ef7da569___.html"
+ }
+]

@@ -1,0 +1,6 @@
+# ok
+User-Agent:*
+Disallow:
+
+Sitemap: https://map.mcdonalds.co.jp/sitemap.xml
+Sitemap: https://map.mcdonalds.co.jp/sitemap_fp.xml

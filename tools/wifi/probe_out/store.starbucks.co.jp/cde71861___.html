@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+<meta name="description" content="スターバックス コーヒー ジャパンの店舗を、住所・最寄駅・現在地などからお探しいただけます。">
+<meta property="og:title" content="店舗検索｜スターバックス コーヒー ジャパン">
+<meta property="og:description" content="スターバックス コーヒー ジャパンの店舗を、住所・最寄駅・現在地などからお探しいただけます。">
+<meta property="og:image" content="https://d3vgbguy0yofad.cloudfront.net/images/og/new.jpg">
+<meta property="og:url" content="https://store.starbucks.co.jp">
+<link rel="canonical" href="https://store.starbucks.co.jp">
+    
+<title>店舗検索｜スターバックス コーヒー ジャパン</title>
+    <script type="application/ld+json" id="meta_pankuzu"></script>
+    <meta charset="utf-8" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Reset and Common CSS -->
+    <link rel="stylesheet" href="/store_vue/css/reset.css" />
+    <link rel="stylesheet" href="/store_vue/css/common.css" />
+    <link rel="stylesheet" href="/store_vue/css/components.css" />
+
+    <!-- component CSS -->
+    <link rel="stylesheet" href="/store_common/carousel/styles.css"/>
+    <link rel="stylesheet" href="/store_vue/components/close-btn/style.css"/>
+    <link rel="stylesheet" href="/store_vue/components/select-label/styles.css"/>
+    <link rel="apple-touch-icon" href="//d3vgbguy0yofad.cloudfront.net/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="//d3vgbguy0yofad.cloudfront.net/android-chrome-192x192.png" sizes="192x192">
+<link rel="icon" href="//d3vgbguy0yofad.cloudfront.net/favicon.ico" type="image/ico">
+<link rel="icon" href="//d3vgbguy0yofad.cloudfront.net/favicon.svg" type="image/svg+xml">
+<link media="all" rel="stylesheet" href="//d3vgbguy0yofad.cloudfront.net/common/css/header_footer.css?ver=20220930" type="text/css" />
+<link media="all" rel="stylesheet" href="//asset.menu.starbucks.co.jp/css/item-history.css" type="text/css" /><!--lambda@edgeで使用のため削除禁止-->
+    <script src="//d3vgbguy0yofad.cloudfront.net/common/js/subdomain.js?ver=20141001" charset="UTF-8"></script>
+<script src="//d3vgbguy0yofad.cloudfront.net/common/js/header_footer.js?ver=20220930" charset="UTF-8"></script>
+<script src="//d3vgbguy0yofad.cloudfront.net/common/js/dyf/beverage_comment.js" charset="UTF-8"></script>
+<script src="//d3vgbguy0yofad.cloudfront.net/common/js/swiper/swiper-bundle.min.js" charset="UTF-8"></script>
+<script>
+window.onpageshow = () => {
+      let script = document.createElement('script');
+      script.setAttribute('src', '//asset.menu.starbucks.co.jp/js/item-history.js');
+      document.body.appendChild(script);
+}
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TQDTRRG');</script>
+
+<script>
+var auth_cookie_match = document.cookie.match(/5e81a41e977d37ba4a7770fc0a16ca1a=(\w+)/);
+var m0laqeatfw3ayw5ld3i587e0xtqmhbpf = "";
+if(auth_cookie_match && auth_cookie_match[1]){
+  m0laqeatfw3ayw5ld3i587e0xtqmhbpf = auth_cookie_match[1];
+}
+</script>
+<!--lambda@edgeで使用のため削除禁止-->
+    <!-- +++++ local css +++++ -->
+    <link rel="stylesheet" href="/store_vue/css/style.css" />
+    <link rel="stylesheet" href="/store_vue/css/searching/styles.css" />
+    <link rel="stylesheet" href="/store_vue/css/modal/style.css" />
+    <link rel="stylesheet" href="/store_vue/css/map/style.css" />
+    <link rel="stylesheet" href="/store_vue/css/store-content/style.css" />
+    <!-- +++++ /local css +++++ -->
+
+    <!-- +++++ /local script +++++ -->
+    <!-- Common script -->
+    <script src="/store_vue/js/jquery.min.js"></script>
+  
+    <!-- +++++ local script +++++ -->
+    <script src="/store_vue/js/script.js" defer></script>
+    <script src="/store_vue/js/navitime.js" type="text/javascript"></script>
+    <script src="/store_vue/js/store.js" defer></script>
+    <script src="/store_vue/js/vue.develop.js" defer></script>
+    <script src="/store_vue/js/axios.min.js" defer></script>
+    <script src="/store_vue/js/vue-router.js" defer></script>
+    <script src="/store_vue/js/index.vue.js" defer></script>
+    <script src="/store_common/carousel/swiper/swiper-bundle.min.js" defer></script>
+    <script src="/store_common/carousel/swiper.js" defer></script>
+  
+
+    <script>
+      let BASE_URL = 'https://hn8madehag.execute-api.ap-northeast-1.amazonaws.com/prd-2019-08-21/storesearch'
+      let STR_CS_DATA_TYPE = 'prd'
+      let SIZE = 100
+      let ASSET_PREFIX = 'https://store.starbucks.co.jp'
+      let STORE_HOST = 'https://store.starbucks.co.jp'
+
+      if(location.hostname === 'store2.starbucks.co.jp' ||
+        location.hostname === 'localhost'){
+          BASE_URL = 'https://store2.starbucks.co.jp/storesearch'
+          STR_CS_DATA_TYPE = 'stg-prd'
+          SIZE = 100
+          ASSET_PREFIX = 'https://store2.starbucks.co.jp'
+          STORE_HOST = 'https://store2.starbucks.co.jp'
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript">
+        当サイトをご覧いただくにはブラウザの設定で<strong>JavaScriptを有効に設定</strong>する必要がございます。
+      </p>
+    </noscript>
+    <header class="globalNav js-megaNav web_view_none">
+  <nav class="globalNav__nav__wrap">
+    <div class="globalNav__sp__wrapper pc-hidden">
+      <div class="globalNav__logo">
+        <a class="block" href="//www.starbucks.co.jp/?nid=mm">
+          <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/logo.svg" alt="スターバックス コーヒー ジャパン">
+        </a>
+      </div>
+      <div class="globalNav__sp__right">
+        <ul class="globalNav__sp">
+          <li>
+            <a class="auxNav__iconLink toggleButton searchBtn" data-toggle-button="search">
+              <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_search.svg" alt="検索ボタン">
+            </a>
+          </li>
+          <li>
+            <a class="auxNav__iconLink" data-current-location="cart" href="//cart.starbucks.co.jp/cart?nid=mm">
+              <span class="js-normalIcon osIcon none">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_cart_in.svg" alt="カート">
+                <span class="js-headercart-qty"></span>
+              </span>
+              <span class="js-zeroIcon osIcon">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_cart.svg" alt="カート">
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="auxNav__btnLink">
+          <div class="hamburger toggleHamburger toggleButton">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="globalNav__nav">
+      <div class="globalNav__logo sp-hidden">
+        <a class="block" href="//www.starbucks.co.jp/?nid=mm">
+          <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/logo.svg" alt="スターバックス コーヒー ジャパン">
+        </a>
+      </div>
+
+      <div class="globalNav__wrapper slideAreaSP slideHorizontalSP slideHidden" data-area="global_nav">
+        <ul class="globalNav__list">
+          <li class="cursor">
+            <button class="globalNav__listLink toggleButton" data-toggle-button="menu"
+              data-current-location="menu">メニュー</button>
+          </li>
+          <li class="cursor">
+            <button class="globalNav__listLink toggleButton" data-toggle-button="service"
+              data-current-location="service">サービス</button>
+          </li>
+          <li class="cursor">
+            <button class="globalNav__listLink toggleButton" data-toggle-button="reward"
+              data-current-location="reward">リワード</button>
+          </li>
+        </ul>
+        <div class="auxNav">
+          <ul class="auxNav__icon">
+            <li class="sp-hidden">
+              <button class="auxNav__iconLink toggleButton searchBtn" data-toggle-button="search" data-current-location="search">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_search.svg" alt="検索"
+                  id="search-icon">
+              </button>
+            </li>
+            <li>
+              <a class="auxNav__iconLink" data-current-location="store" href="//store.starbucks.co.jp/?nid=mm">
+                <div class="auxNav_sp">
+                  <div class="img-wrap">
+                    <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_pin.svg" alt="店舗検索">
+                  </div>
+                  <span class="pc-hidden store-search__text">店舗検索</span>
+                </div>
+              </a>
+            </li>
+            <li class="cursor">
+              <button class="auxNav__iconLink toggleButton js-hover-mystarbucks" data-toggle-button="mystarbucks"
+                data-current-location="mystarbucks">
+                <div class="auxNav_sp">
+                  <div class="img-wrap">
+                    <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_mypage.svg" alt="アカウント">
+                  </div>
+                  <span class="pc-hidden logout__text">アカウント</span>
+                </div>
+              </button>
+            </li>
+            <li class="sp-hidden">
+              <a class="auxNav__iconLink" data-current-location="cart" href="//cart.starbucks.co.jp/cart?nid=mm">
+                <span class="js-normalIcon osIcon none">
+                  <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_cart_in.svg" alt="カート">
+                  <span class="js-headercart-qty"></span>
+                </span>
+                <span class="js-zeroIcon osIcon">
+                  <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_cart.svg" alt="カート">
+                </span>
+              </a>
+            </li>
+          </ul>
+          <ul class="auxNav__btn">
+            <li class="auxNav__btn-left-icon"><a class="auxNav__btnLink" href="//stories.starbucks.co.jp/?nid=mm"
+                target="_blank"><img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/logo_stories.svg"
+                  alt="STARBUCKS(R) STORIES JAPAN"></a></li>
+            <li class="auxNav__btn-right-icon"><a class="auxNav__btnLink"
+                href="//www.starbucks.co.jp/reserve/roastery/?nid=mm"><img
+                  src="//d3vgbguy0yofad.cloudfront.net/common/images/header/logo_reserve.svg"
+                  alt="STARBUCKS RESERVE(R)"></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- メニュー -->
+    <div class="globalNav__open globalNav__open_menu slideArea slideAreaSP slideHorizontalSP slideHidden"
+      data-area="menu">
+      <div class="cursor-back">
+        <button class="toggleButton pc-hidden" data-toggle-button="global_nav"><span>メニュー</span></button>
+      </div>
+      <ul class="nav__open_menu">
+        <li class="globalNav__menu_items">
+          <ul class="nav__open_ul">
+            <li class="subnav_open globalNav__circle nav__open_li">
+              <a href="javascript:void(0)">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-beverage.jpg"
+                  alt="ビバレッジ">
+                <p>ビバレッジ</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//product.starbucks.co.jp/beverage/?nid=mm">季節のおすすめ</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/drip/?nid=mm">コーヒー</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/espresso/?nid=mm">エスプレッソ</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/frappuccino/?nid=mm">フラペチーノ&reg;</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/tea/?nid=mm">ティー | TEAVANA™</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/beverage-others/?nid=mm">その他</a></li>
+                  <li><a href="//product.starbucks.co.jp/beverage/arriviamo/?nid=mm">クラフトカクテル | ARRIVIAMO™</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle nav__open_li">
+              <a href="javascript:void(0)">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-food.jpg" alt="フード">
+                <p>フード</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//product.starbucks.co.jp/food/?nid=mm">季節のおすすめ</a></li>
+                  <li><a href="//product.starbucks.co.jp/food/dessert/?nid=mm">デザート</a></li>
+                  <li><a href="//product.starbucks.co.jp/food/pastry/?nid=mm">ペストリー</a></li>
+                  <li><a href="//product.starbucks.co.jp/food/sandwich/?nid=mm">サンドイッチ</a></li>
+                  <li><a href="//product.starbucks.co.jp/food/package/?nid=mm">パッケージフード</a></li>
+                  <li><a href="//product.starbucks.co.jp/food/food-others/?nid=mm">その他</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle nav__open_li">
+              <a href="javascript:void(0)">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-beans.jpg"
+                  alt="コーヒー豆">
+                <p>コーヒー豆</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//product.starbucks.co.jp/beans/?nid=mm">季節のおすすめ</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/corecoffee/?nid=mm">CORE COFFEE</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/seasonal/?nid=mm">SEASONAL COFFEE</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/reserve/?nid=mm">スターバックス リザーブ&reg;</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/origami/?nid=mm">スターバックス オリガミ&reg;</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/via/?nid=mm">スターバックス ヴィア&reg;</a></li>
+                  <li><a href="//product.starbucks.co.jp/beans/coffeerelated/?nid=mm">コーヒー関連商品</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="globalNav__circle nav__open_li">
+              <a href="//product.starbucks.co.jp/tealeaf/?nid=mm">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-tealeaf.jpg"
+                  alt="ティー・紅茶">
+                <p>ティー・紅茶</p>
+              </a>
+            </li>
+            <li class="subnav_open globalNav__circle nav__open_li">
+              <a href="javascript:void(0)">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-tumblermug.jpg"
+                  alt="タンブラー＆マグカップ">
+                <p>タンブラー＆<br>マグカップ</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//product.starbucks.co.jp/tumblermug/?nid=mm">季節のおすすめ</a></li>
+                  <li><a href="//product.starbucks.co.jp/tumblermug/bottle/?nid=mm">ボトル</a></li>
+                  <li><a href="//product.starbucks.co.jp/tumblermug/tumbler/?nid=mm">タンブラー</a></li>
+                  <li><a href="//product.starbucks.co.jp/tumblermug/mugs-glasses/?nid=mm">マグカップ・グラス</a></li>
+                  <li><a href="//www.starbucks.co.jp/spare-parts-search/">スペアパーツ
+                    </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle nav__open_li">
+              <a href="javascript:void(0)">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-goods.jpg"
+                  alt="グッズ">
+                <p>グッズ</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//product.starbucks.co.jp/goods/?nid=mm">季節のおすすめ</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/sbcard/?nid=mm">スターバックス カード</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/drink-ticket-gifts/?nid=mm">ドリンクチケット付ギフト</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/tableware-kitchen/?nid=mm">テーブルウェア・キッチン用品</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/apparel-accessories/?nid=mm">アパレル・小物</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/home-decor/?nid=mm">インテリア雑貨</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/stationery/?nid=mm">ステーショナリー</a></li>
+                  <li><a href="//product.starbucks.co.jp/goods/other-goods/?nid=mm">その他</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="globalNav__circle nav__open_li">
+              <a href="//product.starbucks.co.jp/brewing/?nid=mm">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-brewing.jpg"
+                  alt="コーヒー器具">
+                <p>コーヒー器具</p>
+              </a>
+            </li>
+            <li class="globalNav__circle nav__open_li">
+              <a href="//www.starbucks.co.jp/gift/?nid=mm">
+                <img class="nav_img" src="//d3vgbguy0yofad.cloudfront.net/common/images/header/menu-gift2.jpg"
+                  alt="ギフト">
+                <p>ギフト</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav__open_store_wrap">
+        <ul class="nav__open_store">
+          <p class="onlinestore font-gray"><span class="title-en en">ONLINE STORE</span><span
+              class="title-ja">季節のおすすめ</span></p>
+          <li class="tumbler_content">
+            <a class="tumbler"><img class="nav_store_img" src="" alt="">
+              <p class="tumbler_ttl">product name<span class="en">price</span></p>
+            </a>
+          </li>
+          <li class="tumbler_content">
+            <a class="tumbler"><img class="nav_store_img" src="" alt="">
+              <p class="tumbler_ttl">product name<span class="en">price</span></p>
+            </a>
+          </li>
+          <li class="tumbler_content">
+            <a class="tumbler"><img class="nav_store_img" src="" alt="">
+              <p class="tumbler_ttl">product name<span class="en">price</span></p>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <ul class="nav__open_link">
+        <div class="nav__open_under"><a href="//www.starbucks.co.jp/oos/huc/?nid=mm">スーパー・コンビニ・百貨店お取り扱い</a></div>
+        <div class="nav__open_under"><a href="//product.starbucks.co.jp/allergy/?nid=mm">アレルゲン・栄養成分・原料原産地情報</a></div>
+        <div class="nav__open_under"><a href="//www.starbucks.co.jp/faq/?nid=mm">よくあるご質問・お問い合わせ</a></div>
+      </ul>
+      <div class="margin-for-browser"></div>
+    </div>
+
+    <!-- サービス -->
+    <div class="globalNav__open globalNav__open__service slideArea slideAreaSP slideHorizontalSP slideHidden"
+      data-area="service">
+      <div class="cursor-back">
+        <button class="toggleButton pc-hidden" data-toggle-button="global_nav"><span>サービス</span></button>
+      </div>
+      <ul class="nav__open_service">
+        <li id="My_starbucks">
+          <a href="//www.starbucks.co.jp/howto/mystarbucks/">
+            <div class="globalNav__circle">
+              <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_mypage.svg" alt="My Starbucks">
+            </div>
+            <p class="en">My Starbucks</p>
+          </a>
+        </li>
+        <li class="globalNav__service_items">
+          <ul>
+            <li class="subnav_open globalNav__circle">
+              <a href="javascript:void(0)">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_online-store.svg" alt="オンラインストア">
+                <p>オンラインストア</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//cart.starbucks.co.jp/mystore?nid=mm">ご注文状況確認</a></li>
+                  <li><a href="//www.starbucks.co.jp/onlinestore/?nid=mm">注文する</a></li>
+                  <li><a href="//www.starbucks.co.jp/onlinestore/service/?nid=mm">サービスについて</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle">
+              <a href="javascript:void(0)">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_MOP.svg" alt="モバイルオーダー&amp;ペイ">
+                <p>モバイル<br>オーダー&amp;ペイ</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//webapp.starbucks.co.jp/openLink?nid=mm">モバイルオーダー&ペイで注文する</a></li>
+                  <li><a href="//www.starbucks.co.jp/mobileorder/guide/?nid=mm">ご利用ガイド</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle">
+              <a href="javascript:void(0)">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_card.svg" alt="スターバックスカード">
+                <p>スターバックス<br>カード</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//sbcard.starbucks.co.jp/card/sbcardinfo?nid=mm">管理画面</a></li>
+                  <li><a href="//sbcard.starbucks.co.jp/card/inquire/?nid=mm">残高照会</a></li>
+                  <li><a href="//www.starbucks.co.jp/card/reload/?nid=mm">オンラインで入金する</a></li>
+                  <li><a href="//www.starbucks.co.jp/dscgift/?nid=mm">デジタル ギフト カードを贈る</a></li>
+                  <li><a href="//www.starbucks.co.jp/card/businessgift/?nid=mm">25枚以上でおまとめ注文する</a></li>
+                  <li><a href="//www.starbucks.co.jp/card/?nid=mm">サービスについて</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle">
+              <a href="javascript:void(0)">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_eGift.svg" alt="Starbucks eGift">
+                <p class="en">Starbucks eGift</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//www.starbucks.co.jp/egift/?nid=mm">ドリンク・フードチケットを贈る</a></li>
+                  <li><a href="//gift.starbucks.co.jp/history/sent?nid=mm">ギフト履歴</a></li>
+                  <li><a href="//gift.starbucks.co.jp/howto?nid=mm">ご利用ガイド</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="subnav_open globalNav__circle">
+              <a href="javascript:void(0)">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_rewards.svg"
+                  alt="スターバックス&reg; リワード">
+                <p>スターバックス&reg;<br>リワード</p>
+              </a>
+              <div class="subnav">
+                <ul class="nav-item">
+                  <li><a href="//www.starbucks.co.jp/mystarbucks/reward/?nid=mm">管理画面</a></li>
+                  <li><a href="//www.starbucks.co.jp/rewards/?nid=mm">サービスについて</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/mobile-app/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_application.svg" alt="公式アプリ">
+                <p>公式アプリ</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav__open_Howto_wrap">
+        <ul class="nav__open_Howto">
+          <li class="nav__open_Howto-item">
+            <span class="font-gray title-en en">HOW TO STARBUCKS</span>
+            <ul class="How_col">
+              <li><a href="//www.starbucks.co.jp/howto/?nid=mm">
+                  <p>スターバックスの楽しみ方</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/delivers/?nid=mm">
+                  <p>デリバリー</p>
+                </a></li>
+              <li><a href="//dyf.starbucks.co.jp/?nid=mm">
+                  <p>お気に入りの一杯を探そう</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/tumblerbu/bulletinboard/?nid=mm">
+                  <p>タンブラー部</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/event/?nid=mm">
+                  <p>イベント情報</p>
+                </a></li>
+              <li><a href="//weproudlyservestarbucks.nestle.jp/?nid=mm">
+                  <p>オフィス向けコーヒーサービス</p>
+                </a></li>
+            </ul>
+          </li>
+          <li class="nav__open_Howto-item">
+            <span class="font-gray title-en en">HELLO COFFEE</span>
+            <ul class="How_col">
+              <li><a href="//www.starbucks.co.jp/hellocoffee/howto/brew/?nid=mm">
+                  <p>おいしいコーヒーのいれ方</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/hellocoffee/howto/choose/?nid=mm">
+                  <p>コーヒー豆の選び方</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/seminar/?nid=mm">
+                  <p>コーヒーセミナー</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/howto/coffee/passport.html?nid=mm">
+                  <p>コーヒーパスポート</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/hellocoffee/know/?nid=mm">
+                  <p>コーヒーの木から一杯のカップまで</p>
+                </a></li>
+              <li><a href="//stories.starbucks.co.jp/stories/ethical-sourcing/?nid=mm" target="_blank">
+                  <p>倫理的な調達</p>
+                </a></li>
+            </ul>
+          </li>
+          <li class="nav__open_Howto-item nav__open_Howto-item_faq">
+            <span><a href="//www.starbucks.co.jp/faq/?nid=mm">よくあるご質問・お問い合わせ</a></span>
+          </li>
+        </ul>
+        <div class="margin-for-browser"></div>
+      </div>
+    </div>
+
+    <!-- リワード -->
+    <div class="globalNav__open globalNav__open__service slideArea slideAreaSP slideHorizontalSP slideHidden"
+      data-area="reward">
+      <div class="cursor-back">
+        <button class="toggleButton pc-hidden" data-toggle-button="global_nav"><span>リワード</span></button>
+      </div>
+      <ul class="nav__open_service">
+        <li id="My_starbucks">
+          <a href="//www.starbucks.co.jp/mystarbucks/reward/?nid=mm">
+            <div class="globalNav__circle">
+              <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_mypage.svg" alt="管理画面">
+            </div>
+            <p class="en">管理画面</p>
+          </a>
+        </li>
+        <li class="globalNav__service_items">
+          <ul>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/rewards/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_rewrds.svg" alt="サービスについて">
+                <p>サービスについて</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/mystarbucks/reward/exchange/original_goods/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_original_goods.svg" alt="オリジナルグッズ">
+                <p>オリジナルグッズ</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//reward.starbucks.co.jp/starshare/howto/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_star_share.svg" alt="Star Share">
+                <p>Star Share</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/rewards/limited-goods/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_gold_selection.svg" alt="Star Share">
+                <p>Gold会員向け<br>セレクション</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/mystore/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_my_store.svg" alt="ストアパスポート">
+                <p>ストア<br>パスポート</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/mystarbucks/passport/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_my_coffee.svg" alt="コーヒーパスポート">
+                <p>コーヒー<br>パスポート</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/mystarbucks/reward/exchange/star_donation/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_star_donation.svg" alt="Star寄付">
+                <p>Star寄付</p>
+              </a>
+            </li>
+            <li class="globalNav__circle">
+              <a href="//www.starbucks.co.jp/rewards/u24/?nid=mm">
+                <img src="//d3vgbguy0yofad.cloudfront.net/common/images/header/icon_my_starbucks_store_u24.svg" alt="マイスターバックス ストアU24">
+                <p>マイスターバックス<br>ストアU24</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav__open_Howto_wrap">
+        <ul class="nav__open_Howto nav__open_Howto_reward">
+          <li class="nav__open_Howto-item nav__open_Howto-item_reward">
+            <span class="font-gray font-bold">使い方</span>
+            <ul class="How_col How_col_reward">
+              <li><a href="//www.starbucks.co.jp/rewards/howtouse/?nid=mm">
+                  <p>ご利用方法</p>
+                </a></li>
+              <li><a href="//www.starbucks.co.jp/rewards/startguide/?nid=mm">
+                  <p>eTicketへの交換方法</p>
+                </a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="margin-for-browser"></div>
+      </div>
+    </div>
+
+    <div class="globalNav__open slideAreaSP slideHorizontalSP slideHidden subnav-mystarbucks serviceAndLogin"
+      data-area="mystarbucks">
+      <div class="cursor-back">
+        <button class="toggleButton pc-hidden" data-toggle-button="global_nav"><span>アカウント</span></button>
+      </div>
+      <div class="subnav">
+        <ul class="nav-item if-login">
+          <li><a href="//www.starbucks.co.jp/mystarbucks/?nid=mm">My Page</a></li>
+          <li><a href="//www.starbucks.co.jp/mystarbucks/logout/?nid=mm">ログアウト</a></li>
+          <li><a href="//www.starbucks.co.jp/faq/?nid=mm">よくあるご質問・お問い合わせ</a></li>
+        </ul>
+        <ul class="nav-item if-not-login">
+          <li><a href="//www.starbucks.co.jp/mystarbucks/?nid=mm">My Page</a></li>
+          <li><a href="//www.starbucks.co.jp/mystarbucks/login/?nid=mm" class="js-header-login">ログイン</a></li>
+          <li><a href="//www.starbucks.co.jp/register/mystarbucks/input/?nid=mm">新規会員登録</a></li>
+          <li><a href="//www.starbucks.co.jp/faq/?nid=mm">よくあるご質問・お問い合わせ</a></li>
+        </ul>
+        <div class="margin-for-browser"></div>
+      </div>
+    </div>
+
+    <div class="slideArea slideAreaSP search-area" data-area="search">
+      <div class="search-area-inner2">
+        <!-- close icon -->
+        <div class="toggleButton btn-close-wrap" data-toggle-button="search">
+          <svg id="btn_close" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+            <circle id="Ellipse_2996" data-name="Ellipse 2996" cx="16" cy="16" r="16" fill="none" />
+            <path id="svg0"
+              d="M13.06,12l5.72-5.72a.75.75,0,1,0-1.06-1.06L12,10.94,6.28,5.22A.75.75,0,0,0,5.22,6.28L10.94,12,5.22,17.72a.75.75,0,1,0,1.06,1.06L12,13.06l5.72,5.72a.745.745,0,0,0,.53.22.75.75,0,0,0,.53-1.28Z"
+              transform="translate(4 4)" fill="rgba(0,0,0,0.87)" />
+          </svg>
+        </div>
+        <!-- -------- -->
+        <div class="search-area-inner">
+          <div class="search-keyword-wrap">
+            <button class="search-keyword-button-area"></button>
+            <input type="text" class="search-keyword" id="search-keyword" name="search-keyword" placeholder="キーワードを探す"
+              enterkeyhint="search" autocomplete="off" maxlength="100">
+            <div class="search-keyword-delete"><img
+                src="//d3vgbguy0yofad.cloudfront.net/common/images/header/btn_delete.png" alt="削除"></div>
+          </div>
+          <div class="search-keyword-under">
+            <ul class="search-inputwords">
+            </ul>
+            <ul class="search-contents">
+            </ul>
+            <div class="search-area-wrap">
+              <p class="search-area-title">最近検索したキーワード</p>
+            </div>
+            <ul class="search-recentwords">
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="search-area-inner3">
+        <div class="search-area-inner">
+          <div class="search-area-container">
+            <div class="search-area-wrap">
+              <p class="search-area-title">最近検索したキーワード</p>
+            </div>
+            <ul class="search-recentwords">
+            </ul>
+          </div>
+          <div class="search-area-container">
+            <div class="search-area-wrap">
+              <p class="search-area-title">急上昇ワード</p>
+            </div>
+            <ul class="search-risewords">
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="globalNav__bg"></div>
+  </nav>
+</header><!--lambda@edgeで使用のため削除禁止-->
+    <div class="mainContents notExNav" id="vue-search">
+
+      <div class="modal__overlay"></div>
+      <div class="modal__wrapper">
+        <div class="modal__header">
+          <button class="modal__close-btn">
+              <img src="/store_vue/images/common/close-icon.png" alt="close-icon" />
+          </button>
+        </div>
+        <div class="modal__content">
+          <div class="text-bold modal__content__title modal__container">
+              <h3>店舗形態・サービス</h3>
+          </div>
+
+          <div class="modal__container modal__content__list">
+            <div 
+              class="modal__content__list__item"
+              v-for="(flag,flag_key) in flags"
+              :class="flag.display_none ? 'hidden' : ''">
+              <label class="checkbox">
+                <input 
+                  type="checkbox" 
+                  name="checkbox" 
+                  :id="'flag__'+flag_key"
+                  :value="flag_key"
+                  v-model="input_flags_tmp"
+                >
+                <span class="flex checkbox__label">
+                  <span class="checkbox__label-icon">
+                    <svg viewBox="0 0 20 20">
+                      <path d="M3.872,9.747a.51.51,0,1,0-.757.684l3.051,3.376a.51.51,0,0,0,.746.012L14.841,5.6a.51.51,0,0,0-.735-.707L6.557,12.717,3.872,9.748Z"/>
+                    </svg>
+                  </span>
+                  <span class="checkbox__label-text sodo-text" v-html="flag.name"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="modal__content__btn-container">
+            <button
+              class="button modal__content__btn"
+              @click="changeCondition('changeStoreTypeFlags')"
+              >絞り込む</button>
+          </div>
+        </div>
+      </div>
+      <div class="store_vue__wrapper">
+        <nav class="breadcrumb-wrap">
+          <ul class="breadcrumb">
+            <li><a href="//www.starbucks.co.jp">Home</a></li>
+            <li v-for="(crumb,i) in pankuzu">
+            <template v-if="i === pankuzu.length - 1">
+              <span class="current">{{crumb.name}}</span>
+            </template>
+            <template v-else>
+              <router-link :to="crumb.link_vue">{{crumb.name}}</router-link>
+            </template>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="searching__head">
+          <div class="container">
+            <div class="searching__heading">
+              <h1 class="searching__heading__title">
+                店舗検索
+              </h1>
+              <div class="popover__wrapper">
+                <button id="show-map-icon-btn" onclick="trackingWrapper('send', 'event', 'Store_serch', 'click', 'store_icon', '0', {nonInteraction: true});" class="searching__heading__icon">店舗アイコンについて</button>
+                <div class="popover__content">
+                  <div class="popover__content-item">
+                    <img src="/store_vue/images/map_icon/icon1.svg" alt="" class="map-icon">
+                    <div class="map-icon__title">
+                      選択中
+                    </div>
+                  </div>
+                  <div class="popover__content-item">
+                    <img src="/store_vue/images/map_icon/icon2.svg" alt="" class="map-icon">
+                    <div class="map-icon__title">
+                      選択中<br>(営業時間外)
+                    </div>
+                  </div>
+                  <div class="popover__content-item">
+                    <img src="/store_vue/images/map_icon/icon3.svg" alt="" class="map-icon">
+                    <div class="map-icon__title">
+                      営業中
+                    </div>
+                  </div>
+                  <div class="popover__content-item" >
+                    <img src="/store_vue/images/map_icon/icon4.svg" alt="" class="map-icon">
+                    <div class="map-icon__title">
+                      営業時間外
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="searching__inner">
+              <div class="searching__inner__col">
+                <div
+                  v-if="isNotFound"
+                  v-html="'ページが存在しませんでした。<br>お手数ですが、下記から再度検索を行ってください。'"
+                  class="searching__notfound"
+                > 
+                </div>
+                <div
+                  v-if="getSearchType !== 'store_id'"
+                  class="searching-box__wrap">
+                  <div class="searching-box__text">
+                    <div class="searching-box__textinput">
+                      <button
+                        class="searching-box__button"
+                        type=""
+                        @click="changeCondition('changeKeyword')">
+                        <span class="searching-box__button__search-icon">
+                          <svg viewBox="0 0 24 24">
+                            <g transform="translate(-1089 -144)">
+                              <path
+                                d="M17.286,16.829a8.105,8.105,0,1,1,2.22-5.56,8.1,8.1,0,0,1-.154,1.572.889.889,0,1,0,1.744.344A9.894,9.894,0,0,0,11.328,1.373a9.9,9.9,0,1,0,7.248,16.679.888.888,0,0,0-1.289-1.221Zm1.478,3.081,5.095,5.062a.888.888,0,1,0,1.253-1.26l-5.095-5.061a.889.889,0,0,0-1.253,1.262Z"
+                                transform="translate(1087.626 142.627)"
+                              />
+                            </g>
+                          </svg>
+                        </span>
+                      </button>
+  
+                      <input
+                        type="text"
+                        class="searching-box__input"
+                        placeholder="店舗名、地名、住所、キーワード"
+                        @keypress="changeCondition('changeKeyword')"
+                        v-model="input_keyword"
+                        enterkeyhint="search"
+                      />
+  
+                      <button 
+                      @click="clickRemoveKeyword"
+                      class="searching-box__button__close-icon">
+                        <svg viewBox="0 0 13.999 14">
+                          <path
+                            d="M13.06,12l5.72-5.72a.75.75,0,1,0-1.06-1.06L12,10.94,6.28,5.22A.75.75,0,0,0,5.22,6.28L10.94,12,5.22,17.72a.75.75,0,1,0,1.06,1.06L12,13.06l5.72,5.72a.745.745,0,0,0,.53.22.75.75,0,0,0,.53-1.28Z"
+                            transform="translate(-5 -5)"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    class="searching-box__btn"
+                    @click="changeCondition('resetStoreTypeFlags')">
+                    サービス絞り込み
+                  </button>
+                </div>
+                <ul
+                  v-if="getSearchType !== 'store_id'"
+                  class="searching-tags">
+                  <li
+                    class="searching-tag"
+                    v-for="flag_key in input_flags">
+                    <span class="searching-tag__inner">
+                      <span 
+                        class="searching-tag__text searching-tag__text--sodo" 
+                        v-html="flags[flag_key].name">
+                      </span>
+                      <button 
+                        class="searching-tags__tag__delete"
+                        @click="changeCondition('deleteStoreTypeFlags', flag_key)"
+                      >
+                      </button>
+                    </span>
+                  </li>
+                </ul>
+                <!-- SEARCHING -->
+                <div class="searching__selectboxs">
+                  <div class="searching__selectbox selectbox-wrap selectbox-wrap-with-label">
+                    <svg>
+                      <path d="M12.954,16.668a.888.888,0,0,1-.637-.271L6.264,10.178a.944.944,0,0,1,0-1.307.885.885,0,0,1,1.275,0l5.414,5.562,5.511-5.663a.881.881,0,0,1,1.272,0,.943.943,0,0,1,0,1.309L13.589,16.4a.89.89,0,0,1-.637.271" transform="translate(-6.001 -8.499)" />
+                    </svg>
+                    <select 
+                      name="selectbox" 
+                      id="selectbox" 
+                      class="selectbox"
+                      v-model="input_pref_code"
+                      @change="changeCondition('changePref')"
+                      required
+                    >
+                      <option 
+                        v-for="(pref,i) in prefs"
+                        v-if="pref.count !== 0 || input_pref_code === pref.pref_code"
+                        :value="pref.pref_code" 
+                        v-text="getPrefPulldownValue(pref.name, pref.count, pref.pref_code)"
+                        ></option>
+                    </select>
+                    <label class="selectbox-label">都道府県</label>
+                  </div>
+
+                  <div
+                    id="selectbox-city"
+                  >
+                    <div
+                      class="searching__selectbox selectbox-wrap selectbox-wrap-with-label"
+                      v-if="cities.length > 0">
+                      <svg>
+                        <path d="M12.954,16.668a.888.888,0,0,1-.637-.271L6.264,10.178a.944.944,0,0,1,0-1.307.885.885,0,0,1,1.275,0l5.414,5.562,5.511-5.663a.881.881,0,0,1,1.272,0,.943.943,0,0,1,0,1.309L13.589,16.4a.89.89,0,0,1-.637.271" transform="translate(-6.001 -8.499)" />
+                      </svg>
+                      <select
+                        name="selectbox"
+                        id="selectbox__city"
+                        class="selectbox"
+                        v-model="input_city_name"
+                        @change="changeCondition('changeCity')"
+                        required>
+                        <option
+                          v-for="city in cities"
+                          v-html="getCityPulldownValue(city.name, city.count)"
+                          :value="city.name"></option>
+                      </select>
+                      <label class="selectbox-label" for="selectbox__city">市区郡</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="searching-result-detail__wrapper">
+                  <flag-kv :flagkv="flagKV" :domain_info="domain_info"></flag-kv>
+                  <div
+                    class="search-result__total"
+                    id="result-total"
+                    v-if="['pref', 'keyword', 'flag'].indexOf(getSearchType) !== -1"
+                    v-html="total_stores_count + '件'">
+                  </div>
+                  <div
+                    class="search-result__total"
+                    v-else-if="getSearchType === 'store_id' && total_stores_count"
+                    v-html="'対象店舗で検索した結果（' + total_stores_count + '件）'">
+                  </div>
+
+                  <div class="searching-result">
+                    <div
+                      class="searching-result__items searching-result__items--has-total"
+                      @scroll="scrollStores()">
+                      <div 
+                        class="search-result__empty"
+                        v-if="is_error"
+                        v-html="'システムエラーが発生しました。<br>お手数ですが、時間をおいて再度お試し下さい。'">
+                      </div>
+                      <div 
+                        class="search-result__empty"
+                        v-else-if="['pref', 'keyword', 'flag', 'store_id'].indexOf(getSearchType) !== -1 && 
+                               total_stores_count === 0"
+                        v-html="'条件に該当する店舗はございません。<br>条件を変更して再度検索を行ってください。'">
+                      </div>
+                      <ul
+                        id="store-list">
+                        <li
+                          class="searching-result__item"
+                          v-for="(store,i) in stores"
+                          v-if="isShownStore(i)"
+                          :data-i="i" :data-store_id="store.fields.store_id"
+                          @click="clickStore(store.fields.location, store.fields.store_id)">
+                          <div class="result__item__info">
+                            <p
+                              class="result__item__info__title"
+                              v-html="store.fields.name">
+                            </p>
+                            <p
+                              class="result__item__info__desc"
+                              v-html="store.fields.address_5">
+                            </p>
+                            <p 
+                              class="result__item__info__desc--is-closed"
+                              v-if="isTemporaryClosed(store.fields)"
+                              v-html="'休業中'">
+                          </p>
+                          </div>
+                          <a 
+                            class="result__item__btn"
+                            @click="clickStore(store.fields.location, store.fields.store_id, 'link_to')"
+                            v-html="'詳細'"></a>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div 
+                      class="more-button-wrap"
+                      v-if="isShowMoreStoreButtonSP"
+                      @click="openMoreStoreList">
+                      <button class="searching-result__show-more__button button button button--secondary-small">もっと見る</button>
+                    </div>
+                  </div>
+
+                </div>
+                
+                <!-- END SEARCHING -->
+              </div>
+              <div class="mapArea">
+                <div id="gmap" class="map">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="store-seperate" v-if="getSearchType === 'default' && pre_open_stores.length > 0"></div>
+
+      <!-- New stores -->
+      <div
+        v-if="getSearchType === 'default' && pre_open_stores.length > 0"
+        class="container new-stores">
+        <h4 class="new-stores__label store-label">新店舗情報</h4>
+        <ul class="new-stores__list">
+            <li
+              v-for="store in pre_open_stores">
+              <a :href="'/detail-' + store.id + '/'">
+                <p class="english new-stores__time" v-html="formatOpenDate(store.open_date)">2022.06.24.</p>
+                <p class="new-stores__name" v-html="store.name"></p>
+              </a>
+            </li>
+        </ul>
+      </div>
+      <div class="store-seperate"></div>
+      
+      
+      <!-- Store Information -->
+      <div class=" container store-information">
+        <div class="store-information__left">
+            <h4 class="english store-information__label store-label">STORE INFORMATION</h4> 
+            <h3 class="store-information__title store-title">
+                スターバックスには様々な店舗があり、<br/>
+                コーヒーを楽しむための<br/>
+                セミナーやイベントを開催しています。
+            </h3>
+        </div>
+        <div class="store-information__seperate"></div>
+        <div class="store-information__right">
+          <div class="store-information__carousel swiper-store-info">
+            <ul class="swiper-wrapper">
+                <li class="store-infomation__card swiper-slide">
+                  <a href="/concept/" class="store-infomation__card__inner">
+                    <div class="store-infomation__card__inner__img">
+                      <img src="/store_vue/images/information/information-1.jpg" alt="store-information" />
+                    </div>
+                    <div class="store-infomation__card__inner__info">
+                      <p class="store-infomation__card__inner__desc">
+                        いつものお店とすこし違うスターバックス体験。
+                      </p>
+                      <p class="store-infomation__card__inner__name ">
+                      リージョナル ランド<br/>マーク ストア
+                      </p>
+                    </div>
+                  </a>
+                </li>
+                <li class="store-infomation__card swiper-slide">
+                  <a href="//www.starbucks.co.jp/seminar/" class="store-infomation__card__inner">
+                    <div class="store-infomation__card__inner__img">
+                      <img src="/store_vue/images/information/information-2.jpg" alt="store-information" />
+                    </div>
+                    <div class="store-infomation__card__inner__info">
+                      <p class="store-infomation__card__inner__desc">
+                    あなたのコーヒーライフをより豊かに。
+                      </p>
+                      <span class="store-infomation__card__inner__name ">
+                      コーヒーセミナー
+                      </span>
+                    </div>
+                  </a>
+                </li>
+                <li class="store-infomation__card swiper-slide">
+                  <a href="//www.starbucks.co.jp/event/" class="store-infomation__card__inner">
+                    <div class="store-infomation__card__inner__img">
+                      <img src="/store_vue/images/information/information-3.jpg" alt="store-information" />
+                    </div>
+                    <div class="store-infomation__card__inner__info">
+                      <p class="store-infomation__card__inner__desc">
+                      お近くの店舗のイベントに参加しませんか。
+                      </p>
+                      <span class="store-infomation__card__inner__name ">
+                        イベント情報
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+              <button class="arrow-button arrow-button--prev swiper-store-info-button-prev show"><svg><path d="M16.259,17.258a.712.712,0,0,1,0,1.028.761.761,0,0,1-1.057,0L8.8,12.064a.712.712,0,0,1,0-1.028l6.5-6.323a.762.762,0,0,1,1.057,0,.712.712,0,0,1,0,1.028L10.386,11.55l5.876,5.708Z" transform="translate(-8.58 -4.5)"></path></svg></button>
+              <button class="arrow-button arrow-button--next swiper-store-info-button-next show"><svg><path d="M8.9,17.258a.712.712,0,0,0,0,1.028.761.761,0,0,0,1.057,0l6.4-6.222a.712.712,0,0,0,0-1.028l-6.5-6.323a.762.762,0,0,0-1.057,0,.712.712,0,0,0,0,1.028l5.975,5.809L8.9,17.258Z" transform="translate(-8.58 -4.5)"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="store-seperate"></div>
+      
+      
+      <!-- Store network -->
+      <div class="container store-network">
+        <div class="store-network-wrapper">
+            <div class="store-network__left">
+                <h4 class="english store-network__label store-label">公衆無線LANサービス</h4> 
+
+                <div class="pc-hidden store-network__mobile-wifi">
+                  <img src="/store_vue/images/store-network/free-wifi.jpg" alt="free-wifi">
+                </div>
+
+                <h3 class="store-network__title store-title">
+                  スターバックス コーヒー店舗にて<br/>
+                  公衆無線LANサービスをご利用いただけます。
+                </h3>
+                <div class="store-netword__btn-wrapper">
+                  <a href="/?public_wireless_service_flg=1">
+                    <button
+                    class="button button--secondary-small store-network__btn text-medium">Wi-Fi対応店舗一覧へ</button>
+                  </a>
+                </div>
+            </div>
+            <div class="store-network__right mobile-hidden">
+                <img src="/store_vue/images/store-network/free-wifi.jpg" alt="free-wifi">
+            </div>
+        </div>
+      </div>
+
+        <!-- information -->
+        <div class="section-wrap">
+          <div class="container relevant-contents relevant-contents-wrapper">
+            <h2 class="store-information__label section-heading-02">
+              関連コンテンツ
+            </h2>
+            <div id="store-related"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /.mainContents -->
+    <footer class="footerWrap web_view_none">
+  <nav aria-label="Global footer" class="footerNav">
+    <div class="footerNav__wrapper">
+      <div class="footerNav__inner">
+          <p class="footerNav__head en">Company</p>
+          <ul class="footerNav__list">
+          <li><a href="//www.starbucks.co.jp/company/?nid=ft">会社案内</a></li>
+          <li><a href="//www.starbucks.co.jp/company/summary/?nid=ft">会社概要</a></li>
+          <li><a href="//www.starbucks.co.jp/company/history/?nid=ft">沿革</a></li>
+          <li><a href="//www.starbucks.co.jp/company/mission.html?nid=ft" class="en">Our Mission,<br class="sp-hidden">Promises and Values</a></li>
+          </ul>
+      </div>
+      <div class="footerNav__inner">
+          <p class="footerNav__head en">Recruiting</p>
+          <ul class="footerNav__list">
+          <li><a href="//www.starbucks.co.jp/recruit/?nid=ft">採用TOP</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/about/?nid=ft">スターバックスを知る</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/benefit/?nid=ft">福利厚生／ベネフィット</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/stories/?nid=ft">パートナーストーリー</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/ourjob/?nid=ft">アルバイト採用</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/newgraduate/?nid=ft">新卒採用</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/sc_career/?nid=ft">SC中途採用</a></li>
+          <li><a href="//www.starbucks.co.jp/recruit/store_career/?nid=ft">店舗中途採用</a></li>
+          </ul>
+      </div>
+      <div class="footerNav__inner">
+          <p class="footerNav__head en">Social Impact</p>
+          <ul class="footerNav__list">
+          <li><a class="en" href="//www.starbucks.co.jp/socialimpact/?nid=ft">Social Impact</a></li>
+          <li><a class="en" href="//stories.starbucks.co.jp/stories/people/?nid=ft" target="_blank">People & Community</a></li>
+          <li><a class="en" href="//stories.starbucks.co.jp/ja/stories/planet/?nid=ft" target="_blank">Planet</a></li>
+          </ul>
+      </div>
+    </div>
+    <div class="__bottom">
+      <ul class="footerNav__secondaryLinks">
+          <li><a href="//www.starbucks.co.jp/faq/?nid=ft">よくあるご質問・お問い合わせ</a></li>
+          <li><a href="//www.starbucks.co.jp/about_us/policy/terms_of_use.html?nid=ft">使用条件</a></li>
+          <li><a href="//www.starbucks.co.jp/about_us/policy/?nid=ft">ポリシー・約款・規約一覧</a></li>
+          <li><a href="//www.starbucks.co.jp/sitemap.html?nid=ft">サイトマップ</a></li>
+      </ul>
+      <ul class="footerNav__socialLinks">
+          <li><a href="//x.com/Starbucks_J/" target="_blank"><img src="//d3vgbguy0yofad.cloudfront.net/common/images/footer/icon-x.svg" alt="X"></a></li>
+          <li><a href="//www.instagram.com/starbucks_j/" target="_blank"><img src="//d3vgbguy0yofad.cloudfront.net/common/images/footer/icon-instagram.svg" alt="instagram"></a></li>
+          <li><a href="//www.facebook.com/StarbucksJapan" target="_blank"><img src="//d3vgbguy0yofad.cloudfront.net/common/images/footer/icon-facebook.svg" alt="facebook"></a></li>
+          <li><a href="//lin.ee/zAem7JH" target="_blank"><img src="//d3vgbguy0yofad.cloudfront.net/common/images/footer/icon-line.svg" alt="line"></a></li>
+      </ul>
+    </div>
+    <p class="footerNav__copyright en">&copy; <span class="year"></span> Starbucks Coffee Company. All rights reserved.</p>
+    <script>
+      const now = new Date()
+      const year = now.getFullYear()
+      document.querySelector('.footerWrap .year').textContent = year
+    </script>
+  </nav>
+</footer><!--lambda@edgeで使用のため削除禁止-->
+  </body>
+</html>
