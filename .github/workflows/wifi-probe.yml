@@ -1,0 +1,33 @@
+name: Wi-Fi・電源の店の下調べ
+on:
+  push:
+    branches: [wifi-probe]
+    paths: ['tools/wifi/probe.txt', 'tools/wifi/probe.py', '.github/workflows/wifi-probe.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wifi-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wifi-probe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 店舗ページを取る（robots.txt を守る）
+        run: |
+          rm -rf tools/wifi/probe_out
+          python tools/wifi/probe.py tools/wifi/probe.txt tools/wifi/probe_out
+      - name: 取った結果を残す
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/wifi/probe_out
+          git commit -qm "下調べの結果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin wifi-probe && git push -q origin HEAD:wifi-probe && exit 0; sleep 5; done
+          exit 1
