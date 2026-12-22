@@ -1,0 +1,5 @@
+# ok
+User-agent: *
+Disallow: /koujisoutatsu/
+Disallow: /kokuji/
+Allow: /
