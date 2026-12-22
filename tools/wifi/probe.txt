@@ -1,12 +1,32 @@
-# 23区の公的な無料Wi-Fi：都のカタログと、国のデータポータルで一覧をさがす
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E7%84%A1%E7%B7%9ALAN%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=Wi-Fi
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E3%83%95%E3%83%AA%E3%83%BCWi-Fi
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=FREE%20Wi-Fi
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=OpenRoaming
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=WiFi
-https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=Wi-Fi
-https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN
-https://data.bodik.jp/api/3/action/package_search?rows=50&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN%20%E6%9D%B1%E4%BA%AC%E9%83%BD
+# 23区の公衆無線LANの一覧（都のカタログにあるファイル）
+https://www.city.setagaya.lg.jp/documents/22308/07_131121_public_wireless_lan.csv
+https://www.city.chuo.lg.jp/documents/984/kousyumusenlan.csv
+https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/04public_wireless_lan-1.csv
+https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_07public_wireless_lan.csv
+https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/Taito_freeWi-Fi_AccessPoint.csv
+https://www.opendata.metro.tokyo.lg.jp/shinagawa/PublicWIFI.csv
+https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_wireless_lan.csv
+https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_public_wireless_lan.csv
+https://www.city.bunkyo.lg.jp/documents/6059/kosyumusenlan.csv
+https://www.city.shinjuku.lg.jp/content/000399970.csv
+https://www.opendata.metro.tokyo.lg.jp/suginami/131156_public_wireless_lan.csv
+https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/035/617/131199_public_wireless_lan2603.csv
+https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_wireless_lan.csv
+https://www.opendata.metro.tokyo.lg.jp/koto/131083_007_public_wireless_lan.csv
+https://opendata.city.minato.tokyo.jp/dataset/ec151316-0fbd-4646-8cfa-4039b98be199/resource/d02ec3d4-7c47-4538-bdf8-05167c5f7112/download/131032_public_wireless_lan.csv
+https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/kanko/nerima_free_wi-fi.files/131202_public_wireless_lan.csv
+https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_wireless_lan.csv
+https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_public_wireless_lan.csv
+https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_wireless_lan.csv
+https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_public_wireless_lan_20240901.csv
+# 都の TOKYO FREE Wi-Fi の案内
+https://www.wifi-tokyo.jp/ja/
+https://www.wifi-tokyo.jp/robots.txt
+https://www.digitalservice.metro.tokyo.lg.jp/
+https://www.digitalservice.metro.tokyo.lg.jp/sitemap.xml
+# 区の案内ページ（カタログに一覧がない区と、取れない区）
+https://www.city.minato.tokyo.jp/
+https://www.city.meguro.tokyo.jp/
+https://www.city.shibuya.tokyo.jp/
+https://www.city.tokyo-nakano.lg.jp/
+https://www.city.adachi.tokyo.jp/
