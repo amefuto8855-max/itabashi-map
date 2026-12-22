@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install lxml shapely 2>&1 | tail -n 3
+        run: pip install pillow 2>&1 | tail -n 3
       - name: Survey
         run: |
           set -o pipefail
-          python3 tools/apts-survey/survey.py tools/apts-survey/survey2.json 2>&1 | tee tools/apts-survey/last-survey2.txt
+          python3 tools/apts-survey/survey.py 2>&1 | tee tools/apts-survey/last-sheets.txt
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/apts-survey/last-survey2.txt
-          git add tools/apts-survey/survey2.json tools/apts-survey/tiles 2>/dev/null || true
+          git add tools/apts-survey/last-sheets.txt
+          git add tools/apts-survey/sheets 2>/dev/null || true
           git commit -m "共同住宅の点の確かめの結果" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
