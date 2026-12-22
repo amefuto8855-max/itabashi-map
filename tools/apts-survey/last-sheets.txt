@@ -1,7 +1,0 @@
-tiles 415
-1_dots_a 36
-2_dots_b 36
-3_parts 30
-4_houselike 30
-5_sheds 24
-6_small 24
