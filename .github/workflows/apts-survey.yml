@@ -1,0 +1,42 @@
+name: 共同住宅の点の確かめ（調べ終わったら消す）
+
+# tools/apts-survey/survey.py を変えて push したときだけ動く。道路と建物のデータ（roads.yml）は作り直さない
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/apts-survey/survey.py'
+      - '.github/workflows/apts-survey.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apts-survey
+  cancel-in-progress: false
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install lxml shapely 2>&1 | tail -n 3
+      - name: Survey
+        run: |
+          set -o pipefail
+          python3 tools/apts-survey/survey.py tools/apts-survey/survey.json 2>&1 | tee tools/apts-survey/last-survey.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/apts-survey/last-survey.txt
+          git add tools/apts-survey/survey.json 2>/dev/null || true
+          git commit -m "共同住宅の点の確かめの結果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
