@@ -1,19 +1,5 @@
-# 長く休館していないかの確かめ（公式のトップページ）
-https://www.teien-art-museum.ne.jp/
-https://topmuseum.jp/
-https://www.mot-art-museum.jp/
-https://www.tobikan.jp/
-https://www.geigeki.jp/
-https://inclusion-art.jp/
-https://www.neribun.or.jp/museum/
-https://www.city.nerima.tokyo.jp/shisetsuannai/bunka/bijutsukan.html
-https://www.setagayaartmuseum.or.jp/
-https://www.setabun.or.jp/
-https://www.taitogeibun.net/
-https://www.ntj.jac.go.jp/nou/
-https://www.nntt.jac.go.jp/
-https://www.momat.go.jp/
-https://www.miraikan.jst.go.jp/
-https://www.tokyo-zoo.net/zoo/kasai/
-https://www.shozokan.nich.go.jp/
-https://www.tokyo-park.or.jp/
+# 世田谷美術館と日本科学未来館の休館の期間
+https://www.setagayaartmuseum.or.jp/news/entry.php?id=nw00758
+https://www.miraikan.jst.go.jp/news/general/202608264719.html
+https://www.miraikan.jst.go.jp/visit/hours/
+https://www.miraikan.jst.go.jp/visit/
