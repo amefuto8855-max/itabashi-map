@@ -1,34 +1,18 @@
 [
  {
-  "url": "https://www.ginza-renoir.co.jp/shopsearch/shopsearch.json",
+  "url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/232/attach_96086.csv",
   "status": 200,
-  "final": "https://www.ginza-renoir.co.jp/shopsearch/shopsearch.json",
-  "type": "application/json",
-  "bytes": 112009,
-  "file": "www.ginza-renoir.co.jp/84a53ba9__shopsearch_shopsearch.json_.html"
+  "final": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/232/attach_96086.csv",
+  "type": "text/csv",
+  "bytes": 9340,
+  "file": "www.city.itabashi.tokyo.jp/700932e6___res_projects_default_project__page__001_010_232_attach_96086.csv_.html"
  },
  {
-  "url": "https://shop.pronto.co.jp/detail/46/",
+  "url": "https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
   "status": 200,
-  "final": "https://shop.pronto.co.jp/detail/46/",
-  "type": "text/html; charset=utf-8",
-  "bytes": 83978,
-  "file": "shop.pronto.co.jp/94c085b3__detail_46__.html"
- },
- {
-  "url": "https://search.freshnessburger.co.jp/detail/3031509/",
-  "status": 200,
-  "final": "https://search.freshnessburger.co.jp/detail/3031509/",
-  "type": "text/html; charset=utf-8",
-  "bytes": 121060,
-  "file": "search.freshnessburger.co.jp/34b18276__detail_3031509__.html"
- },
- {
-  "url": "https://shop.tullys.co.jp/saitama",
-  "status": 200,
-  "final": "https://shop.tullys.co.jp/saitama",
-  "type": "text/html; charset=utf-8",
-  "bytes": 3635266,
-  "file": "shop.tullys.co.jp/ab0c2400__saitama_.html"
+  "final": "https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
+  "type": "text/html",
+  "bytes": 30503,
+  "file": "www.city.itabashi.tokyo.jp/4536c705__kusei_joho_1010232.html_.html"
  }
 ]
