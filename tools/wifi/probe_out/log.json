@@ -1,34 +1,50 @@
 [
  {
-  "url": "https://www.city.shinjuku.lg.jp/fukushi/file06_06_00007.html",
+  "url": "https://www.ndl.go.jp/tokyo/notes",
   "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/fukushi/file06_06_00007.html",
-  "type": "text/html",
-  "bytes": 74724,
-  "file": "www.city.shinjuku.lg.jp/6777f40a__fukushi_file06_06_00007.html_.html"
+  "final": "https://www.ndl.go.jp/tokyo/notes",
+  "type": "text/html;charset=utf-8",
+  "bytes": 352904,
+  "file": "www.ndl.go.jp/65466b2b__tokyo_notes_.html"
  },
  {
-  "url": "https://www.city.shinjuku.lg.jp/tabunka/file03_00001.html",
+  "url": "https://www.ndl.go.jp/tokyo/floorguide",
   "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/tabunka/file03_00001.html",
-  "type": "text/html",
-  "bytes": 73457,
-  "file": "www.city.shinjuku.lg.jp/3119ac49__tabunka_file03_00001.html_.html"
+  "final": "https://www.ndl.go.jp/tokyo/floorguide",
+  "type": "text/html;charset=utf-8",
+  "bytes": 335197,
+  "file": "www.ndl.go.jp/61e6fa23__tokyo_floorguide_.html"
  },
  {
-  "url": "http://www.city.shinjuku.lg.jp/seikatsu/community01_000105.html",
+  "url": "https://www.ndl.go.jp/tokyo",
   "status": 200,
-  "final": "http://www.city.shinjuku.lg.jp/seikatsu/community01_000105.html",
-  "type": "text/html",
-  "bytes": 76842,
-  "file": "www.city.shinjuku.lg.jp/050b51ad__seikatsu_community01_000105.html_.html"
+  "final": "https://www.ndl.go.jp/tokyo",
+  "type": "text/html;charset=utf-8",
+  "bytes": 333695,
+  "file": "www.ndl.go.jp/6f1cc024__tokyo_.html"
  },
  {
-  "url": "https://www.city.shinjuku.lg.jp/fukushi/shogai01_000001_00029.html",
+  "url": "https://www.ndl.go.jp/help",
   "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/fukushi/shogai01_000001_00029.html",
-  "type": "text/html",
-  "bytes": 68275,
-  "file": "www.city.shinjuku.lg.jp/f2dc974b__fukushi_shogai01_000001_00029.html_.html"
+  "final": "https://www.ndl.go.jp/help",
+  "type": "text/html;charset=utf-8",
+  "bytes": 324436,
+  "file": "www.ndl.go.jp/2a1013ab__help_.html"
+ },
+ {
+  "url": "https://www.ndl.go.jp/tokyo/support",
+  "status": 200,
+  "final": "https://www.ndl.go.jp/tokyo/support",
+  "type": "text/html;charset=utf-8",
+  "bytes": 313802,
+  "file": "www.ndl.go.jp/a48b6dcf__tokyo_support_.html"
+ },
+ {
+  "url": "https://www.ndl.go.jp/en/tokyo",
+  "status": 200,
+  "final": "https://www.ndl.go.jp/en/tokyo",
+  "type": "text/html;charset=utf-8",
+  "bytes": 331016,
+  "file": "www.ndl.go.jp/2490e379__en_tokyo_.html"
  }
 ]
