@@ -1,0 +1,6 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://fng.or.jp/wp-sitemap.xml

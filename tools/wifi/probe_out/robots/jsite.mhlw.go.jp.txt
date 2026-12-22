@@ -1,0 +1,6 @@
+# ok
+# 
+# robots.txt for http://jsite.mhlw.go.jp/
+# 
+User-agent: *
+Disallow: /fukuoka-roudoukyoku/content/contents/

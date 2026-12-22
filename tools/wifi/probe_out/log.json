@@ -1,318 +1,114 @@
 [
  {
-  "url": "https://www.city.chiyoda.lg.jp/koho/kuse/shisaku/johosesaku/wifi.html",
+  "url": "https://www.city.chiyoda.lg.jp/documents/13449/wi-fi-kyoten.pdf",
   "status": 200,
-  "final": "https://www.city.chiyoda.lg.jp/koho/kuse/shisaku/johosesaku/wifi.html",
-  "type": "text/html",
-  "bytes": 17326,
-  "file": "www.city.chiyoda.lg.jp/2ba5fce2__koho_kuse_shisaku_johosesaku_wifi.html_.html"
- },
- {
-  "url": "https://www.city.minato.tokyo.jp/documents/65134/wifi02.pdf",
-  "status": 200,
-  "final": "https://www.city.minato.tokyo.jp/documents/65134/wifi02.pdf",
+  "final": "https://www.city.chiyoda.lg.jp/documents/13449/wi-fi-kyoten.pdf",
   "type": "application/pdf",
-  "bytes": 274842,
-  "file": "www.city.minato.tokyo.jp/60ffb092__documents_65134_wifi02.pdf_.html"
+  "bytes": 289956,
+  "file": "www.city.chiyoda.lg.jp/60f3276a__documents_13449_wi-fi-kyoten.pdf_.html"
  },
  {
-  "url": "https://www.city.minato.tokyo.jp/documents/65134/minato_city_wi-fi_area00.png",
+  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/index.html",
   "status": 200,
-  "final": "https://www.city.minato.tokyo.jp/documents/65134/minato_city_wi-fi_area00.png",
-  "type": "image/png",
-  "bytes": 606756,
-  "file": "www.city.minato.tokyo.jp/f8b2477d__documents_65134_minato_city_wi-fi_area00.png_.html"
- },
- {
-  "url": "https://www.city.minato.tokyo.jp/dejitarukaikakutan/kouen-wi-fi_installation.html",
-  "status": 200,
-  "final": "https://www.city.minato.tokyo.jp/dejitarukaikakutan/kouen-wi-fi_installation.html",
+  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/index.html",
   "type": "text/html",
-  "bytes": 30390,
-  "file": "www.city.minato.tokyo.jp/dbb02b3f__dejitarukaikakutan_kouen-wi-fi_installation.html_.html"
+  "bytes": 29973,
+  "file": "policies.env.go.jp/af1795de__national-garden_shinjukugyoen_guide_index.html_.html"
  },
  {
-  "url": "https://www.city.minato.tokyo.jp/documents/65134/minatoku_wi-fi_a8.pdf",
-  "status": 200,
-  "final": "https://www.city.minato.tokyo.jp/documents/65134/minatoku_wi-fi_a8.pdf",
-  "type": "application/pdf",
-  "bytes": 2347986,
-  "file": "www.city.minato.tokyo.jp/247bcc65__documents_65134_minatoku_wi-fi_a8.pdf_.html"
+  "url": "https://policies.env.go.jp/national-garden/kokyogaien/index.html",
+  "status": 403
  },
  {
-  "url": "https://setagaya-wifi.com/spot/",
-  "status": 200,
-  "final": "https://setagaya-wifi.com/spot/",
-  "type": "text/html",
-  "bytes": 99305,
-  "file": "setagaya-wifi.com/90e019e5__spot__.html"
- },
- {
-  "url": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_ikebukuro1.pdf",
-  "status": 200,
-  "final": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_ikebukuro1.pdf",
-  "type": "application/pdf",
-  "bytes": 662356,
-  "file": "www.city.toshima.lg.jp/906ae90e__documents_26220_wi-fi_ikebukuro1.pdf_.html"
- },
- {
-  "url": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_otsuka1.pdf",
-  "status": 200,
-  "final": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_otsuka1.pdf",
-  "type": "application/pdf",
-  "bytes": 470486,
-  "file": "www.city.toshima.lg.jp/04b0200b__documents_26220_wi-fi_otsuka1.pdf_.html"
- },
- {
-  "url": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_sugamo1.pdf",
-  "status": 200,
-  "final": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_sugamo1.pdf",
-  "type": "application/pdf",
-  "bytes": 424885,
-  "file": "www.city.toshima.lg.jp/7f37f1ed__documents_26220_wi-fi_sugamo1.pdf_.html"
- },
- {
-  "url": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_mejiro_komagome_zoushigaya1.pdf",
-  "status": 200,
-  "final": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_mejiro_komagome_zoushigaya1.pdf",
-  "type": "application/pdf",
-  "bytes": 542887,
-  "file": "www.city.toshima.lg.jp/153f1d27__documents_26220_wi-fi_mejiro_komagome_zoushigaya1.pdf_.html"
- },
- {
-  "url": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_shiinamachi_higashinagasaki_minaminagasaki1.pdf",
-  "status": 200,
-  "final": "https://www.city.toshima.lg.jp/documents/26220/wi-fi_shiinamachi_higashinagasaki_minaminagasaki1.pdf",
-  "type": "application/pdf",
-  "bytes": 591524,
-  "file": "www.city.toshima.lg.jp/0920b192__documents_26220_wi-fi_shiinamachi_higashinagasaki_minaminagasaki1.pdf_.html"
- },
- {
-  "url": "https://www.city.suginami.tokyo.jp/documents/1287/131156_public_wireless_lan20260226.csv",
-  "status": 200,
-  "final": "https://www.city.suginami.tokyo.jp/documents/1287/131156_public_wireless_lan20260226.csv",
-  "type": "text/csv",
-  "bytes": 16150,
-  "file": "www.city.suginami.tokyo.jp/52f71727__documents_1287_131156_public_wireless_lan20260226.csv_.html"
- },
- {
-  "url": "https://www.city.adachi.tokyo.jp/toshokan/toshokanwifi.html",
-  "status": 200,
-  "final": "https://www.city.adachi.tokyo.jp/toshokan/toshokanwifi.html",
-  "type": "text/html",
-  "bytes": 17220,
-  "file": "www.city.adachi.tokyo.jp/e4a78483__toshokan_toshokanwifi.html_.html"
- },
- {
-  "url": "https://www.city.katsushika.lg.jp/information/1000084/1006021/1016266.html",
-  "status": 200,
-  "final": "https://www.city.katsushika.lg.jp/information/1000084/1006021/1016266.html",
-  "type": "text/html",
-  "bytes": 37149,
-  "file": "www.city.katsushika.lg.jp/c92c5c33__information_1000084_1006021_1016266.html_.html"
- },
- {
-  "url": "https://www.city.kita.lg.jp/opendata/index.html",
-  "status": 200,
-  "final": "https://www.city.kita.lg.jp/opendata/index.html",
-  "type": "text/html",
-  "bytes": 49295,
-  "file": "www.city.kita.lg.jp/b4baf66b__opendata_index.html_.html"
- },
- {
-  "url": "https://www.city.kita.lg.jp/culture-tourism-sports/tourism/index.html",
-  "status": 200,
-  "final": "https://www.city.kita.lg.jp/culture-tourism-sports/tourism/index.html",
-  "type": "text/html",
-  "bytes": 49995,
-  "file": "www.city.kita.lg.jp/434d78b0__culture-tourism-sports_tourism_index.html_.html"
- },
- {
-  "url": "https://www.library.city.kita.lg.jp/viewer/info.html?id=4",
-  "status": 200,
-  "final": "https://www.library.city.kita.lg.jp/viewer/info.html?id=4",
-  "type": "text/html",
-  "bytes": 47969,
-  "file": "www.library.city.kita.lg.jp/2f2741f6__viewer_info.html_id_4.html"
- },
- {
-  "url": "https://www.city.sumida.lg.jp/sisetu_info/setsubi_kinou/index.html",
-  "status": 200,
-  "final": "https://www.city.sumida.lg.jp/sisetu_info/setsubi_kinou/index.html",
-  "type": "text/html",
-  "bytes": 51269,
-  "file": "www.city.sumida.lg.jp/6ded27ac__sisetu_info_setsubi_kinou_index.html_.html"
- },
- {
-  "url": "https://www.city.sumida.lg.jp/sisetu_info/setsubi_kinou/wifi_spot.html",
-  "status": 404
- },
- {
-  "url": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/index.html",
-  "status": 200,
-  "final": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/index.html",
-  "type": "text/html",
-  "bytes": 10094,
-  "file": "www.city.ota.tokyo.jp/07014ffd__kuseijoho_opendata_index.html_.html"
- },
- {
-  "url": "https://www.city.ota.tokyo.jp/shisetsu/hakubutsukan/katsu_kinenkan/topics/ota_city_free_wi-fi_kaishu.html",
-  "status": 200,
-  "final": "https://www.city.ota.tokyo.jp/shisetsu/hakubutsukan/katsu_kinenkan/topics/ota_city_free_wi-fi_kaishu.html",
-  "type": "text/html",
-  "bytes": 11619,
-  "file": "www.city.ota.tokyo.jp/cedbb4f8__shisetsu_hakubutsukan_katsu_kinenkan_topics_ota_city_free_wi-fi_kaishu.html_.html"
- },
- {
-  "url": "https://www.meguro-library.jp/howtouse/wifi/",
-  "status": 200,
-  "final": "https://www.meguro-library.jp/howtouse/wifi/",
-  "type": "text/html; charset=utf-8",
-  "bytes": 119991,
-  "file": "www.meguro-library.jp/26b58a50__howtouse_wifi__.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/digital/index.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/digital/index.html",
-  "type": "text/html",
-  "bytes": 20260,
-  "file": "www.city.meguro.tokyo.jp/02a5e879__digital_index.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/bunkasports/kankou/index.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/bunkasports/kankou/index.html",
-  "type": "text/html",
-  "bytes": 16676,
-  "file": "www.city.meguro.tokyo.jp/c4cc046d__bunkasports_kankou_index.html_.html"
- },
- {
-  "url": "https://data.bodik.jp/api/3/action/package_show?id=35729c1a-8de0-4ab7-af6d-a023af85fa7a",
-  "status": 404
- },
- {
-  "url": "https://data.bodik.jp/dataset/35729c1a-8de0-4ab7-af6d-a023af85fa7a/resource/24857d5d-b1a8-49e9-9878-707fba40163d/download/131105_public_wireless_lan_20200331.csv",
-  "status": 404
- },
- {
-  "url": "https://www.city.tokyo-nakano.lg.jp/kurashi/digitalmadoguti/index.html",
-  "status": 200,
-  "final": "https://www.city.tokyo-nakano.lg.jp/kurashi/digitalmadoguti/index.html",
-  "type": "text/html",
-  "bytes": 12808,
-  "file": "www.city.tokyo-nakano.lg.jp/6a9cc7df__kurashi_digitalmadoguti_index.html_.html"
- },
- {
-  "url": "https://library.city.tokyo-nakano.lg.jp/",
-  "status": 200,
-  "final": "https://library.city.tokyo-nakano.lg.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 44019,
-  "file": "library.city.tokyo-nakano.lg.jp/ef65b5f7___.html"
- },
- {
-  "url": "https://www.city.edogawa.tokyo.jp/e004/kuseijoho/opendata/index.html",
-  "status": 200,
-  "final": "https://www.city.edogawa.tokyo.jp/e004/kuseijoho/opendata/index.html",
-  "type": "text/html",
-  "bytes": 18361,
-  "file": "www.city.edogawa.tokyo.jp/d7b29359__e004_kuseijoho_opendata_index.html_.html"
- },
- {
-  "url": "https://www.library.city.edogawa.tokyo.jp/TOSHOW/question/html/edg_faq_librariy.html",
-  "robots": "NG"
- },
- {
-  "url": "https://www.miraikan.jst.go.jp/visit/wifiarea/",
-  "status": 200,
-  "final": "https://www.miraikan.jst.go.jp/visit/wifiarea/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 43925,
-  "file": "www.miraikan.jst.go.jp/06750de8__visit_wifiarea__.html"
- },
- {
-  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/index.html",
+  "url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
   "status": 200,
   "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/index.html",
   "type": "text/html",
   "bytes": 37655,
-  "file": "policies.env.go.jp/6235a283__national-garden_shinjukugyoen_index.html_.html"
+  "file": "www.env.go.jp/0332f3e1__garden_shinjukugyoen_index.html_.html"
  },
  {
-  "url": "https://policies.env.go.jp/national-garden/index.html",
-  "status": 403
- },
- {
-  "url": "https://shozokan.nich.go.jp/visit/museumguide",
+  "url": "https://www.env.go.jp/garden/kokyogaien/index.html",
   "status": 200,
-  "final": "https://shozokan.nich.go.jp/visit/museumguide",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 128061,
-  "file": "shozokan.nich.go.jp/878bb9f9__visit_museumguide_.html"
- },
- {
-  "url": "https://www.nmwa.go.jp/jp/collection/audio-guide.html",
-  "status": 200,
-  "final": "https://www.nmwa.go.jp/jp/collection/audio-guide.html",
+  "final": "https://www.env.go.jp/garden/kokyogaien/index.html",
   "type": "text/html",
-  "bytes": 23811,
-  "file": "www.nmwa.go.jp/01476132__jp_collection_audio-guide.html_.html"
+  "bytes": 17061,
+  "file": "www.env.go.jp/6240ad3a__garden_kokyogaien_index.html_.html"
  },
  {
-  "url": "https://www.nmwa.go.jp/jp/information/whats-new.html",
+  "url": "https://fng.or.jp/shinjuku/",
   "status": 200,
-  "final": "https://www.nmwa.go.jp/jp/information/whats-new.html",
-  "type": "text/html",
-  "bytes": 622970,
-  "file": "www.nmwa.go.jp/34fcc8a6__jp_information_whats-new.html_.html"
- },
- {
-  "url": "https://www.nact.jp/english/information/",
-  "status": 200,
-  "final": "https://www.nact.jp/english/information/",
+  "final": "https://fng.or.jp/shinjuku/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 17078,
-  "file": "www.nact.jp/6e26202f__english_information__.html"
+  "bytes": 52078,
+  "file": "fng.or.jp/8e21baec__shinjuku__.html"
  },
  {
-  "url": "https://www.nact.jp/zh-cmn-Hans/info.html",
+  "url": "https://fng.or.jp/koukyo/",
   "status": 200,
-  "final": "https://www.nact.jp/zh-cmn-Hans/info.html",
+  "final": "https://fng.or.jp/koukyo/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 29960,
-  "file": "www.nact.jp/93830f46__zh-cmn-Hans_info.html_.html"
+  "bytes": 51247,
+  "file": "fng.or.jp/af9400a2__koukyo__.html"
  },
  {
-  "url": "https://www.nact.jp/facility/",
+  "url": "https://www.nact.jp/",
+  "status": 200,
+  "final": "https://www.nact.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 34090,
+  "file": "www.nact.jp/bea0a423___.html"
+ },
+ {
+  "url": "https://www.nact.jp/info.html",
   "status": 404
  },
  {
-  "url": "https://www.archives.go.jp/information/faq.html",
+  "url": "https://www.nact.jp/visit/",
   "status": 404
  },
  {
-  "url": "https://www.showakan.go.jp/",
-  "status": 200,
-  "final": "https://www.showakan.go.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 76705,
-  "file": "www.showakan.go.jp/c7cdb2e2___.html"
+  "url": "https://www.city.edogawa.tokyo.jp/e004/kuseijoho/opendata/shisetsu.html",
+  "status": 404
  },
  {
-  "url": "https://www.heiwakinen.go.jp/",
-  "status": 200,
-  "final": "https://www.heiwakinen.go.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 303063,
-  "file": "www.heiwakinen.go.jp/f2101365___.html"
+  "url": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/opendata_ichiran.html",
+  "status": 404
  },
  {
-  "url": "https://www.jma.go.jp/jma/kishou/intro/kagakukan.html",
+  "url": "https://www.city.taito.lg.jp/kusei/online/wifi/index.html",
+  "status": 404
+ },
+ {
+  "url": "https://www.city.taito.lg.jp/bunka_kanko/kankoinfo/info/wi-fi.html",
+  "status": 404
+ },
+ {
+  "url": "https://www.city.sumida.lg.jp/sisetu_info/setsubi_kinou/kosyumusenlan.html",
+  "status": 404
+ },
+ {
+  "url": "https://jsite.mhlw.go.jp/tokyo-hellowork/",
   "status": 200,
-  "final": "https://www.jma.go.jp/jma/kishou/intro/kagakukan.html",
+  "final": "https://jsite.mhlw.go.jp/tokyo-hellowork/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 13041,
-  "file": "www.jma.go.jp/e39a952c__jma_kishou_intro_kagakukan.html_.html"
+  "bytes": 69657,
+  "file": "jsite.mhlw.go.jp/705d0ce6__tokyo-hellowork__.html"
+ },
+ {
+  "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/home.html",
+  "status": 200,
+  "final": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/home.html",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 69740,
+  "file": "jsite.mhlw.go.jp/5296358d__tokyo-roudoukyoku_home.html_.html"
+ },
+ {
+  "url": "https://www.haneda-tokyo-access.com/",
+  "status": 200,
+  "final": "https://www.haneda-tokyo-access.com/en/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 68689,
+  "file": "www.haneda-tokyo-access.com/cb5c41d7___.html"
  }
 ]
