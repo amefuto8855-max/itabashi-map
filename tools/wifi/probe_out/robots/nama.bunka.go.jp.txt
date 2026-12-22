@@ -1,0 +1,56 @@
+# ok
+<!DOCTYPE html>
+<html lang="ja" class="js svg webkit chrome win js dj_webkit dj_chrome dj_contentbox background-fixed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国立近現代建築資料館</title>
+  <meta name="description" content="国立近現代建築資料館">
+</head>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, "ＭＳ Ｐゴシック", sans-serif;
+    font-size: 100%;
+    line-height: 1.5;
+    word-break: break-all;
+    background-image: url(images/wrap-bg.png);
+    background-repeat: repeat-y;
+    background-position: left 0px top 0px;
+  }
+  .notice-wrapper {
+    display: flex;
+    justify-content: center;
+    min-height: 95vh;
+    align-items: center;
+    padding: 16px;
+  }
+  .notice-text {
+    text-align: center;
+    padding: 12px;
+    color: #ffffff;
+    background-color: red;
+    max-width: 600px;
+  }
+  .notice-text a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: white;
+  }
+  .notice-text a:hover {
+    color: #ffffff !important;
+    opacity: 0.50;
+  }
+</style>
+<body>
+  <div class="notice-wrapper">
+    <p class="notice-text">
+      文化庁国立近現代建築資料館<br>
+      National Archives of Modern Architecture, Agency for Cultural Affairs<br>
+      2026年４月１日　ウェブサイト公開<br>
+      Website opens on April 1, 2026<br>
+      <a href="https://www.bunka.go.jp/nama">https://www.bunka.go.jp/nama</a>
+    </p>
+  </div>
+</html>

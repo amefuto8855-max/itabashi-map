@@ -1,0 +1,10 @@
+# ok
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://www.momat.go.jp/sitemap_index.xml
+Sitemap: https://www.momat.go.jp/craft-museum/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK

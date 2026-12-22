@@ -1,0 +1,5 @@
+# ok
+User-agent: *
+Allow: /
+
+Sitemap: https://www.ndl.go.jp/sitemap.xml

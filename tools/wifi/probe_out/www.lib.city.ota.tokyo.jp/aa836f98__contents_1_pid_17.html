@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head>
+<meta charset="utf-8" />
+<script type="text/javascript" src="./wicket/resource/jp.co.y_net.webopac.commonweb.js.jquery.JQueryUtils/jquery-3.7.1.min-ver-2C872DBE60F4BA70FB85356113D8B35E.js"></script>
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, user-scalable=yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="help" href="/sitemap">
+
+
+<meta name="description" content="大田区立図書館公式ホームページです。蔵書検索・予約、利用案内などのコンテンツをご用意しています。"/>
+<meta name="keywords" content="大田区、図書館、大田図書館、蔵書検索、webOPAC、資料検索、予約"/>
+<meta property="og:title" content=""/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.lib.city.ota.tokyo.jp/contents?pid=17"/>
+<meta property="og:site_name" content="大田区立図書館"/>
+<meta property="og:image" content="https://www.lib.city.ota.tokyo.jp/images/ogimage.png"/>
+<meta name="twitter:image" content="https://www.lib.city.ota.tokyo.jp/images/ogimage.png"/>
+
+<link rel="stylesheet" media="all" type="text/css" href="cssota/common.css?ver=202612230619">
+<link rel="stylesheet" media="all" type="text/css" href="cssota/contents.css?ver=202612230619">
+<link rel="stylesheet" media="all" type="text/css" href="cssota/slick.css?ver=202612230619">
+
+
+
+<link rel="stylesheet" type="text/css" media="all" href="cssota/changeable_default.css?ver=202612230619" title="標準" id="pt01">
+<link rel="alternate stylesheet" type="text/css" media="all" href="cssota/changeable_1.css?ver=202612230619" title="青背景" id="pt02">
+<link rel="alternate stylesheet" type="text/css" media="all" href="cssota/changeable_2.css?ver=202612230619" title="黒背景" id="pt03">
+
+
+<!-- 組込み --><script type="text/javascript" src="./wicket/resource/jp.co.y_net.webopac.commonweb.panel.FrameHeadTagCoreJsPanel/js/script-ver-8A6A599AD917F378482E7DA681B9AB68.js"></script>
+
+
+<!-- 固有JS -->
+<script src="js/linktop.js?ver=20221216"></script>
+<script src="js/tooltip.js?ver=20221216"></script>
+<script src="js/accordion.js?ver=20221216"></script>
+<script src="js/jquery.ellipsis.js?ver=20221216"></script>
+<script src="js/slick.min.js?ver=20221216"></script>
+<script src="js/storageAvailable.js?ver=20221216"></script>
+<script src="js/altcss.js?ver=20221216"></script>
+<script src="js/slider.js?ver=20221216"></script>
+<script src="js/fontsize.js?ver=20221216"></script>
+<script src="js/OTA.js?ver=20221216"></script>
+<!--[if lt IE 9]>
+<script src="js/html5shiv.js"></script>
+<script src="js/rem.js"></script>
+<![endif]-->
+
+<title>Ｗｉ－Ｆｉ － 大田区立図書館</title>
+</head>
+<body id="id1" class="libguide basic">
+	<div class="wrapper">
+		<header class="header" id="header">
+        <div class="headtop">
+            <p class="blockSkip"><span class="icon-ctrl2"></span><a href="#honbun">本文へ移動</a></p>
+            <h1 class="rogo"><a href="index.html"><img src="images/title.png" alt="大田区立図書館"></a></h1>
+
+            <div class="acceBtn">
+    <ul class="zoom">
+      <li>
+        <a href="http://www.zoomsight-sv.jp/OTA/controller/index.html#https://www.lib.city.ota.tokyo.jp/">音声読み上げ・文字拡大</a>
+      </li>
+    </ul>
+
+    <fieldset class="fontSize">
+        <legend>文字の大きさ</legend>
+        <button type="button" id="big">大</button>
+        <button type="button" id="middle" class="on">中</button>
+        <button type="button" id="small">小</button>
+    </fieldset>
+
+    <fieldset class="cssChange">
+        <legend>背景色変更</legend>
+        <button type="button" class="pt01 on">標準</button>
+        <button type="button" class="pt02">青</button>
+        <button type="button" class="pt03">黒</button>
+    </fieldset>
+
+</div>
+
+            <div class="loginBtn">
+    <ul class="loginMenu clear">
+        
+        <li class="log_in"><a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?1-1.-headerPanel-loginPanel-loginMenu-liLog_in_1-linkLogin&amp;pid=17"><span class="icon-key"></span>ログイン</a></li>
+        
+        <li class="kago"><a href="https://www.lib.city.ota.tokyo.jp/reservecart"> 
+                    <span class="icon-cart"></span>
+                
+                予約かご確認
+        </a> </li>
+    </ul>
+</div>
+
+
+            <nav class="gNav">
+                <ul class="globalNav clear">
+                    <li class="nav01">
+                        <button class="clickdown">
+                            資料の検索
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./DetailSearch;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                詳細検索
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=4">
+                                新聞所蔵一覧
+                            </a>
+                        </li><li>
+                            <a href="./magazinesearch;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                雑誌検索
+                            </a>
+                        </li><li>
+                            <a href="./newarrivalresult;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                新着案内
+                            </a>
+                        </li><li>
+                            <a href="./bestreaderresult;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                貸出ベスト
+                            </a>
+                        </li><li>
+                            <a href="./bestorderresult;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                予約ベスト
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=385">
+                                ブックリスト
+                            </a>
+                        </li><li>
+                            <a href="./detailsearchhs;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                障害者用資料検索
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav02">
+                        <button class="clickdown">
+                            利用案内
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="https://www.city.ota.tokyo.jp/seikatsu/manabu/toshokan/libinfomationver1.html" target="_blank" title="新しいウィンドウが開きます。">
+                                区内の図書館
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=537">
+                                登録・貸出・予約など
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=565">
+                                館内サービスなど
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=566">
+                                障がい者サービス
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=567">
+                                集会室・多目的室
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=436">
+                                電子書籍貸出サービス
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=593">
+                                座席予約システム「すわろっか」
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav03"><button class="clickdown">図書館案内</button>
+                    <ul>
+                        <li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=15">
+                                図書館カレンダー
+                            </a>
+                        </li><li>
+                            <a href="eventview?of=0&amp;k=2">
+                                行事案内
+                            </a>
+                        </li><li>
+                            <a href="eventview?k=3">
+                                展示案内
+                            </a>
+                        </li><li>
+                            <a href="https://www.city.ota.tokyo.jp/shisetsu/toshokan/index.html" target="_blank" title="新しいウィンドウが開きます。">
+                                施設一覧
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=17">
+                                Wi-Fi
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=447">
+                                図書館ガイド
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav04">
+                        <button class="clickdown">
+                            利用者メニュー
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./idcheck;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                マイライブラリメニュー
+                            </a>
+                        </li><li>
+                            <a href="./rentallist;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                貸出状況照会
+                            </a>
+                        </li><li>
+                            <a href="./reservelist;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                予約状況照会
+                            </a>
+                        </li><li>
+                            <a href="./reservecancellist;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                予約取消照会
+                            </a>
+                        </li><li>
+                            <a href="./reservecart;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                予約かご確認
+                            </a>
+                        </li><li>
+                            <a href="./favoritelist;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                お気に入り資料照会
+                            </a>
+                        </li><li>
+                            <a href="rentalhistorylist">
+                                読書記録照会
+                            </a>
+                        </li><li>
+                            <a href="rentalhistorysetting">
+                                読書記録設定
+                            </a>
+                        </li><li>
+                            <a href="./mailregist;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                メールアドレス登録
+                            </a>
+                        </li><li>
+                            <a href="./passwordchange;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                パスワード変更
+                            </a>
+                        </li><li>
+                            <a href="./mailservicemenu;jsessionid=10BE955338F7231657A6DD6475FAC331">
+                                メールサービス登録
+                            </a>
+                        </li><li>
+                            <a href="telregist">
+                                電話番号登録
+                            </a>
+                        </li><li>
+                            <a href="passwordregist">
+                                パスワード発行
+                            </a>
+                        </li><li>
+                            <a href="bookinguserlist">
+                                イベント申込一覧
+                            </a>
+                        </li><li>
+                            <a href="barcode">
+                                バーコード表示
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav05">
+                        <button class="clickdown">
+                            よくある質問
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=568">
+                                よくある質問（Q&amp;A）
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+		
+<div>
+      <nav class="topicPath" aria-label="トピックパス">
+        <ol>
+          <li><a href="./index.html;jsessionid=10BE955338F7231657A6DD6475FAC331">トップページ</a></li>
+          <li><a href="./menucontents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=14">図書館案内</a></li><li><span>Ｗｉ－Ｆｉ</span></li>
+        </ol>
+      </nav>
+</div>
+
+
+		<div id="honbun" class="contents">
+			<section class="main column2">
+				<div class="mainMargin">
+					<h1>Ｗｉ－Ｆｉ</h1>
+					<div class="mainBox">
+						
+						
+    
+    
+
+    <h2>公衆無線ＬＡＮアクセスポイント（Wi-Fi）について</h2>
+
+<h3>SSID</h3>
+
+<p>Ota_City_Library_Free_Wi-Fi</p>
+
+<h3>設置の目的</h3>
+
+<p>図書館をご利用の方の調べもの・学習を支援するためのインターネット接続サービスのご提供を目的として設置しています。</p>
+
+<h3>設置場所</h3>
+
+<p>大田区立図書館全館（16館）<br />
+<strong>（大田文化の森・田園調布せせらぎ館は、ＳＳＩＤが異なるため別途登録が必要です）</strong></p>
+
+<h3>利用方法</h3>
+
+<ul>
+	<li>
+	<p><a href="images/upload/20240623Wi-Fi_Mail.pdf" target="_blank">メールアドレスで登録する<span>（PDF:486KB）</span></a></p>
+	</li>
+	<li>
+	<p><a href="images/upload/20240623Wi-Fi_SNS.pdf" target="_blank">ＳＮＳアカウントで登録する<span>（PDF:464KB）</span></a></p>
+	</li>
+</ul>
+
+<p style="margin-left: 60px;">登録可能なＳＮＳ<br />
+・X（旧Twitter）<br />
+・Facebook<br />
+・Weibo<br />
+・dアカウント</p>
+
+<h3>利用条件</h3>
+
+<ol>
+	<li>公衆無線LANに接続できる通信端末をお持ちであれば、誰でも無料で利用できます</li>
+	<li><strong>接続時間は1回60分（回数制限なし）</strong>です</li>
+	<li>フィルタリングによりご希望のホームページ等が閲覧できない場合があります</li>
+</ol>
+
+<h3>利用上のご注意</h3>
+
+<ol>
+	<li>無線通信の暗号化は行っていません。悪意のある第三者が、電波を故意に傍受し通信内容を盗み見る恐れがあります。危険性を十分に認識した上でご利用ください</li>
+	<li>利用に伴い発生する損害については、大田区立図書館は一切責任を負いません</li>
+	<li>利用に伴い第三者に損害を与えた場合は利用者ご自身の責任となり、大田区立図書館は一切責任を負いません</li>
+	<li>職員による公衆無線LANの接続設定は行っていませんので、ご了承ください</li>
+</ol>
+
+<p style="text-align: right;"><br />
+令和6年9月<br />
+大田区立図書館</p>
+
+    <!-- アンケート -->
+    
+
+
+
+
+
+
+						
+					</div>
+				</div>
+			</section>
+			<nav class="side">
+
+	<div class="localNav">
+
+		<h2>図書館案内</h2>
+
+		<ul>
+			<li>
+				<a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=15">
+					<span>図書館カレンダー</span>
+				</a>
+			</li><li>
+				<a href="./eventview;jsessionid=10BE955338F7231657A6DD6475FAC331?of=0&amp;amp%3Bk=2">
+					<span>行事案内</span>
+				</a>
+			</li><li>
+				<a href="./eventview;jsessionid=10BE955338F7231657A6DD6475FAC331?k=3">
+					<span>展示案内</span>
+				</a>
+			</li><li>
+				<a href="https://www.city.ota.tokyo.jp/shisetsu/toshokan/index.html" target="_blank" title="新しいウィンドウが開きます。">
+					<span>施設一覧</span>
+				</a>
+			</li><li>
+				<a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=17">
+					<span>Wi-Fi</span>
+				</a>
+			</li><li>
+				<a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=447">
+					<span>図書館ガイド</span>
+				</a>
+			</li>
+		</ul>
+
+	</div>
+
+</nav>
+		</div>
+		<footer class="footer">
+
+	<p class="linktop">
+		<a href="#header">
+			<img src="images/ico-up.png" alt="先頭に戻る" width="81" height="82"/>
+		</a>
+	</p>
+
+	<ul>
+        <li>
+            <a href="https://www.city.ota.tokyo.jp/" target="_blank" title="新しいウィンドウが開きます。">大田区ホームページ</a>
+        </li>
+		<li>
+			<a href="./contents;jsessionid=10BE955338F7231657A6DD6475FAC331?pid=82">個人情報の取り扱いについて</a>
+		</li>
+		<li>
+			<a href="./sitemap;jsessionid=10BE955338F7231657A6DD6475FAC331">サイトマップ</a>
+		</li>
+	</ul>
+
+	<!-- パーマネントリンク -->
+	
+		<p class="permanentLink">
+			<a href="https://www.lib.city.ota.tokyo.jp/contents?pid=17">
+				https://www.lib.city.ota.tokyo.jp/contents?pid=17
+			</a>
+		</p>
+	
+
+	<address>
+    <strong>大田区立大田図書館</strong>
+    <span>電話：</span>03-3758-3051<br>
+    <span>〒145-0076</span>　大田区田園調布南25番1号
+    </address>
+
+	<p>
+		<small>&copy; Ota City Library. All rights reserved.</small>
+	</p>
+
+</footer>
+	</div>
+</body>
+</html>

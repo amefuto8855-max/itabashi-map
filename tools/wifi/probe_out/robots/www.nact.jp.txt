@@ -1,0 +1,6 @@
+# ok
+User-agent: *
+Sitemap: https://www.nact.jp/exhibition_special/sitemap.xml
+Sitemap: https://www.nact.jp/event/sitemap.xml
+Sitemap: https://www.nact.jp/english/exhibition_special/sitemap.xml
+Sitemap: https://www.nact.jp/english/event/sitemap.xml

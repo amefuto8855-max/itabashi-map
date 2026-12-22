@@ -1,0 +1,7 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://shintosei.metro.tokyo.lg.jp/sitemap.xml
+Sitemap: https://shintosei.metro.tokyo.lg.jp/sitemap.rss
