@@ -2,7 +2,8 @@ name: 共同住宅（アパート・マンション）の場所を集める
 
 # tools/apts/ を変えて push したときと、手で動かしたときだけ動く。
 # 道路と建物のデータ（roads.yml）は作り直さない（道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
-# PLATEAU の板橋区の建物から、共同住宅（総戸数のピンのない建物）の場所を apts-v1.json に書く（地図の小さな点）
+# PLATEAU の板橋区の建物から、共同住宅（総戸数のピンのない建物。付属の小屋や戸建てと見分けがつかない建物は除く）の場所を
+# apts-v1.json に書く（地図の小さな点）
 on:
   push:
     branches: [main]
@@ -30,7 +31,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install
-        run: pip install lxml shapely 2>&1 | tail -n 3
+        run: pip install lxml shapely numpy scipy scikit-learn 2>&1 | tail -n 3
 
       - name: Read the PLATEAU buildings
         run: |
