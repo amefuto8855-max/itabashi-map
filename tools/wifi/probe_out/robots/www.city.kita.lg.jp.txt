@@ -1,0 +1,24 @@
+# ok
+User-agent: ndl-japan
+Disallow: 
+
+User-agent: Googlebot
+Disallow: /cgi-mgr/
+Disallow: /cgi-bin/
+Disallow: /cgi-evt/
+Disallow: /cgi-crm/
+Allow: /city-information/1025948/
+
+User-agent: Bingbot
+Disallow: /cgi-mgr/
+Disallow: /cgi-bin/
+Disallow: /cgi-evt/
+Disallow: /cgi-crm/
+Allow: /city-information/1025948/
+
+User-agent: *
+Disallow: /cgi-mgr/
+Disallow: /cgi-bin/
+Disallow: /cgi-evt/
+Disallow: /cgi-crm/
+Disallow: /city-information/1025948/

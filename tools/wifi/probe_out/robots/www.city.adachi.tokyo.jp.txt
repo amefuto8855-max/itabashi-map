@@ -1,0 +1,5 @@
+# ok
+User-agent: *
+Disallow: /cgi-bin/keiji/
+Disallow: /documents/keiji/
+Disallow: /keiji/

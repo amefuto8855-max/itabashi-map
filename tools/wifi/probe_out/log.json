@@ -1,90 +1,222 @@
 [
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
+  "url": "https://www.city.setagaya.lg.jp/documents/22308/07_131121_public_wireless_lan.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
-  "type": "application/json;charset=utf-8",
-  "bytes": 355333,
-  "file": "catalog.data.metro.tokyo.lg.jp/90baa3c8__api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN.html"
+  "final": "https://www.city.setagaya.lg.jp/documents/22308/07_131121_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 53371,
+  "file": "www.city.setagaya.lg.jp/b9838b6f__documents_22308_07_131121_public_wireless_lan.csv_.html"
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100",
+  "url": "https://www.city.chuo.lg.jp/documents/984/kousyumusenlan.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100",
-  "type": "application/json;charset=utf-8",
-  "bytes": 1811714,
-  "file": "catalog.data.metro.tokyo.lg.jp/8d4c562f__api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN_s.html"
+  "final": "https://www.city.chuo.lg.jp/documents/984/kousyumusenlan.csv",
+  "type": "text/csv",
+  "bytes": 2799,
+  "file": "www.city.chuo.lg.jp/74a8d76a__documents_984_kousyumusenlan.csv_.html"
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E7%84%A1%E7%B7%9ALAN%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88",
-  "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E7%84%A1%E7%B7%9ALAN%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88",
-  "type": "application/json;charset=utf-8",
-  "bytes": 681532,
-  "file": "catalog.data.metro.tokyo.lg.jp/c64d2ef2__api_3_action_package_search_rows_100_q_E7_84_A1_E7_B7_9ALAN_E3_82_A2_E3_82_AF_E.html"
+  "url": "https://www.city.kita.lg.jp/_res/projects/default_project/_page_/001/014/461/04public_wireless_lan-1.csv",
+  "status": 404
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=Wi-Fi",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_07public_wireless_lan.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=Wi-Fi",
-  "type": "application/json;charset=utf-8",
-  "bytes": 56045,
-  "file": "catalog.data.metro.tokyo.lg.jp/7c05d9e0__api_3_action_package_search_rows_100_q_Wi-Fi.html"
+  "final": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_07public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 15655,
+  "file": "www.opendata.metro.tokyo.lg.jp/1bfeac67__chiyoda_131016_07public_wireless_lan.csv_.html"
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E3%83%95%E3%83%AA%E3%83%BCWi-Fi",
-  "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E3%83%95%E3%83%AA%E3%83%BCWi-Fi",
-  "type": "application/json;charset=utf-8",
-  "bytes": 122789,
-  "file": "catalog.data.metro.tokyo.lg.jp/aa4f64f7__api_3_action_package_search_rows_100_q_E3_83_95_E3_83_AA_E3_83_BCWi-Fi.html"
+  "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/Taito_freeWi-Fi_AccessPoint.csv",
+  "status": 404
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=FREE%20Wi-Fi",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/PublicWIFI.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=FREE%20Wi-Fi",
-  "type": "application/json;charset=utf-8",
-  "bytes": 20739,
-  "file": "catalog.data.metro.tokyo.lg.jp/1f99bfd1__api_3_action_package_search_rows_100_q_FREE_20Wi-Fi.html"
+  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/PublicWIFI.csv",
+  "type": "text/csv",
+  "bytes": 9114,
+  "file": "www.opendata.metro.tokyo.lg.jp/ac33110b__shinagawa_PublicWIFI.csv_.html"
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=OpenRoaming",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_wireless_lan.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=OpenRoaming",
-  "type": "application/json;charset=utf-8",
-  "bytes": 230,
-  "file": "catalog.data.metro.tokyo.lg.jp/061a55cb__api_3_action_package_search_rows_100_q_OpenRoaming.html"
+  "final": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 6553,
+  "file": "www.opendata.metro.tokyo.lg.jp/649d7207__sumida_131075_public_wireless_lan.csv_.html"
  },
  {
-  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=WiFi",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_public_wireless_lan.csv",
   "status": 200,
-  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=WiFi",
-  "type": "application/json;charset=utf-8",
-  "bytes": 230,
-  "file": "catalog.data.metro.tokyo.lg.jp/6b57f69d__api_3_action_package_search_rows_100_q_WiFi.html"
+  "final": "https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 10535,
+  "file": "www.opendata.metro.tokyo.lg.jp/269b8a7d__ootaku_131113_public_wireless_lan.csv_.html"
  },
  {
-  "url": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=Wi-Fi",
+  "url": "https://www.city.bunkyo.lg.jp/documents/6059/kosyumusenlan.csv",
   "status": 200,
-  "final": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=Wi-Fi",
-  "type": "application/json;charset=utf-8",
-  "bytes": 2138124,
-  "file": "data.e-gov.go.jp/87bf14a4__data_api_3_action_package_search_rows_100_q_Wi-Fi.html"
+  "final": "https://www.city.bunkyo.lg.jp/documents/6059/kosyumusenlan.csv",
+  "type": "text/csv",
+  "bytes": 4796,
+  "file": "www.city.bunkyo.lg.jp/099d9026__documents_6059_kosyumusenlan.csv_.html"
  },
  {
-  "url": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
+  "url": "https://www.city.shinjuku.lg.jp/content/000399970.csv",
   "status": 200,
-  "final": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
-  "type": "application/json;charset=utf-8",
-  "bytes": 4078476,
-  "file": "data.e-gov.go.jp/83328531__data_api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9A.html"
+  "final": "https://www.city.shinjuku.lg.jp/content/000399970.csv",
+  "type": "application/octet-stream",
+  "bytes": 17792,
+  "file": "www.city.shinjuku.lg.jp/1cf1a547__content_000399970.csv_.html"
  },
  {
-  "url": "https://data.bodik.jp/api/3/action/package_search?rows=50&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN%20%E6%9D%B1%E4%BA%AC%E9%83%BD",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/suginami/131156_public_wireless_lan.csv",
   "status": 200,
-  "final": "https://data.bodik.jp/api/3/action/package_search?rows=50&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN%20%E6%9D%B1%E4%BA%AC%E9%83%BD",
-  "type": "application/json;charset=utf-8",
-  "bytes": 213,
-  "file": "data.bodik.jp/ebdc24ca__api_3_action_package_search_rows_50_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN_20.html"
+  "final": "https://www.opendata.metro.tokyo.lg.jp/suginami/131156_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 11061,
+  "file": "www.opendata.metro.tokyo.lg.jp/64122540__suginami_131156_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/035/617/131199_public_wireless_lan2603.csv",
+  "status": 200,
+  "final": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/035/617/131199_public_wireless_lan2603.csv",
+  "type": "text/csv",
+  "bytes": 14782,
+  "file": "www.city.itabashi.tokyo.jp/2007df92___res_projects_default_project__page__001_035_617_131199_public_wireless_lan2603.html"
+ },
+ {
+  "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 4410,
+  "file": "www.opendata.metro.tokyo.lg.jp/15ee62aa__edogawa_131237_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_007_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_007_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 45025,
+  "file": "www.opendata.metro.tokyo.lg.jp/1a3217a5__koto_131083_007_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://opendata.city.minato.tokyo.jp/dataset/ec151316-0fbd-4646-8cfa-4039b98be199/resource/d02ec3d4-7c47-4538-bdf8-05167c5f7112/download/131032_public_wireless_lan.csv",
+  "status": 403
+ },
+ {
+  "url": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/kanko/nerima_free_wi-fi.files/131202_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/kanko/nerima_free_wi-fi.files/131202_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 24012,
+  "file": "www.city.nerima.tokyo.jp/d4680ef4__kusei_tokei_opendata_opendatasite_kanko_nerima_free_wi-fi.files_131202_public_w.html"
+ },
+ {
+  "url": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 6782,
+  "file": "www.city.arakawa.tokyo.jp/f00d82c0__documents_23112_131181_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 13417,
+  "file": "www.opendata.metro.tokyo.lg.jp/9556ba04__katsushika_131229_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_wireless_lan.csv",
+  "status": 200,
+  "final": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_wireless_lan.csv",
+  "type": "text/csv",
+  "bytes": 16683,
+  "file": "www.opendata.metro.tokyo.lg.jp/9f7d089e__toyoshima_R4_public_wireless_lan.csv_.html"
+ },
+ {
+  "url": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_public_wireless_lan_20240901.csv",
+  "status": 200,
+  "final": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_public_wireless_lan_20240901.csv",
+  "type": "text/csv",
+  "bytes": 123170,
+  "file": "www.opendata.metro.tokyo.lg.jp/6e419b56__suisyoudataset_130001_public_wireless_lan_20240901.csv_.html"
+ },
+ {
+  "url": "https://www.wifi-tokyo.jp/ja/",
+  "status": 200,
+  "final": "https://wi-fi.metro.tokyo.lg.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 55213,
+  "file": "www.wifi-tokyo.jp/5426b065__ja__.html"
+ },
+ {
+  "url": "https://www.wifi-tokyo.jp/robots.txt",
+  "status": 200,
+  "final": "https://www.wifi-tokyo.jp/robots.txt",
+  "type": "text/plain; charset=utf-8",
+  "bytes": 2676,
+  "file": "www.wifi-tokyo.jp/c3aa08fe__robots.txt_.html"
+ },
+ {
+  "url": "https://www.digitalservice.metro.tokyo.lg.jp/",
+  "status": 200,
+  "final": "https://www.digitalservice.metro.tokyo.lg.jp/",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 524341,
+  "file": "www.digitalservice.metro.tokyo.lg.jp/5a6549d7___.html"
+ },
+ {
+  "url": "https://www.digitalservice.metro.tokyo.lg.jp/sitemap.xml",
+  "status": 200,
+  "final": "https://www.digitalservice.metro.tokyo.lg.jp/sitemap.xml",
+  "type": "text/xml;charset=UTF-8",
+  "bytes": 157205,
+  "file": "www.digitalservice.metro.tokyo.lg.jp/d600329d__sitemap.xml_.html"
+ },
+ {
+  "url": "https://www.city.minato.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.city.minato.tokyo.jp/",
+  "type": "text/html",
+  "bytes": 38887,
+  "file": "www.city.minato.tokyo.jp/420015d4___.html"
+ },
+ {
+  "url": "https://www.city.meguro.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.city.meguro.tokyo.jp/",
+  "type": "text/html",
+  "bytes": 84849,
+  "file": "www.city.meguro.tokyo.jp/d1b9fea3___.html"
+ },
+ {
+  "url": "https://www.city.shibuya.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.city.shibuya.tokyo.jp/",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 1021792,
+  "file": "www.city.shibuya.tokyo.jp/296e379e___.html"
+ },
+ {
+  "url": "https://www.city.tokyo-nakano.lg.jp/",
+  "status": 200,
+  "final": "https://www.city.tokyo-nakano.lg.jp/",
+  "type": "text/html",
+  "bytes": 36250,
+  "file": "www.city.tokyo-nakano.lg.jp/2b352d6b___.html"
+ },
+ {
+  "url": "https://www.city.adachi.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.city.adachi.tokyo.jp/",
+  "type": "text/html",
+  "bytes": 43899,
+  "file": "www.city.adachi.tokyo.jp/e2937191___.html"
  }
 ]

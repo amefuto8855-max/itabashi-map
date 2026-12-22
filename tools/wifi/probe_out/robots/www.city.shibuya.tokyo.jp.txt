@@ -1,0 +1,4 @@
+# ok
+User-agent: *
+Disallow: /search/
+Disallow: /kusei/reikishu/keijijo/kokuji_koukoku.html

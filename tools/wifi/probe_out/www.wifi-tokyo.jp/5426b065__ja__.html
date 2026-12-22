@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BY7JWTEZ4X"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    
+    gtag('config', 'G-BY7JWTEZ4X');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TOKYO FREE Wi-Fi (OpenRoaming) - セキュリティを強化した東京都公式の安全なFREE Wi-Fiサービス</title>
+    <meta name="description" content="東京都オープンローミングは、誰でも無料で安全に使える公共Wi-Fiサービスです。プロファイルをインストールするだけで、観光客やビジネス利用者が東京各地で自動的にWi-Fiに接続できます。" />
+    <meta name="keywords" content="東京都オープンローミング,tokyo openroaming,無料Wi-Fi,公共Wi-Fi,安全,ワイファイ,Wi-Fi 自動接続,Wi-Fi プロファイル,Wi-Fi インストール,Wi-Fi 東京,Wi-Fi 観光,Wi-Fi ビジネス,Wi-Fi 外国人,Wi-Fi 出張,Wi-Fi スマホ接続,tkorm" />
+    <link rel="shortcut icon" href="/assets/img/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="/assets/css/swiper-bundle.min.css" rel="stylesheet" />
+    <link href="/assets/css/style.css" rel="stylesheet" />
+    <script src="/assets/js/jquery-4.0.0.min.js"></script>
+    <script src="/assets/js/swiper-bundle.min.js"></script>
+    <script src="/assets/js/gsap.min.js"></script>
+    <script src="/assets/js/news_top.js"></script>
+    <script src="/assets/js/script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        setUpAccordion();
+      });
+
+      /**
+       * アニメーションライブラリ(GSAP)を使ってアコーディオンのアニメーションを制御
+       */
+      const setUpAccordion = () => {
+        const detailsList = document.querySelectorAll(".js-details");
+        const IS_OPENED_CLASS = "is-opened"; // アイコン操作用のクラス名
+
+        detailsList.forEach((details) => {
+          const summary = details.querySelector(".js-summary");
+          const content = details.querySelector(".js-content");
+
+          summary.addEventListener("click", (event) => {
+            // デフォルトの挙動を無効化
+            event.preventDefault();
+
+            // is-openedクラスの有無で判定（detailsのopen属性の判定だと、アニメーション完了を待つ必要がありタイミング的に不安定になるため）
+            if (details.classList.contains(IS_OPENED_CLASS)) {
+              // アコーディオンを閉じるときの処理
+              // アイコン操作用クラスを切り替える(クラスを取り除く)
+              details.classList.toggle(IS_OPENED_CLASS);
+
+              // アニメーション実行
+              closingAnim(content, details).restart();
+            } else {
+              // アコーディオンを開くときの処理
+              // アイコン操作用クラスを切り替える(クラスを付与)
+              details.classList.toggle(IS_OPENED_CLASS);
+
+              // open属性を付与
+              details.setAttribute("open", "true");
+
+              // アニメーション実行
+              openingAnim(content).restart();
+            }
+          });
+        });
+      }
+
+      /**
+       * アコーディオンを閉じる時のアニメーション
+       * @param content {HTMLElement}
+       * @param element {HTMLDetailsElement}
+       */
+      const closingAnim = (content, element) => {
+        const height = content.scrollHeight;
+
+        return gsap.fromTo(
+          content,
+          {
+            height: height,
+            opacity: 1,
+          },
+          {
+            height: 0,
+            opacity: 0,
+            duration: 0.4,
+            ease: "power3.out",
+            overwrite: true,
+            onComplete: () => {
+              element.removeAttribute("open");
+            },
+          }
+        );
+      };
+
+      /**
+       * アコーディオンを開く時のアニメーション
+       * @param content {HTMLElement}
+       */
+      const openingAnim = (content) => {
+        const height = content.scrollHeight;
+
+        return gsap.fromTo(
+          content,
+          {
+            height: 0,
+            opacity: 0,
+          },
+          {
+            height: height,
+            opacity: 1,
+            duration: 0.4,
+            ease: "power3.out",
+            overwrite: true,
+            onComplete: () => {
+              content.style.height = "auto";
+            },
+          }
+        );
+      };
+    </script>
+  </head>
+
+  <body>
+    <header class="c_header">
+  <div class="c_header_inner">
+    <div class="c_header_wrapper">
+      <h1 class="c_header_logo opa">
+        <a href="https://www.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/common/logo.svg" alt="東京都">
+        </a>
+      </h1>
+      <div class="c_header_item">
+        <ul class="c_header_navigation">
+          <li><a class="opa active" href="/">トップページ</a></li>
+          <li><a class="opa " href="/list/">Wi-Fiスポットエリアマップ</a></li>
+          <li><a class="opa " href="/news/">お知らせ</a></li>
+          <li><a class="opa " href="/faq/">よくある質問</a></li>
+        </ul>
+        <div class="c_header_language">
+          <button class="c_header_language_button opa">
+            <img src="/assets/img/common/icon_lang.svg" alt="">
+            Language
+          </button>
+          <ul class="c_header_language_list">
+            <li><a class="opa" href="/">日本語</a></li>
+            <li><a class="opa" href="/en/">English</a></li>
+            <li><a class="opa" href="/cn/">中文简体</a></li>
+            <li><a class="opa" href="/tw/">中文繁體</a></li>
+            <li><a class="opa" href="/ko/">한국어</a></li>
+          </ul>
+        </div>
+        <div class="c_header_menu_button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="c_header_mainlogo">
+    <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+  </div>
+</header>
+    <main class="home home-ja">
+      <div class="mainvisual">
+        <div class="mainvisual_wrap">
+          <img class="mainvisual_catch pc" src="/assets/img/home/mv_catch.png" alt="">
+          <img class="mainvisual_catch sp" src="/assets/img/home/mv_catch_sp.png" alt="">
+          <div class="mainvisual_swiper swiper">
+            <div class="swiper-wrapper">
+              <div  class="mainvisual_swiper_item swiper-slide">
+                <img class="pc" src="/assets/img/home/mv_01.jpg" alt="">
+                <img class="sp" src="/assets/img/home/mv_01_sp.jpg" alt="">
+              </div>
+              <div  class="mainvisual_swiper_item swiper-slide">
+                <img class="pc" src="/assets/img/home/mv_02.jpg" alt="">
+                <img class="sp" src="/assets/img/home/mv_02_sp.jpg" alt="">
+              </div>
+              <div  class="mainvisual_swiper_item swiper-slide">
+                <img class="pc" src="/assets/img/home/mv_03.jpg" alt="">
+                <img class="sp" src="/assets/img/home/mv_03_sp.jpg" alt="">
+              </div>
+              <div  class="mainvisual_swiper_item swiper-slide">
+                <img class="pc" src="/assets/img/home/mv_04.jpg" alt="">
+                <img class="sp" src="/assets/img/home/mv_04_sp.jpg" alt="">
+              </div>
+              <div  class="mainvisual_swiper_item swiper-slide">
+                <img class="pc" src="/assets/img/home/mv_05.jpg" alt="">
+                <img class="sp" src="/assets/img/home/mv_05_sp.jpg" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mainvisual_swiper_buttons">
+          <div class="mainvisual_swiper_dots">
+            <span class="current"></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="mainvisual_swiper_button opa">
+            <img class="stop" src="/assets/img/common/icon_stop.svg" alt="">
+            <img class="start" src="/assets/img/common/icon_start.svg" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="home_section home_step">
+        <div class="c_inner">
+          <div class="home_step_box">
+            <div class="home_step_box_item">
+              <h2 class="c_hdg2">ご利用方法</h2>
+              <p class="home_step_box_item_lead">OpenRoaming対応のWi-Fiをご利用いただくためには、ご利用の端末に設定ファイル（プロファイル）をインストールいただく必要があります。（所要時間は5分程度です）</p>
+              <div class="home_step_tab">
+                <p class="home_step_tab_button opa active" data-device="device01">iPhone</p>
+                <p class="home_step_tab_button opa" data-device="device02">Android</p>
+                <p class="home_step_tab_button opa" data-device="device03">mac</p>
+                <p class="home_step_tab_button opa" data-device="device04">windows</p>
+              </div>
+              <div class="step_device device01 active">
+                <div class="home_step_swiper text_swiper1 swiper">
+                  <div class="swiper-wrapper">
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>01</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">インターネット環境が無い場合は、Wi-Fiステッカーの場所でSSID「START_TOKYO_Wi-Fi」へ接続ください。<br>自動で設定サイトにつながります。</p>
+                        <p class="home_step_swiper_item_text">※SSID「START_TOKYO_Wi-Fi」をご利用できない場合もございます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_00.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>02</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「利用登録はこちら」から手続きを開始</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_01.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>03</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">利用規約に同意後、本人確認を行う</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_02.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>04</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ご連絡先の登録</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_03.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>05</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">プロファイルをダウンロードする</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_04.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>06</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ダウンロードの許可</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_05.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>07</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ホーム画面に戻り設定を開く</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_06.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>08</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「ダウンロード済みのプロファイル」をタップ</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_07.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>09</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「インストール」をタップ</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_08.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>10</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">パスコードを入力</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_09.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>11</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「インストール」をタップ</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_10.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>12</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">設定(インストール)完了</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_11.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>13</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">SSID「START_TOKYO_Wi-Fi」の画面から「i」をタップ</p>
+                        <p class="home_step_swiper_item_text">※「START_TOKYO_Wi-Fi」を使用された場合の操作となります。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_12.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>14</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「このネットワーク設定を削除」をタップ</p>
+                        <p class="home_step_swiper_item_text">※以後、自動的に「TOKYO FREE Wi-Fi」へ接続されます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_13.png" alt="">
+                    </div>
+                  </div>
+                </div>
+                <div class="home_step_swiper_buttons">
+                  <div class="home_step_swiper_arrow arrow1 prev opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                  <div class="home_step_swiper_dots dots1">
+                  </div>
+                  <div class="home_step_swiper_arrow arrow1 next opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="step_device device02">
+                <div class="home_step_swiper text_swiper2 swiper">
+                  <div class="swiper-wrapper">
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>01</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">インターネット環境が無い場合は、Wi-Fiステッカーの場所でSSID「START_TOKYO_Wi-Fi」へ接続ください。<br>自動で設定サイトにつながります。</p>
+                        <p class="home_step_swiper_item_text">※SSID「START_TOKYO_Wi-Fi」をご利用できない場合もございます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_00_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>02</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「利用登録はこちら」から手続きを開始</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_01_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>03</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">利用規約に同意後、本人確認を行う</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_02_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>04</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ご連絡先の登録</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_03_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>05</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">プロファイルをダウンロードする</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_04_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>06</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「インストール」をタップ</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_05_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>07</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">設定(インストール)完了</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_06_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>08</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">SSID「START_TOKYO_Wi-Fi」の画面から「歯車マーク」をタップ</p>
+                        <p class="home_step_swiper_item_text">※「START_TOKYO_Wi-Fi」を使用された場合の操作となります。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_07_2.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>09</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「削除」をタップ</p>
+                        <p class="home_step_swiper_item_text">※以後、自動的に「TOKYO FREE Wi-Fi」へ接続されます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_08_2.png" alt="">
+                    </div>
+                  </div>
+                </div>
+                <div class="home_step_swiper_buttons">
+                  <div class="home_step_swiper_arrow arrow2 prev opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                  <div class="home_step_swiper_dots dots2">
+                  </div>
+                  <div class="home_step_swiper_arrow arrow2 next opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="step_device device03">
+                <div class="home_step_swiper text_swiper3 swiper">
+                  <div class="swiper-wrapper">
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>01</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「利用登録はこちら」から手続きを開始</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_00_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>02</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">利用規約に同意後、本人確認を行う</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_01_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>03</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ご連絡先の登録</p>
+                        <p class="home_step_swiper_item_text">※メールアドレス登録をしなくてもご利用いただけます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_02_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>04</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「ダウンロード」をクリックして、プロファイルをダウンロードする</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_03_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>05</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ダウンロードの許可</p>
+                        <p class="home_step_swiper_item_text">※Safariの場合</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_04_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>06</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">システム設定を選択</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_05_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>07</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">デバイス管理を選択</p>
+                        <p class="home_step_swiper_item_text">※お使いのOSバージョンによって異なる場合があります。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_06_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>08</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ダウンロード済みのプロファイルをダブルクリック</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_07_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>09</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「インストール」をクリック</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_08_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>10</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">設定(インストール)完了</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_09_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>11</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">SSID「START_TOKYO_Wi-Fi」の画面から「詳細」をクリック</p>
+                        <p class="home_step_swiper_item_text">※「START_TOKYO_Wi-Fi」を使用された場合の操作となります。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_10_3.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>12</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「このネットワーク設定を削除」をクリック</p>
+                        <p class="home_step_swiper_item_text">※以後、自動的に「TOKYO FREE Wi-Fi」へ接続されます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_11_3.png" alt="">
+                    </div>
+                  </div>
+                </div>
+                <div class="home_step_swiper_buttons">
+                  <div class="home_step_swiper_arrow arrow3 prev opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                  <div class="home_step_swiper_dots dots3">
+                  </div>
+                  <div class="home_step_swiper_arrow arrow3 next opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="step_device device04">
+                <div class="home_step_swiper text_swiper4 swiper">
+                  <div class="swiper-wrapper">
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>01</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「利用登録はこちら」から手続きを開始</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_00_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>02</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">利用規約に同意後、本人確認を行う</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_01_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>03</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ご連絡先の登録</p>
+                        <p class="home_step_swiper_item_text">※メールアドレス登録をしなくてもご利用いただけます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_02_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>04</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「ダウンロード」をクリックして、プロファイルをダウンロードする</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_03_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>05</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">設定を開く</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_04_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>06</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">ネットワークの追加</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_05_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>07</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">設定完了</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_06_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>08</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">SSID「START_TOKYO_Wi-Fi」の画面から「>」をクリック</p>
+                        <p class="home_step_swiper_item_text">※「START_TOKYO_Wi-Fi」を使用された場合の操作となります。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_07_4.png" alt="">
+                    </div>
+                    <div class="home_step_swiper_item swiper-slide">
+                      <span class="home_step_swiper_item_num">STEP<span>09</span></span>
+                      <div class="home_step_swiper_item_wrap">
+                        <p class="home_step_swiper_item_title">「切断」をクリック</p>
+                        <p class="home_step_swiper_item_text">※以後、自動的に「TOKYO FREE Wi-Fi」へ接続されます。</p>
+                      </div>
+                      <img class="sp" src="/assets/img/home/step_08_4.png" alt="">
+                    </div>
+                  </div>
+                </div>
+                <div class="home_step_swiper_buttons">
+                  <div class="home_step_swiper_arrow arrow4 prev opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                  <div class="home_step_swiper_dots dots4">
+                  </div>
+                  <div class="home_step_swiper_arrow arrow4 next opa">
+                    <img src="/assets/img/common/icon_arrow_btn.svg" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="home_step_button_wrap">
+                <a class="c_button opa --orange" href="/terms/">利用登録はこちら</a>
+                <a class="c_button opa --blue" href="/assets/pdf/TOKYO_FREE_Wi-FI_EasySetupGuide_202603_JP.pdf" target="_blank">かんたん設定ガイドはこちら</a>
+              </div>
+            </div>
+            <div class="home_step_images images_swiper1 swiper pc device01 active">
+              <div class="swiper-wrapper">
+                <img class="swiper-slide" src="/assets/img/home/step_00.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_01.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_02.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_03.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_04.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_05.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_06.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_07.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_08.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_09.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_10.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_11.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_12.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_13.png" alt="">
+              </div>
+            </div>
+            <div class="home_step_images images_swiper2 swiper pc device02">
+              <div class="swiper-wrapper">
+                <img class="swiper-slide" src="/assets/img/home/step_00_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_01_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_02_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_03_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_04_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_05_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_06_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_07_2.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_08_2.png" alt="">
+              </div>
+            </div>
+            <div class="home_step_images images_swiper3 swiper pc device03">
+              <div class="swiper-wrapper">
+                <img class="swiper-slide" src="/assets/img/home/step_00_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_01_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_02_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_03_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_04_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_05_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_06_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_07_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_08_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_09_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_10_3.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_11_3.png" alt="">
+              </div>
+            </div>
+            <div class="home_step_images images_swiper4 swiper pc device04">
+              <div class="swiper-wrapper">
+                <img class="swiper-slide" src="/assets/img/home/step_00_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_01_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_02_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_03_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_04_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_05_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_06_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_07_4.png" alt="">
+                <img class="swiper-slide" src="/assets/img/home/step_08_4.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="home_section home_about">
+        <div class="c_inner">
+          <h2 class="c_hdg2">TOKYO FREE Wi-Fiとは</h2>
+          <div class="home_about_lead_wrap">
+            <img src="/assets/img/home/sticker_01.png" alt="">
+            <div class="home_about_lead_box">
+              <h3>東京都の安心、安全なWi-Fi</h3>
+              <p>緑のステッカーのある場所でご利用いただけます。</p>
+              <a class="c_button opa --orange" href="/terms/">利用登録はこちら</a>
+            </div>
+          </div>
+          <div class="home_about_point">
+            <p class="home_about_point_title">TOKYO FREE Wi-Fiの特徴</p>
+            <div class="home_about_point_box">
+              <div class="home_about_point_item">
+                <span class="home_about_point_item_num">POINT<span>01</span></span>
+                <div class="home_about_point_item_box">
+                  <p class="home_about_point_item_title">安全につながる</p>
+                  <p class="home_about_point_item_text">高セキュリティの暗号通信方法を導入しているので、安全につながります。</p>
+                </div>
+                <img src="/assets/img/home/icon_point_01.svg" alt="">
+              </div>
+              <div class="home_about_point_item">
+                <span class="home_about_point_item_num">POINT<span>02</span></span>
+                <div class="home_about_point_item_box">
+                  <p class="home_about_point_item_title">自動でつながる</p>
+                  <p class="home_about_point_item_text">一度登録・設定すれば、次回以降は自動でつながります。</p>
+                </div>
+                <img src="/assets/img/home/icon_point_02.svg" alt="">
+              </div>
+              <div class="home_about_point_item">
+                <span class="home_about_point_item_num">POINT<span>03</span></span>
+                <div class="home_about_point_item_box">
+                  <p class="home_about_point_item_title">グローバルにつながる</p>
+                  <p class="home_about_point_item_text">国際規格「オープンローミング」を採用。<br>対応Wi-Fiスポットなら、都内に限らず、国内外でつながります。</p>
+                </div>
+                <img src="/assets/img/home/icon_point_03.svg" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="home_section home_spot">
+        <div class="c_inner">
+          <h2 class="c_hdg2">利用可能場所</h2>
+          <h3 class="home_spot_hdg3">TOKYO FREE Wi-Fiが<br class="sp">つかえる場所</h3>
+          <p class="home_spot_text">ご利用いただけるWi-Fiスポットでは、この緑色のステッカーが目印です。</p>
+          <div class="home_spot_box">
+            <p class="home_spot_box_title"><span>施設用</span></p>
+            <div class="home_spot_box_sticker_wrap">
+              <img class="home_spot_box_sticker sticker01" src="/assets/img/home/sticker_01.png" alt="">
+              <img class="home_spot_box_sticker sticker02" src="/assets/img/home/sticker_02.png" alt="">
+            </div>
+          </div>
+          <div class="home_spot_box">
+            <p class="home_spot_box_title"><span>公衆電話ボックス用</span></p>
+            <div class="home_spot_box_sticker_wrap">
+              <img class="home_spot_box_sticker sticker03" src="/assets/img/home/sticker_03.png" alt="">
+              <img class="home_spot_box_sticker sticker04" src="/assets/img/home/sticker_04.png" alt="">
+            </div>
+          </div>
+          <div class="home_spot_button_wrap">
+            <a class="c_button opa --blue" href="/list/">Wi-Fiスポットエリアマップ</a>
+            <a class="c_button opa --orange" href="/terms/">利用登録はこちら</a>
+          </div>
+        </div>
+      </div>
+      <div class="home_section home_news">
+        <div class="c_inner">
+          <h2 class="c_hdg2">お知らせ</h2>
+          <ul id="data-list" class="news_list">
+            <!-- <li>
+              <div class="news_information">
+                <span class="news_information_date">2026/01/01</span>
+                <span class="news_information_category">お知らせ</span>
+              </div>
+              <a href="">お知らせタイトルが入ります。お知らせタイトルが入ります。お知らせタイトル…</a>
+            </li>
+            <li>
+              <div class="news_information">
+                <span class="news_information_date">2026/01/01</span>
+                <span class="news_information_category">お知らせ</span>
+              </div>
+              <a class="news_blank" href="" target="_blank">お知らせタイトルが入ります。お知らせタイトルが入ります。お知らせタイトル…</a>
+            </li> -->
+          </ul>
+          <a class="c_button opa --orange" href="/news/">過去のお知らせ</a>
+        </div>
+      </div>
+      <div class="home_section home_faq">
+        <div class="c_inner">
+          <h2 class="c_hdg2">よくある質問</h2>
+          <div class="faq_box">
+            <div class="faq_list">
+              <details class="faq_details js-details">
+                <summary class="faq_question js-summary">
+                  <span class="faq_question_mark">Q</span>
+                  利用にはどのような手続きが必要ですか。                </summary>
+                <div class="faq_answer js-content">
+                  <div class="faq_answer_inner">
+                    <p>
+                      初回のみ、Googleアカウント・Apple ID・LINE IDのいずれかで本人確認を行い、接続に必要な設定情報を端末にインストールする必要があります。                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq_details js-details">
+                <summary class="faq_question js-summary">
+                  <span class="faq_question_mark">Q</span>
+                  ステッカーの近くにいますが、TOKYO FREE Wi-Fiに接続できません。                </summary>
+                <div class="faq_answer js-content">
+                  <div class="faq_answer_inner">
+                    <p>
+                      ステッカー付近のWi-Fiスポットにいるにもかかわらず接続できない場合は、電波を検出できていない可能性があります。端末のWi-Fi設定を一度OFFにしていただき、再度ONにしていただくとまれに改善する場合があります。それでもつながらない場合は、コールセンターへお問い合わせください。
+                  ※端末によって異なります                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq_details js-details">
+                <summary class="faq_question js-summary">
+                  <span class="faq_question_mark">Q</span>
+                  SSID「FREE_Wi-Fi_and_TOKYO」とSSID「TOKYO_FREE_Wi-Fi」の違いは何ですか？                </summary>
+                <div class="faq_answer js-content">
+                  <div class="faq_answer_inner">
+                    <p>
+                      SSID「FREE_Wi-Fi_and_TOKYO」は、東京都が提供するOpenRoaming非対応の従来型の公衆Wi-Fiです。
+                 SSID「TOKYO_FREE_Wi-Fi」は、東京都が提供するTOKYO FREE Wi-Fiサービスで使用されているネットワーク名（SSID）で、OpenRoamingに対応した高セキュリティな公衆Wi-Fiを指します。                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq_details js-details">
+                <summary class="faq_question js-summary">
+                  <span class="faq_question_mark">Q</span>
+                  PCやタブレット端末でも利用できますか。                </summary>
+                <div class="faq_answer js-content">
+                  <div class="faq_answer_inner">
+                    <p>
+                      PCやタブレット端末でもご利用いただけます。利用条件はこちらをご確認ください。                    </p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="faq_details js-details">
+                <summary class="faq_question js-summary">
+                  <span class="faq_question_mark">Q</span>
+                  TOKYO FREE Wi-Fiはどこで利用できますか。                </summary>
+                <div class="faq_answer js-content">
+                  <div class="faq_answer_inner">
+                    <p>
+                      ご利用いただけるスポットは、Wi-Fiスポットエリアマップをご確認ください。また、ご利用いただけるスポットの付近にはステッカーを掲示しています。                    </p>
+                  </div>
+                </div>
+              </details>
+
+            </div>
+          </div>
+          <a class="c_button opa --orange" href="/faq/">よくある質問一覧</a>
+        </div>
+      </div>
+      <div class="home_float_button">
+        <div class="home_float_button_wrap">
+          <a class="home_float_button_item opa" href="/terms/" target="_blank">
+            <img class="pc" src="/assets/img/home/float_button01.png" alt="利用登録はこちら">
+            <img class="sp" src="/assets/img/home/float_button01_sp.png" alt="利用登録はこちら">
+          </a>
+          <a class="home_float_button_item opa" href="/list/" target="_blank">
+            <img class="pc" src="/assets/img/home/float_button02.png" alt="Wi-Fiスポットエリアマップ">
+            <img class="sp" src="/assets/img/home/float_button02_sp.png" alt="Wi-Fiスポットエリアマップ">
+          </a>
+        </div>
+        <a class="home_float_button_item opa page_top js-pageTop" href="#">
+          <img class="pc" src="/assets/img/home/top_button.png" alt="ページトップ">
+          <img class="sp" src="/assets/img/home/top_button_sp.png" alt="ページトップ">
+        </a>
+      </div>
+    </main>
+
+    <footer class="c_footer">
+  <div class="c_footer_contact">
+    <div class="c_inner">
+      <div class="c_footer_contact_info">
+        <h2 class="c_hdg2">お問い合わせ先</h2>
+        <div class="c_footer_contact_box">
+          <p class="c_footer_contact_box_title">Wi2カスタマーセンター</p>
+          <p class="c_footer_contact_box_information">
+            ご利用に関するお問い合わせは下記にお電話ください。<br>
+            日本語と英語に対応しています。<br>
+            <span>・電話番号：0120-839-440</span><br>
+            <span>・受付時間：8:30-19:00(年中無休)、日本語(Japanese)/英語(English)</span>
+          </p>
+          <p class="c_footer_contact_box_text">
+            Wi-Fi接続についてメールでお問い合わせを希望の方は以下よりお問い合わせください。<br>
+            メールフォームは<a class="blank" href="https://service.wi2.ne.jp/wi2net/contact/" target="_blank">こちら</a>
+          </p>
+        </div>
+        <div class="c_footer_sns">
+          <p class="c_footer_sns_title">公式SNS<span>：</span></p>
+          <ul class="c_footer_sns_list">
+            <li>
+              <a class="opa" href="https://x.com/tocho_digital" target="_blank">
+                <img src="/assets/img/common/icon_x.svg" alt="X（Twitter）">
+                X（Twitter）
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.facebook.com/tochodigitalservice" target="_blank">
+                <img src="/assets/img/common/icon_facebook.svg" alt="Facebook">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.instagram.com/tocho_digitalservice_official/" target="_blank">
+                <img src="/assets/img/common/icon_instagram.svg" alt="Instagram">
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="c_footer_contact_related">
+        <h2 class="c_hdg2">関連サイト</h2>
+        <a href="https://tokyomap.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/home/tokyomap.png" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="c_footer_navigation">
+    <div class="c_inner">
+      <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+      <ul class="c_footer_navigation_list">
+        <li><a class="opa" href="/">トップページ</a></li>
+        <li><a class="opa" href="/terms/">利用登録</a></li>
+        <li><a class="opa" href="/list/">Wi-Fiスポットエリアマップ</a></li>
+        <li><a class="opa" href="/news/">お知らせ</a></li>
+        <li><a class="opa" href="/faq/">よくある質問</a></li>
+        <li><a class="opa" href="/link/">リンク集</a></li>
+        <li><a class="opa" href="/agreement/">利用規約</a></li>
+        <li><a class="opa" href="/policy/">サイトポリシー</a></li>
+        <li><a class="opa" href="/accessibility/">ウェブアクセシビリティ</a></li>
+        <li><a class="opa" href="/security/">個人情報の取扱について</a></li>
+        <li><a class="opa" href="/sitemap/">サイトマップ</a></li>
+      </ul>
+      <p class="c_footer_copyright">Copyright (C) 2015～ TOKYO Metropolitan Government. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>  </body>
+ 
+</html>

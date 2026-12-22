@@ -1,0 +1,3 @@
+# ok
+User-agent: *
+Disallow: 
