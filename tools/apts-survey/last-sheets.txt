@@ -1,10 +1,7 @@
-tiles 592
-A_2F_p0-5 30
-B_2F_p5-10 30
-C_2F_p10-20 30
-D_2F_p20-40 30
-E_2F_p40- 30
-F_3F_p0-10 30
-G_3F_p10-40 30
-H_house2F_p10-30 30
-I_named2F 30
+tiles 415
+1_dots_a 36
+2_dots_b 36
+3_parts 30
+4_houselike 30
+5_sheds 24
+6_small 24
