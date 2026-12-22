@@ -1,0 +1,34 @@
+# ok
+User-Agent: *
+Disallow: /totalresult
+Disallow: /detailresult
+Disallow: /newarrivalresult
+Disallow: /bestorderresult
+Disallow: /bestreaderresult
+Disallow: /newspaperresult
+Disallow: /referenceresult 
+Disallow: /bookdetail
+Disallow: /authoritydetail
+Disallow: /themacontents
+Disallow: /eventview
+Disallow: /das/result
+Disallow: /m/iSearchResult
+Disallow: /m/iNewArrivalResult
+Disallow: /m/iBestOrderResult
+Disallow: /m/iBestReaderResult
+Disallow: /m/iBookDetail
+Disallow: /m/iBookConent
+Disallow: /i/iSearchResult
+Disallow: /i/iNewArrivalResult
+Disallow: /i/iBestOrderResult
+Disallow: /i/iBestReaderResult
+Disallow: /i/iBookDetail
+Disallow: /i/iBookConent
+Disallow: /digilib
+Disallow: /teensbest
+
+User-agent: ndl-japan
+Disallow:
+
+User-agent: BLEXBot
+Disallow: /

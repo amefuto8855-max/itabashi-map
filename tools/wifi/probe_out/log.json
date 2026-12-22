@@ -1,30 +1,138 @@
 [
  {
-  "url": "https://www.setagayaartmuseum.or.jp/news/entry.php?id=nw00758",
+  "url": "https://www.t-bunka.jp/info/32755/",
   "status": 200,
-  "final": "https://www.setagayaartmuseum.or.jp/news/entry.php?id=nw00758",
+  "final": "https://www.t-bunka.jp/info/32755/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 27268,
-  "file": "www.setagayaartmuseum.or.jp/a86a082f__news_entry.php_id_nw00758.html"
+  "bytes": 33213,
+  "file": "www.t-bunka.jp/8d04fc54__info_32755__.html"
  },
  {
-  "url": "https://www.miraikan.jst.go.jp/news/general/202608264719.html",
-  "status": 200,
-  "final": "https://www.miraikan.jst.go.jp/news/general/202608264719.html",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 45507,
-  "file": "www.miraikan.jst.go.jp/8bb1855f__news_general_202608264719.html_.html"
+  "url": "https://www.library.city.edogawa.tokyo.jp/",
+  "robots": "NG"
  },
  {
-  "url": "https://www.miraikan.jst.go.jp/visit/hours/",
+  "url": "https://www.lib.city.katsushika.lg.jp/",
   "status": 404
  },
  {
-  "url": "https://www.miraikan.jst.go.jp/visit/",
+  "url": "https://www.lib.city.ota.tokyo.jp/",
   "status": 200,
-  "final": "https://www.miraikan.jst.go.jp/visit/",
+  "final": "https://www.lib.city.ota.tokyo.jp/index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 61457,
+  "file": "www.lib.city.ota.tokyo.jp/cd592be8___.html"
+ },
+ {
+  "url": "https://www.lib.nerima.tokyo.jp/",
+  "robots": "NG"
+ },
+ {
+  "url": "https://www.lib.city.shinagawa.tokyo.jp/",
+  "robots": "NG"
+ },
+ {
+  "url": "https://www.library.shinjuku.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.library.shinjuku.tokyo.jp/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 48132,
-  "file": "www.miraikan.jst.go.jp/66ed9b05__visit__.html"
+  "bytes": 27714,
+  "file": "www.library.shinjuku.tokyo.jp/8871725a___.html"
+ },
+ {
+  "url": "https://www.lib.city.bunkyo.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.lib.city.bunkyo.tokyo.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 245875,
+  "file": "www.lib.city.bunkyo.tokyo.jp/c46f080a___.html"
+ },
+ {
+  "url": "https://www.city.taito.lg.jp/library/index.html",
+  "status": 200,
+  "final": "https://www.city.taito.lg.jp/library/index.html",
+  "type": "text/html",
+  "bytes": 51994,
+  "file": "www.city.taito.lg.jp/f94e61db__library_index.html_.html"
+ },
+ {
+  "url": "https://www.koto-lib.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.koto-lib.tokyo.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 229615,
+  "file": "www.koto-lib.tokyo.jp/5b83f11a___.html"
+ },
+ {
+  "url": "https://libweb.city.setagaya.tokyo.jp/",
+  "status": 200,
+  "final": "https://libweb.city.setagaya.tokyo.jp/index;jsessionid=B24B39C5780145350F3B7F67DFFE079F?1",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 38403,
+  "file": "libweb.city.setagaya.tokyo.jp/de93bd40___.html"
+ },
+ {
+  "url": "https://www.library.city.suginami.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.library.city.suginami.tokyo.jp/",
+  "type": "text/html",
+  "bytes": 29759,
+  "file": "www.library.city.suginami.tokyo.jp/a06ef744___.html"
+ },
+ {
+  "url": "https://www.library.city.arakawa.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.library.city.arakawa.tokyo.jp/index;jsessionid=F7F8A711957B0E4BBB847FB23B176161?1",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 30497,
+  "file": "www.library.city.arakawa.tokyo.jp/ea23bae1___.html"
+ },
+ {
+  "url": "https://www.meguro-library.jp/",
+  "status": 200,
+  "final": "https://www.meguro-library.jp/",
+  "type": "text/html; charset=utf-8",
+  "bytes": 181289,
+  "file": "www.meguro-library.jp/2b095151___.html"
+ },
+ {
+  "url": "https://www.lib.city.shibuya.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.lib.city.shibuya.tokyo.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 42733,
+  "file": "www.lib.city.shibuya.tokyo.jp/69e050e4___.html"
+ },
+ {
+  "url": "https://library.city.tokyo-nakano.lg.jp/",
+  "status": 200,
+  "final": "https://library.city.tokyo-nakano.lg.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 44019,
+  "file": "library.city.tokyo-nakano.lg.jp/ef65b5f7___.html"
+ },
+ {
+  "url": "https://www.library.city.kita.lg.jp/",
+  "status": 200,
+  "final": "https://www.library.city.kita.lg.jp/",
+  "type": "text/html",
+  "bytes": 207771,
+  "file": "www.library.city.kita.lg.jp/c2104440___.html"
+ },
+ {
+  "url": "https://www.lib.city.minato.tokyo.jp/",
+  "status": 403
+ },
+ {
+  "url": "https://www.library.toshima.tokyo.jp/",
+  "status": 200,
+  "final": "https://www.library.toshima.tokyo.jp/index;jsessionid=415ED57155E3390052318830AFCEBB3A?1",
+  "type": "text/html;charset=UTF-8",
+  "bytes": 41101,
+  "file": "www.library.toshima.tokyo.jp/f4f1bff8___.html"
+ },
+ {
+  "url": "https://www.lib.city.itabashi.tokyo.jp/",
+  "status": 403
  }
 ]

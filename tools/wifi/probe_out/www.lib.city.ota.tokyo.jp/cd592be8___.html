@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<script type="text/javascript" src="./wicket/resource/jp.co.y_net.webopac.commonweb.js.jquery.JQueryUtils/jquery-3.7.1.min-ver-2C872DBE60F4BA70FB85356113D8B35E.js"></script>
+<script type="text/javascript" src="./wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-5F8511FFBA5BF0A02EE4CC91FE4C7E01.js"></script>
+<script type="text/javascript" id="wicket-ajax-base-url">
+/*<![CDATA[*/
+Wicket.Ajax.baseUrl="index.html?1";
+/*]]>*/
+</script>
+<script type="text/javascript" src="./wicket/resource/org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteBehavior/wicket-autocomplete-ver-87B4D8FBE8F6868632A6330A5F230215.js"></script>
+<script type="text/javascript" >
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { new Wicket.AutoComplete({"u":"./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.0-formTotalSearch-textSearchWord","c":"id1","wr":false,"dt":"html"}, {preselect: false,maxHeight: -1,adjustInputWidth: true,useSmartPositioning: false,showListOnEmptyInput: false,ignoreBordersWhenPositioning: true,showListOnFocusGain: true,throttleDelay: 300,minInputLength: 1,parameterName: 'q',showCompleteListOnFocusGain: true});;});
+/*]]>*/
+</script>
+<script type="text/javascript" >
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+Wicket.Ajax.ajax({"u":"./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.0-openingInfoPanel-cntOpeningInfo-lnkPrev","c":"id2","e":"click"});;
+Wicket.Ajax.ajax({"u":"./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.0-openingInfoPanel-cntOpeningInfo-lnkNext","c":"id3","e":"click"});;
+Wicket.Ajax.ajax({"u":"./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.0-exhibitionPanel-formSelected-btnSelected","m":"POST","c":"id5","f":"id4","sc":"btnSelected","e":"click","pd":true});;
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, user-scalable=yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="help" href="/sitemap">
+
+
+<meta name="description" content="大田区立図書館公式ホームページです。蔵書検索・予約、利用案内などのコンテンツをご用意しています。"/>
+<meta name="keywords" content="大田区、図書館、大田図書館、蔵書検索、webOPAC、資料検索、予約"/>
+<meta property="og:title" content="トップページ － 大田区立図書館"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.lib.city.ota.tokyo.jp/index.html"/>
+<meta property="og:site_name" content="大田区立図書館"/>
+<meta property="og:image" content="https://www.lib.city.ota.tokyo.jp/images/ogimage.png"/>
+<meta name="twitter:image" content="https://www.lib.city.ota.tokyo.jp/images/ogimage.png"/>
+<link rel="canonical" href="https://www.lib.city.ota.tokyo.jp/index.html"/>
+<link rel="stylesheet" media="all" type="text/css" href="cssota/common.css?ver=202612230700">
+<link rel="stylesheet" media="all" type="text/css" href="cssota/contents.css?ver=202612230700">
+<link rel="stylesheet" media="all" type="text/css" href="cssota/slick.css?ver=202612230700">
+
+
+
+<link rel="stylesheet" type="text/css" media="all" href="cssota/changeable_default.css?ver=202612230700" title="標準" id="pt01">
+<link rel="alternate stylesheet" type="text/css" media="all" href="cssota/changeable_1.css?ver=202612230700" title="青背景" id="pt02">
+<link rel="alternate stylesheet" type="text/css" media="all" href="cssota/changeable_2.css?ver=202612230700" title="黒背景" id="pt03">
+
+
+<!-- 組込み --><script type="text/javascript" src="./wicket/resource/jp.co.y_net.webopac.commonweb.panel.FrameHeadTagCoreJsPanel/js/script-ver-8A6A599AD917F378482E7DA681B9AB68.js"></script>
+
+
+<!-- 固有JS -->
+<script src="js/linktop.js?ver=20221216"></script>
+<script src="js/tooltip.js?ver=20221216"></script>
+<script src="js/accordion.js?ver=20221216"></script>
+<script src="js/jquery.ellipsis.js?ver=20221216"></script>
+<script src="js/slick.min.js?ver=20221216"></script>
+<script src="js/storageAvailable.js?ver=20221216"></script>
+<script src="js/altcss.js?ver=20221216"></script>
+<script src="js/slider.js?ver=20221216"></script>
+<script src="js/fontsize.js?ver=20221216"></script>
+<script src="js/OTA.js?ver=20221216"></script>
+<!--[if lt IE 9]>
+<script src="js/html5shiv.js"></script>
+<script src="js/rem.js"></script>
+<![endif]-->
+
+<title>トップページ － 大田区立図書館</title>
+</head>
+
+<body id="id6" class="top">
+	<div class="wrapper">
+		<header class="header" id="header">
+        <div class="headtop">
+            <p class="blockSkip"><span class="icon-ctrl2"></span><a href="#honbun">本文へ移動</a></p>
+            <h1 class="rogo"><a href="index.html"><img src="images/title.png" alt="大田区立図書館"></a></h1>
+
+            <div class="acceBtn">
+    <ul class="zoom">
+      <li>
+        <a href="http://www.zoomsight-sv.jp/OTA/controller/index.html#https://www.lib.city.ota.tokyo.jp/">音声読み上げ・文字拡大</a>
+      </li>
+    </ul>
+
+    <fieldset class="fontSize">
+        <legend>文字の大きさ</legend>
+        <button type="button" id="big">大</button>
+        <button type="button" id="middle" class="on">中</button>
+        <button type="button" id="small">小</button>
+    </fieldset>
+
+    <fieldset class="cssChange">
+        <legend>背景色変更</legend>
+        <button type="button" class="pt01 on">標準</button>
+        <button type="button" class="pt02">青</button>
+        <button type="button" class="pt03">黒</button>
+    </fieldset>
+
+</div>
+
+            <div class="loginBtn">
+    <ul class="loginMenu clear">
+        
+        <li class="log_in"><a href="./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.-headerPanel-loginPanel-loginMenu-liLog_in_1-linkLogin"><span class="icon-key"></span>ログイン</a></li>
+        
+        <li class="kago"><a href="https://www.lib.city.ota.tokyo.jp/reservecart"> 
+                    <span class="icon-cart"></span>
+                
+                予約かご確認
+        </a> </li>
+    </ul>
+</div>
+
+
+            <nav class="gNav">
+                <ul class="globalNav clear">
+                    <li class="nav01">
+                        <button class="clickdown">
+                            資料の検索
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./DetailSearch;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                詳細検索
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=4">
+                                新聞所蔵一覧
+                            </a>
+                        </li><li>
+                            <a href="./magazinesearch;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                雑誌検索
+                            </a>
+                        </li><li>
+                            <a href="./newarrivalresult;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                新着案内
+                            </a>
+                        </li><li>
+                            <a href="./bestreaderresult;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                貸出ベスト
+                            </a>
+                        </li><li>
+                            <a href="./bestorderresult;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                予約ベスト
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=385">
+                                ブックリスト
+                            </a>
+                        </li><li>
+                            <a href="./detailsearchhs;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                障害者用資料検索
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav02">
+                        <button class="clickdown">
+                            利用案内
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="https://www.city.ota.tokyo.jp/seikatsu/manabu/toshokan/libinfomationver1.html" target="_blank" title="新しいウィンドウが開きます。">
+                                区内の図書館
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=537">
+                                登録・貸出・予約など
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=565">
+                                館内サービスなど
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=566">
+                                障がい者サービス
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=567">
+                                集会室・多目的室
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=436">
+                                電子書籍貸出サービス
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=593">
+                                座席予約システム「すわろっか」
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav03"><button class="clickdown">図書館案内</button>
+                    <ul>
+                        <li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=15">
+                                図書館カレンダー
+                            </a>
+                        </li><li>
+                            <a href="eventview?of=0&amp;k=2">
+                                行事案内
+                            </a>
+                        </li><li>
+                            <a href="eventview?k=3">
+                                展示案内
+                            </a>
+                        </li><li>
+                            <a href="https://www.city.ota.tokyo.jp/shisetsu/toshokan/index.html" target="_blank" title="新しいウィンドウが開きます。">
+                                施設一覧
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=17">
+                                Wi-Fi
+                            </a>
+                        </li><li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=447">
+                                図書館ガイド
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav04">
+                        <button class="clickdown">
+                            利用者メニュー
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./idcheck;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                マイライブラリメニュー
+                            </a>
+                        </li><li>
+                            <a href="./rentallist;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                貸出状況照会
+                            </a>
+                        </li><li>
+                            <a href="./reservelist;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                予約状況照会
+                            </a>
+                        </li><li>
+                            <a href="./reservecancellist;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                予約取消照会
+                            </a>
+                        </li><li>
+                            <a href="./reservecart;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                予約かご確認
+                            </a>
+                        </li><li>
+                            <a href="./favoritelist;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                お気に入り資料照会
+                            </a>
+                        </li><li>
+                            <a href="rentalhistorylist">
+                                読書記録照会
+                            </a>
+                        </li><li>
+                            <a href="rentalhistorysetting">
+                                読書記録設定
+                            </a>
+                        </li><li>
+                            <a href="./mailregist;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                メールアドレス登録
+                            </a>
+                        </li><li>
+                            <a href="./passwordchange;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                パスワード変更
+                            </a>
+                        </li><li>
+                            <a href="./mailservicemenu;jsessionid=F3A605C49DBC75B42466769A3E44B863">
+                                メールサービス登録
+                            </a>
+                        </li><li>
+                            <a href="telregist">
+                                電話番号登録
+                            </a>
+                        </li><li>
+                            <a href="passwordregist">
+                                パスワード発行
+                            </a>
+                        </li><li>
+                            <a href="bookinguserlist">
+                                イベント申込一覧
+                            </a>
+                        </li><li>
+                            <a href="barcode">
+                                バーコード表示
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+
+                    <li class="nav05">
+                        <button class="clickdown">
+                            よくある質問
+                        </button>
+                    <ul>
+                        <li>
+                            <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=568">
+                                よくある質問（Q&amp;A）
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="clickclose">閉じる</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+		
+
+
+
+		<div id="honbun" class="contents">
+			
+    <div class="contentsHead">
+        <!-- Webスライダー -->
+        
+	<div class="carousel">
+		
+
+		<ul class="slider1">
+			<li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=605">
+					<img src="images/gallery/webgallery.png" alt="大田区図書館を使った調べる学習コンクール" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=591">
+					<img src="images/gallery/suwarokka.png" alt="座席予約システム" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=400">
+					<img src="images/gallery/Webgallery_001.jpg" alt="電子書籍貸出サービス" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=399">
+					<img src="images/gallery/Webgallery_002.jpg" alt="こどものページ" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=398">
+					<img src="images/gallery/Webgallery_003.jpg" alt="10代のページ" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=397">
+					<img src="images/gallery/Webgallery_004.jpg" alt="地域資料" width="320" height="250"/>
+				</a>
+				
+			</li><li class="slide">
+				<a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=420">
+					<img src="images/gallery/ringonotana.png" alt="りんごの棚" width="320" height="250"/>
+				</a>
+				
+			</li>
+		</ul>
+		<div class="slider_controls">
+			<button type="button" class="pause" aria-label="停止" data-slider="slider1"></button>
+		</div>
+	</div>
+
+
+        <!-- かんたん検索 -->
+        <section class="topSearch">
+            <h2>かんたん検索</h2>
+            <form class="formTotalSearch" id="id7" method="post" action="./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.-formTotalSearch">
+                <input class="imeon" maxlength="150" name="textSearchWord" autocomplete="off" value="" type="text" placeholder="タイトル、著者、キーワードなど入力" title="かんたん検索" required="" id="id1">
+
+                <div class="button">
+                    <input type="submit" value="検索" name="buttonSubmit" id="id8">
+                </div>
+                <p class="btn"><a href="./DetailSearch;jsessionid=F3A605C49DBC75B42466769A3E44B863">詳細検索はこちらから</a></p>
+            </form>
+
+            <ul class="u_menu">
+            <li><a href="./newarrivalresult">新着図書案内</a></li>
+            <li><a href="./bestreaderresult">貸出ベスト</a></li>
+            <li><a href="./bestorderresult">予約ベスト</a></li>
+            <li><a href="./magazinesearch">所蔵雑誌一覧</a></li>
+            <li><a href="./contents?pid=4">所蔵新聞一覧</a></li>
+            <li><a href="./contents?pid=385">ブックリスト</a></li>
+            </ul>
+
+        </section>
+        <!-- / かんたん検索 -->
+    </div>
+
+    <!-- 緊急のお知らせ -->
+    
+
+	
+
+
+
+    <!-- 休館情報 -->
+    <section class="openingInfo">
+
+    <div class="openLib" id="id9">
+        <h2>
+            <span class="openingInfoToday">今日</span>
+            <span><strong>12</strong></span>月
+            <span><strong>23</strong></span>日
+            (水)
+            <br>
+            <span>各館開館状況</span>
+            <br>
+            <ul class="openLibday">
+                <li class="prrev"><span><a href="javascript:;" id="id2">前日</a></span></li>
+                <li><span></span></li>
+                <li class="next"><span><a href="javascript:;" id="id3">翌日</a></span></li>
+            </ul>
+            <span><a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=15">各館詳細はこちら</a></span>
+        </h2>
+        <ul class="each_Library">
+            <li><span>開館時間</span>午前9時～午後7時　※入新井、蒲田駅前は午後8時まで、池上は午後9時まで開館します。</li>
+            <li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=18"><img src="images/icoLibOpen-0001.png" alt="大田開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=19"><img src="images/icoLibOpen-0002.png" alt="大森南開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=20"><img src="images/icoLibOpen-0003.png" alt="大森東開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=21"><img src="images/icoLibOpen-0004.png" alt="大森西開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=22"><img src="images/icoLibOpen-0005.png" alt="入新井開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=23"><img src="images/icoLibOpen-0006.png" alt="馬込開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=24"><img src="images/icoLibOpen-0007.png" alt="池上開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=25"><img src="images/icoLibOpen-0008.png" alt="久が原開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=26"><img src="images/icoLibOpen-0009.png" alt="洗足池開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=27"><img src="images/icoLibOpen-0010.png" alt="浜竹開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=28"><img src="images/icoLibOpen-0011.png" alt="羽田開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=29"><img src="images/icoLibOpen-0012.png" alt="六郷開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=30"><img src="images/icoLibOpen-0013.png" alt="下丸子開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=31"><img src="images/icoLibOpen-0014.png" alt="多摩川開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=32"><img src="images/icoLibOpen-0015.png" alt="蒲田開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=33"><img src="images/icoLibOpen-0016.png" alt="蒲田駅前開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=34"><img src="images/icoLibOpen-0021.png" alt="文化の森開館"/></a>
+            </li><li>
+                <a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=86"><img src="images/icoLibOpen-0025.png" alt="せせらぎ開館"/></a>
+            </li>
+        </ul>
+
+    </div>
+
+</section>
+
+    <section class="main">
+        <h2>お知らせ</h2>
+        
+    
+    <section class="info important">                     
+        
+        <h2>重要なお知らせ</h2>        
+                                
+        <div class="infoBox">
+    <dl>
+        <dt>2026年12月18日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=642">
+                池上図書館「予約本自動受取機」「自動返却機」メンテナンスによる利用停止について（12月29日）
+            </a>
+            <span class="new">NEW</span>
+        </dd>
+    </dl><dl>
+        <dt>2026年11月7日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=634">
+                【注意喚起】パスワードの使い回しにご注意ください
+            </a>
+            
+        </dd>
+    </dl><dl>
+        <dt>2026年3月18日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=533">
+                大田区立図書館からのお知らせメールが届かない事象について
+            </a>
+            
+        </dd>
+    </dl>
+    
+</div>
+    </section>
+    
+    
+    <section class="info News">
+        <h2>図書館からのお知らせ</h2>
+        <p>
+            <a href="https://www.city.ota.tokyo.jp/seikatsu/manabu/toshokan/oshirase/index.html" title="新しいウィンドウが開きます。" target="_blank">
+                講座や臨時休館等のお知らせ（区報掲載内容）
+            </a>
+        </p>
+        <div class="infoBox">
+    <dl>
+        <dt>2026年12月15日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=633">
+                電子書籍貸出サービスに関するアンケートにご協力ください
+            </a>
+            
+        </dd>
+    </dl><dl>
+        <dt>2026年12月10日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=618">
+                大田図書館一部業務委託事業者の選定結果について
+            </a>
+            
+        </dd>
+    </dl><dl>
+        <dt>2026年11月26日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=638">
+                読み聞かせボランティアステップアップ講座３「絵本専門士から学ぶ　おはなし会をもっと楽しく」
+            </a>
+            
+        </dd>
+    </dl><dl>
+        <dt>2026年11月26日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=635">
+                令和8年度 第9回 大田区立図書館読み聞かせボランティアレパートリー交歓会
+            </a>
+            
+        </dd>
+    </dl><dl>
+        <dt>2026年11月17日</dt>
+        <dd>
+            <a href="./info;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=614">
+                【募集終了】令和8年度読み聞かせ講演会「親子でひらく 図鑑のせかい」
+            </a>
+            
+        </dd>
+    </dl>
+    
+</div>
+        <ul class="list">
+        <li><a href="infolist?pid=45">お知らせ一覧</a></li>
+        </ul>
+    </section>
+
+
+        
+
+<section class="info Event">
+    <header>
+    <h2>行事・展示案内</h2>
+    </header>
+    <div class="panel">
+    <section id="listEvent">
+    <form id="id4" method="post" action="./index.html;jsessionid=F3A605C49DBC75B42466769A3E44B863?1-1.-exhibitionPanel-formSelected">
+        <p>種類：
+            <select name="selectType">
+<option selected="selected" value="0">すべて</option>
+<option value="3">展示</option>
+<option value="2">行事</option>
+</select><br>
+            館別：
+            <select name="selectLibrary">
+<option selected="selected" value="0">すべて</option>
+<option value="001">大田</option>
+<option value="002">大森南</option>
+<option value="003">大森東</option>
+<option value="004">大森西</option>
+<option value="005">入新井</option>
+<option value="006">馬込</option>
+<option value="007">池上</option>
+<option value="008">久が原</option>
+<option value="009">洗足池</option>
+<option value="010">浜竹</option>
+<option value="011">羽田</option>
+<option value="012">六郷</option>
+<option value="013">下丸子</option>
+<option value="014">多摩川</option>
+<option value="015">蒲田</option>
+<option value="016">蒲田駅前</option>
+<option value="021">文化の森</option>
+<option value="025">せせらぎ</option>
+</select><br>
+            対象：
+            <select name="selectUseTarget">
+<option selected="selected" value="0">すべて</option>
+<option value="1">一般</option>
+<option value="2">こども</option>
+<option value="3">中高生</option>
+<option value="4">CD・DVD</option>
+</select><br>
+            で
+            <input type="button" value="絞り込む" name="btnSelected" id="id5">
+        </p>
+    </form>
+
+    <div class="infoBox" id="ida">
+        <dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5565" class="ellipsis">
+                    彫刻で巡る東京近郊歴史ガイド～銅像から彫像まで～
+                </a>
+                <span>2月6日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">羽田</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5595" class="ellipsis">
+                    スペシャルお話会「小泉八雲の世界」
+                </a>
+                <span>1月30日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">羽田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5594" class="ellipsis">
+                    花文様を描いてみよう　小宮里江子さんの花文様ワークショップ
+                </a>
+                <span>1月23日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">蒲田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5585" class="ellipsis">
+                    かまた　バリアフリー映画会
+                </a>
+                <span>1月23日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">浜竹</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5572" class="ellipsis">
+                    新春こどもかるた大会
+                </a>
+                <span>1月9日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">羽田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5597" class="ellipsis">
+                    「本の福袋」
+                </a>
+                <span>1月5日から1月15日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5587" class="ellipsis">
+                    大森西図書館　新春福袋 2027
+                </a>
+                <span>1月4日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">大森南</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5613" class="ellipsis">
+                    冬のスペシャルお話会
+                </a>
+                <span>12月26日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">六郷</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5584" class="ellipsis">
+                    あけましておメェ～でとうございます
+                </a>
+                <span>12月26日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">久が原</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5507" class="ellipsis">
+                    クリスマスおはなしかい 2026
+                </a>
+                <span>12月23日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">多摩川</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5577" class="ellipsis">
+                    クリスマスこどもシアター「ももたろう～日本の昔話～」
+                </a>
+                <span>12月23日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5532" class="ellipsis">
+                    馬込図書館オリジナルカレンダー配布
+                </a>
+                <span>12月19日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5603" class="ellipsis">
+                    奇数グループ特集
+                </a>
+                <span>12月18日から2月17日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5586" class="ellipsis">
+                    東邦医大おすすめ本
+                </a>
+                <span>12月18日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5604" class="ellipsis">
+                    新聞で紹介された本 2026
+                </a>
+                <span>12月18日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5564" class="ellipsis">
+                    宇野千代と尾﨑士郎
+                </a>
+                <span>12月18日から2月17日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">久が原</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5606" class="ellipsis">
+                    宇野千代とあざやかに生きる女性たち
+                </a>
+                <span>12月18日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">久が原</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5596" class="ellipsis">
+                    令和８年に亡くなった著名人の伝記・著作
+                </a>
+                <span>12月18日から2月17日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">六郷</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5582" class="ellipsis">
+                    描いて作って楽しもう
+                </a>
+                <span>12月18日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">六郷</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5583" class="ellipsis">
+                    トリビュート！！！
+                </a>
+                <span>12月18日から1月20日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">池上</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5592" class="ellipsis">
+                    前向き生活のすすめ
+                </a>
+                <span>12月11日から2月11日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">池上</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5591" class="ellipsis">
+                    冬夜
+                </a>
+                <span>12月11日から2月11日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">久が原</span>
+                <span class="infoIcon02">中高生</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5413" class="ellipsis">
+                    宮沢賢治　生誕130周年
+                </a>
+                <span>12月11日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">浜竹</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5561" class="ellipsis">
+                    音のイルミネーション
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">浜竹</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5560" class="ellipsis">
+                    もしも
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">浜竹</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5562" class="ellipsis">
+                    おいしい　ヘルシー　だいすきフルーツ
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">浜竹</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5559" class="ellipsis">
+                    おつかれさまです
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">多摩川</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5605" class="ellipsis">
+                    J-POP
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">蒲田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5529" class="ellipsis">
+                    “もふもふ”ではじめる
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">蒲田</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5424" class="ellipsis">
+                    Jポップ
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">蒲田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5422" class="ellipsis">
+                    ごちそう
+                </a>
+                <span>12月11日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">池上</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5593" class="ellipsis">
+                    うちゅうにむちゅう！
+                </a>
+                <span>12月10日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5574" class="ellipsis">
+                    特別展示「大田文学第２号特集展」
+                </a>
+                <span>12月5日から2月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5573" class="ellipsis">
+                    ねこ文庫特別企画「猫とアート展」
+                </a>
+                <span>12月5日から3月22日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5575" class="ellipsis">
+                    小学生のおすすめ本POP展
+                </a>
+                <span>12月5日から1月31日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森南</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5570" class="ellipsis">
+                    お正月
+                </a>
+                <span>12月1日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森南</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5568" class="ellipsis">
+                    クリスマス
+                </a>
+                <span>12月1日から12月25日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森南</span>
+                <span class="infoIcon02">中高生</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5569" class="ellipsis">
+                    深堀り　クリスマス
+                </a>
+                <span>12月1日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5563" class="ellipsis">
+                    衣
+                </a>
+                <span>12月1日から1月31日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon02">中高生</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5531" class="ellipsis">
+                    第12回　中学生のおすすめ本POP展
+                </a>
+                <span>12月1日から1月31日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">馬込</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5557" class="ellipsis">
+                    R.I.P.2026
+                </a>
+                <span>12月1日から1月31日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">多摩川</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5528" class="ellipsis">
+                    たのしいクリスマス
+                </a>
+                <span>11月23日から12月25日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森南</span>
+                <span class="infoIcon02">中高生</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5534" class="ellipsis">
+                    職場体験生徒オススメ本
+                </a>
+                <span>11月20日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5548" class="ellipsis">
+                    🎄メリークリスマス🎄
+                </a>
+                <span>11月20日から12月25日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">久が原</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5546" class="ellipsis">
+                    クリスマス
+                </a>
+                <span>11月20日から12月25日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">六郷</span>
+                <span class="infoIcon01">こども</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5521" class="ellipsis">
+                    Merry　Christmas
+                </a>
+                <span>11月20日から12月25日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">入新井</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5533" class="ellipsis">
+                    猫の手も借りたい、年末支度
+                </a>
+                <span>11月13日から12月28日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">池上</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5524" class="ellipsis">
+                    銭湯
+                </a>
+                <span>11月13日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoExbit-icon">展示</span>
+                <span class="libIcon">池上</span>
+                <span class="infoIcon03">CD・DVD</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5526" class="ellipsis">
+                    冬な曲
+                </a>
+                <span>11月13日から1月13日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">蒲田</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5409" class="ellipsis">
+                    かまつど　映画上映会【お終活－熟春！人生、百年時代の過ごし方－】
+                </a>
+                <span>11月3日</span>
+            </dd>
+        </dl><dl>
+            <dt>
+                <span class="infoEvent-icon">行事</span>
+                <span class="libIcon">大森西</span>
+                <span class="infoIcon00">一般</span>
+            </dt>
+            <dd>
+                <a href="./eventview;jsessionid=F3A605C49DBC75B42466769A3E44B863?eid=5471" class="ellipsis">
+                    読書週間応援企画 おとなのスタンプラリー2026
+                </a>
+                <span>10月16日から12月28日</span>
+            </dd>
+        </dl>
+    </div>
+    <p id="idb" style="display:none" data-wicket-placeholder=""></p>
+
+    <ul class="list">
+    <li><a href="eventview?k=2">行事一覧へ</a></li>
+    <li><a href="eventview?k=3">展示一覧へ</a></li>
+    <li><a href="contents?pid=94">定例のおはなし会へ</a></li>
+    </ul>
+
+    </section>
+    </div>
+</section>
+
+
+    </section>
+
+    <nav class="side clear">
+
+    <div class="pickUp">
+<div>
+<h3><a href="https://web.d-library.jp/ota/"><img alt="大田区電子書籍貸出サービス" src="images/upload/dlibrary_top.png" /></a></h3>
+</div>
+
+<div>
+<h3><a href="https://ebwebreserve7.tackport.co.jp/eboothweb_oota/areainfo/login"><img alt="" src="images/upload/suwarokka_banner.png" /></a></h3>
+</div>
+
+<div class="kids">
+<h3><a href="kidsindex"><img alt="こどものページ" src="images/kids_top.png" /></a></h3>
+</div>
+
+<div class="kids">
+<h3><a href="info?&amp;pid=507"><img alt="" src="images/upload/shiraberu.png" /></a></h3>
+</div>
+
+<div class="teens">
+<h3><a href="teensindex"><img alt="10代のページ" src="images/teens_top.png" /></a></h3>
+</div>
+
+<div class="area">
+<h3><a href="contents?pid=91"><img alt="地域資料" src="images/area_top.png" /></a></h3>
+</div>
+
+<div class="acd"><button class="ac-head">特殊コレクション</button>
+
+<ul class="ac-body">
+	<li><a href="contents?pid=60">馬込文士村</a></li>
+	<li><a href="contents?pid=61">城昌幸記念文庫</a></li>
+	<li><a href="contents?pid=62">勝海舟コーナー</a></li>
+	<li><a href="contents?pid=63">セーラムコーナー</a></li>
+	<li><a href="./contents?pid=185">中国・韓国語コーナー</a></li>
+	<li><a href="./contents?pid=188">海外絵本コーナー</a></li>
+</ul>
+</div>
+
+<div class="acd"><button class="ac-head">特設コーナー</button>
+
+<ul class="ac-body">
+	<li><a href="contents?pid=72">ビジネス支援</a></li>
+	<li><a href="contents?pid=73">こども・子育て支援</a></li>
+	<li><a href="contents?pid=74">医療・介護情報</a></li>
+</ul>
+</div>
+
+<div class="acd"><button class="ac-head">統計・報告</button>
+
+<ul class="ac-body">
+	<li><a href="https://www.city.ota.tokyo.jp/kyouiku/kyouikuseisaku/otakyouikubijyon.html" target="_blank" title="新しいウィンドウが開きます。">おおた教育ビジョン </a></li>
+	<li><a href="https://www.city.ota.tokyo.jp/seikatsu/manabu/toshokan/oshirase/yushikisya-kondankai.html" target="_blank" title="新しいウィンドウが開きます。">大田区立図書館の今後のあり方有識者懇談会について </a></li>
+	<li><a href="https://www.city.ota.tokyo.jp/kyouiku/kyouikuseisaku/kodomodokusyokeikaku4.html" target="_blank" title="新しいウィンドウが開きます。">大田区こども読書活動推進計画（第四次） </a></li>
+	<li><a href="./contents?pid=79">事業概要・統計 </a></li>
+</ul>
+</div>
+</div>
+
+<div class="linkBlock">
+<ul>
+	<li class="link"><a href="contents?pid=155">web利用案内</a></li>
+	<li class="link"><a href="contents?pid=80">リンク集</a></li>
+	<li class="mobile"><a href="contents?pid=81">携帯サイト <span>携帯用サイトのご案内はこちら</span></a></li>
+</ul>
+</div>
+
+<div>
+<h3><a href="https://www.city.ota.tokyo.jp/"><img alt="大田区ホームページ" src="images/upload/otacity_HP.PNG" /></a></h3>
+</div>
+
+<div>
+<h3><a href="https://www.city.ota.tokyo.jp/aboutweb/ota_line.html"><img alt="大田区LINE公式アカウント" src="images/upload/otacity_LINE.PNG" /></a></h3>
+</div>
+
+<div>
+<h3><a href="https://www.city.ota.tokyo.jp/aboutweb/ota_twitter.html"><img alt="大田区公式X" src="images/upload/otacity_X.PNG" /></a></h3>
+</div>
+
+<div>
+<h3><a href="https://otamanabi-no-mori.city.ota.tokyo.jp/"><img alt="" src="images/upload/syougaigakusyu.jpg" style="width: 252px; height: 59px;" /> </a></h3>
+</div>
+
+    </nav>
+
+
+<!-- 〓WebApp(OTA) 2026.06.12(R July)〓 -->
+
+
+		</div>
+
+        
+        <aside class="banner">
+        <div>
+            <h2>バナー広告</h2>
+            <h3 class="icon-circle"><a href="./contents?pid=84">バナー広告掲載について</a></h3>
+            <p>広告及びそのリンク先のホームページの内容等についての責任は、広告主に帰属します。<br>また、大田区や大田区立図書館が推奨等をするものではありません。</p>
+            <ul>
+            <li>
+                <a href="./wicket/bookmarkable/jp.co.y_net.webopac.commonweb.page.BannerCountPage;jsessionid=F3A605C49DBC75B42466769A3E44B863?bannerid=59" target="_blank">
+                    <img src="banner/20260210izu.gif" alt="大田区立伊豆高原学園" width="95" height="35">
+                </a>
+            </li><li>
+                <a href="./wicket/bookmarkable/jp.co.y_net.webopac.commonweb.page.BannerCountPage;jsessionid=F3A605C49DBC75B42466769A3E44B863?bannerid=57" target="_blank">
+                    <img src="banner/20260210heiwa.gif" alt="大田区平和の森会館" width="95" height="35">
+                </a>
+            </li><li>
+                <a href="./wicket/bookmarkable/jp.co.y_net.webopac.commonweb.page.BannerCountPage;jsessionid=F3A605C49DBC75B42466769A3E44B863?bannerid=58" target="_blank">
+                    <img src="banner/20260210toubu.gif" alt="大田区休養村とうぶ" width="95" height="35">
+                </a>
+            </li>
+            </ul>
+        </div>
+        </aside>
+        
+
+		<footer class="footer">
+
+	<p class="linktop">
+		<a href="#header">
+			<img src="images/ico-up.png" alt="先頭に戻る" width="81" height="82"/>
+		</a>
+	</p>
+
+	<ul>
+        <li>
+            <a href="https://www.city.ota.tokyo.jp/" target="_blank" title="新しいウィンドウが開きます。">大田区ホームページ</a>
+        </li>
+		<li>
+			<a href="./contents;jsessionid=F3A605C49DBC75B42466769A3E44B863?pid=82">個人情報の取り扱いについて</a>
+		</li>
+		<li>
+			<a href="./sitemap;jsessionid=F3A605C49DBC75B42466769A3E44B863">サイトマップ</a>
+		</li>
+	</ul>
+
+	<!-- パーマネントリンク -->
+	
+		<p class="permanentLink">
+			<a href="https://www.lib.city.ota.tokyo.jp/index.html">
+				https://www.lib.city.ota.tokyo.jp/index.html
+			</a>
+		</p>
+	
+
+	<address>
+    <strong>大田区立大田図書館</strong>
+    <span>電話：</span>03-3758-3051<br>
+    <span>〒145-0076</span>　大田区田園調布南25番1号
+    </address>
+
+	<p>
+		<small>&copy; Ota City Library. All rights reserved.</small>
+	</p>
+
+</footer>
+	</div>
+</body>
+</html>
