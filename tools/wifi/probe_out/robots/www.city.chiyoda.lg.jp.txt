@@ -1,0 +1,8 @@
+# ok
+User-agent: *
+Disallow: /koho/machizukuri/tochi/rosenmozu/documents/d0002914_1.pdf
+Disallow: /koho/kuse/kojisotatsu/ichiran/
+Disallow: /documents/34329/
+
+User-agent: ndl-japan
+Disallow: 

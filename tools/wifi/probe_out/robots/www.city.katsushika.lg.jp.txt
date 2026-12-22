@@ -1,0 +1,12 @@
+# ok
+User-agent: *
+Disallow: /cgi-bin/
+Disallow: /cgi-bins/
+Disallow: /cgi-bin2/
+Disallow: /cgi-mgr/
+Disallow: /cgi-evt/
+Disallow: /cgi-opd/
+Disallow: /kurashi/1000047/1042210/
+
+User-agent: ndl-japan
+Disallow:

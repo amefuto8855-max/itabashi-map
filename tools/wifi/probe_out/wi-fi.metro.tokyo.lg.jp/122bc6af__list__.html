@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BY7JWTEZ4X"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    
+    gtag('config', 'G-BY7JWTEZ4X');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wi-Fiスポットエリアマップ｜TOKYO FREE Wi-Fiサポート｜TOKYO FREE Wi-Fi (OpenRoaming) - セキュリティを強化した東京都公式の安全なFREE Wi-Fiサービス</title>
+    <meta name="description" content="東京都オープンローミングは、誰でも無料で安全に使える公共Wi-Fiサービスです。プロファイルをインストールするだけで、観光客やビジネス利用者が東京各地で自動的にWi-Fiに接続できます。" />
+    <meta name="keywords" content="東京都オープンローミング,tokyo openroaming,無料Wi-Fi,公共Wi-Fi,安全,ワイファイ,Wi-Fi 自動接続,Wi-Fi プロファイル,Wi-Fi インストール,Wi-Fi 東京,Wi-Fi 観光,Wi-Fi ビジネス,Wi-Fi 外国人,Wi-Fi 出張,Wi-Fi スマホ接続,tkorm" />
+    <link rel="shortcut icon" href="/assets/img/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="/assets/css/style.css" rel="stylesheet" />
+    <script src="/assets/js/jquery-4.0.0.min.js"></script>
+    <script src="/assets/js/script.js"></script>
+    <script>
+      // アコーディオン
+      $(function(){
+        $('.search_content').each(function () {
+          if ($(this).hasClass('active')) {
+            $(this).show(); // activeなら開いた状態
+          } else {
+            $(this).hide(); // それ以外は閉じる
+          }
+        });
+        $('.accordion_title').on('click', function(){
+          $(this).next('.search_content').toggleClass('active').stop().slideToggle(300);
+        });
+
+        $('.search_area_button').on('click', function(){
+          $(this).toggleClass('is-open');
+          $(this).next('.search_area_detail_list').toggleClass('is-open')
+        });
+        $('.search_conditions_button').on('click', function(){
+          $(this).toggleClass('is-open');
+          $(this).next('.search_conditions_detail_list').toggleClass('is-open')
+        });
+      });
+
+      // SPサイドメニュー
+      let scrollPos = 0;
+
+      function initSpMenu() {
+        const isSp = window.matchMedia('(max-width: 768px)').matches;
+
+        // SP時だけイベント付与
+        if (isSp) {
+          $('.list_right_search').off('click.sp').on('click.sp', function () {
+            const $body = $('body');
+
+            if (!$body.hasClass('is-fixed')) {
+              scrollPos = $(window).scrollTop();
+              $body.addClass('is-fixed').css('top', -scrollPos + 'px');
+            } else {
+              $body.removeClass('is-fixed').css('top', '');
+              $(window).scrollTop(scrollPos);
+            }
+
+            $('.list_left').toggleClass('is-open');
+            $('.close').toggleClass('is-open', $('.list_left').hasClass('is-open'));
+            $('.list_right').toggleClass('is-open');
+          });
+
+          $('.close').off('click.sp').on('click.sp', function () {
+            $('.list_left, .close').removeClass('is-open');
+            $('body').removeClass('is-fixed').css('top', '');
+            $(window).scrollTop(scrollPos);
+            $('.list_right').toggleClass('is-open');
+          });
+        }
+
+        // PCに戻ったら強制解除
+        if (!isSp) {
+          $('.list_left, .close').removeClass('is-open');
+          $('body').removeClass('is-fixed').css('top', '');
+        }
+      }
+
+      $(function () {
+        initSpMenu();
+        $(window).on('resize', initSpMenu);
+      });
+
+    </script>
+    <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?language=ja&key=AIzaSyCzcT5HnxxwymYxYb7_6deOX7u5bCqAP-k"></script>
+    <script type="text/javascript" src="/php/map.js"></script>
+    <script type="text/javascript">map.template="\t<div>\n\t\t<div class=\"spot_info\">\n            <span class=\"ssid AK_SSID\"><span>SSID\uff1a<\/span>TOKYO_FREE_Wi-Fi<\/span>\n             <div class=\"flex_box\">\n\t\t\t    <figure>\n\t\t\t        <img class=\"imgUrl E_\u30a2\u30a4\u30b3\u30f3\u753b\u50cf\" src=\"img\/dummy.jpg\" >\n\t\t\t    <\/figure>\n                <div class=\"text_wrap\">\n\t\t\t        <h5 class=\"name G_\uff08\uff09\u5916\u306e\u307f\"><\/h5>\n                    <p class=\"address Z_\u4f4f\u6240\"><\/p>\n                <\/div>\n             <\/div>\n\t\t<\/div>\n\t<\/div>\n";</script>  </head>
+
+
+
+  <body>
+    <header class="c_header">
+  <div class="c_header_inner">
+    <div class="c_header_wrapper">
+      <h1 class="c_header_logo opa">
+        <a href="https://www.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/common/logo.svg" alt="東京都">
+        </a>
+      </h1>
+      <div class="c_header_item">
+        <ul class="c_header_navigation">
+          <li><a class="opa " href="/">トップページ</a></li>
+          <li><a class="opa active" href="/list/">Wi-Fiスポットエリアマップ</a></li>
+          <li><a class="opa " href="/news/">お知らせ</a></li>
+          <li><a class="opa " href="/faq/">よくある質問</a></li>
+        </ul>
+        <div class="c_header_language">
+          <button class="c_header_language_button opa">
+            <img src="/assets/img/common/icon_lang.svg" alt="">
+            Language
+          </button>
+          <ul class="c_header_language_list">
+            <li><a class="opa" href="/list/">日本語</a></li>
+            <li><a class="opa" href="/en/list/">English</a></li>
+            <li><a class="opa" href="/cn/list/">中文简体</a></li>
+            <li><a class="opa" href="/tw/list/">中文繁體</a></li>
+            <li><a class="opa" href="/ko/list/">한국어</a></li>
+          </ul>
+        </div>
+        <div class="c_header_menu_button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="c_header_mainlogo">
+    <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+  </div>
+</header>
+    <main class="list page">
+      <div class="c_inner">
+        <div class="c_breadcrumbs">
+          <a href="/">トップ</a> 
+          <span>Wi-Fiスポットエリアマップ</span> 
+        </div>
+        <h2 class="c_hdg2">Wi-Fiスポットエリアマップ</h2>
+        <div class="list_wrap">
+          <span class="close sp"></span>
+          <div class="list_flex">
+            <div class="list_left">
+              <form method="get" action="/search/" class="search_button active">
+                <input type="text" id="q" name="q" value="" placeholder="地名で検索" class="text" autocomplete="off">
+                <button type="submit" name="" value="">検索</button>
+              </form>
+              <div class="accordion">
+                <p class="accordion_title">エリア検索</p>
+                <div class="search_content search_area active">
+                  <ul class="search_area_list">
+                    <li>
+                      <div class="search_area_button opa">23区<span class="search_area_button_toggle"></span></div>
+                      <ul class="search_area_detail_list">
+                        <li class="opa"><span data-lat="35.69389" data-lng="139.753616" data-zoom="15">千代田区</span></li>
+                        <li class="opa"><span data-lat="35.670601" data-lng="139.772003" data-zoom="15">中央区</span></li>
+                        <li class="opa"><span data-lat="35.658054" data-lng="139.751663" data-zoom="15">港区</span></li>
+                        <li class="opa"><span data-lat="35.6938889" data-lng="139.7036146" data-zoom="15">新宿区</span></li>
+                        <li class="opa"><span data-lat="35.70781836" data-lng="139.7526546" data-zoom="15">文京区</span></li>
+                        <li class="opa"><span data-lat="35.71263206" data-lng="139.7796713" data-zoom="15">台東区</span></li>
+                        <li class="opa"><span data-lat="35.71067707" data-lng="139.8015128" data-zoom="15">墨田区</span></li>
+                        <li class="opa"><span data-lat="35.6723105" data-lng="139.8188555" data-zoom="15">江東区</span></li>
+                        <li class="opa"><span data-lat="35.60817891" data-lng="139.7291162" data-zoom="15">品川区</span></li>
+                        <li class="opa"><span data-lat="35.641479" data-lng="139.698196" data-zoom="15">目黒区</span></li>
+                        <li class="opa"><span data-lat="35.56121002" data-lng="139.71602332" data-zoom="15">大田区</span></li>
+                        <li class="opa"><span data-lat="35.64595" data-lng="139.653183" data-zoom="15">世田谷区</span></li>
+                        <li class="opa"><span data-lat="35.66367039" data-lng="139.69771761" data-zoom="15">渋谷区</span></li>
+                        <li class="opa"><span data-lat="35.708893" data-lng="139.662872" data-zoom="15">中野区</span></li>
+                        <li class="opa"><span data-lat="35.69953279" data-lng="139.63647406" data-zoom="15">杉並区</span></li>
+                        <li class="opa"><span data-lat="35.726112" data-lng="139.71666" data-zoom="15">豊島区</span></li>
+                        <li class="opa"><span data-lat="35.752777" data-lng="139.733612" data-zoom="15">北区</span></li>
+                        <li class="opa"><span data-lat="35.73611099" data-lng="139.78333744" data-zoom="15">荒川区</span></li>
+                        <li class="opa"><span data-lat="35.751221" data-lng="139.709229" data-zoom="15">板橋区</span></li>
+                        <li class="opa"><span data-lat="35.73564042" data-lng="139.65183584" data-zoom="15">練馬区</span></li>
+                        <li class="opa"><span data-lat="35.77499984" data-lng="139.80472664" data-zoom="15">足立区</span></li>
+                        <li class="opa"><span data-lat="35.74333314" data-lng="139.84722657" data-zoom="15">葛飾区</span></li>
+                        <li class="opa"><span data-lat="35.70630742" data-lng="139.86878608" data-zoom="15">江戸川区</span></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="search_area_button opa">多摩地域<span class="search_area_button_toggle"></span></div>
+                      <ul class="search_area_detail_list">
+                        <li class="opa"><span data-lat="35.66518473" data-lng="139.31579627" data-zoom="12">八王子市</span></li>
+                        <li class="opa"><span data-lat="35.71388893" data-lng="139.40778073" data-zoom="13">立川市</span></li>
+                        <li class="opa"><span data-lat="35.71777778" data-lng="139.56611445" data-zoom="13">武蔵野市</span></li>
+                        <li class="opa"><span data-lat="35.68331716" data-lng="139.5598311" data-zoom="13">三鷹市</span></li>
+                        <li class="opa"><span data-lat="35.78795528" data-lng="139.27584846" data-zoom="12">青梅市</span></li>
+                        <li class="opa"><span data-lat="35.669403" data-lng="139.477585" data-zoom="13">府中市</span></li>
+                        <li class="opa"><span data-lat="35.7056724" data-lng="139.35361122" data-zoom="13">昭島市</span></li>
+                        <li class="opa"><span data-lat="35.64926464" data-lng="139.54153192" data-zoom="13">調布市</span></li>
+                        <li class="opa"><span data-lat="35.546604" data-lng="139.438644" data-zoom="13">町田市</span></li>
+                        <li class="opa"><span data-lat="35.69944449" data-lng="139.50305874" data-zoom="13">小金井市</span></li>
+                        <li class="opa"><span data-lat="35.728474" data-lng="139.477509" data-zoom="13">小平市</span></li>
+                        <li class="opa"><span data-lat="35.67138896" data-lng="139.39500269" data-zoom="13">日野市</span></li>
+                        <li class="opa"><span data-lat="35.75465222" data-lng="139.46857962" data-zoom="13">東村山市</span></li>
+                        <li class="opa"><span data-lat="35.69672805" data-lng="139.46978056" data-zoom="13">国分寺市</span></li>
+                        <li class="opa"><span data-lat="35.68396774" data-lng="139.44139176" data-zoom="13">国立市</span></li>
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">福生市</span></li> -->
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">狛江市</span></li> -->
+                        <li class="opa"><span data-lat="35.745396" data-lng="139.426865" data-zoom="13">東大和市</span></li>
+                        <li class="opa"><span data-lat="35.785275" data-lng="139.526855" data-zoom="13">清瀬市</span></li>
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">東久留米市</span></li> -->
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">武蔵村山市</span></li> -->
+                        <li class="opa"><span data-lat="35.636944" data-lng="139.446396" data-zoom="13">多摩市</span></li>
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">稲城市</span></li> -->
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">羽村市</span></li> -->
+                        <li class="opa"><span data-lat="35.72888889" data-lng="139.29416965" data-zoom="13">あきる野市</span></li>
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">西東京市</span></li> -->
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">瑞穂町</span></li> -->
+                        <!-- <li class="opa"><span data-lat="" data-lng="" data-zoom="15">日の出町</span></li> -->
+                        <li class="opa"><span data-lat="35.726822" data-lng="139.14888" data-zoom="12">檜原村</span></li>
+                        <li class="opa"><span data-lat="35.809544" data-lng="139.096222" data-zoom="12">奥多摩町</span></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="search_area_button opa">伊豆諸島<span class="search_area_button_toggle"></span></div>
+                      <ul class="search_area_detail_list">
+                        <li class="opa"><span data-lat="34.750206" data-lng="139.355515" data-zoom="12">大島町</span></li>
+                        <li class="opa"><span data-lat="34.529148" data-lng="139.281952" data-zoom="14">利島村</span></li>
+                        <li class="opa"><span data-lat="34.37715065" data-lng="139.2569527" data-zoom="12">新島村</span></li>
+                        <li class="opa"><span data-lat="34.20549" data-lng="139.134521" data-zoom="13">神津島村</span></li>
+                        <li class="opa"><span data-lat="34.07583333" data-lng="139.4797222" data-zoom="12">三宅村</span></li>
+                        <li class="opa"><span data-lat="33.89729871" data-lng="139.5959193" data-zoom="13">御蔵島村</span></li>
+                        <li class="opa"><span data-lat="33.1147745" data-lng="139.7896788" data-zoom="12">八丈町</span></li>
+                        <li class="opa"><span data-lat="32.46694444" data-lng="139.7633333" data-zoom="14">青ヶ島村</span></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="search_area_button opa">小笠原諸島<span class="search_area_button_toggle"></span></div>
+                      <ul class="search_area_detail_list">
+                        <li class="opa"><span data-lat="27.09426681" data-lng="142.1919315" data-zoom="12">小笠原村</span></li>
+                      </ul>
+                    </li>
+                    <li class="opa"><span class="back_button">初期位置に戻る</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="accordion">
+                <p class="accordion_title">絞り込み検索</p>
+                <div class="search_content search_conditions active">
+                  <ul class="search_conditions_list">
+                    <li><span class="conditions01 opa" data-ja="庁舎,事業所,公民館,図書館">庁舎・事業所</span></li>
+                    <li><span class="conditions02 opa">公衆電話ボックス</span></li>
+                    <li><span class="conditions03 opa">公園</span></li>
+                    <li><span class="conditions04 opa">学校</span></li>
+                    <li><span class="conditions05 opa" data-ja="病院,保健所,福祉施設">福祉・保健医療施設</span></li>
+                    <li><span class="conditions06 opa" data-ja="空港,鉄道駅,港">交通・運輸</span></li>
+                    <li>
+                      <div class="conditions07 search_conditions_button opa">文化・運動施設<span class="search_conditions_button_toggle"></span></div>
+                      <ul class="search_conditions_detail_list">
+                        <li class="opa">文化施設</li>
+                        <li class="opa" data-ja="産業振興施設">産業振興施設</li>
+                        <li class="opa">運動施設</li>
+                        <li class="opa">市場</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="conditions08 search_conditions_button opa">観光施設<span class="search_conditions_button_toggle"></span></div>
+                      <ul class="search_conditions_detail_list">
+                        <li class="opa">観光案内所</li>
+                        <li class="opa">観光案内標識</li>
+                        <li class="opa">デジタルサイネージ</li>
+                      </ul>
+                    </li>
+                    <li><span class="conditions09 opa">自販機</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="list_right">
+              <p class="list_right_search sp">探す</p>
+<div id="map" style="width:720px;height:830px;border:0;"></div>                <div class="list_right_flex">
+                  <div class="list_right_items">
+                    <p class="list_right_text01">都有施設・民間アセット</p>
+                    <p class="list_right_text02">区市町村施設</p>
+                    <p class="list_right_text03">民間施設</p>
+                  </div>
+                  <p class="list_right_text04">2026年11月26日時点 Google Maps</p>
+                </div>
+                <p class="list_right_text05">※区市町村施設・民間施設に関するお問い合わせは、各施設までお願いいたします。<br>（OpenRoaming採用自治体は<a href="/link/">こちら</a>）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="c_footer">
+  <div class="c_footer_contact">
+    <div class="c_inner">
+      <div class="c_footer_contact_info">
+        <h2 class="c_hdg2">お問い合わせ先</h2>
+        <div class="c_footer_contact_box">
+          <p class="c_footer_contact_box_title">Wi2カスタマーセンター</p>
+          <p class="c_footer_contact_box_information">
+            ご利用に関するお問い合わせは下記にお電話ください。<br>
+            日本語と英語に対応しています。<br>
+            <span>・電話番号：0120-839-440</span><br>
+            <span>・受付時間：8:30-19:00(年中無休)、日本語(Japanese)/英語(English)</span>
+          </p>
+          <p class="c_footer_contact_box_text">
+            Wi-Fi接続についてメールでお問い合わせを希望の方は以下よりお問い合わせください。<br>
+            メールフォームは<a class="blank" href="https://service.wi2.ne.jp/wi2net/contact/" target="_blank">こちら</a>
+          </p>
+        </div>
+        <div class="c_footer_sns">
+          <p class="c_footer_sns_title">公式SNS<span>：</span></p>
+          <ul class="c_footer_sns_list">
+            <li>
+              <a class="opa" href="https://x.com/tocho_digital" target="_blank">
+                <img src="/assets/img/common/icon_x.svg" alt="X（Twitter）">
+                X（Twitter）
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.facebook.com/tochodigitalservice" target="_blank">
+                <img src="/assets/img/common/icon_facebook.svg" alt="Facebook">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.instagram.com/tocho_digitalservice_official/" target="_blank">
+                <img src="/assets/img/common/icon_instagram.svg" alt="Instagram">
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="c_footer_contact_related">
+        <h2 class="c_hdg2">関連サイト</h2>
+        <a href="https://tokyomap.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/home/tokyomap.png" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="c_footer_navigation">
+    <div class="c_inner">
+      <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+      <ul class="c_footer_navigation_list">
+        <li><a class="opa" href="/">トップページ</a></li>
+        <li><a class="opa" href="/terms/">利用登録</a></li>
+        <li><a class="opa" href="/list/">Wi-Fiスポットエリアマップ</a></li>
+        <li><a class="opa" href="/news/">お知らせ</a></li>
+        <li><a class="opa" href="/faq/">よくある質問</a></li>
+        <li><a class="opa" href="/link/">リンク集</a></li>
+        <li><a class="opa" href="/agreement/">利用規約</a></li>
+        <li><a class="opa" href="/policy/">サイトポリシー</a></li>
+        <li><a class="opa" href="/accessibility/">ウェブアクセシビリティ</a></li>
+        <li><a class="opa" href="/security/">個人情報の取扱について</a></li>
+        <li><a class="opa" href="/sitemap/">サイトマップ</a></li>
+      </ul>
+      <p class="c_footer_copyright">Copyright (C) 2015～ TOKYO Metropolitan Government. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>  </body>
+ 
+</html>

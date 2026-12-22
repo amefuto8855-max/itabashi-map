@@ -1,0 +1,5 @@
+# ok
+Sitemap: https://tokyomap.metro.tokyo.lg.jp/sitemap.xml
+
+User-agent: *
+Allow: /

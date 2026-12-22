@@ -1,0 +1,6 @@
+# ok
+User-Agent:*
+Sitemap:https://www.city.ota.tokyo.jp/sitemap.xml
+allow:/
+disallow:/streaming/
+disallow:/kuseijyoho/koujisoutatsu/koukai/

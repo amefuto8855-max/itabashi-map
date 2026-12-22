@@ -1,0 +1,9 @@
+# ok
+User-agent: *
+Disallow: /rdt/
+Disallow: /limit/
+Disallow: /guideline/
+Disallow: /johocorner/
+Disallow: /dx/
+Disallow: /kuseijoho/kojinjoho/kojisotatsu/
+Disallow: /e009/kuseijoho/kojinjoho/kojisotatsu/

@@ -1,0 +1,21 @@
+# ok
+User-agent: *
+Disallow: /kuse/denshikeiji/index.html
+
+Disallow: /kuse/denshikeiji/kucho/denshikeiji.html
+Disallow: /kuse/denshikeiji/kucho/documents/
+
+Disallow: /kuse/denshikeiji/kyoiku/denshikeiji.html
+Disallow: /kuse/denshikeiji/kyoiku/documents/
+
+Disallow: /kuse/denshikeiji/kansa/denshikeiji.html
+Disallow: /kuse/denshikeiji/kansa/documents/
+
+Disallow: /kuse/denshikeiji/senkyo/denshikeiji.html
+Disallow: /kuse/denshikeiji/senkyo/documents/
+
+Disallow: /kuse/denshikeiji/kugikai/denshikeiji.html
+Disallow: /kuse/denshikeiji/kugikai/documents/
+
+User-agent: ndl-japan
+Disallow:

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BY7JWTEZ4X"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  
+  gtag('config', 'G-BY7JWTEZ4X');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よくある質問｜TOKYO FREE Wi-Fiサポート｜TOKYO FREE Wi-Fi (OpenRoaming) - セキュリティを強化した東京都公式の安全なFREE Wi-Fiサービス</title>
+  <meta name="description" content="東京都オープンローミングは、誰でも無料で安全に使える公共Wi-Fiサービスです。プロファイルをインストールするだけで、観光客やビジネス利用者が東京各地で自動的にWi-Fiに接続できます。" />
+  <meta name="keywords" content="東京都オープンローミング,tokyo openroaming,無料Wi-Fi,公共Wi-Fi,安全,ワイファイ,Wi-Fi 自動接続,Wi-Fi プロファイル,Wi-Fi インストール,Wi-Fi 東京,Wi-Fi 観光,Wi-Fi ビジネス,Wi-Fi 外国人,Wi-Fi 出張,Wi-Fi スマホ接続,tkorm" />
+  <link rel="shortcut icon" href="/assets/img/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+KR:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="/assets/css/style.css" rel="stylesheet" />
+  <script src="/assets/js/jquery-4.0.0.min.js"></script>
+  <script src="/assets/js/gsap.min.js"></script>
+  <script src="/assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      setUpAccordion();
+    });
+
+    /**
+     * アニメーションライブラリ(GSAP)を使ってアコーディオンのアニメーションを制御
+     */
+    const setUpAccordion = () => {
+      const detailsList = document.querySelectorAll(".js-details");
+      const IS_OPENED_CLASS = "is-opened"; // アイコン操作用のクラス名
+
+      detailsList.forEach((details) => {
+        const summary = details.querySelector(".js-summary");
+        const content = details.querySelector(".js-content");
+
+        summary.addEventListener("click", (event) => {
+          // デフォルトの挙動を無効化
+          event.preventDefault();
+
+          // is-openedクラスの有無で判定（detailsのopen属性の判定だと、アニメーション完了を待つ必要がありタイミング的に不安定になるため）
+          if (details.classList.contains(IS_OPENED_CLASS)) {
+            // アコーディオンを閉じるときの処理
+            // アイコン操作用クラスを切り替える(クラスを取り除く)
+            details.classList.toggle(IS_OPENED_CLASS);
+
+            // アニメーション実行
+            closingAnim(content, details).restart();
+          } else {
+            // アコーディオンを開くときの処理
+            // アイコン操作用クラスを切り替える(クラスを付与)
+            details.classList.toggle(IS_OPENED_CLASS);
+
+            // open属性を付与
+            details.setAttribute("open", "true");
+
+            // アニメーション実行
+            openingAnim(content).restart();
+          }
+        });
+      });
+    }
+
+    /**
+     * アコーディオンを閉じる時のアニメーション
+     * @param content {HTMLElement}
+     * @param element {HTMLDetailsElement}
+     */
+    const closingAnim = (content, element) => {
+      const height = content.scrollHeight;
+
+      return gsap.fromTo(
+        content,
+        {
+          height: height,
+          opacity: 1,
+        },
+        {
+          height: 0,
+          opacity: 0,
+          duration: 0.4,
+          ease: "power3.out",
+          overwrite: true,
+          onComplete: () => {
+            element.removeAttribute("open");
+          },
+        }
+      );
+    };
+
+    /**
+     * アコーディオンを開く時のアニメーション
+     * @param content {HTMLElement}
+     */
+    const openingAnim = (content) => {
+      const height = content.scrollHeight;
+
+      return gsap.fromTo(
+        content,
+        {
+          height: 0,
+          opacity: 0,
+        },
+        {
+          height: height,
+          opacity: 1,
+          duration: 0.4,
+          ease: "power3.out",
+          overwrite: true,
+          onComplete: () => {
+            content.style.height = "auto";
+          },
+        }
+      );
+    };
+  </script>
+    <script src="/php/faq.js"></script></head>
+
+<body>
+  <header class="c_header">
+  <div class="c_header_inner">
+    <div class="c_header_wrapper">
+      <h1 class="c_header_logo opa">
+        <a href="https://www.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/common/logo.svg" alt="東京都">
+        </a>
+      </h1>
+      <div class="c_header_item">
+        <ul class="c_header_navigation">
+          <li><a class="opa " href="/">トップページ</a></li>
+          <li><a class="opa " href="/list/">Wi-Fiスポットエリアマップ</a></li>
+          <li><a class="opa " href="/news/">お知らせ</a></li>
+          <li><a class="opa active" href="/faq/">よくある質問</a></li>
+        </ul>
+        <div class="c_header_language">
+          <button class="c_header_language_button opa">
+            <img src="/assets/img/common/icon_lang.svg" alt="">
+            Language
+          </button>
+          <ul class="c_header_language_list">
+            <li><a class="opa" href="/faq/">日本語</a></li>
+            <li><a class="opa" href="/en/faq/">English</a></li>
+            <li><a class="opa" href="/cn/faq/">中文简体</a></li>
+            <li><a class="opa" href="/tw/faq/">中文繁體</a></li>
+            <li><a class="opa" href="/ko/faq/">한국어</a></li>
+          </ul>
+        </div>
+        <div class="c_header_menu_button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="c_header_mainlogo">
+    <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+  </div>
+</header>
+  <main class="faq page">
+    <div class="c_inner">
+      <div class="c_breadcrumbs">
+        <a href="/">トップ</a>
+        <span>よくある質問</span>
+      </div>
+      <h2 class="c_hdg2">よくある質問</h2>
+      <ul class="c_anchorNav_list pc">
+        <li class="c_anchorNav_item">
+          <a class="c_anchorNav_link" href="#faq-service"><span>サービス全般について</span></a>
+        </li>
+        <li class="c_anchorNav_item">
+          <a class="c_anchorNav_link" href="#faq-connection"><span>接続について</span></a>
+        </li>
+        <li class="c_anchorNav_item">
+          <a class="c_anchorNav_link" href="#faq-setting"><span>設定について</span></a>
+        </li>
+        <li class="c_anchorNav_item">
+          <a class="c_anchorNav_link" href="#faq-internet"><span>インターネットの<br>ご利用について</span></a>
+        </li>
+      </ul>
+
+      <div id="faq-service" class="faq_box">
+        <h3 class="c_hdg3">サービス全般について</h3>
+        <div class="faq_list">
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              SSID「FREE_Wi-Fi_and_TOKYO」とSSID「TOKYO_FREE_Wi-Fi」の違いは何ですか？
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                 SSID「FREE_Wi-Fi_and_TOKYO」は、東京都が提供するOpenRoaming非対応の従来型の公衆Wi-Fiです。<br>
+                 SSID「TOKYO_FREE_Wi-Fi」は、東京都が提供するTOKYO FREE Wi-Fiサービスで使用されているネットワーク名（SSID）で、OpenRoamingに対応した高セキュリティな公衆Wi-Fiを指します。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              利用料はかかりますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  無料でご利用いただけます。<br>
+                  設定サイトへのアクセスや設定ファイルのダウンロードの際にモバイル回線を利用する場合、通信費は利用者の負担となります。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              利用時間に制限はありますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  利用時間や回数に制限はありません。※一部施設では、運営時間以外の利用ができないことがあります。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              ウェブサイトは何か国語に対応していますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  次の4言語5種類に対応しています。<br>
+                  日本語、英語、中国語(繁体字)、中国語(簡体字)、韓国語
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              OpenRoamingとはなんですか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  公衆Wi-Fiサービス関連事業者の業界団体であるWireless Broadband Alliance （WBA）による国際的なWi-Fi相互接続基盤です。<br>
+                  OpenRoamingに対応したWi-Fiは、無線通信区間を暗号化するとともに、対応アクセスポイントに自動接続する仕組みとなっているため、盗聴される危険や、なりすましのアクセスポイントに誘導されるなどの危険が回避されます。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              PCやタブレット端末でも利用できますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  PCやタブレット端末でもご利用いただけます。利用条件は<a href="#condition">こちら</a>をご確認ください。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details id="condition" class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              利用条件を教えてください。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <div class="faq_table">
+                  <table>
+                    <tr class="head">
+                      <th>OS</th>
+                      <th>ブラウザ</th>
+                      <th>備考</th>
+                    </tr>
+                    <tr>
+                      <td>iOS/iPadOS 12及び14以降</td>
+                      <td data-label="ブラウザ">Safari</td>
+                      <td data-label="備考"></td>
+                    </tr>
+                    <tr>
+                      <td>Android 10以降</td>
+                      <td data-label="ブラウザ">Chrome</td>
+                      <td data-label="備考">Android9以前（専用の設定をすることで使用可能です。登録完了時のプロファイルをダウンロードする画面で設定方法をご案内しています。）<br>※Android10以前の端末は海外等一部のOpenRoamingスポットをご利用いただけ無い場合がございます。</td>
+                    </tr>
+                    <tr>
+                      <td>Windows 11<br>（HomeおよびProエディション）</td>
+                      <td data-label="ブラウザ">Chrome</td>
+                      <td data-label="備考"></td>
+                    </tr>
+                    <tr>
+                      <td>macOS 11以降</td>
+                      <td data-label="ブラウザ">Safari</td>
+                      <td data-label="備考"></td>
+                    </tr>
+                  </table>
+                </div>
+                <p>
+                  ・その他：利用登録時にインターネットに接続している必要があります。<br>
+                  ※設定サイトへのアクセスや設定ファイルのダウンロードに伴いモバイル回線を利用する場合、通信費は利用者の負担です。<br>
+                  ※OS・ウェブブラウザともに最新の安定バージョンでのご利用を推奨しております。
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="faq-connection" class="faq_box">
+        <h3 class="c_hdg3">接続について</h3>
+        <div class="faq_list">
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-Fiはどこで利用できますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  ご利用いただけるスポットは、Wi-Fiスポットエリアマップをご確認ください。また、ご利用いただけるスポットの付近にはステッカーを掲示しています。<br>
+                </p>
+                <div class="faq_answer_img_wrap">
+                  <figure class="faq_answer_img">
+                    <img src="/assets/img/home/sticker_02.png" alt="">
+                  </figure>
+                  <figure class="faq_answer_img">
+                    <img src="/assets/img/home/sticker_01.png" alt="">
+                  </figure>
+                  <figure class="faq_answer_img">
+                    <img src="/assets/img/home/sticker_04.png" alt="">
+                  </figure>
+                  <figure class="faq_answer_img">
+                    <img src="/assets/img/home/sticker_03.png" alt="">
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              ステッカーの近くにいますが、TOKYO FREE Wi-Fiに接続できません。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  ステッカー付近のWi-Fiスポットにいるにもかかわらず接続できない場合は、電波を検出できていない可能性があります。端末のWi-Fi設定を一度OFFにしていただき、再度ONにしていただくとまれに改善する場合があります。それでもつながらない場合は、コールセンターへお問い合わせください。<br>
+                  ※端末によって異なります
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-Fiに登録すると、すべてのOpenRoaming対応スポットでWi-Fiを利用できますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  都有施設や電話ボックス等で提供しているOpenRoaming対応Wi-Fiは、すべてご利用いただけます。また、東京都だけでなく、国内外のOpenRoaming対応Wi-Fiをご利用いただけます。
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="faq-setting" class="faq_box">
+        <h3 class="c_hdg3">設定について</h3>
+        <div class="faq_list">
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              利用にはどのような手続きが必要ですか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  初回のみ、Googleアカウント・Apple ID・LINE IDのいずれかで本人確認を行い、接続に必要な設定情報を端末にインストールする必要があります。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-Fiに自動接続したくないときは。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  ・Android：設定>Wi-Fi>保存済みネットワークからSSIDをタップして「自動接続」をオフにします。<br>
+                  ・iOS：SSIDを受信できる環境で、設定>Wi-Fi>SSIDの「ⓘ」をタップして自動接続をオフにします。<br>
+                  ※メニュー名は機種により異なります
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              SSID「START_TOKYO_Wi-Fi」に自動接続したくないときは。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  ・Android：設定>Wi-Fi>保存済みネットワークからSSIDをタップして「自動接続」をオフにします。<br>
+                  ・iOS：SSIDを受信できる環境で、設定>Wi-Fi>SSIDの「ⓘ」をタップして自動接続をオフにします。<br>
+                  ※メニュー名は機種により異なります
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              機種変更したときはどのような手続きが必要ですか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  改めて利用登録の手続きを行い、プロファイルのインストールをしてください。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              インターネット環境がありません。登録することは可能でしょうか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  新規登録用のSSID(START_TOKYO_Wi-Fi)をご利用いただくことで登録することができます。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              本人確認を行った場合、登録したことが公開されることはありませんか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  個人情報が公開されることはありません。<br>
+                  本サービスを利用するために必要な情報のみ、Google・Apple・LINEと本サービス提供元の株式会社ワイヤ・アンド・ワイヤレスが連携します。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              iPhoneでプロファイルを削除しても、OpenRoamingの設定が解除できません。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  端末の再起動をお試しください。また、古いバージョンのiOSでは、まれに他のOpenRoaming設定との競合により設定が解除できない事象になる場合がございます。最新バージョンのiOSにアップデートしてお試しください。それでもつながらない場合は、コールセンターへお問い合わせください。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-Fiの利用を終了（アンインストール）するには。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  ●iOS/iPadOS<br>
+                  「設定」>「一般」>「VPNとデバイス管理」 >「TOKYO FREE Wi-Fi」>「プロファイルを削除」をタップしてプロファイルを削除して終了します。
+                </p>
+                <figure class="faq_answer_img">
+                  <div class="faq_answer_img_list">
+                    <img src="/assets/img/faq/uninstall_ios_01_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_ios_02_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_ios_03_ja.png" alt="">
+                  </div>
+                  <figcaption class="faq_answer_img_caption">
+                    <p>※パスコードを入力画面が表示された場合、端末のロック解除時に入力する英数字（パスコード）を入力してください。</p>
+                    <p>※画像はiOS 16の画面です。</p>
+                  </figcaption>
+                </figure>
+                <p>
+                  ●Android<br>
+                  「設定」>「Wi-Fi」 >保存済みネットワークから「TOKYO FREE Wi-Fi」をタップして「削除」をタップして終了します。
+                </p>
+                <figure class="faq_answer_img">
+                  <div class="faq_answer_img_list">
+                    <img src="/assets/img/faq/uninstall_and_01_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_and_02_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_and_03_ja.png" alt="">
+                  </div>
+                  <figcaption class="faq_answer_img_caption">
+                    <p>※画像はAndroid 12の画面です。</p>
+                  </figcaption>
+                </figure>
+                <p>
+                  ●Windows<br>
+                  「スタート」>「設定」>「ネットワークとインターネット」>「Wi-Fi」>「既知のネットワークの管理」または「Wi-Fi 設定を管理する」>「TOKYO FREE Wi-Fi」>「削除」をクリックして終了します。
+                </p>
+                <figure class="faq_answer_img">
+                  <div class="faq_answer_img_list">
+                    <img src="/assets/img/faq/uninstall_win_01_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_win_02_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_win_03_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_win_04_ja.png" alt="">
+                  </div>
+                </figure>
+                <p>
+                  ●macOS<br>
+                  「システム設定」>「プライバシーとセキュリティ」>「プロファイル」>「TOKYO FREE Wi-Fi」の「-」をクリック>「削除」をクリックして終了します。
+                </p>
+                <figure class="faq_answer_img">
+                  <div class="faq_answer_img_list">
+                    <img src="/assets/img/faq/uninstall_mac_01_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_mac_02_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_mac_03_ja.png" alt="">
+                    <img src="/assets/img/faq/uninstall_mac_04_ja.png" alt="">
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              iPhone/iPadでプロファイルの署名用証明書の有効期限が切れていますが、問題ないでしょうか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  該当の証明書は、プロファイル署名用の証明書のため、有効期限が切れていてもTOKYO FREE Wi-Fiのご利用には影響ありません。<br>
+                  有効期限後も、OpenRoaming対応スポットでご利用が可能です。
+                </p>
+                <figure class="faq_answer_img">
+                  <img src="/assets/img/faq/expirationDate.png" alt="">
+                </figure>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="faq-internet" class="faq_box">
+        <h3 class="c_hdg3">インターネットのご利用について</h3>
+        <div class="faq_list">
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              閲覧できないWebサイトやスマートフォンアプリがありますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  TOKYO FREE Wi-Fiでは、青少年保護の観点からフィルタリング機能を設けていますので、一部閲覧できないWebサイト等があります。 同様に、インターネット通信を行うスマートフォンアプリでも、フィルタリングの対象になる場合があります。<br>
+                  お子様を含めた多くの皆様に安心してインターネットをご利用いただくための措置ですので、ご理解いただきますようお願いいたします。 なお、個別にフィルタを解除するなどの対応は出来かねますので、ご了承ください。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-Fiを利用することで個人情報や閲覧情報が漏えいすることはありませんか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  本サービスのプライバシーポリシーに基づき、登録された情報については漏えいがないよう適切に管理しております。<a target="_blank" href="https://wi2.co.jp/jp/privacy/" class="blank">Wi2プライバシーポリシー</a>
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-FiのSSIDに接続しているのに、インターネットに接続できません。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  端末で電波を検出していても、障害物などがあって電波が弱かったり、多くの人が同時に利用して混雑していたりする場合は、うまく接続できない場合があります。<br>
+                  場所を移動されるか、時間をずらすなどして、再度お試しください。それでもつながらない場合は、コールセンターへお問い合わせください。<br>
+                  <br>
+                  対応言語：日本語、英語<br>
+                  電話：0120-839-440 (通話料無料)<br>
+                  <br>
+                  ※日本国内からの発信で携帯電話、固定電話からお掛けいただけます。<br>
+                  ※WEBでのお問い合わせはこちらから。返信にお時間をいただく場合がございます。<a target="_blank" href="https://service.wi2.ne.jp/wi2net/contact/" class="blank">https://service.wi2.ne.jp/wi2net/contact/</a>
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              利用中に問題が発生しました。どこに問い合わせればよいですか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  本サービスのコールセンターへお問い合わせください。<br>
+                  <br>
+                  対応言語：日本語、英語<br>
+                  電話：0120-839-440 (通話料無料)<br>
+                  <br>
+                  ※日本国内からの発信で携帯電話、固定電話からお掛けいただけます。<br>
+                  ※WEBでのお問い合わせはこちらから。返信にお時間をいただく場合がございます。<a target="_blank" href="https://service.wi2.ne.jp/wi2net/contact/" class="blank">https://service.wi2.ne.jp/wi2net/contact/</a>
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              同じプロファイルを使って複数端末から同時に利用することはできますか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  同時に複数端末でご利用することは可能ですが、利用端末ごとにプロファイル設定が必要です。
+                </p>
+              </div>
+            </div>
+          </details>
+          <details class="faq_details js-details">
+            <summary class="faq_question js-summary">
+              <span class="faq_question_mark">Q</span>
+              TOKYO FREE Wi-FiのWi-Fiスポットを離れ、再度TOKYO FREE Wi-Fiに接続をしたい場合、設定は必要ですか。
+            </summary>
+            <div class="faq_answer js-content">
+              <div class="faq_answer_inner">
+                <p>
+                  一度登録すればTOKYO FREE Wi-Fiのスポットに加え、都内に限らず国内外のOpenRoamingに対応したスポットで自動でWi-Fiに接続され、すぐにインターネットをご利用いただけます。
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <a class="c_button opa --orange" href="/">TOPページに戻る</a>
+    </div>
+
+  </main>
+
+  <footer class="c_footer">
+  <div class="c_footer_contact">
+    <div class="c_inner">
+      <div class="c_footer_contact_info">
+        <h2 class="c_hdg2">お問い合わせ先</h2>
+        <div class="c_footer_contact_box">
+          <p class="c_footer_contact_box_title">Wi2カスタマーセンター</p>
+          <p class="c_footer_contact_box_information">
+            ご利用に関するお問い合わせは下記にお電話ください。<br>
+            日本語と英語に対応しています。<br>
+            <span>・電話番号：0120-839-440</span><br>
+            <span>・受付時間：8:30-19:00(年中無休)、日本語(Japanese)/英語(English)</span>
+          </p>
+          <p class="c_footer_contact_box_text">
+            Wi-Fi接続についてメールでお問い合わせを希望の方は以下よりお問い合わせください。<br>
+            メールフォームは<a class="blank" href="https://service.wi2.ne.jp/wi2net/contact/" target="_blank">こちら</a>
+          </p>
+        </div>
+        <div class="c_footer_sns">
+          <p class="c_footer_sns_title">公式SNS<span>：</span></p>
+          <ul class="c_footer_sns_list">
+            <li>
+              <a class="opa" href="https://x.com/tocho_digital" target="_blank">
+                <img src="/assets/img/common/icon_x.svg" alt="X（Twitter）">
+                X（Twitter）
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.facebook.com/tochodigitalservice" target="_blank">
+                <img src="/assets/img/common/icon_facebook.svg" alt="Facebook">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a class="opa" href="https://www.instagram.com/tocho_digitalservice_official/" target="_blank">
+                <img src="/assets/img/common/icon_instagram.svg" alt="Instagram">
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="c_footer_contact_related">
+        <h2 class="c_hdg2">関連サイト</h2>
+        <a href="https://tokyomap.metro.tokyo.lg.jp/" target="_blank">
+          <img src="/assets/img/home/tokyomap.png" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="c_footer_navigation">
+    <div class="c_inner">
+      <img src="/assets/img/common/logo_tokyo_free_wi-fi.svg" alt="TOKYO FREE Wi-Fi">
+      <ul class="c_footer_navigation_list">
+        <li><a class="opa" href="/">トップページ</a></li>
+        <li><a class="opa" href="/terms/">利用登録</a></li>
+        <li><a class="opa" href="/list/">Wi-Fiスポットエリアマップ</a></li>
+        <li><a class="opa" href="/news/">お知らせ</a></li>
+        <li><a class="opa" href="/faq/">よくある質問</a></li>
+        <li><a class="opa" href="/link/">リンク集</a></li>
+        <li><a class="opa" href="/agreement/">利用規約</a></li>
+        <li><a class="opa" href="/policy/">サイトポリシー</a></li>
+        <li><a class="opa" href="/accessibility/">ウェブアクセシビリティ</a></li>
+        <li><a class="opa" href="/security/">個人情報の取扱について</a></li>
+        <li><a class="opa" href="/sitemap/">サイトマップ</a></li>
+      </ul>
+      <p class="c_footer_copyright">Copyright (C) 2015～ TOKYO Metropolitan Government. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer></body>
+
+</html>
