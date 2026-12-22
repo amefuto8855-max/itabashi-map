@@ -1,51 +1,48 @@
 PLATEAU 板橋区 2025 bldg files 43
-file 1 / 43 {'buildings': 4688, 'other ward': 1092, '412 in 板橋区': 228, 'has a 総戸数 pin': 26, '公的住宅': 2} 6 s
-file 2 / 43 {'buildings': 9913, 'other ward': 2338, '412 in 板橋区': 258, 'has a 総戸数 pin': 31, '公的住宅': 2} 12 s
-file 3 / 43 {'buildings': 15126, 'other ward': 3503, '412 in 板橋区': 501, 'has a 総戸数 pin': 87, '公的住宅': 2} 19 s
-file 4 / 43 {'buildings': 19427, 'other ward': 4249, '412 in 板橋区': 573, 'has a 総戸数 pin': 94, '公的住宅': 2} 24 s
-file 5 / 43 {'buildings': 23270, 'other ward': 4427, '412 in 板橋区': 1299, 'has a 総戸数 pin': 208, '公的住宅': 6} 29 s
-file 6 / 43 {'buildings': 28045, 'other ward': 5211, '412 in 板橋区': 1710, 'has a 総戸数 pin': 349, '公的住宅': 6} 36 s
-file 7 / 43 {'buildings': 28125, 'other ward': 5216, '412 in 板橋区': 1715, 'has a 総戸数 pin': 351, '公的住宅': 6} 37 s
-file 8 / 43 {'buildings': 31323, 'other ward': 5752, '412 in 板橋区': 1720, 'has a 総戸数 pin': 351, '公的住宅': 6} 42 s
-file 9 / 43 {'buildings': 35448, 'other ward': 5752, '412 in 板橋区': 2382, 'has a 総戸数 pin': 442, '公的住宅': 6} 47 s
-file 10 / 43 {'buildings': 40806, 'other ward': 5752, '412 in 板橋区': 3604, 'has a 総戸数 pin': 616, '公的住宅': 6} 54 s
-file 11 / 43 {'buildings': 45564, 'other ward': 5752, '412 in 板橋区': 4535, 'has a 総戸数 pin': 782, '公的住宅': 10} 63 s
-file 12 / 43 {'buildings': 48393, 'other ward': 5874, '412 in 板橋区': 4962, 'has a 総戸数 pin': 858, '公的住宅': 10} 67 s
-file 13 / 43 {'buildings': 52543, 'other ward': 6259, '412 in 板橋区': 5298, 'has a 総戸数 pin': 926, '公的住宅': 10} 73 s
-file 14 / 43 {'buildings': 57204, 'other ward': 6259, '412 in 板橋区': 6331, 'has a 総戸数 pin': 1076, '公的住宅': 10} 79 s
-file 15 / 43 {'buildings': 61797, 'other ward': 6259, '412 in 板橋区': 7111, 'has a 総戸数 pin': 1173, '公的住宅': 17} 85 s
-file 16 / 43 {'buildings': 66782, 'other ward': 6313, '412 in 板橋区': 8082, 'has a 総戸数 pin': 1378, '公的住宅': 17} 91 s
-file 17 / 43 {'buildings': 72911, 'other ward': 7425, '412 in 板橋区': 8160, 'has a 総戸数 pin': 1385, '公的住宅': 17} 100 s
-file 18 / 43 {'buildings': 75666, 'other ward': 7625, '412 in 板橋区': 8500, 'has a 総戸数 pin': 1447, '公的住宅': 20} 103 s
-file 19 / 43 {'buildings': 80311, 'other ward': 7828, '412 in 板橋区': 9231, 'has a 総戸数 pin': 1526, '公的住宅': 28} 109 s
-file 20 / 43 {'buildings': 84429, 'other ward': 8028, '412 in 板橋区': 9767, 'has a 総戸数 pin': 1626, '公的住宅': 28} 114 s
-file 21 / 43 {'buildings': 89216, 'other ward': 8097, '412 in 板橋区': 10597, 'has a 総戸数 pin': 1745, '公的住宅': 40} 120 s
-file 22 / 43 {'buildings': 93356, 'other ward': 8097, '412 in 板橋区': 11303, 'has a 総戸数 pin': 1829, '公的住宅': 47} 125 s
-file 23 / 43 {'buildings': 97241, 'other ward': 8097, '412 in 板橋区': 12072, 'has a 総戸数 pin': 1962, '公的住宅': 52} 130 s
-file 24 / 43 {'buildings': 100825, 'other ward': 8329, '412 in 板橋区': 12487, 'has a 総戸数 pin': 2039, '公的住宅': 52} 135 s
-file 25 / 43 {'buildings': 104124, 'other ward': 8418, '412 in 板橋区': 13285, 'has a 総戸数 pin': 2177, '公的住宅': 53} 140 s
-file 26 / 43 {'buildings': 108700, 'other ward': 8418, '412 in 板橋区': 14002, 'has a 総戸数 pin': 2233, '公的住宅': 53} 146 s
-file 27 / 43 {'buildings': 112541, 'other ward': 8418, '412 in 板橋区': 14549, 'has a 総戸数 pin': 2325, '公的住宅': 53} 151 s
-file 28 / 43 {'buildings': 116717, 'other ward': 8418, '412 in 板橋区': 15132, 'has a 総戸数 pin': 2412, '公的住宅': 53} 157 s
-file 29 / 43 {'buildings': 120081, 'other ward': 8418, '412 in 板橋区': 15905, 'has a 総戸数 pin': 2570, '公的住宅': 86} 162 s
-file 30 / 43 {'buildings': 122794, 'other ward': 8421, '412 in 板橋区': 16439, 'has a 総戸数 pin': 2708, '公的住宅': 87} 166 s
-file 31 / 43 {'buildings': 125260, 'other ward': 8883, '412 in 板橋区': 16657, 'has a 総戸数 pin': 2755, '公的住宅': 92} 170 s
-file 32 / 43 {'buildings': 127036, 'other ward': 8883, '412 in 板橋区': 16938, 'has a 総戸数 pin': 2788, '公的住宅': 92} 173 s
-file 33 / 43 {'buildings': 130836, 'other ward': 8883, '412 in 板橋区': 17369, 'has a 総戸数 pin': 2831, '公的住宅': 92} 178 s
-file 34 / 43 {'buildings': 132209, 'other ward': 8883, '412 in 板橋区': 17726, 'has a 総戸数 pin': 2951, '公的住宅': 94} 181 s
-file 35 / 43 {'buildings': 134022, 'other ward': 8883, '412 in 板橋区': 18345, 'has a 総戸数 pin': 3162, '公的住宅': 115} 185 s
-file 36 / 43 {'buildings': 136572, 'other ward': 8883, '412 in 板橋区': 18953, 'has a 総戸数 pin': 3303, '公的住宅': 156} 189 s
-file 37 / 43 {'buildings': 138558, 'other ward': 9217, '412 in 板橋区': 18981, 'has a 総戸数 pin': 3321, '公的住宅': 156} 193 s
-file 38 / 43 {'buildings': 140643, 'other ward': 9732, '412 in 板橋区': 18986, 'has a 総戸数 pin': 3324, '公的住宅': 156} 197 s
-file 39 / 43 {'buildings': 141281, 'other ward': 9732, '412 in 板橋区': 19059, 'has a 総戸数 pin': 3344, '公的住宅': 156} 199 s
-file 40 / 43 {'buildings': 142239, 'other ward': 9732, '412 in 板橋区': 19223, 'has a 総戸数 pin': 3381, '公的住宅': 166} 202 s
-file 41 / 43 {'buildings': 143036, 'other ward': 9732, '412 in 板橋区': 19342, 'has a 総戸数 pin': 3407, '公的住宅': 176} 205 s
-file 42 / 43 {'buildings': 143777, 'other ward': 9732, '412 in 板橋区': 19401, 'has a 総戸数 pin': 3431, '公的住宅': 176} 208 s
-file 43 / 43 {'buildings': 144932, 'other ward': 9879, '412 in 板橋区': 19589, 'has a 総戸数 pin': 3469, '公的住宅': 180} 211 s
-usage {'411': 76264, '412': 29468, '461': 13830, '413': 10275, '422': 3622, '415': 2497, '441': 2281, '401': 1938, '431': 1442, '402': 1384, '454': 1103, '452': 431, '421': 292, '403': 92, '451': 13}
-stats {"buildings": 144932, "other ward": 9879, "412 in 板橋区": 19589, "has a 総戸数 pin": 3469, "公的住宅": 180}
-floors [(1, 2824), (2, 7419), (3, 3990), (4, 864), (5, 401), (6, 110), (7, 97), (8, 62), (9, 29), (10, 25), (11, 35), (12, 19), (13, 20), (14, 25), (15, 17), (16, 1), (18, 1), (19, 1)]
-buildingStructureType {'-': 15940}
-buildingStructureOrgType {'-': 15940}
-fireproofStructureType {'1003': 6122, '1002': 5066, '1001': 4752}
-kept 15940 bytes 132538
+file 1 / 43 4688 6 s
+file 2 / 43 9913 11 s
+file 3 / 43 15126 17 s
+file 4 / 43 19427 23 s
+file 5 / 43 23270 28 s
+file 6 / 43 28045 34 s
+file 7 / 43 28125 36 s
+file 8 / 43 31323 40 s
+file 9 / 43 35448 44 s
+file 10 / 43 40806 52 s
+file 11 / 43 45564 61 s
+file 12 / 43 48393 65 s
+file 13 / 43 52543 71 s
+file 14 / 43 57204 77 s
+file 15 / 43 61797 84 s
+file 16 / 43 66782 90 s
+file 17 / 43 72911 97 s
+file 18 / 43 75666 102 s
+file 19 / 43 80311 107 s
+file 20 / 43 84429 112 s
+file 21 / 43 89216 117 s
+file 22 / 43 93356 122 s
+file 23 / 43 97241 127 s
+file 24 / 43 100825 132 s
+file 25 / 43 104124 136 s
+file 26 / 43 108700 141 s
+file 27 / 43 112541 147 s
+file 28 / 43 116717 152 s
+file 29 / 43 120081 156 s
+file 30 / 43 122794 161 s
+file 31 / 43 125260 164 s
+file 32 / 43 127036 167 s
+file 33 / 43 130836 173 s
+file 34 / 43 132209 175 s
+file 35 / 43 134022 178 s
+file 36 / 43 136572 182 s
+file 37 / 43 138558 186 s
+file 38 / 43 140643 189 s
+file 39 / 43 141281 191 s
+file 40 / 43 142239 194 s
+file 41 / 43 143036 196 s
+file 42 / 43 143777 199 s
+file 43 / 43 144932 202 s
+戸建て 51002 共同住宅 16591 AUC 0.909
+{"共同住宅": 19589, "総戸数のピンあり": 3469, "点を付ける": 12085, "共同住宅の一部": 362, "付属の建物": 2820, "公的住宅": 180, "小さすぎる": 294, "戸建てと見分けがつかない": 379}
+点の階数 [(1, 29), (2, 7054), (3, 3764), (4, 773), (5, 283), (6, 50), (7, 38), (8, 26), (9, 17), (10, 11), (11, 12), (12, 11), (13, 5), (14, 8), (15, 2), (16, 1), (18, 1)]
+点 12085 bytes 102018
