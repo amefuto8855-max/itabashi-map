@@ -197,6 +197,8 @@
     '#itabashi-map .izm-lg-n span:last-child{transform:translateX(-100%)}',
     '#itabashi-map .izm-lg-k{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:4px}',
     '#itabashi-map .izm-lg-k span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}',
+    '#itabashi-map .izm-lg-a{display:flex;align-items:center;gap:5px;margin-top:4px}',
+    '#itabashi-map .izm-lg-a b{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.6)}',
     '#itabashi-map .izm-lg-k i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#ff1fb4;border:1.5px solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:9.5px;line-height:1}',
     '#itabashi-map .izm-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}',
     '#itabashi-map .izm-bar button{position:relative;height:60px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden}',
@@ -331,7 +333,7 @@
     '<canvas class="izm-cv"></canvas>' +
     '<div class="izm-loading">地図を読み込み中…</div>' +
     '<div class="izm-top"><div class="izm-pill izm-status"></div><div class="izm-pill izm-hud" hidden><span class="izm-rdot"></span><span class="izm-hudtxt"></span></div></div>' +
-    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div><div class="izm-lg-k" hidden><span><i>公</i>公団</span><span><i>都</i>都営</span><span><i>区</i>区営</span><span><i>社</i>公社</span></div></div>' +
+    '<div class="izm-legend" hidden><div>総戸数</div><div class="izm-lg-bar"></div><div class="izm-lg-n"></div><div class="izm-lg-k" hidden><span><i>公</i>公団</span><span><i>都</i>都営</span><span><i>区</i>区営</span><span><i>社</i>公社</span></div><div class="izm-lg-a" hidden><b></b>共同住宅（ピンなし）</div></div>' +
     '<div class="izm-side">' +
     '<button type="button" class="izm-lay" data-act="pins" aria-label="総戸数のピンの表示切替">' + ICON.pin + '<span>ピン</span></button>' +
     '<button type="button" class="izm-lay" data-act="memo" aria-label="メモを置く">' + ICON.memo + '<span>メモ</span></button>' +
@@ -847,6 +849,50 @@
     kairyo: ['区', '改良住宅（区）', '改良住宅'], keyaki: ['区', '区立高齢者住宅', ''], kosha: ['社', '公社住宅', '公社']
   };
   function ktype(k) { var d = KOUDAN && KOUDAN[k]; return KTYPE[d && d.type] || KTYPE.ur; }
+  /* ---------- 共同住宅（apts-v1.json: PLATEAU の共同住宅のうち、総戸数のピンも公的住宅のピンもない建物）: 小さな白い点。
+     ピンより目立たないよう、ピンの下に描き、拡大したときだけ出す。押しても何もしない（地図のタップはそのまま） ---------- */
+  var APTN = 0, AX = null, AY = null, AGRID = {}, ACELL = 250;
+  function loadApts() {
+    var x = new XMLHttpRequest();
+    x.open('GET', BASE + 'apts-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
+    x.onload = function () {
+      if (x.status < 200 || x.status >= 300) return;
+      var d;
+      try { d = JSON.parse(x.responseText); } catch (e) { return; }
+      var p = d.p || [], q = d.q || 1, n = p.length >> 1, cx = 0, cy = 0;
+      AX = new Float32Array(n); AY = new Float32Array(n); AGRID = {};
+      for (var i = 0; i < n; i++) {
+        cx += p[2 * i]; cy += p[2 * i + 1];
+        AX[i] = cx / q; AY[i] = cy / q;
+        var key = Math.floor(AX[i] / ACELL) + ',' + Math.floor(AY[i] / ACELL);
+        (AGRID[key] || (AGRID[key] = [])).push(i);
+      }
+      APTN = n;
+      updateButtons(); draw();
+    };
+    x.send();
+  }
+  function drawApts(c, x0, y0, x1, y1) {
+    if (!APTN || S.view.s < 0.5) return;
+    var v = S.view, r = Math.max(2.2, Math.min(3.6, 1.6 + v.s * 1.1)), m = 6 / v.s;
+    var gx0 = Math.floor((x0 - m) / ACELL), gx1 = Math.floor((x1 + m) / ACELL), gy0 = Math.floor((y0 - m) / ACELL), gy1 = Math.floor((y1 + m) / ACELL);
+    c.beginPath();
+    for (var gx = gx0; gx <= gx1; gx++) {
+      for (var gy = gy0; gy <= gy1; gy++) {
+        var cell = AGRID[gx + ',' + gy];
+        if (!cell) continue;
+        for (var j = 0; j < cell.length; j++) {
+          var i = cell[j], wx = AX[i], wy = AY[i];
+          if (wx < x0 - m || wx > x1 + m || wy < y0 - m || wy > y1 + m) continue;
+          var s = turnPt(v.tx + wx * v.s, v.ty + wy * v.s);
+          c.moveTo(s[0] + r, s[1]);
+          c.arc(s[0], s[1], r, 0, Math.PI * 2);
+        }
+      }
+    }
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.fill();
+    c.lineWidth = 1; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+  }
   function loadKoudan() {
     var x = new XMLHttpRequest();
     x.open('GET', BASE + 'koudan-v1.json?v=' + Math.floor(Date.now() / 3600000), true);
@@ -1448,7 +1494,7 @@
     // pins, memos, the user's dot and labels stand upright at their (turned) places
     ctx.setTransform(d, 0, 0, d, 0, 0);
     if (S.parksOn) drawParks(ctx);
-    if (S.pinsOn) { drawPins(ctx); drawKoudan(ctx); }
+    if (S.pinsOn) { drawApts(ctx, x0, y0, x1, y1); drawPins(ctx); drawKoudan(ctx); }
     drawMemos(ctx);
     drawLocation(ctx);
     if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
@@ -1493,9 +1539,10 @@
     var osm = [S.roadsOn ? '道路' : '', S.luOn ? '土地' : '', S.parksOn && PARKS && PARKS.length ? '公園' : ''].filter(Boolean);
     elOsm.hidden = !osm.length;
     elOsmT.textContent = osm.join('・');
-    elPlt.hidden = !S.luOn;
+    elPlt.hidden = !S.luOn && !(S.pinsOn && APTN && S.view.s >= 0.5);
     elLegend.hidden = !S.pinsOn || !PINS.length;
     q('.izm-lg-k').hidden = !KPINS.length;
+    q('.izm-lg-a').hidden = !APTN;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
     if (S.rec) { btn.rec.classList.add('izm-recon'); btn.rec.innerHTML = ICON.stop + '<span>停止</span>'; }
     else { btn.rec.classList.remove('izm-recon'); btn.rec.innerHTML = ICON.rec + '<span>記録開始</span>'; }
@@ -5918,6 +5965,7 @@
     if (S.luOn) loadLU(function () { draw(); });
     if (S.parksOn) loadParks();
     loadKoudan();
+    loadApts();
     refreshPlace();
     resize(true);
     updateStatus();
