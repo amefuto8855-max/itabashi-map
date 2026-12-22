@@ -367,6 +367,13 @@ def ward_rec(row, ward):
     ward = next((w for w in sorted(WARDS, key=len, reverse=True) if a0.startswith(w)), ward)
     days, t0, t1 = col(row, "利用可能曜日"), hhmm(col(row, "開始時間")), hhmm(col(row, "終了時間"))
     tnote = col(row, "利用可能日時特記事項", "営業時間", "開館時間", "休館日", "定休日")
+    if "【利用可能曜日】" in (tnote or "") or "特記事項" in (days or ""):
+        days = ""  # 曜日の列が「特記事項のとおり」や、休みを除く前の全部の曜日のときは、特記事項だけを出す
+    if tnote:
+        tnote = tnote.replace("【利用可能曜日】", "")
+        span = (t0 + "〜" + t1) if t0 and t1 else ""
+        tnote = re.sub(r"【利用可能時間】([^【]*)", lambda m: "" if span and re.sub(r"[~～]", "〜", m.group(1)).strip(" 。") == span else "。" + m.group(1), tnote)
+        tnote = re.sub(r"。(?=。)", "", tnote).strip("。 ")
     times = " ".join(x for x in [days, (t0 + "〜" + t1) if t0 and t1 else (t0 or t1)] if x)
     if tnote and tnote not in times:
         times = (times + "。" if times else "") + tnote
