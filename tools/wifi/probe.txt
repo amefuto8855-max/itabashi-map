@@ -1,12 +1,50 @@
-# 都の地図サイト TokyoMap：TOKYO FREE Wi-Fi のデータの出どころと利用条件
-https://tokyomap.metro.tokyo.lg.jp/source-urls
-https://tokyomap.metro.tokyo.lg.jp/policy
-https://tokyomap.metro.tokyo.lg.jp/about
-# 渋谷区
-https://www.city.shibuya.tokyo.jp/bosai/bosai/bosai-shisetsu/okugai_wifi.html
-https://www.lib.city.shibuya.tokyo.jp/guidance/wi-fi/
-# 目黒区のデータ（都のAPIカタログ）
-https://spec.api.metro.tokyo.lg.jp/spec/t131105d0000000057-74e8dadf492f3abd2ea8dbc1d1e5cabf-0
-https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000057
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=20&q=Meguro%20Free%20Wi-Fi
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=20&q=%E7%9B%AE%E9%BB%92%E5%8C%BA%20%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN
+# 都：TOKYO FREE Wi-Fi の進み具合、都営地下鉄、都立公園、対応する自治体
+https://shintosei.metro.tokyo.lg.jp/leading-project/leading-project-62/
+https://wi-fi.metro.tokyo.lg.jp/link/
+https://www.kotsu.metro.tokyo.jp/subway/kanren/wi-fi.html
+https://www.metro.tokyo.lg.jp/information/press/2026/10/2026102006
+https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=60&fq=organization:t000029
+# 区の案内ページと最新の一覧
+https://www.city.adachi.tokyo.jp/josys/0205.html
+https://setagaya-wifi.com/
+https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_koshu_musen_lan_accesspoint.csv
+https://www.city.koto.lg.jp/012107/koto_city_free_wi-fi.html
+https://www.city.minato.tokyo.jp/jouhokanri/kuse/minatocitywi-fi_01.html
+https://www.city.chuo.lg.jp/a0016/bunkakankou/kankoujouhou/wi-fi.html
+https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/digitaltransformation/freewi-fi/20201208213033.html
+https://www.city.toshima.lg.jp/020/wi-fi/top.html
+https://www.city.arakawa.tokyo.jp/a008/20210730.html
+https://www.lib.city.ota.tokyo.jp/contents?1=&pid=17
+https://www.library.city.arakawa.tokyo.jp/contents?1=&pid=35
+https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=30&fq=organization:t131172&q=%E7%84%A1%E7%B7%9ALAN
+https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=30&fq=organization:t131105
+# 国の施設の案内ページ
+https://www.ndl.go.jp/tokyo/flow/flow7
+https://www.nfaj.go.jp/visit/goriyou/
+https://www.kahaku.go.jp/riyou/kannai-guide/wi-fi.html
+https://www.tnm.jp/modules/r_free_page/index.php?id=1720
+https://kodomo.go.jp/use/room/teens/index.html
+https://www.ntj.jac.go.jp/about/facilities/wifi.html
+https://www.ntj.jac.go.jp/en/your_visit/wi-fi/
+https://www.nntt.jac.go.jp/guide/service/
+https://www.env.go.jp/garden/shinjukugyoen/topics/wi-fi.html
+https://www.nmwa.go.jp/jp/visit/facility.html
+https://www.nmwa.go.jp/jp/visit/
+https://www.momat.go.jp/visit
+https://www.momat.go.jp/faq
+https://www.nact.jp/information/
+https://www.nact.jp/faq/
+https://www.miraikan.jst.go.jp/visit/
+https://www.miraikan.jst.go.jp/visit/facilities/
+https://www.geihinkan.go.jp/akasaka/visit/
+https://www.geihinkan.go.jp/akasaka/faq/
+https://shozokan.nich.go.jp/visit/
+https://shozokan.nich.go.jp/faq/
+https://www.archives.go.jp/information/
+https://www.showakan.go.jp/guide/
+https://www.shokeikan.go.jp/guide/
+https://www.heiwakinen.go.jp/access/
+https://www.npb.go.jp/museum/index.html
+https://www.tokyorinkai-koen.jp/
+https://nama.bunka.go.jp/
+https://www.jica.go.jp/domestic/hiroba/
