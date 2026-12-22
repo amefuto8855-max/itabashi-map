@@ -1,0 +1,9 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.teien-art-museum.ne.jp/wp-sitemap.xml
+
+Sitemap: https://www.teien-art-museum.ne.jp/sitemap.xml
+Sitemap: https://www.teien-art-museum.ne.jp/sitemap.html

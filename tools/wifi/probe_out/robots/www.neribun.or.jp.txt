@@ -1,0 +1,9 @@
+# ok
+User-agent: bingbot
+Crawl-Delay: 10000000
+Disallow: /
+User-agent: msnbot
+Crawl-Delay: 10000000
+Disallow: /
+
+Sitemap:https://www.neribun.or.jp/sitemap.xml

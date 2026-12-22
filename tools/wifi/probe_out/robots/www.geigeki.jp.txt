@@ -1,0 +1,8 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /press/
+Disallow: /wp-content/uploads/*.pdf$
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.geigeki.jp/wp-sitemap.xml

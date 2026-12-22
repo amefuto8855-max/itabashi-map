@@ -1,0 +1,9 @@
+# ok
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://topmuseum.jp/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK

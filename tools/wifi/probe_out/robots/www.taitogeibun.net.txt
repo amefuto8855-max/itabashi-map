@@ -1,0 +1,7 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.taitogeibun.net/sitemap.xml
+Sitemap: https://www.taitogeibun.net/sitemap.rss

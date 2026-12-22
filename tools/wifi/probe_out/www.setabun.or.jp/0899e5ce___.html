@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="ja">
+
+	<head>
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-MGCWJ19D9C"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+
+			gtag('config', 'G-MGCWJ19D9C');
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+		<title>世田谷文学館 - 文学を体験する空間</title>
+		<meta name="keywords" content="文学館,世田谷区,企画展,展覧会,コレクション展,世田谷文学賞,子ども文学館,ムットーニのからくり劇場,せたがや文化財団" />
+		<meta name="description"
+			content="世田谷文学館は1995年に東京23区では初の近代総合文学館として、東京都世田谷区南烏山に開館しました。『ジャンルの枠にとらわれない文学館』『幅広い層に親しまれる文学館』『生き生きと活動する文学館』を目指し、活発な活動を展開しています。" />
+
+		<!-- URL CANONICAL -->
+		<link rel="canonical" href="https://www.setabun.or.jp/">
+
+		<!-- favicon -->
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+		<link rel="icon" href="/favicon.ico" />
+
+		<!-- og -->
+		<meta property="og:locale" content="ja_JP">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="世田谷文学館 - 文学を体験する空間">
+		<meta property="og:url" content="https://www.setabun.or.jp/">
+		<meta property="og:title" content="世田谷文学館 - 文学を体験する空間">
+		<meta property="og:description" content="世田谷文学館は1995年に東京23区では初の近代総合文学館として、東京都世田谷区南烏山に開館しました。">
+		<meta property="og:image" content="https://www.setabun.or.jp/fb/fb.jpg">
+
+		<!-- twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="世田谷文学館 - 文学を体験する空間" />
+		<meta name="twitter:description" content="世田谷文学館は1995年に東京23区では初の近代総合文学館として、東京都世田谷区南烏山に開館しました。" />
+		<meta name="twitter:image:src" content="https://www.setabun.or.jp/fb/fb.jpg">
+		<meta name="twitter:url" content="https://www.setabun.or.jp/">
+
+		<!-- javascript -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+		<script src="common/js/common_setting.js"></script>
+		<script src="common/js/top_config.js"></script>
+		<script src="common/js/sns_setting.js"></script><!--FacebookとTwitterのリンクの設定-->
+		<script src="common/js/modal.js"></script>
+		<script src="common/js/downloadBan.js"></script>
+		<script src="common/js/jquery.heightLine.js"></script>
+		<script src="common/js/jquery.colorbox-min.js"></script>
+		<script src="common/slick/slick.min.js"></script>
+		<script>
+			$(window).on('load', function () {
+				$('#slider_exhibition').slick({
+					autoplay: true,
+					autoplaySpeed: 5000,
+					speed: 2000,
+					dots: false,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					fade: true,
+					arrows: false,
+					responsive: [
+						{ //レスポンシブの設定
+							breakpoint: 768,
+							settings:
+							{
+								dots: true,
+							}
+						}
+					]
+				});
+				$('#slider_facilities').slick({
+					autoplay: true,
+					autoplaySpeed: 5000,
+					speed: 2000,
+					dots: false,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					fade: true,
+					dots: false,
+					arrows: false,
+				});
+				$('#slider_gallery').slick({
+					autoplay: true,
+					autoplaySpeed: 5000,
+					speed: 2000,
+					dots: false,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					fade: true,
+					dots: false,
+					arrows: false,
+				});
+				$('#slider_gallery_photo').slick({
+					autoplay: true,
+					autoplaySpeed: 5000,
+					speed: 2000,
+					dots: false,
+					slidesToShow: 2,
+					slidesToScroll: 2,
+					vartical: false,
+					fade: false,
+					dots: false,
+					arrows: false,
+					responsive: [{
+						breakpoint: 640,  //ブレイクポイントを指定
+						settings: {
+							slidesToShow: 1,
+							slidesToScroll: 1,
+						}
+					}]
+				});
+				$('.slider_calender').slick({
+					autoplay: false,
+					autoplaySpeed: 5000,
+					speed: 2000,
+					dots: false,
+					initialSlide: 1,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					fade: false,
+					dots: false,
+					arrows: true,
+					infinite: false,
+				});
+			});
+		</script>
+		<script src="common/js/wow.min.js"></script><!--wowアニメーション-->
+
+		<script>
+			$(window).on('load', function () {
+				$("ul#slider_exhibition li").heightLine({
+				});
+				$(".heightLine_main").heightLine({
+					minWidth: 770
+				});
+				$(".heightLine_sns").heightLine({
+					minWidth: 770
+				});
+				$(".heightLine_slide").heightLine({
+				});
+			});
+		</script>
+
+		<script>
+			new WOW().init();
+		</script>
+
+		<script>
+			$(window).on('load', function () {
+				$('.modalLink').click(function () {
+					const dayarea = $(this).data('dayarea');
+					$('div.dayArea').text(dayarea);
+
+					if ($(this).data('close') == "close") { // 休館日の場合
+						const close = "<span class=\"titTxt\">本日休館</span>";
+						$('p.kikaku').html(close);
+						$('p.collection').html('');
+						$('p.gallery').html('');
+						$('p.dokobun').html('');
+						$('p.event').html('');
+						$('p.note').html('');
+					}
+					else {	// 開館日の場合
+						if ($(this).data('kikaku')) {
+							const kikaku = "<span class=\"category\">企画展</span><span class=\"titTxt\">" + $(this).data('kikaku') + "</span>";
+							$('p.kikaku').html(kikaku);
+						}
+						else {
+							const kikaku = "<span class=\"category\">企画展</span>企画展の予定はありません";
+							$('p.kikaku').html(kikaku);
+						}
+
+						if ($(this).data('collection')) {
+							const collection = "<span class=\"category\">コレクション展</span><span class=\"titTxt\">" + $(this).data('collection') + "</span>";
+							$('p.collection').html(collection);
+						}
+						else {
+							const collection = "<span class=\"category\">コレクション展</span>コレクション展の予定はありません";
+							$('p.collection').html(collection);
+						}
+
+						if ($(this).data('gallery')) {
+							const gallery = "<span class=\"category\">ギャラリー</span><span class=\"titTxt\">" + $(this).data('gallery') + "</span>";
+							$('p.gallery').html(gallery);
+						}
+						else {
+							const gallery = "<span class=\"category\">ギャラリー</span>ギャラリーの予定はありません";
+							$('p.gallery').html(gallery);
+						}
+
+						if ($(this).data('dokobun')) {
+							const dokobun = "<span class=\"category\">どこでも文学館</span><span class=\"titTxt\">" + $(this).data('dokobun') + "</span>";
+							$('p.dokobun').html(dokobun);
+						}
+						else {
+							const dokobun = "<span class=\"category\">どこでも文学館</span>どこでも文学館の予定はありません";
+							$('p.dokobun').html(dokobun);
+						}
+
+						if ($(this).data('event')) {
+							const event = "<span class=\"category\">イベント</span><span class=\"titTxt\">" + $(this).data('event') + "</span>";
+							$('p.event').html(event);
+						}
+						else {
+							const event = "<span class=\"category\">イベント</span>イベントの予定はありません";
+							$('p.event').html(event);
+						}
+
+						if ($(this).data('note')) {
+							const note = $(this).data('note');
+							$('p.note').html(note);
+						}
+						else {
+							const note = '';
+							$('p.note').html(note);
+						}
+					}
+				})
+			});
+		</script>
+
+		<!--CSS-->
+		<link href="common/css/default.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/style.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/common.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/top.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/calendar.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/modal.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/animate.css" rel="stylesheet" type="text/css" /><!--wowアニメーション-->
+		<link href="common/css/anime_customize.css" rel="stylesheet" type="text/css" /><!--wowアニメーション-->
+		<link href="common/slick/slick.css" rel="stylesheet" type="text/css" />
+		<link href="common/slick/slick-theme.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/font.css" rel="stylesheet" type="text/css" />
+		<link href="common/css/jquery.colorbox.css" rel="stylesheet" type="text/css" />
+
+	</head>
+
+	<body>
+		<!--ローディング画面 -->
+		<div id="loading">
+			<div id="loading_logo"><img src="common/img/logo_ill_w.svg" alt="" width="84" height="92"
+					class="fluid wow swing_bottom" data-wow-duration="3s" data-wow-iteration="infinite" /></div>
+		</div>
+
+		<!-- HEADER -->
+		<script type="text/javascript">parts('./', 'header.html');</script><!-- /HEADER -->
+
+		<!-- MAIN CONTENTS -->
+		<section id="mainContent">
+																					<!--緊急メッセージ-->
+			<div class="emergencyTxt">
+				<p>【施設情報】駐車場の利用休止について</p>
+<p>設備メンテナンスのため、現在、駐車場はご利用いただけません。<br />
+ご迷惑をおかけいたしますが、公共交通機関のご利用をお願いいたします。<br />
+＊尚、車椅子等で車両によるご来館が必要なお客様は、事前にご連絡をお願いいたします。<br />
+The parking lot is closed for maintenance.</p>
+			</div>
+			<!--/緊急メッセージ-->
+												<div class="main_inner">
+				<div id="exhibitionArea">
+					<!--展覧会スライド-->
+					<ul id="slider_exhibition">
+
+						<li class="exhi_20261003_yamazakimari heightLine_main">
+							<div class="hover_bg"></div>
+							<div class="inner">
+								<!--<div class="category">にyokokuを付加すると〈予告〉が追加されます-->
+								<div class="category">企画展</div>
+								<div class="imgBox"><img src="img/20261003_yamazakimari_top.webp" alt="" width="360"
+										height="508" /></div>
+								<div class="txtBox">
+									<p class="title"><span class="ib">ヤマザキマリの世界</span><br><span
+											class="small ib">今この瞬間を生きる</span><span class="small ib">―Carpe Diem―</span>
+										<span class="small ib">The Exhibition of The World of Mari Yamazaki ： Living in
+											the Moment</span>
+									</p>
+									<p class="date"><span>2026年10月3日（土）</span><span>～ </span><span>2027年2月7日（日）</span>
+									</p>
+								</div>
+							</div>
+							<a href="exhibition/20261003-20270207_yamazakimari.html">リンク</a>
+						</li>
+						<li class="coll_20260926_collection heightLine_main">
+							<div class="hover_bg"></div>
+							<div class="inner">
+								<!--<div class="category">にyokokuを付加すると〈予告〉が追加されます-->
+								<div class="category">コレクション展</div>
+								<div class="imgBox"><img src="img/20260926_collection_top.webp" alt="" width="360"
+										height="509" /></div>
+								<div class="txtBox">
+									<p class="title"><span class="small ib">世田谷文学館　<span
+												class="ib">後期コレクション展</span></span><br>
+										<span class="ib">没後30年 宇野千代展</span><br><span
+											class="small ib">―わたしと生きて行く私―</span>
+									</p>
+									<p class="date"><span>2026年9月26日（土）</span><span>〜 </span><span>2027年3月28日（日）</span>
+									</p>
+								</div>
+							</div>
+							<a href="collection_exhi/20260926_collection.html">リンク</a>
+						</li>
+						<!--<li class="heightLine_main collection01">
+				  <div class="hover_bg"></div>
+				  <div class="inner">
+						<div class="category">コレクション展</div>
+						<div class="imgBox"><img src="img/collection_01.webp" alt=""/></div>
+						<div class="txtBox">
+							<p class="title">ムットーニのからくり文学館</p>
+							<p class="date"><span>2020年7月7日（火）</span><span>〜 </span><span>2021年3月31日（水）</span></p>
+						</div>
+					</div>
+				  <a href="exhibition/">リンク</a>
+				</li>-->
+					</ul>
+
+
+
+					<!--施設スライド-->
+					<ul id="slider_facilities">
+						<li class="heightLine_main facilities01"></li>
+						<li class="heightLine_main facilities02"></li>
+						<li class="heightLine_main facilities03"></li>
+						<li class="heightLine_main facilities04"></li>
+						<li class="heightLine_main facilities05"></li>
+						<li class="heightLine_main facilities06"></li>
+						<li class="heightLine_main facilities07"></li>
+						<li class="heightLine_main facilities08"></li>
+						<li class="heightLine_main facilities09"></li>
+					</ul>
+				</div>
+
+				<div id="date_news" class="heightLine_main">
+					<div id="dateBox">
+						<div class="inner">
+																																																																																																																																																																																																																																																																																																																																																																																																	<div class="txtBox">
+								<div class="date">
+									<span id="currentYear">
+										2026									</span>
+									<span id="currentDate">
+										12.23									</span>
+									<span id="currentDay">
+										水									</span>
+								</div>
+
+								<div class="activities">
+									<span class="txt">
+										本日開館<span
+											class="en">OPEN</span>
+																			</span>
+									<span class="hours">
+										10:00 <span>-</span> 18:00									</span>
+								</div>
+							</div>
+																				</div>
+					</div>
+
+					<div id="newsBox">
+						<div class="inner">
+							<p class="tit"><a href="news/">NEWS</a></p>
+																					<ul>
+																<li>
+									<time>
+										2026.12.15									</time>
+									<p>
+										【12月20日･コレクション展】ムットーニコレクション　休演時間のお知らせ									</p>
+									<a href="news/3617/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.12.11									</time>
+									<p>
+										公益財団法人せたがや文化財団 職員の募集について（劇場部）									</p>
+									<a href="news/3616/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.12.09									</time>
+									<p>
+										公益財団法人せたがや文化財団 職員の募集について（国際事業部）									</p>
+									<a href="news/3614/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.12.02									</time>
+									<p>
+										公益財団法人せたがや文化財団 職員の募集について（音楽事業部）									</p>
+									<a href="news/3610/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.11.25									</time>
+									<p>
+										イベント情報｜セタブンマーケット2026  11/28(土)-29(日)開催のお知らせ									</p>
+									<a href="news/3601/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.11.10									</time>
+									<p>
+										共催イベント「0才からのジャズコンサート」のチケット販売元における情報漏洩について									</p>
+									<a href="news/3589/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.11.01									</time>
+									<p>
+										夜間開館のお知らせ									</p>
+									<a href="news/3584/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.11.01									</time>
+									<p>
+										【11月11日･コレクション展】ムットーニコレクション　休演時間のお知らせ									</p>
+									<a href="news/3582/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.10.14									</time>
+									<p>
+										【イベント情報更新】ヤマザキマリの世界展関連イベント									</p>
+									<a href="news/3549/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.09.25									</time>
+									<p>
+										【施設情報】駐車場の利用休止について									</p>
+									<a href="news/3341/">リンク</a>
+								</li>
+																<li>
+									<time>
+										2026.08.26									</time>
+									<p>
+										収蔵品〈宇野千代原稿〉の公開について（国書データベース）									</p>
+									<a href="news/3371/">リンク</a>
+								</li>
+																							</ul>
+													</div>
+					</div>
+				</div>
+			</div>
+		</section><!--end #mainContent-->
+
+		<!--カレンダー・Twitter・アクセス-->
+		<section id="cal_tw">
+			<div id="calender">
+				<h3><span class="en">CALENDAR</span></h3>
+				<div class="inner_gray heightLine_sns">
+					<!--<div class="btn_lastMonth"></div>
+			<div class="btn_nextMonth"></div>-->
+					<div id="calendarArea">
+						<div class="slider_calender">
+											<!--2026年11月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2026</div>
+						<div class="monthName">11<span class="monthtxt">月</span></div>
+						<span class="en">［November］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class="sunday"></td><td class="monday"></td><td class="tuesday"></td><td class="wednesday"></td><td class="thursday"></td><td class="friday"></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月1日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">1</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月2日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">2</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月3日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">3</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月4日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">4</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月5日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月6日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月7日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">7</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月8日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">8</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月9日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">9</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月10日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月11日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月12日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">12</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月13日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月14日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">14</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月15日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">15</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月16日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">16</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月17日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">17</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月18日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">18</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月19日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">19</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月20日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">20</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月21日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">21</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月22日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">22</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月23日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">23</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月24日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">24</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月25日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">25</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月26日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月27日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月28日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">28</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月29日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">29</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年11月30日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">30</span></a></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=" sat"></td>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2026年11月-->
+				<!--2026年12月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2026</div>
+						<div class="monthName">12<span class="monthtxt">月</span></div>
+						<span class="en">［December］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class="sunday"></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月1日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">1</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月2日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">2</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月3日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">3</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月4日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">4</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月5日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月6日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月7日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">7</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月8日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">8</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月9日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">9</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月10日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月11日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月12日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">12</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月13日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月14日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">14</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月15日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">15</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月16日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">16</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月17日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">17</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月18日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">18</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月19日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">19</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月20日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">20</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月21日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">21</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月22日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">22</span></a></td><td class=" tuesday today exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月23日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" current">23</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月24日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">24</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月25日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">25</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月26日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月27日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月28日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">28</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月29日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">29</span></a></td><td class=" tuesday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月30日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">30</span></a></td><td class=" wednesday"><a href="#modal_calender" class="modalLink" data-dayarea="2026年12月31日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">31</span></a></td><td class=""></td><td class=""></td><td class=" sat"></td>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2026年12月-->
+				<!--2027年1月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2027</div>
+						<div class="monthName">1<span class="monthtxt">月</span></div>
+						<span class="en">［January］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class="sunday"></td><td class="monday"></td><td class="tuesday"></td><td class="wednesday"></td><td class=" thursday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月1日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">1</span></a></td><td class=" friday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月2日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">2</span></a></td><td class=" saturday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月3日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">3</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月4日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">4</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月5日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月6日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月7日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">7</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月8日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">8</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月9日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">9</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月10日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月11日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月12日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">12</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月13日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月14日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">14</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月15日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">15</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月16日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">16</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月17日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">17</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月18日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">18</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月19日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">19</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月20日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">20</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月21日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">21</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月22日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">22</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月23日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">23</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月24日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">24</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月25日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">25</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月26日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月27日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月28日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">28</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月29日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">29</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月30日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">30</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年1月31日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">31</span></a></td></tr>
+					      <tr>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2027年1月-->
+				<!--2027年2月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2027</div>
+						<div class="monthName">2<span class="monthtxt">月</span></div>
+						<span class="en">［February］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月1日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">1</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月2日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">2</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月3日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">3</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月4日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">4</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月5日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月6日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月7日" data-close="open" data-kikaku="ヤマザキマリの世界　今この瞬間を生きる―Carpe Diem―　The Exhibition of The World of Mari Yamazaki ： Living in the Moment―Carpe Diem―" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">7</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月8日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">8</span></a></td><td class=" monday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月9日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">9</span></a></td><td class=" tuesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月10日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td><td class=" wednesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月11日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td><td class=" thursday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月12日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">12</span></a></td><td class=" friday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月13日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td><td class=" saturday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月14日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">14</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月15日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">15</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月16日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">16</span></a></td><td class=" tuesday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月17日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">17</span></a></td><td class=" wednesday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月18日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">18</span></a></td><td class=" thursday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月19日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">19</span></a></td><td class=" friday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月20日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">20</span></a></td><td class=" saturday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月21日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">21</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月22日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">22</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月23日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">23</span></a></td><td class=" tuesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月24日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">24</span></a></td><td class=" wednesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月25日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">25</span></a></td><td class=" thursday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月26日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" friday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月27日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td><td class=" saturday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年2月28日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">28</span></a></td></tr>
+					      <tr>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2027年2月-->
+				<!--2027年3月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2027</div>
+						<div class="monthName">3<span class="monthtxt">月</span></div>
+						<span class="en">［March］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月1日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">1</span></a></td><td class=" monday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月2日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">2</span></a></td><td class=" tuesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月3日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">3</span></a></td><td class=" wednesday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月4日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">4</span></a></td><td class=" thursday exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月5日" data-close="open" data-kikaku="" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月6日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月7日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">7</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月8日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">8</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月9日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">9</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月10日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月11日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月12日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">12</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月13日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月14日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">14</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月15日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">15</span></a></td><td class=" monday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月16日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">16</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月17日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">17</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月18日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">18</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月19日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">19</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月20日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">20</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月21日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">21</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月22日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">22</span></a></td><td class=" monday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月23日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">23</span></a></td><td class=" tuesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月24日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">24</span></a></td><td class=" wednesday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月25日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">25</span></a></td><td class=" thursday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月26日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" friday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月27日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td><td class=" saturday exhi_kikaku exhi_collection"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月28日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="世田谷文学館　後期コレクション展　没後30年 宇野千代展―わたしと生きて行く私―" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">28</span></a></td></tr>
+					      <tr><td class=" sunday"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月29日" data-close="close" data-kikaku="" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class=" close">29</span></a></td><td class=" monday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月30日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">30</span></a></td><td class=" tuesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年3月31日" data-close="open" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">31</span></a></td><td class=""></td><td class=""></td><td class=""></td><td class=" sat"></td>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2027年3月-->
+				<!--2027年4月-->
+				<div class="item">
+					<div class="monthArea">
+						<div class="year">2027</div>
+						<div class="monthName">4<span class="monthtxt">月</span></div>
+						<span class="en">［April］</span>
+					</div>
+					  <table width="100%" class="cal">
+					    <tbody>
+					      <tr class="day">
+<td class="sunday">MON</td><td class="monday">TUE</td><td class="tuesday">WED</td><td class="wednesday">THU</td><td class="thursday">FRI</td><td class="friday">SAT</td><td class="saturday">SUN</td></tr>
+					      <tr><td class="sunday"></td><td class="monday"></td><td class="tuesday"></td><td class=" wednesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月1日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">1</span></a></td><td class=" thursday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月2日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">2</span></a></td><td class=" friday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月3日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">3</span></a></td><td class=" saturday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月4日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">4</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月5日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">5</span></a></td><td class=" monday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月6日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">6</span></a></td><td class=" tuesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月7日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">7</span></a></td><td class=" wednesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月8日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">8</span></a></td><td class=" thursday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月9日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">9</span></a></td><td class=" friday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月10日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">10</span></a></td><td class=" saturday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月11日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">11</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月12日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">12</span></a></td><td class=" monday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月13日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">13</span></a></td><td class=" tuesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月14日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">14</span></a></td><td class=" wednesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月15日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">15</span></a></td><td class=" thursday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月16日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">16</span></a></td><td class=" friday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月17日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">17</span></a></td><td class=" saturday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月18日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">18</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月19日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">19</span></a></td><td class=" monday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月20日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">20</span></a></td><td class=" tuesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月21日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">21</span></a></td><td class=" wednesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月22日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">22</span></a></td><td class=" thursday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月23日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">23</span></a></td><td class=" friday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月24日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">24</span></a></td><td class=" saturday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月25日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">25</span></a></td></tr>
+					      <tr><td class=" sunday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月26日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">26</span></a></td><td class=" monday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月27日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">27</span></a></td><td class=" tuesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月28日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">28</span></a></td><td class=" wednesday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月29日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">29</span></a></td><td class=" thursday exhi_kikaku"><a href="#modal_calender" class="modalLink" data-dayarea="2027年4月30日" data-close="" data-kikaku="岩井俊二展（仮題）" data-collection="" data-gallery="" data-dokobun="" data-event="" data-note=""><span class="">30</span></a></td><td class=""></td><td class=" sat"></td>				          </tr>
+				        </tbody>
+				      </table>				</div><!--end item 2027年4月-->
+						</div>
+						<!--end slider_calender-->
+						<div id="legendMark">
+							<div class="flexBox">
+								<div class="item exhi_kikaku">企画展</div>
+								<div class="item exhi_collection">コレクション展</div>
+							</div>
+							<div class="flexBox">
+								<div class="item close">休館日</div>
+								<!--<div class="item event">イベント</div>-->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--<div id="twitter">
+			<h3><span class="en">TWITTER</span></h3>
+			<div class="inner_gray sns_con heightLine_sns">
+				<div class="tw_bg"></div>
+				<a class="twitter-timeline" data-lang="ja" data-width="500" data-height="380" data-chrome="nofooter" href="https://twitter.com/SETABUN?ref_src=twsrc%5Etfw" >Tweets by SETABUN</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> 
+			</div>
+		</div>-->
+			<!--<div id="setabunpass">
+    <h3><span class="en">SETABUN PASS</span></h3>
+    <div class="inner_gray heightLine_sns">
+      <div class="title"><img src="img/setabunpass_logo_pc.webp" alt=""></div>
+      <p class="lead"><span class="ib">世田谷文学館（セタブン）と、</span><span class="ib">みなさまをつなぐ会員制度</span></p>
+      <div class="tokuten ill">
+        <p class="title_tokuten">会員特典</p>
+        <div class="circleTxt">
+          <p>入会記念　オリジナルグッズのプレゼント</p>
+        </div>
+        <div class="flexBox">
+          <div class="circleTxt">
+            <p>展覧会チケットプレゼント<span class="small">（年2～3企画を各2枚）</span></p>
+            <p class="noicon"><span class="txt_tate">…</span>　など</p>
+          </div>
+          <div class="illBox"></div>
+        </div>
+      </div>
+      <a href="setabunpass/" class="btn">入会はこちらから</a> </div>
+  </div>-->
+			<div id="library">
+				<h3><span class="en">LIBRARY</span></h3>
+				<div class="heightLine_sns">
+					<div class="inner_gray">
+						<div class="flexBox">
+							<div class="txtArea">
+								<p class="title">ライブラリー〈ほんとわ〉</p>
+								<p><span class="ib">幅広い世代にむけた </span><span class="ib">本との出会いの場</span></p>
+							</div>
+							<div class="imgArea"><img src="img/library_hontowa.webp" alt="" width="600" height="350">
+							</div>
+						</div>
+						<p class="linkMore_bk mar_t10 pc"><span class="ja">詳しくはコチラ</span></p>
+						<a href="outline/library.html" class="link_full">リンク</a>
+					</div>
+					<div class="inner_gray pink">
+						<div class="setabunpass_bnr ">
+							<div class="flexBox">
+								<img src="img/setabunpass_logo_pc.webp" alt="" width="803" height="128">
+								<p class="lead"><span class="ib">世田谷文学館（セタブン）と、</span><span
+										class="ib">みなさまをつなぐ会員制度</span>
+								</p>
+							</div>
+							<p class="btn"><span class="ja">詳しくはコチラ</span></p>
+						</div>
+						<a href="setabunpass/" class="link_full">リンク</a>
+					</div>
+				</div>
+			</div>
+			<div id="access">
+				<h3><span class="en">ACCESS</span></h3>
+				<div class="inner_gray heightLine_sns">
+					<div class="map"><img src="img/access_map2026.jpg" alt="地図" width="456" height="274"
+							class="fluid" /></div>
+					<div class="txtArea">
+						<p class="mar_b10"><span class="txt_bold">世田谷文学館</span><br>
+							〒157-0062 東京都世田谷区南烏山1-10-10</p>
+						<p class="way"><span class="tit">京王線</span><span class="txt">「芦花公園」駅南口から徒歩5分<br>
+								「千歳烏山」駅南口から徒歩13分</span></p>
+						<p class="circle">小田急線「千歳船橋」駅から京王バス（千歳烏山駅行）利用、「芦花恒春園」下車徒歩5分</p>
+						<p class="linkMore_bk mar_t10"><a href="outline/index.html#accessLink"><span
+									class="ja">詳しくはコチラ</span></a></p>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--/#cal_tw-->
+
+		<!--コンテンツバナー（グリッド）-->
+		<section id="contentsBnr">
+			<div class="inner">
+				<div class="item kikaku"><a href="exhibition/20261003-20270207_yamazakimari.html">
+						<!--<p class="bnrtit">にyokokuを付加すると〈予告〉が追加されます-->
+						<p class="bnrtit">企画展</p>
+						<div class="imgArea exhi_20261003_yamazakimari">
+							<!--coming soonの場合はclassに「exhi_blank」を追加-->
+							<div class="imgBox"><img src="img/20261003_yamazakimari_top.webp" alt="" width="360"
+									height="510" />
+							</div>
+							<div class="txtBox">
+								<div class="txt_inner">
+									<p class="tit"><span class="ib">ヤマザキマリの世界</span><br><span
+											class="small ib">今この瞬間を生きる</span><span class="small ib">―Carpe Diem―</span>
+										<span class="small ib">The Exhibition of The World of Mari Yamazaki ： Living in
+											the Moment</span>
+									</p>
+									<p class="date">2026年10月3日（土）～ 2027年2月7日（日）</p>
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+						</div>
+						<div class="txtArea txt_over">
+							ヤマザキマリ（1967―）。映像化もされた代表作『テルマエ・ロマエ』『オリンピア・キュクロス』などの漫画作品から、『国境のない生き方』『扉の向う側』などの自伝的エッセイにいたるまで、その多岐に渡る創作活動には、自身のそれまでの様々な出会いや濃密な体験が息づいています。
+						</div>
+					</a></div>
+				<div class="item collection">
+					<a href="collection_exhi/20260926_collection.html">
+						<!--<p class="bnrtit">にyokokuを付加すると〈予告〉が追加されます-->
+						<p class="bnrtit">コレクション展</p>
+						<div class="imgArea coll_20260926_collection">
+							<div class="imgBox"><img src="img/20260926_collection_top.webp" alt="" width="360"
+									height="509" /></div>
+							<div class="txtBox">
+								<div class="txt_inner">
+									<p class="tit"><span class="small">世田谷文学館　後期コレクション展</span>
+										<span>没後30年 宇野千代展</span><span
+											class="small">―わたしと生きて行く私―</span><!--<br><span class="small">COMING SOON</span>-->
+									</p>
+									<p class="date">2026年9月26日（土）～ 2027年3月28日（日）</p>
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+							<!--<p class="close_Txt small">coming soon</p>-->
+							<!--<p class="close_Txt">※当面の間、<br class="spTxt">休室中</p>-->
+						</div>
+						<div class="txtArea txt_over">
+							『色ざんげ』『おはん』『生きて行く私』など、現代を生きる私たちの道標ともなる数々の名作を残した作家・宇野千代（うの・ちよ1897-1996）。本年度のコレクション展は、2023年度に世田谷文学館に寄贈された宇野千代旧蔵の新資料を前期・後期に分け、年間を通して紹介します。後期となる本展「宇野千代展―わたしと生きて行く私―」では、諸作品の直筆原稿や草稿をはじめ、友人との書簡、デザインした着物や身の回りの愛用品などを通して、昭和22年から平成8年に生涯を閉じるまでの後半生にスポットを当てます。
+						</div>
+					</a>
+				</div>
+
+				<div class="item event">
+					<a href="event/">
+						<p class="bnrtit">イベント情報</p>
+						<div class="imgArea">
+							<img src="img/bnrImg_event_03.webp" alt="" width="420" height="420" />
+							<div class="txtBox">
+								<div class="txt_inner">
+									<!--<p class="tit">イベントタイトル</p>
+                <p class="date">［日時］<br>
+                  ○月○日（○）00:00〜00:00</p>
+                <p class="linkMore">MORE</p>-->
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+						</div>
+						<div class="txtArea">展覧会のテーマと連動した催事や、ライブラリーでのイベントのほか、館内外で子どもから大人まで楽しめる企画を実施しています。</div>
+					</a>
+				</div>
+
+				<div class="item about_collection">
+					<a href="collection/">
+						<p class="bnrtit">コレクションについて</p>
+						<div class="imgArea">
+							<img src="img/bnrImg_report_01.webp" alt="" width="420" height="420" />
+							<div class="txtBox">
+								<div class="txt_inner">
+									<!--<p class="tit">レポート・刊行物</p>-->
+									<!--<p class="date">［日時］<br>
+                  ○月○日（○）00:00〜00:00</p>
+                <p class="linkMore">MORE</p>-->
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+						</div>
+						<div class="txtArea">主として明治以降の世田谷区にゆかりのある文学と文学者に関する資料を収集し、約10万点の資料を収蔵しています。</div>
+					</a>
+				</div>
+
+				<div class="item shop">
+					<a href="shop/">
+						<p class="bnrtit">ミュージアムショップ</p>
+						<div class="imgArea">
+							<img src="img/bnrImg_shop_01.webp" alt="" width="420" height="420" />
+							<p class="imgTxt">図録・グッズの販売はこちら</p>
+							<div class="txtBox">
+								<div class="txt_inner">
+									<!--<p class="tit">ミュージアムショップ</p>-->
+									<!--<p class="date">［日時］<br>○月○日（○）00:00〜00:00</p>-->
+									<!--<p class="linkMore">MORE</p>-->
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+						</div>
+						<div class="txtArea">開催中の企画展に関連する書籍やグッズ、当館で刊行した書籍や展覧会図録、オリジナル商品などを取り揃えております。</div>
+					</a>
+				</div>
+
+				<div class="item guide">
+					<a href="outline/">
+						<p class="bnrtit">ご利用案内</p>
+						<div class="imgArea">
+							<img src="img/bnrImg_outline_01.webp" alt="" width="420" height="420" />
+							<div class="txtBox">
+								<div class="txt_inner">
+									<!-- <p class="tit">世田谷文学賞</p>-->
+									<!--<p class="date">［日時］<br>○月○日（○）00:00〜00:00</p>-->
+									<p class="linkMore">MORE</p>
+								</div>
+							</div>
+						</div>
+						<div class="txtArea">施設情報（所在地・連絡先・開館時間・休館日・観覧料・アクセス・バリアフリー情報・ライブラリーほんとわ・喫茶どんぐり・講義室ほか）</div>
+					</a>
+				</div>
+
+			</div><!--/.inner-->
+		</section><!--/#contentsBnr-->
+
+		<!--ギャラリー-->
+		<!--
+<section id="gallery">
+  <h3><span class="en">GALLERY</span></h3>-->
+		<!--<ul id="slider_gallery_photo">
+		<li><img src="img/gallary2022_01.webp" alt=""/></li>
+		<li><img src="img/gallary2022_02w.webp" alt=""/></li>
+		<li><img src="img/gallary2022_03.webp" alt=""/></li>
+		<li><img src="img/gallary2022_04.webp" alt=""/></li>
+		<li><img src="img/gallary2022_05.webp" alt=""/></li>
+		<li><img src="img/gallary2022_06.webp" alt=""/></li>
+		<li><img src="img/gallary2022_07w.webp" alt=""/></li>
+		<li><img src="img/gallary2022_08.webp" alt=""/></li>
+	</ul>-->
+		<!--
+  <ul id="slider_gallery">
+    <li class="gallery_event"> <img src="img/gallery_seton_01_pc.webp" alt="" class="spChange"/> <a>
+      <div class="txtArea">
+        <div class="borderBox">
+          <p class="tit"><span class="sub ib">どこでも文学館　新規出張展示バナー　</span><span class="ib">『シートン動物記』</span></p>
+          <p>アーネスト･トンプソン･シートンの記した動物物語『シートン動物記』を谷口ジローの作画でご紹介します｡</p>
+          <p>［会場］世田谷文学館１F文学サロン<br>
+			  ［会期］開催中～3月31日（木）<br>
+			  ［時間］10:00～18:00<br>
+			  ［料金］無料<br>
+			  ［休館日］2月28日（月）、3月7･14日（月）、22日（火）、28日（月）<br>
+			  ［協力］株式会社ふらり、一般財団法人パピエ、双葉社
+			</p>
+			<p><span class="caption12">『シートン　旅するナチュラリスト　第１章狼王ロボ』双葉社<br>
+				作画：谷口ジロー<br>
+				原案：今泉吉晴『子どもに愛されたナチュラリスト　シートン』（福音館）<br>
+				ⒸPAPIER</span></p>
+        </div>
+      </div>
+    </a> </li>
+    <li class="gallery_event"> <img src="img/gallery_seton_02_pc.webp" alt="" class="spChange"/> <a>
+      <div class="txtArea">
+        <div class="borderBox">
+          <p class="tit"><span class="sub ib">どこでも文学館　新規出張展示バナー　</span><span class="ib">『シートン動物記』</span></p>
+          <p>アーネスト･トンプソン･シートンの記した動物物語『シートン動物記』を谷口ジローの作画でご紹介します｡</p>
+          <p>［会場］世田谷文学館１F文学サロン<br>
+			  ［会期］開催中～3月31日（木）<br>
+			  ［時間］10:00～18:00<br>
+			  ［料金］無料<br>
+			  ［休館日］2月28日（月）、3月7･14日（月）、22日（火）、28日（月）<br>
+			  ［協力］株式会社ふらり、一般財団法人パピエ、双葉社
+			</p>
+			<p><span class="caption12">『シートン　旅するナチュラリスト　第１章狼王ロボ』双葉社<br>
+				作画：谷口ジロー<br>
+				原案：今泉吉晴『子どもに愛されたナチュラリスト　シートン』（福音館）<br>
+				ⒸPAPIER</span></p>
+        </div>
+      </div>
+    </a> </li>
+  </ul>
+</section>
+	-->
+		<!--/#gallery-->
+
+		<!--よみもの-->
+		<!--<section id="yomimono">
+  <h3><span class="ja">よみもの</span></h3>
+  <div class="inner">
+    <div class="yomimono_category"><span>だいたい金曜日の本</span><span>本と輪</span><span>この3冊</span></div>
+    <div class="box01">
+      <div class="imgArea"><img src="hontowa/img/hontowa_profile230106.jpg" alt="" width="350" height="345"/></div>
+      <div class="txtArea">
+        <p class="tit"> <span class="small">荻上直子さん（映画監督）に聞いた</span>
+			<span class="white">自分らしい<br>本棚つくりに</span><br><span class="black">欠かせない3冊</span></p>
+        <p class="linkMore">MORE</p>
+      </div>
+    </div>
+    <div class="box02"><img src="hontowa/img/hontowa_230106_book01.png" alt="" width="246" height="343"/><img src="hontowa/img/hontowa_230106_book02.png" alt="" width="246" height="345"/><img src="hontowa/img/hontowa_230106_book03.png" alt="" width="246" height="342"></div>
+    <a href="hontowa/">リンク</a></div>
+</section>-->
+
+		<!--新文学賞-->
+		<section id="literaryprize">
+			<div class="item">
+				<a href="literaryprize/">
+					<div class="inner">
+						<div class="imgBox">
+							<img src="img/bnr_literaryprize_pc.png" alt="新世田谷文学賞" class="pc" width="1350" height="400">
+							<img src="img/bnr_literaryprize_sp.png" alt="新世田谷文学賞" class="sp" width="780" height="500">
+						</div>
+						<div class="txtBox">
+							<p class="tit"><span>新世田谷文学賞</span><!-- <br><span class="small">COMING SOON</span> --></p>
+							<!-- <p class="date">2025年11月15日（土）～2026年3月8日（日）</p> -->
+							<div class="txtArea mar_t20">
+								<p>昔から数多くの作家たちが住まい、作品に描いた世田谷区の文学賞です。各界の第一線で活躍する選考委員があなたの作品を選考します。入賞作品は世田谷文学館ホームページに掲載し、記念品を差し上げます。
+								</p>
+								<p class="caption12">＊年度ごとに散文（小説・エッセイ）、短詩形文学の各部門を実施いたします。</p>
+							</div>
+							<p class="linkMore">MORE</p>
+
+
+						</div>
+					</div>
+
+				</a>
+			</div>
+
+		</section>
+		<!--end 新文学賞-->
+
+		<!--動画リンク-->
+		<section id="movArea">
+			<a href="collection/muttoni/" class="pageLink"></a>
+			<h3><span class="ja"><a href="collection/muttoni/" class="txt_black">ムットーニのからくり劇場</a></span></h3>
+			<div class="inner flex">
+				<div class="item_video">
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/EUOWJwxjD-U" frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen></iframe>
+					</div>
+					<a class="youtube" href="https://www.youtube.com/embed/EUOWJwxjD-U"></a>
+				</div>
+
+				<div class="item_video">
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/ZpQnqEvEvdI" frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen></iframe>
+					</div>
+					<a class="youtube" href="https://www.youtube.com/embed/ZpQnqEvEvdI"></a>
+				</div>
+
+				<div class="item_video">
+					<div class="video">
+						<iframe width="560" height="315" src="https://www.youtube.com/embed/HY1LNVNclfc" frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen></iframe>
+					</div>
+					<a class="youtube" href="https://www.youtube.com/embed/HY1LNVNclfc"></a>
+				</div>
+
+
+			</div>
+		</section><!--/#movArea-->
+
+		<!--施設案内動画-->
+		<!--<section id="setabun_movie">
+		<h3><span class="en">MOVIE</span></h3>
+		<div class="inner">
+			<div class="video">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/YSsOkHGBUoA?autoplay=1&mute=1&loop=1&playlist=YSsOkHGBUoA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+			<p class="caption indent1em">※動画の音声はミュート（音声オフ）になっております。動画の音声を聞くには音量アイコン<img src="common/img/icon_volume.svg" alt="icon" class="icon_volume"/>をクリックしてミュートを解除してください。</p>
+		</div>
+	</section>--><!--/#top_movie-->
+
+		<!--modal_search--><!-- #BeginLibraryItem "/Library/modal_search.lbi" -->
+		<div class="modalWindow wow fadeIn" id="modal_search">
+			<div class="modal_bg"></div>
+			<div class="content_modal clearFix">
+				<div class="inner">
+					<iframe src="modal_search.html" frameborder="0"></iframe>
+					<div class="btn_close"></div>
+				</div>
+			</div>
+		</div><!-- #EndLibraryItem --><!--end modal_search-->
+
+		<!--カレンダーのモーダル-->
+		<div class="modalWindow wow fadeIn" id="modal_calender">
+			<div class="modal_bg"></div>
+			<div class="content_modal_calender clearFix">
+				<div class="inner">
+					<div class="dayArea"></div>
+					<p class="cal_tit kikaku"></p>
+					<p class="cal_tit collection"></p>
+					<p class="cal_tit gallery"></p>
+					<p class="cal_tit dokobun"></p>
+					<p class="cal_tit event"></p>
+					<p class="cal_tit note"></p>
+					<div class="btn_close"></div>
+				</div>
+			</div>
+		</div>
+		<!--end カレンダーのモーダル-->
+
+		<!-- FOOTER -->
+		<script type="text/javascript">parts('./', 'footer.html');</script><!-- /FOOTER -->
+
+		<!--<div id="floatingBanner">
+		<a href="30event/" aria-label="開館30周年記念　イベント情報ページへ">
+			<img src="common/img/bnr_30event.svg" alt="セタブン30周年記念ロゴ">
+		</a>
+		<button class="close-banner" aria-label="バナーを閉じる"></button>
+	</div>-->
+
+	</body>
+
+</html>
