@@ -1,0 +1,7 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://consu.shinjuku-center.jp/sitemap.xml
+Sitemap: https://consu.shinjuku-center.jp/sitemap.html

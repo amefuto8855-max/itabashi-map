@@ -1,0 +1,9 @@
+# ok
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://incu.shinjuku-center.jp/wp-sitemap.xml
+
+Sitemap: https://incu.shinjuku-center.jp/sitemap.xml
+Sitemap: https://incu.shinjuku-center.jp/sitemap.html

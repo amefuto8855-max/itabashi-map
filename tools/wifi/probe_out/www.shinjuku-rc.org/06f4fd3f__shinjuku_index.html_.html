@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE html 	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja">
+<head>
+	<title>新宿リサイクル活動センター</title>
+	<link rel="stylesheet" type="text/css" href="css/common.css" id="common" />
+	<link rel="stylesheet" type="text/css" href="css/medium.css" id="fontsize" />
+	<script src="js/jquery-1.10.2.min.js"></script>
+	<script src="js/jquery.cookie.js"></script>
+	<script src="js/common.js"></script>
+	<script>
+		var nams = [];
+		var op = "";
+		function opend(arts) {
+			for (i = 0; i < nams.length; i++) {
+				document.getElementById(nams[i]).classList.add("hidden");
+			}
+			if (op == arts) {
+				op = "";
+			}
+			else {
+				document.getElementById(arts).classList.remove("hidden");
+				op = arts;
+			}
+		}
+		$(function () {
+			$.ajax({
+				type: 'GET',
+				url: 'js/newsdoc.json',
+				dataType: 'json'
+			})
+				.then(
+
+
+					function (news) {
+						var newsTemplate = document.getElementById('newsTemplate').innerHTML;
+						html = "";
+						var ids = [];
+						var newss = [];
+						var index_titles = [];
+						var article = [];
+						var date_views = [];
+						var ids2 = [];
+						var newss2 = [];
+						var index_titles2 = [];
+						var article2 = [];
+						var date_views2 = [];
+						var article_no = 0;
+						for (ki = 0; ki < news.length; ki++) {
+							var mainasu = news.length - ki - 1;
+							ids[mainasu] = news[mainasu].id;
+							newss[mainasu] = news[mainasu].day;
+							if (news[mainasu].date_view == "month") {
+								var nengetsu = newss[mainasu].split("\/");
+								newss[mainasu] = nengetsu[0] + "年" + nengetsu[1] + "月";
+							}
+							if (news[mainasu].date_view == "year") {
+								var nengetsu = newss[mainasu].split("\/");
+								newss[mainasu] = nengetsu[0] + "年";
+							}
+							index_titles[mainasu] = news[mainasu].index_title;
+							article[mainasu] = news[mainasu].article;
+							date_views[mainasu] = news[mainasu].date_view;
+						}
+
+
+						for (pi = 0; pi < news.length; pi++) {
+							if (date_views[pi] == "") {
+								ids2[article_no] = ids[pi];
+								newss2[article_no] = newss[pi];
+								index_titles2[article_no] = index_titles[pi];
+								article2[article_no] = article[pi];
+								article_no += 1;
+							}
+						}
+						for (hi = 0; hi < news.length; hi++) {
+							if (date_views[hi] == "month") {
+								ids2[article_no] = ids[hi];
+								newss2[article_no] = newss[hi];
+								index_titles2[article_no] = index_titles[hi];
+								article2[article_no] = article[hi];
+								article_no += 1;
+
+							}
+						}
+
+						for (ni = 0; ni < news.length; ni++) {
+							if (date_views[ni] == "year") {
+								ids2[article_no] = ids[ni];
+								newss2[article_no] = newss[ni];
+								index_titles2[article_no] = index_titles[ni];
+								article2[article_no] = article[ni];
+								article_no += 1;
+
+							}
+						}
+						for (i = 0; i < news.length; i++) {
+							var mainasu = news.length - i - 1;
+							newsTemplate = document.getElementById('newsTemplate').innerHTML;
+							newsTemplate = newsTemplate.replace(/{{id}}/g, ids2[mainasu]);
+							newsTemplate = newsTemplate.replace("{{date}}", newss2[mainasu]);
+							newsTemplate = newsTemplate.replace("{{index_title}}", index_titles2[mainasu]);
+							newsTemplate = newsTemplate.replace("{{article}}", article2[mainasu]);
+							html += newsTemplate;
+						}
+
+
+
+						$("#newsTemplate").html(html);
+					},
+					function () {
+						alert('エラー。新着情報を読み込むことができませんでした。');
+					}
+				);
+
+		});
+
+	</script>
+</head>
+
+<body class="index">
+
+	<div class="wrapper">
+		<div class="banner">
+			<div class="title"><a href="index.html"><img src="img/mainlogo.gif" alt="新宿区リサイクル活動センター" /></a></div>
+			<div class="nav">
+				JavaScriptを有効にしていただくことで、メニューを見やすくすることができます。
+			</div>
+			<div class="link quick">
+			<!-- <div> <a href="https://www.shinjuku-model.net/fukushi/index.cgi"><img src="img/quick01.gif" /></a></div> -->
+			<a href="01.html"><img src="img/quick02.gif" /></a>
+				<a href="03.html"><img src="img/quick03.gif" /></a>
+			</div><!--end link quick-->
+			<div class="access">
+				<img src="img/access.jpg" alt="アクセス" />
+				<img src="img/map.gif" alt="地図" />
+				<div>
+					<h3>[住　所]</h3>
+					<span class="post">〒169-0075</span><br />
+					<span class="address">新宿区高田馬場4-10-2</span><br />
+					<span class="tel">TEL : 03-5330-5374</span><br />
+					<span class="fax">FAX : 03-5330-5371</span><br />
+				</div>
+				<div>
+					<span class="opentime">開館時間：9時～17時</span><br />
+					<span class="closeday">休館日　：毎週月曜日<br />
+														   　　　　　※ただし、国民の祝日に<br/>
+														   　　　　　当たる月曜日は開館し、<br/>
+														   　　　　　翌平日が振替休館日とな<br/>
+														   　　　　　ります。</span><br />
+																	 
+				</div>
+				<div>
+					<h3>[交　通]</h3>
+					<span class="access">ＪＲ山手線、西武新宿線、東京メトロ東西線、「高田馬場駅」下車、徒歩３分</span><br />
+					<span class="access">自転車は地下の駐輪場をご利用ください。<br />
+						２時間まで無料（２時間～２４時間まで１００円）</span>
+				</div>
+			</div><!--end access-->
+			<div class="link relation">
+				<a href="http://www.shinjuku-rc.org/nishiwaseda/">
+					<img src="img/relation01.gif" />
+				</a>
+				<a href="https://sksc.or.jp/"><!-- style="display:block; border-style:solid; border-width:1px; border-color:#096;"-->
+					<img src="img/relation02.gif" />
+					<div>
+						<span>
+							◆当センターは、公益財団法人新宿区勤労者・仕事支援センターが「指定管理者」として
+							新宿区より選定され管理運営をしています。受付、電話などに知的障害・言語障害のある
+							実習生が対応する場合があります、ご理解とご協力をお願いいたします。
+						</span>
+					</div>
+				</a>
+			</div><!--end link relation-->
+		</div><!--end banner-->
+	
+		<div class="main">
+			<div class="header">
+				<div class="fontsize">
+					<img src="img/fonttxt.gif" />
+					<a href="css/medium.css"><img src="img/fontm.gif" /></a>
+					<a href="css/large.css"><img src="img/fontl.gif" /></a>
+				</div><!--end fontsize-->
+			</div><!--end header-->
+			<div class="nav">
+
+				<ul id="tab1">
+					<li><a href="purpose1.html">不用品のリサイクル</a>
+						<ul>
+							<li><a href="01.html">もいちど倶楽部</a></li>
+							<li><a href="02.html">フリーマーケット</a></li>
+							<li><a href="03.html">譲りますコーナー</a></li>
+							<li><a href="24.html">洋服ポスト</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose2.html">見学・体験</a>
+						<ul>
+							<li><a href="08.html">施設見学</a></li>
+							<li><a href="09.html">職場体験</a></li>
+							<li><a href="25.html">リサイクル調査隊</a></li>
+							<li><a href="04.html">環境リサイクル講座</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose3.html">講座・イベント</a>
+						<ul>
+							<li><a href="05.html">カレンダー</a></li>
+							<li><a href="04.html">環境リサイクル講座</a></li>
+							<li><a href="20.html">直営講座</a></li>
+							<li><a href="07.html">出前講座</a></li>
+							<li><a href="24.html">洋服ポスト</a></li>
+							<li><a href="26.html">フードドライブ</a></li>
+							<li><a href="21.html">楽習塾</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose4.html">環境学習・出前講座</a>
+						<ul>
+							<li><a href="06.html">環境学習</a></li>
+							<li><a href="07.html">出前講座</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose5.html">リユース品の購入</a>
+						<ul>
+							<li><a href="01.html">もいちど倶楽部</a></li>
+							<li><a href="02.html">フリーマーケット</a></li>
+							<li><a href="03.html">譲りますコーナー</a></li>
+							<li><a href="18.html">リユース家具</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose6.html">貸出サービス</a>
+						<ul>
+							<li><a href="10.html">図書の貸出</a></li>
+							<li><a href="11.html">環境学習教材の貸出</a></li>
+						</ul>
+					</li>
+					<li><a href="purpose7.html">修理の依頼</a>
+						<ul>
+							<li><a href="14.html">おもちゃの修理</a></li>
+							<li><a href="16.html">日用品修理</a></li>
+						</ul>
+					</li>
+					<li><a href="12.html">会議室</a>
+						<ul>
+						</ul>
+					</li>
+				</ul><!--end tab1-->
+
+				<ul id="tab2">
+					<li><a href="category1.html">リデュース</a>
+						<ul>
+							<li><a href="23.html">新宿環境アクションポイント</a></li>
+							<li><a href="27.html">レジ袋なしの取組</a></li>
+						</ul>
+					</li>
+					<li><a href="category2.html">リユース</a>
+						<ul>
+							<li><a href="01.html">もいちど倶楽部</a></li>
+							<li><a href="02.html">フリーマーケット</a></li>
+							<li><a href="03.html">譲りますコーナー</a></li>
+							<li><a href="18.html">リユース家具</a></li>
+						</ul>
+					</li>
+					<li><a href="category3.html">リサイクル</a>
+						<ul>
+							<li><a href="15.html">資源回収ステーション</a></li>
+							<li><a href="28.html">廃食油の回収</a></li>
+							<li><a href="13.html">展示・情報コーナー</a></li>
+						</ul>
+					</li>
+					<li><a href="category4.html">貸出サービス</a>
+						<ul>
+							<li><a href="10.html">図書の貸出</a></li>
+							<li><a href="11.html">環境学習教材の貸出</a></li>
+						</ul>
+					</li>
+					<li><a href="category5.html">講座・イベント</a>
+						<ul>
+							<li><a href="05.html">カレンダー</a></li>
+							<li><a href="04.html">環境リサイクル講座</a></li>
+							<li><a href="20.html">直営講座</a></li>
+							<li><a href="07.html">出前講座</a></li>
+							<li><a href="24.html">洋服ポスト</a></li>
+							<li><a href="26.html">フードドライブ</a></li>
+							<li><a href="21.html">楽習塾</a></li>
+						</ul>
+					</li>
+				</ul>
+				<!--end tab2-->
+
+				<ul id="tab3">
+					<li><a href="01.html">もいちど倶楽部</a></li>
+					<li><a href="29.html">講座・講習会情報</a></li>
+					<li><a href="02.html">フリーマーケット</a></li>
+					<li><a href="03.html">譲りますコーナー</a></li>
+					<li><a href="04.html">環境リサイクル講座</a></li>
+					<li><a href="05.html">カレンダー</a></li>
+					<li><a href="06.html">環境学習</a></li>
+					<li><a href="07.html">出前講座</a></li>
+					<li><a href="08.html">施設見学</a></li>
+					<li><a href="09.html">職場体験</a></li>
+					<li><a href="10.html">図書の貸出</a></li>
+					<li><a href="11.html">環境学習教材の貸出</a></li>
+					<li><a href="12.html">会議室</a></li>
+					<li><a href="13.html">展示・情報コーナー</a></li>
+					<li><a href="14.html">おもちゃの修理</a></li>
+					<li><a href="15.html">資源回収ステーション</a></li>
+					<li><a href="16.html">日用品修理</a></li>
+					<li><a href="17.html">センターニュース</a></li>
+					<li><a href="18.html">リユース家具</a></li>
+					<!-- <li><a href="19.html">３Ｒ活動団体支援</a></li> -->
+					<li><a href="20.html">直営講座</a></li>
+					<li><a href="21.html">楽習塾</a></li>
+					<li><a href="23.html">新宿環境アクションポイント</a></li>
+					<li><a href="24.html">洋服ポスト</a></li>
+					<li><a href="25.html">リサイクル調査隊</a></li>
+					<li><a href="26.html">フードドライブ</a></li>
+					<!--li><a href="26.html">公園で環境リサイクル</a></li-->
+					<li><a href="28.html">廃食油の回収</a></li>
+					<li><a href="27.html">レジ袋なしの取組み</a></li>
+				
+				</ul>
+				<!--end tab3-->
+				<div class="tab">
+					<h2><a href="#tab1"><img src="img/tab1.gif" /></a></h2>
+					<h2><a href="#tab2"><img src="img/tab2.gif" /></a></h2>
+					<h2><a href="#tab3"><img src="img/tab3.gif" /></a></h2>
+				</div><!--end tab-->
+			</div><!--end nav-->
+			<div class="news">
+				<h2><img src="img/news.jpg" /></h2>
+				<div class="" id="news_topics">
+					<div> </div>
+
+				</div>
+
+				<div id="newsTemplate">
+
+
+
+
+					<div class="topics">
+						<span class="date">{{date}}</span>
+						<span class="comment">{{index_title}}</span><br>
+						<span class="hidden articles" id="{{id}}">{{article}}</span>
+
+					</div>
+
+
+
+				</div>
+
+
+
+
+			</div>
+			<!--end news-->
+		</div>
+		<!--end main-->
+	</div>
+	<!--end wrapper-->
+</body>
+
+</html>

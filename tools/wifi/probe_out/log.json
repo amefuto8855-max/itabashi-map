@@ -1,210 +1,94 @@
 [
  {
-  "url": "https://www.city.meguro.tokyo.jp/shisetsu/genre/koukyoushisetsu/juku_center/index.html",
+  "url": "https://www.city.shinjuku.lg.jp/shisetsu/map5-6.html",
   "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/shisetsu/genre/koukyoushisetsu/juku_center/index.html",
+  "final": "https://www.city.shinjuku.lg.jp/shisetsu/map5-6.html",
   "type": "text/html",
-  "bytes": 27746,
-  "file": "www.city.meguro.tokyo.jp/5e18ffa3__shisetsu_genre_koukyoushisetsu_juku_center_index.html_.html"
+  "bytes": 69805,
+  "file": "www.city.shinjuku.lg.jp/9694b63b__shisetsu_map5-6.html_.html"
  },
  {
-  "url": "https://www.city.adachi.tokyo.jp/shisetsu/kuyakusho/index.html",
+  "url": "https://www.kanko-shinjuku.jp/office/-/index.html",
   "status": 200,
-  "final": "https://www.city.adachi.tokyo.jp/shisetsu/kuyakusho/index.html",
-  "type": "text/html",
-  "bytes": 21945,
-  "file": "www.city.adachi.tokyo.jp/0e954baf__shisetsu_kuyakusho_index.html_.html"
+  "final": "https://www.kanko-shinjuku.jp/areainfo/-/office.html",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 19620,
+  "file": "www.kanko-shinjuku.jp/dd21a23c__office_-_index.html_.html"
  },
  {
-  "url": "https://www.city.adachi.tokyo.jp/toshokan/index.html",
+  "url": "https://incu.shinjuku-center.jp/",
+  "status": 200,
+  "final": "https://incu.shinjuku-center.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 137760,
+  "file": "incu.shinjuku-center.jp/6412f553___.html"
+ },
+ {
+  "url": "https://consu.shinjuku-center.jp/",
+  "status": 200,
+  "final": "https://consu.shinjuku-center.jp/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 94715,
+  "file": "consu.shinjuku-center.jp/b8dcc553___.html"
+ },
+ {
+  "url": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00017.html",
+  "status": 200,
+  "final": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00017.html",
+  "type": "text/html",
+  "bytes": 71587,
+  "file": "www.city.shinjuku.lg.jp/3f0105d0__fukushi_file05_01_00017.html_.html"
+ },
+ {
+  "url": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00021.html",
+  "status": 200,
+  "final": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00021.html",
+  "type": "text/html",
+  "bytes": 71439,
+  "file": "www.city.shinjuku.lg.jp/71c138a8__fukushi_file05_01_00021.html_.html"
+ },
+ {
+  "url": "https://j-lifedesign.wixsite.com/ookubo",
   "status": 404
  },
  {
-  "url": "https://www.t-bunka.jp/",
+  "url": "https://www.city.shinjuku.lg.jp/soshiki/kodomosogo.html",
   "status": 200,
-  "final": "https://www.t-bunka.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 43440,
-  "file": "www.t-bunka.jp/5f2d7559___.html"
- },
- {
-  "url": "https://www.regasu-shinjuku.or.jp/bunka-center/",
-  "robots": "NG"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/komaba.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/komaba.html",
+  "final": "https://www.city.shinjuku.lg.jp/soshiki/kodomosogo.html",
   "type": "text/html",
-  "bytes": 35776,
-  "file": "www.city.meguro.tokyo.jp/e315d1d5__hokubu_shisetsu_koukyoushisetsu_komaba.html_.html"
+  "bytes": 66022,
+  "file": "www.city.shinjuku.lg.jp/49b3dedc__soshiki_kodomosogo.html_.html"
  },
  {
-  "url": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/suge.html",
+  "url": "https://www.city.shinjuku.lg.jp/seikatsu/file10_06_00003.html",
   "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/suge.html",
+  "final": "https://www.city.shinjuku.lg.jp/seikatsu/file10_06_00003.html",
   "type": "text/html",
-  "bytes": 46085,
-  "file": "www.city.meguro.tokyo.jp/88d75870__hokubu_shisetsu_koukyoushisetsu_suge.html_.html"
+  "bytes": 72455,
+  "file": "www.city.shinjuku.lg.jp/7febc21e__seikatsu_file10_06_00003.html_.html"
  },
  {
-  "url": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/higashi.html",
+  "url": "http://www.shinjuku-rc.org/shinjuku/index.html",
   "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/higashi.html",
+  "final": "http://www.shinjuku-rc.org/shinjuku/index.html",
   "type": "text/html",
-  "bytes": 41934,
-  "file": "www.city.meguro.tokyo.jp/fc68b8a8__hokubu_shisetsu_koukyoushisetsu_higashi.html_.html"
+  "bytes": 12303,
+  "file": "www.shinjuku-rc.org/06f4fd3f__shinjuku_index.html_.html"
  },
  {
-  "url": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/karasu.html",
+  "url": "http://www.shinjuku-rc.org/nishiwaseda/index.htm",
   "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/hokubu/shisetsu/koukyoushisetsu/karasu.html",
+  "final": "http://www.shinjuku-rc.org/nishiwaseda/index.htm",
   "type": "text/html",
-  "bytes": 41264,
-  "file": "www.city.meguro.tokyo.jp/ce2c3d36__hokubu_shisetsu_koukyoushisetsu_karasu.html_.html"
+  "bytes": 11970,
+  "file": "www.shinjuku-rc.org/29f72998__nishiwaseda_index.htm_.html"
  },
  {
-  "url": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/nakameguro.html",
+  "url": "https://www.city.adachi.tokyo.jp/shisetsu/toshokan/index.html",
   "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/nakameguro.html",
+  "final": "https://www.city.adachi.tokyo.jp/shisetsu/toshokan/index.html",
   "type": "text/html",
-  "bytes": 35472,
-  "file": "www.city.meguro.tokyo.jp/880ddb0d__toubu_shisetsu_koukyoushisetsu_nakameguro.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/dendo.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/dendo.html",
-  "type": "text/html",
-  "bytes": 32383,
-  "file": "www.city.meguro.tokyo.jp/007820dc__toubu_shisetsu_koukyoushisetsu_dendo.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/mita.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/mita.html",
-  "type": "text/html",
-  "bytes": 43313,
-  "file": "www.city.meguro.tokyo.jp/65ef4038__toubu_shisetsu_koukyoushisetsu_mita.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/shimome.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/shimome.html",
-  "type": "text/html",
-  "bytes": 38851,
-  "file": "www.city.meguro.tokyo.jp/2a15b888__toubu_shisetsu_koukyoushisetsu_shimome.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/fudo.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/fudo.html",
-  "type": "text/html",
-  "bytes": 35057,
-  "file": "www.city.meguro.tokyo.jp/1a3222f1__toubu_shisetsu_koukyoushisetsu_fudo.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/kamime.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/kamime.html",
-  "type": "text/html",
-  "bytes": 38632,
-  "file": "www.city.meguro.tokyo.jp/0055e66b__chuuou_shisetsu_koukyoushisetsu_kamime.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/abura.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/abura.html",
-  "type": "text/html",
-  "bytes": 32968,
-  "file": "www.city.meguro.tokyo.jp/9076fb5a__chuuou_shisetsu_koukyoushisetsu_abura.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/gohongi.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/gohongi.html",
-  "type": "text/html",
-  "bytes": 37049,
-  "file": "www.city.meguro.tokyo.jp/327906f9__chuuou_shisetsu_koukyoushisetsu_gohongi.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/takaban.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/chuuou/shisetsu/koukyoushisetsu/takaban.html",
-  "type": "text/html",
-  "bytes": 45647,
-  "file": "www.city.meguro.tokyo.jp/8ac1fab8__chuuou_shisetsu_koukyoushisetsu_takaban.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/mukai.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/mukai.html",
-  "type": "text/html",
-  "bytes": 34969,
-  "file": "www.city.meguro.tokyo.jp/5fc10f96__nanbu_shisetsu_koukyoushisetsu_mukai.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/ishibumi.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/ishibumi.html",
-  "type": "text/html",
-  "bytes": 40825,
-  "file": "www.city.meguro.tokyo.jp/86365359__nanbu_shisetsu_koukyoushisetsu_ishibumi.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/hara.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/hara.html",
-  "type": "text/html",
-  "bytes": 32704,
-  "file": "www.city.meguro.tokyo.jp/813434ad__nanbu_shisetsu_koukyoushisetsu_hara.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/oo_higashi.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/nanbu/shisetsu/koukyoushisetsu/oo_higashi.html",
-  "type": "text/html",
-  "bytes": 35427,
-  "file": "www.city.meguro.tokyo.jp/8611289d__nanbu_shisetsu_koukyoushisetsu_oo_higashi.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/oo_nishi.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/oo_nishi.html",
-  "type": "text/html",
-  "bytes": 32865,
-  "file": "www.city.meguro.tokyo.jp/b2ed14cb__seibu_shisetsu_koukyoushisetsu_oo_nishi.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/nakane.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/nakane.html",
-  "type": "text/html",
-  "bytes": 36729,
-  "file": "www.city.meguro.tokyo.jp/164efc4b__seibu_shisetsu_koukyoushisetsu_nakane.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/jiyugaoka.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/jiyugaoka.html",
-  "type": "text/html",
-  "bytes": 35413,
-  "file": "www.city.meguro.tokyo.jp/7e971107__seibu_shisetsu_koukyoushisetsu_jiyugaoka.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/yakumo.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/yakumo.html",
-  "type": "text/html",
-  "bytes": 43787,
-  "file": "www.city.meguro.tokyo.jp/201f4458__seibu_shisetsu_koukyoushisetsu_yakumo.html_.html"
- },
- {
-  "url": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/higashine.html",
-  "status": 200,
-  "final": "https://www.city.meguro.tokyo.jp/seibu/shisetsu/koukyoushisetsu/higashine.html",
-  "type": "text/html",
-  "bytes": 37871,
-  "file": "www.city.meguro.tokyo.jp/036a6a6a__seibu_shisetsu_koukyoushisetsu_higashine.html_.html"
+  "bytes": 20706,
+  "file": "www.city.adachi.tokyo.jp/ea078412__shisetsu_toshokan_index.html_.html"
  }
 ]
