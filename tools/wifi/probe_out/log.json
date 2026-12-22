@@ -1,18 +1,26 @@
 [
  {
-  "url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/232/attach_96086.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E6%96%87%E5%8C%96%E8%B2%A1&rows=200",
   "status": 200,
-  "final": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/232/attach_96086.csv",
-  "type": "text/csv",
-  "bytes": 9340,
-  "file": "www.city.itabashi.tokyo.jp/700932e6___res_projects_default_project__page__001_010_232_attach_96086.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E6%96%87%E5%8C%96%E8%B2%A1&rows=200",
+  "type": "application/json;charset=utf-8",
+  "bytes": 1445421,
+  "file": "catalog.data.metro.tokyo.lg.jp/81ce4f1a__api_3_action_package_search_q_E6_96_87_E5_8C_96_E8_B2_A1_rows_200.html"
  },
  {
-  "url": "https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E5%8F%B2%E8%B7%A1&rows=200",
   "status": 200,
-  "final": "https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
-  "type": "text/html",
-  "bytes": 30503,
-  "file": "www.city.itabashi.tokyo.jp/4536c705__kusei_joho_1010232.html_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E5%8F%B2%E8%B7%A1&rows=200",
+  "type": "application/json;charset=utf-8",
+  "bytes": 330728,
+  "file": "catalog.data.metro.tokyo.lg.jp/cfdd6b6c__api_3_action_package_search_q_E5_8F_B2_E8_B7_A1_rows_200.html"
+ },
+ {
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E5%A4%A9%E7%84%B6%E8%A8%98%E5%BF%B5%E7%89%A9&rows=200",
+  "status": 200,
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?q=%E5%A4%A9%E7%84%B6%E8%A8%98%E5%BF%B5%E7%89%A9&rows=200",
+  "type": "application/json;charset=utf-8",
+  "bytes": 3555506,
+  "file": "catalog.data.metro.tokyo.lg.jp/adb3e6b4__api_3_action_package_search_q_E5_A4_A9_E7_84_B6_E8_A8_98_E5_BF_B5_E7_89_A9_rows.html"
  }
 ]
