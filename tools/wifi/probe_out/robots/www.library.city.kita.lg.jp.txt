@@ -1,0 +1,5 @@
+# ok
+User-agent: *
+Disallow: /~parts-jobsearch/
+Disallow: /~parts-library/
+Disallow: /opw/
