@@ -1,13 +1,3 @@
-# 新宿区の施設の所在地
-https://www.city.shinjuku.lg.jp/shisetsu/map5-6.html
-https://www.kanko-shinjuku.jp/office/-/index.html
-https://incu.shinjuku-center.jp/
-https://consu.shinjuku-center.jp/
-https://www.city.shinjuku.lg.jp/fukushi/file05_01_00017.html
-https://www.city.shinjuku.lg.jp/fukushi/file05_01_00021.html
-https://j-lifedesign.wixsite.com/ookubo
-https://www.city.shinjuku.lg.jp/soshiki/kodomosogo.html
-https://www.city.shinjuku.lg.jp/seikatsu/file10_06_00003.html
-http://www.shinjuku-rc.org/shinjuku/index.html
-http://www.shinjuku-rc.org/nishiwaseda/index.htm
-https://www.city.adachi.tokyo.jp/shisetsu/toshokan/index.html
+# 豊島区の長崎健康相談所・西部生活福祉課の所在地、葛飾区の公衆無線LANのページの場所の図
+https://www.city.toshima.lg.jp/225/shisetsu/fukushi/002.html
+https://www.city.toshima.lg.jp/186/shisetsu/2207071506.html
