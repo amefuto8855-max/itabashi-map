@@ -1,94 +1,18 @@
 [
  {
-  "url": "https://www.city.shinjuku.lg.jp/shisetsu/map5-6.html",
+  "url": "https://www.city.toshima.lg.jp/225/shisetsu/fukushi/002.html",
   "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/shisetsu/map5-6.html",
+  "final": "https://www.city.toshima.lg.jp/225/shisetsu/fukushi/002.html",
   "type": "text/html",
-  "bytes": 69805,
-  "file": "www.city.shinjuku.lg.jp/9694b63b__shisetsu_map5-6.html_.html"
+  "bytes": 16268,
+  "file": "www.city.toshima.lg.jp/cc0715b4__225_shisetsu_fukushi_002.html_.html"
  },
  {
-  "url": "https://www.kanko-shinjuku.jp/office/-/index.html",
+  "url": "https://www.city.toshima.lg.jp/186/shisetsu/2207071506.html",
   "status": 200,
-  "final": "https://www.kanko-shinjuku.jp/areainfo/-/office.html",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 19620,
-  "file": "www.kanko-shinjuku.jp/dd21a23c__office_-_index.html_.html"
- },
- {
-  "url": "https://incu.shinjuku-center.jp/",
-  "status": 200,
-  "final": "https://incu.shinjuku-center.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 137760,
-  "file": "incu.shinjuku-center.jp/6412f553___.html"
- },
- {
-  "url": "https://consu.shinjuku-center.jp/",
-  "status": 200,
-  "final": "https://consu.shinjuku-center.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 94715,
-  "file": "consu.shinjuku-center.jp/b8dcc553___.html"
- },
- {
-  "url": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00017.html",
-  "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00017.html",
+  "final": "https://www.city.toshima.lg.jp/186/shisetsu/2207071506.html",
   "type": "text/html",
-  "bytes": 71587,
-  "file": "www.city.shinjuku.lg.jp/3f0105d0__fukushi_file05_01_00017.html_.html"
- },
- {
-  "url": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00021.html",
-  "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/fukushi/file05_01_00021.html",
-  "type": "text/html",
-  "bytes": 71439,
-  "file": "www.city.shinjuku.lg.jp/71c138a8__fukushi_file05_01_00021.html_.html"
- },
- {
-  "url": "https://j-lifedesign.wixsite.com/ookubo",
-  "status": 404
- },
- {
-  "url": "https://www.city.shinjuku.lg.jp/soshiki/kodomosogo.html",
-  "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/soshiki/kodomosogo.html",
-  "type": "text/html",
-  "bytes": 66022,
-  "file": "www.city.shinjuku.lg.jp/49b3dedc__soshiki_kodomosogo.html_.html"
- },
- {
-  "url": "https://www.city.shinjuku.lg.jp/seikatsu/file10_06_00003.html",
-  "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/seikatsu/file10_06_00003.html",
-  "type": "text/html",
-  "bytes": 72455,
-  "file": "www.city.shinjuku.lg.jp/7febc21e__seikatsu_file10_06_00003.html_.html"
- },
- {
-  "url": "http://www.shinjuku-rc.org/shinjuku/index.html",
-  "status": 200,
-  "final": "http://www.shinjuku-rc.org/shinjuku/index.html",
-  "type": "text/html",
-  "bytes": 12303,
-  "file": "www.shinjuku-rc.org/06f4fd3f__shinjuku_index.html_.html"
- },
- {
-  "url": "http://www.shinjuku-rc.org/nishiwaseda/index.htm",
-  "status": 200,
-  "final": "http://www.shinjuku-rc.org/nishiwaseda/index.htm",
-  "type": "text/html",
-  "bytes": 11970,
-  "file": "www.shinjuku-rc.org/29f72998__nishiwaseda_index.htm_.html"
- },
- {
-  "url": "https://www.city.adachi.tokyo.jp/shisetsu/toshokan/index.html",
-  "status": 200,
-  "final": "https://www.city.adachi.tokyo.jp/shisetsu/toshokan/index.html",
-  "type": "text/html",
-  "bytes": 20706,
-  "file": "www.city.adachi.tokyo.jp/ea078412__shisetsu_toshokan_index.html_.html"
+  "bytes": 16040,
+  "file": "www.city.toshima.lg.jp/0c481c7c__186_shisetsu_2207071506.html_.html"
  }
 ]
