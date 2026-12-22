@@ -1,47 +1,12 @@
-# 都の TOKYO FREE Wi-Fi（場所の一覧・地図・利用規約）
-https://wi-fi.metro.tokyo.lg.jp/
-https://wi-fi.metro.tokyo.lg.jp/list/
-https://wi-fi.metro.tokyo.lg.jp/policy/
-https://wi-fi.metro.tokyo.lg.jp/news/
-https://wi-fi.metro.tokyo.lg.jp/faq/
-https://wi-fi.metro.tokyo.lg.jp/sitemap/
-https://tokyomap.metro.tokyo.lg.jp/
-# カタログの残り
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_show?id=t131105d0000000057
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=110
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=120
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=130
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=140
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=150
-https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=10&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=160
-# 区の案内ページ
-https://www.city.minato.tokyo.jp/sitemap.html
-https://www.city.meguro.tokyo.jp/sitemap.html
-https://www.city.meguro.tokyo.jp/kusei/jouhoukoukai/opendata/index.html
-https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/juku_wi-fi.html
-https://www.city.shibuya.tokyo.jp/sitemap.html
-https://www.city.tokyo-nakano.lg.jp/kurashi/chiiki/kukatsuwifi.html
-https://www.city.tokyo-nakano.lg.jp/sitemap.html
-https://www.city.adachi.tokyo.jp/sitemap.html
-https://www.city.adachi.tokyo.jp/ku/koho/opendata/index.html
-https://www.city.setagaya.lg.jp/02005/8485.html
-https://www.city.bunkyo.lg.jp/b004/p006742/index.html
-https://www.city.bunkyo.lg.jp/b004/p006745.html
-https://www.city.bunkyo.lg.jp/b004/p006750.html
-https://www.city.shinjuku.lg.jp/shisetsu/gyosei01_000001_00031.html
-https://www.city.suginami.tokyo.jp/s005/1287.html
-https://www.city.kita.lg.jp/sitemap.html
-https://www.city.kita.lg.jp/city-information/disclosure/1009963/1014461.html
-https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.html
-https://www.city.katsushika.lg.jp/information/1000084/1006021/1025416.html
-https://www.city.koto.lg.jp/012105/koto_city_free_wi-fi.html
-https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/kanko/nerima_free_wi-fi.html
-https://www.city.chiyoda.lg.jp/sitemap.html
-https://www.city.chuo.lg.jp/sitemap.html
-https://www.city.shinagawa.tokyo.jp/sitemap.html
-https://www.city.edogawa.tokyo.jp/sitemap.html
-https://www.city.toshima.lg.jp/sitemap.html
-https://www.city.sumida.lg.jp/sitemap.html
-https://www.city.ota.tokyo.jp/sitemap.html
-https://www.city.arakawa.tokyo.jp/sitemap.html
+# 都の地図サイト TokyoMap：TOKYO FREE Wi-Fi のデータの出どころと利用条件
+https://tokyomap.metro.tokyo.lg.jp/source-urls
+https://tokyomap.metro.tokyo.lg.jp/policy
+https://tokyomap.metro.tokyo.lg.jp/about
+# 渋谷区
+https://www.city.shibuya.tokyo.jp/bosai/bosai/bosai-shisetsu/okugai_wifi.html
+https://www.lib.city.shibuya.tokyo.jp/guidance/wi-fi/
+# 目黒区のデータ（都のAPIカタログ）
+https://spec.api.metro.tokyo.lg.jp/spec/t131105d0000000057-74e8dadf492f3abd2ea8dbc1d1e5cabf-0
+https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000057
+https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=20&q=Meguro%20Free%20Wi-Fi
+https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=20&q=%E7%9B%AE%E9%BB%92%E5%8C%BA%20%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN
