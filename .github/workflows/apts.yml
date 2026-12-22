@@ -1,0 +1,48 @@
+name: 共同住宅（アパート・マンション）の場所を集める
+
+# tools/apts/ を変えて push したときと、手で動かしたときだけ動く。
+# 道路と建物のデータ（roads.yml）は作り直さない（道路のデータが新しくなると、ルート機能の配った道の記録が消えるため）。
+# PLATEAU の板橋区の建物から、共同住宅（総戸数のピンのない建物）の場所を apts-v1.json に書く（地図の小さな点）
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/apts/**'
+      - '.github/workflows/apts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apts
+  cancel-in-progress: false
+
+jobs:
+  apts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install lxml shapely 2>&1 | tail -n 3
+
+      - name: Read the PLATEAU buildings
+        run: |
+          set -o pipefail
+          python3 tools/apts/build_apts.py apts-v1.json 2>&1 | tee tools/apts/last-apts.txt
+
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/apts/last-apts.txt
+          git add apts-v1.json 2>/dev/null || true
+          git commit -m "共同住宅（アパート・マンション）の場所を集めた結果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done
