@@ -1,14 +1,14 @@
-"""共同住宅の点が戸建てや物置に付いていないかを確かめる材料を集める -> tools/apts-survey/survey.json（調べ終わったら消す）
+"""共同住宅の点が戸建てに付いていないかを確かめる材料 その2 -> tools/apts-survey/survey2.json（調べ終わったら消す）
 
-1. PLATEAU の板橋区の建物のうち用途が共同住宅（412）の建物: 場所・建築面積・階数・高さ・耐火の区分・文字の属性（物置など）
-   と、用途ごとの大きさの分布
-2. OpenStreetMap の建物のうち、種類（house / apartments など）か名前のある建物: 場所・面積・種類・名前
+1. PLATEAU の板橋区の戸建て（411）と共同住宅（412）の建物ごとの属性（大きさ・階数・高さ・耐火・建物の種別・延べ面積換算係数・独自の7項目）
+2. 独自の7項目（KeyValuePairAttribute の 100〜106）の意味
+3. 詳しい航空写真のタイルが読めるか
 道路と建物のデータ（roads.yml）は作り直さない。
 
-usage: python3 tools/apts-survey/survey.py tools/apts-survey/survey.json
+usage: python3 tools/apts-survey/survey.py tools/apts-survey/survey2.json
 """
-import json, math, os, re, sys, time, urllib.parse, urllib.request
-from collections import Counter, defaultdict
+import json, math, os, re, sys, time, urllib.request
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -19,10 +19,7 @@ from shapely.geometry import Polygon   # noqa: E402
 G = json.load(open(os.path.join(ROOT, 'data-v2.json'), encoding='utf-8'))['geo']
 R = 6378137.0
 MPU = G['R0'] * math.cos(math.radians(G['lat0']))
-BBOX = '35.7300,139.6170,35.8060,139.7300'
-OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-            'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
-GEOM = {'posList', 'pos', 'lowerCorner', 'upperCorner', 'creationDate', 'buildingID', 'measuredHeight', 'CountryName'}
+UA = {'User-Agent': 'itabashi-map (https://github.com/amefuto8855-max/itabashi-map)'}
 
 
 def world(lat, lon):
@@ -30,98 +27,95 @@ def world(lat, lon):
             (G['Y0'] - R * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))) / G['R0'])
 
 
-def plateau():
+def get(u):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b''
+    except Exception as e:
+        return repr(e)[:80], b''
+
+
+def tiles():
+    lat, lon = 35.7560, 139.6990
+    os.makedirs(os.path.join(HERE, 'tiles'), exist_ok=True)
+    for nm, u in (('plateau2024', 'https://api.plateauview.mlit.go.jp/tiles/plateau-ortho-2024/{z}/{x}/{y}.png'),
+                  ('plateau2023', 'https://api.plateauview.mlit.go.jp/tiles/plateau-ortho-2023/{z}/{x}/{y}.png'),
+                  ('gic2020', 'https://gic-plateau.s3.ap-northeast-1.amazonaws.com/2020/ortho/tiles/{z}/{x}/{y}.png'),
+                  ('gsi', 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg')):
+        for z in (17, 18, 19, 20):
+            n = 2 ** z
+            x = int((lon + 180) / 360 * n)
+            y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
+            s, b = get(u.format(z=z, x=x, y=y))
+            print('tile', nm, z, s, len(b), b[:4], flush=True)
+            if b and z >= 18:
+                open(os.path.join(HERE, 'tiles', '%s_%d.%s' % (nm, z, 'jpg' if nm == 'gsi' else 'png')), 'wb').write(b)
+
+
+def main(out):
+    tiles()
     P.CACHE = 'plateau-cache'
     os.makedirs(P.CACHE, exist_ok=True)
     cat = P.catalog('13119')
     files = [f['url'] for f in cat['files'].get('bldg', [])]
-    t0 = time.time()
-    rows, seen = [], set()
-    tags = defaultdict(Counter)
-    size = defaultdict(Counter)
+    print('first file', files[0])
+    base = files[0].split('/udx/')[0]
+    for f in ('KeyValuePairAttribute_key.xml', 'KeyValuePairAttribute_key100.xml', 'KeyValuePairAttribute_key101.xml', 'KeyValuePairAttribute_key102.xml',
+              'KeyValuePairAttribute_key103.xml', 'KeyValuePairAttribute_key104.xml', 'KeyValuePairAttribute_key105.xml', 'KeyValuePairAttribute_key106.xml'):
+        s, b = get(base + '/codelists/' + f)
+        t = b.decode('utf-8', 'replace')
+        d = re.findall(r'<gml:description>(.*?)</gml:description>\s*<gml:name>(.*?)</gml:name>', t, re.S)
+        print('codelist', f, s, len(b), [(n, x) for x, n in d][:60] or t[:300], flush=True)
+    rows, seen, kv, t0 = [], set(), {}, time.time()
+    spaces = Counter()
     for k, url in enumerate(files):
         for src in P.documents(P.fetch(url)):
             for el, dim in P.each(src, 'Building'):
                 use = P.usage_of(el)
-                loc = bid = hgt = flo = fire = ''
-                vals = []
+                if use not in ('411', '412'):
+                    continue
+                v = {}
+                keys = {}
+                key = None
+                note = coef = ''
                 for e in el.iter():
                     n = P.local(e.tag)
                     t = (e.text or '').strip()
                     if not n or not t or len(e):
                         continue
-                    if n == 'LocalityName':
-                        loc = loc or t
-                    elif n == 'buildingID':
-                        bid = bid or t
-                    elif n == 'measuredHeight':
-                        hgt = hgt or t
-                    elif n == 'storeysAboveGround':
-                        flo = flo or t
-                    elif n == 'fireproofStructureType':
-                        fire = fire or t
-                    if n == 'value':
-                        nm = e.getparent().get('name') or ''
-                        vals.append([nm, t])
-                        n = 'value:' + nm
-                    if use == '412' and n not in GEOM:
-                        tags[n][t[:40]] += 1
-                if '板橋区' not in loc or bid in seen:
+                    if n == 'key':
+                        key = t
+                    elif n == 'codeValue':
+                        keys[key] = t
+                        spaces[(key, e.get('codeSpace') or '')] += 1
+                    elif n == 'value':
+                        a = e.getparent().get('name') or ''
+                        if a == '説明注記':
+                            note = t
+                        elif a == '延べ面積換算係数':
+                            coef = t
+                    elif n not in v:
+                        v[n] = t
+                if '板橋区' not in v.get('LocalityName', '') or v.get('buildingID') in seen:
                     continue
-                seen.add(bid)
+                seen.add(v.get('buildingID'))
                 foot = P.footprints(el, dim, Counter())
                 if not foot:
                     continue
                 g = Polygon([world(p[0], p[1]) for p in max(foot, key=len)]).buffer(0)
                 if g.is_empty:
                     continue
-                m2 = g.area * MPU * MPU
-                fl = int(float(flo)) if re.match(r'^\d+(\.0*)?$', flo) else 0
-                size[use]['%d|%d' % (min(int(m2 // 10) * 10, 300), min(fl, 6))] += 1
-                if use == '412':
-                    c = g.centroid if g.contains(g.centroid) else g.representative_point()
-                    rows.append([round(c.x, 1), round(c.y, 1), round(m2, 1), fl, float(hgt or 0), fire, vals])
+                c = g.centroid if g.contains(g.centroid) else g.representative_point()
+                rows.append([int(use), round(c.x, 1), round(c.y, 1), round(g.area * MPU * MPU, 1), int(float(v.get('storeysAboveGround', '0') or 0)),
+                             float(v.get('measuredHeight', '0') or 0), v.get('fireproofStructureType', ''), v.get('class', ''), coef,
+                             ''.join('|' + keys.get(str(q), '') for q in range(100, 107)), note])
         print('file', k + 1, '/', len(files), len(rows), round(time.time() - t0), 's', flush=True)
-    print('tags on 412 buildings:')
-    for n, c in sorted(tags.items(), key=lambda x: -sum(x[1].values())):
-        print('  %s  n=%d kinds=%d  %s' % (n, sum(c.values()), len(c), c.most_common(14)))
-    return rows, {u: dict(c) for u, c in size.items()}
-
-
-def osm():
-    q = '[out:json][timeout:170];(way["building"]["building"!="yes"](%s);way["building"]["name"](%s););out tags geom;' % (BBOX, BBOX)
-    for u in OVERPASS:
-        for i in range(2):
-            try:
-                req = urllib.request.Request(u, data=urllib.parse.urlencode({'data': q}).encode(),
-                                             headers={'User-Agent': 'itabashi-map (https://github.com/amefuto8855-max/itabashi-map)'})
-                with urllib.request.urlopen(req, timeout=200) as r:
-                    d = json.loads(r.read().decode('utf-8'))
-                if d.get('elements'):
-                    print('overpass', u, len(d['elements']), flush=True)
-                    out, kinds = [], Counter()
-                    for e in d['elements']:
-                        g = e.get('geometry') or []
-                        if len(g) < 4:
-                            continue
-                        p = Polygon([world(a['lat'], a['lon']) for a in g]).buffer(0)
-                        if p.is_empty:
-                            continue
-                        c = p.representative_point()
-                        t = e.get('tags', {})
-                        kinds[t['building']] += 1
-                        out.append([round(c.x, 1), round(c.y, 1), round(p.area * MPU * MPU, 1), t['building'], t.get('name', ''), t.get('building:levels', '')])
-                    print('kinds', kinds.most_common(40))
-                    return out
-                print('overpass empty', u, str(d)[:200], flush=True)
-            except Exception as ex:
-                print('overpass failed', u, repr(ex)[:200], flush=True)
-            time.sleep(8)
-    return []
+    print('codeSpaces', spaces.most_common(12))
+    json.dump(rows, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('rows', len(rows), 'bytes', os.path.getsize(out))
 
 
 if __name__ == '__main__':
-    o = osm()
-    rows, size = plateau()
-    json.dump({'apts': rows, 'size': size, 'osm': o}, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('apts', len(rows), 'osm', len(o), 'bytes', os.path.getsize(sys.argv[1]))
+    main(sys.argv[1])
