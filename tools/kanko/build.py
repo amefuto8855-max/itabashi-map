@@ -400,6 +400,50 @@ def license_of(ds):
     return ""
 
 
+# 各区・都の文化財の一覧：出かけられる場所の文化財（史跡・旧跡・名勝・天然記念物の木や池・建造物、外にある石造物）だけを使う
+BUNKA_PLACE = re.compile(r"史跡|旧跡|名勝|天然記念物|建造物|記念物|文化的景観")
+BUNKA_MOVABLE = re.compile(r"無形|美術工芸|絵画|彫刻|工芸|古文書|古記録|典籍|書跡|考古|歴史資料|民俗資料|民俗芸能|風俗|技術|芸能")
+BUNKA_STONE = re.compile(r"庚申|地蔵|道標|板碑|石仏|石造|碑|塔|灯籠|燈籠|鳥居|狛犬|供養|塚|井戸|石橋")
+BUNKA_TREE = re.compile(r"木|樹|松|杉|椎|楠|クスノキ|銀杏|イチョウ|いちょう|桜|サクラ|ケヤキ|けやき|欅|藤|フジ|榎|エノキ|椋|ムク|柏|カヤ|榧|梅|ウメ|椿|ツバキ|タブ|モチ|森|林|池|湧|泉|崖|岩")
+BUNKA_PRIVATE = re.compile(r"住宅|主屋|店舗|商店|土蔵|蔵$|倉庫|離れ|茶室|塀|ビル|社屋|事務所|工場|寮|長屋")
+BUNKA_CLOSED = re.compile(r"非公開|個人蔵|個人所有")
+BUNKA_SMALL = re.compile(r"燈籠|灯籠|石灯|狛犬|手水鉢|水盤|天水桶|玉垣|石段|一対|在銘")  # 神社やお寺の中の小さな石造物（神社・お寺のピンがある）
+BUNKA_SCHOOL = re.compile(r"学習院|大学|学校|校舎|教場")  # 学校の中の建物（だれでも入れるとは限らない）
+
+
+def bunka_name(n):
+    """文化財の一覧の名前から、注記（〈路上見学のみ〉）・附（つけたり）・数（5基・一対）を外す"""
+    n = re.sub(r"\s*〈[^〉]*〉", "", n).strip()
+    out = []
+    for i, t in enumerate(re.split(r"[\s\u3000]+", n)):
+        if i and re.match(r"(附|付)(け?たり)?(\s|$)|附(?!属)|付(?!属|近)", t):
+            break
+        if i and re.search(r"[\d０-９一二三四五六七八九十百]+(基|棟|躯|軀|体|点|件|口|面|本|枚|通|冊|個|対|組|基分)$", t):
+            continue
+        out.append(t)
+    return " ".join(out)
+
+
+def bunka_ok(row, r):
+    """文化財の一覧の行のうち、地図に出かける場所として出すもの"""
+    t = " ".join(v for k, v in row.items() if v and re.search(r"文化財分類|種類|種別", k))
+    n = r["name"]
+    if BUNKA_CLOSED.search(n) or "個人" in col(row, "所有者等", "所有者", "管理者"):
+        return False
+    if BUNKA_PLACE.search(t):
+        if BUNKA_MOVABLE.search(t) and not re.search(r"建造物|史跡|旧跡|名勝|天然記念物", t):
+            return False
+    elif not ("有形民俗" in t and BUNKA_STONE.search(n) and not re.search(r"絵額|絵馬|扁額|文書|版木|神輿|山車|太鼓|衣装|装束", n)):
+        return False  # 有形民俗文化財は、外にある石造物だけ
+    if "天然記念物" in t and not BUNKA_TREE.search(n):
+        return False  # 動物などの天然記念物
+    if "建造物" in t and BUNKA_PRIVATE.search(n) and not n.startswith("旧"):
+        return False  # 人が住んでいる家や、店・会社の建物
+    if BUNKA_SMALL.search(n) or ("建造物" in t and BUNKA_SCHOOL.search(n + " " + r.get("addr", ""))):
+        return False
+    return True
+
+
 def load_ward_lists():
     sets = load("ckan/datasets.json", []) or []
     sets.sort(key=lambda ds: (WARDS.index(ds["ward"]) if ds.get("ward") in WARDS else 99, ds.get("title", ""), ds.get("name", "")))
@@ -408,7 +452,10 @@ def load_ward_lists():
         title = ds.get("title", "")
         if SKIP_DS.search(title):
             continue
-        if not re.search(r"観光施設|観光スポット|観光名所|観光", title):
+        bunka = bool(re.search(r"文化財|史跡", title)) and not re.search(r"観光|名所", title)
+        if not re.search(r"観光施設|観光スポット|観光名所|観光|名所", title) and not bunka:
+            continue
+        if re.search(r"埋蔵|包蔵|刊行|図書|平和史跡", title):
             continue
         lic = license_of(ds)
         if not lic:
@@ -421,12 +468,18 @@ def load_ward_lists():
             print("  表を読めない:", ds["ward"], title)
             continue
         si = len(src)
-        src.append({"name": "%s「%s」" % (ds["ward"], re.sub(r"^%s[_＿・\s]*" % ds["ward"], "", title)), "url": ds.get("page", ""), "lic": lic, "licUrl": LIC_URL.get(lic, ds.get("license_url", ""))})
+        src.append({"name": "%s「%s」" % (ds["ward"], re.sub(r"^%s[_＿・\s]*(?:の(?=.))?" % ds["ward"], "", title)), "url": ds.get("page", ""), "lic": lic, "licUrl": LIC_URL.get(lic, ds.get("license_url", ""))})
         n, seen = 0, set()
         for row in rows:
             r = ward_rec(row, ds["ward"])
-            if not r:
-                continue
+            if not r or r["ward"] not in WARDS:
+                continue  # 都の一覧の、23区の外の行
+            if bunka:
+                r["name"] = bunka_name(r["name"])
+                if not r["name"] or not bunka_ok(row, r):
+                    continue
+                r["cat"] = "文化財 " + r.get("cat", "")
+                r["bunka"] = True
             key = (nk(r["name"]), round(r["pos"][0], 3) if r["pos"] else None)
             if key in seen:
                 continue  # 同じ一覧の、別の版のファイルにある同じ行
@@ -435,6 +488,8 @@ def load_ward_lists():
             recs.append(r)
             n += 1
         print("  区の一覧:", ds["ward"], title, n, "件", lic)
+        if not n:
+            src.pop()  # 1件も使わない一覧は、出典に載せない
     return src, recs
 
 
@@ -536,7 +591,7 @@ def main():
     base = [o for o in wd.values() if o["kind"] and not o["closed"] and (o["core"] or o["famous"])]
     base_pts = [(o["pos"], fold(o["name"])) for o in base]
     for r in load_ward_lists()[1]:
-        if r["pos"]:
+        if r["pos"] and not r.get("bunka"):  # 文化財の一覧の行（お寺の中の石造物など）では、お寺そのものを外さない
             base_pts.append((r["pos"], fold(r["name"])))
     bgrid = Grid([p for p, _ in base_pts])
     n_dup = 0
@@ -582,7 +637,23 @@ def main():
         else:
             loose.append(r)
     # 一覧だけにある場所（同じ名前で近い所はまとめる）
-    loose_by_name = {}
+    # 文化財の一覧の行は後に回し、ほかの場所と12m以内（同じお寺の中の墓や碑など）のものは、ピンが重なるので足さない
+    taken = {}
+
+    def cell(pos):
+        return (int(pos[0] / 0.0005), int(pos[1] / 0.0005))
+
+    def near_taken(pos, lim=12):
+        cy, cx = cell(pos)
+        return any(meters(pos, q) <= lim for dy in (-1, 0, 1) for dx in (-1, 0, 1) for q in taken.get((cy + dy, cx + dx), []))
+
+    def take(pos):
+        taken.setdefault(cell(pos), []).append(pos)
+
+    for pl in places.values():
+        take(pl["wd"]["pos"])
+    loose.sort(key=lambda r: 1 if r.get("bunka") else 0)
+    loose_by_name, n_stack = {}, 0
     for r in loose:
         if not r["pos"]:
             print("  位置がないので入れない:", r["ward"], r["name"])
@@ -592,11 +663,17 @@ def main():
         if same:
             places[same]["rows"].append(r)
             continue
+        if r.get("bunka") and near_taken(r["pos"]):
+            n_stack += 1
+            continue
+        take(r["pos"])
         key = "kk-%d-%s" % (WARD_CODE[r["ward"]], hashlib.sha1(n.encode()).hexdigest()[:6])
         while key in places:
             key += "x"
         places[key] = {"wd": None, "rows": [r]}
         loose_by_name.setdefault(n, []).append((key, r["pos"]))
+
+    print("文化財の一覧の行のうち、ほかの場所と重なるので足さないもの", n_stack)
 
     # ---- 地図にすでにある場所と同じものは足さない ----
     ex = [o for o in data["items"] if o.get("c") in ("1", "5", "6", "7", "11") and isinstance(o.get("y"), (int, float))]

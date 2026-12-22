@@ -7,11 +7,12 @@
   items.json      23区にあり、位置と日本語版ウィキペディアの記事がある Wikidata の項目（区ごと）
   classes.json    項目の種類（P31）の名前と、どの大きな種類に入るか
   details.json    観光スポットの候補の名前・説明・読み・公式サイトなど
-  ckan/           東京都オープンデータカタログにある、各区の観光施設の一覧
+  ckan/           東京都オープンデータカタログにある、各区の観光施設の一覧と、各区・都の文化財の一覧
   log.txt         取得の記録
 """
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -74,6 +75,35 @@ def get(url, data=None, headers=None, tries=6, timeout=120):
             log("  再試行", repr(e)[:160], url[:120])
             time.sleep(5 * (k + 1))
     raise RuntimeError("取得できませんでした: %s %r" % (url[:160], err))
+
+
+ROBOTS = {}
+
+
+def robots_ok(url):
+    """robots.txt で取ってよいか（RFC 9309：4xx なら制限なし、5xx や読めないときはそのサイトから取らない）"""
+    import urllib.robotparser
+    p = urllib.parse.urlsplit(url)
+    host = p.scheme + "://" + p.netloc
+    if host not in ROBOTS:
+        for n in range(2):  # 通信の失敗は、少し待ってもう1回だけ試す
+            rp, st = urllib.robotparser.RobotFileParser(), "ok"
+            try:
+                req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    rp.parse(r.read().decode("utf-8", "replace").splitlines())
+            except urllib.error.HTTPError as e:
+                st = "4xx" if 400 <= e.code < 500 else "ng"
+            except Exception:  # noqa: BLE001
+                st = "ng"
+            if st != "ng" or n:
+                break
+            time.sleep(10)
+        ROBOTS[host] = (st, rp)
+        if st == "ng":
+            log("  robots.txt を読めないので、このサイトからは取らない:", p.netloc)
+    st, rp = ROBOTS[host]
+    return st == "4xx" or (st == "ok" and rp.can_fetch(UA, url))
 
 
 def sparql(q, tries=3):
@@ -267,7 +297,7 @@ def fetch_details(items, info):
 # ---- 各区の観光施設の一覧（東京都オープンデータカタログ） ----
 def fetch_ckan():
     pk = {}
-    for q in ("観光施設一覧", "観光施設", "観光スポット", "観光"):
+    for q in ("観光施設一覧", "観光施設", "観光スポット", "観光", "文化財一覧", "文化財", "史跡"):
         start = 0
         while True:
             url = CKAN + "package_search?" + urllib.parse.urlencode({"q": q, "rows": 200, "start": start})
@@ -290,7 +320,10 @@ def fetch_ckan():
         org = (p.get("organization") or {}).get("title", "") or ""
         title = p.get("title", "") or ""
         ward = next((w for w in WARDS if w in org), None) or next((w for w in WARDS if w in title), None)
-        if not ward or "観光" not in title + " " + (p.get("notes") or "")[:200]:
+        bunka = re.search(r"文化財|史跡|名所", title) and not re.search(r"埋蔵|包蔵|刊行|図書|平和史跡|統計|庭園の保存活用", title)
+        if not ward and org == "東京都教育庁" and bunka:
+            ward = "東京都"  # 都の文化財の一覧（23区の外の行は build.py で外す）
+        if not ward or not ("観光" in title + " " + (p.get("notes") or "")[:200] or bunka):
             continue
         files = []
         for r in p.get("resources", []):
@@ -298,7 +331,10 @@ def fetch_ckan():
             fmt = (r.get("format") or "").lower().strip(".")
             low = url.lower().split("?")[0]
             ext = next((e for e in ("csv", "xlsx", "xls", "json") if fmt == e or low.endswith("." + e)), None)
-            if not url or not ext:
+            if not url or not ext or re.search(r"刊行|図書|埋蔵|包蔵", (r.get("name") or "") + url):
+                continue
+            if not robots_ok(url):
+                log("  robots.txt で止められているので取らない:", ward, title, url)
                 continue
             name = "%s/%s.%s" % (p["name"], r["id"], ext)
             os.makedirs(os.path.join(OUT, "ckan", p["name"]), exist_ok=True)
