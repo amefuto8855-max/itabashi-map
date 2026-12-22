@@ -1,0 +1,36 @@
+name: 無料Wi-Fiの場所の試し作り
+# 公開中の地図には触らずに、位置の調べと試し作りだけをする（結果は wifi-probe ブランチの tools/wifispot/ に置く）
+on:
+  push:
+    branches: [wifi-probe]
+    paths: ['.github/workflows/wifispot-try.yml', 'tools/wifispot/places.tsv', 'tools/wifispot/build.py', 'tools/wifispot/sources.tsv']
+permissions:
+  contents: write
+concurrency:
+  group: wifispot-try
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wifi-probe
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+          path: _map
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/wifispot/build.py _map tools/wifispot/out.json 2>&1 | tee tools/wifispot/out.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/wifispot
+          git diff --cached --quiet && exit 0
+          git commit -qm "無料Wi-Fiの場所の試し作りの結果"
+          for i in 1 2 3; do git pull -q --rebase origin wifi-probe; if git push -q origin HEAD:wifi-probe; then exit 0; fi; sleep 5; done
+          exit 1
