@@ -1,0 +1,43 @@
+name: 板橋区の施設の無料Wi-Fiのデータを更新
+# 板橋区「公衆無線LAN（Wi-Fi）サービスの提供について」のページと、オープンデータ「公衆無線LANアクセスポイント一覧」から wifispot.json を作る
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/wifispot.yml', 'tools/wifispot/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wifispot-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 板橋区のページとオープンデータから地図用のデータを作る（wifispot.json）
+        run: python tools/wifispot/build.py . wifispot.json
+      - name: 変わっていれば反映する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wifispot.json
+          if git diff --cached --quiet; then echo "無料Wi-Fiのデータに変更はありません"; exit 0; fi
+          git commit -qm "板橋区の施設の無料Wi-Fiのデータを更新"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin machi
+            git rebase -q origin/machi
+            printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
+            git add manifest.json
+            git commit -qm "読み込む版の指定を更新"
+            if git push -q origin HEAD:machi; then exit 0; fi
+            git reset -q --hard HEAD~1
+            sleep 10
+          done
+          exit 1

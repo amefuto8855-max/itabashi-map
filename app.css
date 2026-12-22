@@ -777,3 +777,8 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-a2s-dots{display:flex;gap:7px}
 #itbM .c-a2s-dots i{width:8px;height:8px;border-radius:50%;background:#c4ccc7}
 #itbM .c-a2s-dots i.is-on{background:#0a7cff}
+#itbM .c-wf{display:grid;place-items:center;border-radius:50%;background:#3d6f9e;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.35)}
+#itbM .c-wf svg[aria-hidden="true"]{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;vertical-align:0}
+#itbM .c-wf svg .d{fill:#fff;stroke:none}
+#itbM .leaflet-marker-icon.c-wf{opacity:.94}
+#itbM .c-trsw-wf .c-wf{position:absolute;left:7px;top:7px;width:18px;height:18px}
