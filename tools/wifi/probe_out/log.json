@@ -1,182 +1,90 @@
 [
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_shinagawa.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_shinagawa.csv",
-  "type": "text/csv",
-  "bytes": 17799,
-  "file": "www.opendata.metro.tokyo.lg.jp/c5f3060b__shinagawa_bunkazai_shinagawa.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
+  "type": "application/json;charset=utf-8",
+  "bytes": 355333,
+  "file": "catalog.data.metro.tokyo.lg.jp/90baa3c8__api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_oosaki.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_oosaki.csv",
-  "type": "text/csv",
-  "bytes": 7077,
-  "file": "www.opendata.metro.tokyo.lg.jp/6abcd521__shinagawa_bunkazai_oosaki.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN&start=100",
+  "type": "application/json;charset=utf-8",
+  "bytes": 1811714,
+  "file": "catalog.data.metro.tokyo.lg.jp/8d4c562f__api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN_s.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_ooi.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E7%84%A1%E7%B7%9ALAN%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_ooi.csv",
-  "type": "text/csv",
-  "bytes": 9316,
-  "file": "www.opendata.metro.tokyo.lg.jp/57dc8ea3__shinagawa_bunkazai_ooi.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E7%84%A1%E7%B7%9ALAN%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88",
+  "type": "application/json;charset=utf-8",
+  "bytes": 681532,
+  "file": "catalog.data.metro.tokyo.lg.jp/c64d2ef2__api_3_action_package_search_rows_100_q_E7_84_A1_E7_B7_9ALAN_E3_82_A2_E3_82_AF_E.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_ebara.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=Wi-Fi",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_ebara.csv",
-  "type": "text/csv",
-  "bytes": 5411,
-  "file": "www.opendata.metro.tokyo.lg.jp/ea5864a3__shinagawa_bunkazai_ebara.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=Wi-Fi",
+  "type": "application/json;charset=utf-8",
+  "bytes": 56045,
+  "file": "catalog.data.metro.tokyo.lg.jp/7c05d9e0__api_3_action_package_search_rows_100_q_Wi-Fi.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_tokyoto.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E3%83%95%E3%83%AA%E3%83%BCWi-Fi",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_tokyoto.csv",
-  "type": "text/csv",
-  "bytes": 1658,
-  "file": "www.opendata.metro.tokyo.lg.jp/b4a7cadc__shinagawa_bunkazai_tokyoto.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=%E3%83%95%E3%83%AA%E3%83%BCWi-Fi",
+  "type": "application/json;charset=utf-8",
+  "bytes": 122789,
+  "file": "catalog.data.metro.tokyo.lg.jp/aa4f64f7__api_3_action_package_search_rows_100_q_E3_83_95_E3_83_AA_E3_83_BCWi-Fi.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_kuni.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=FREE%20Wi-Fi",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/bunkazai_kuni.csv",
-  "type": "text/csv",
-  "bytes": 654,
-  "file": "www.opendata.metro.tokyo.lg.jp/067c1fb8__shinagawa_bunkazai_kuni.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=FREE%20Wi-Fi",
+  "type": "application/json;charset=utf-8",
+  "bytes": 20739,
+  "file": "catalog.data.metro.tokyo.lg.jp/1f99bfd1__api_3_action_package_search_rows_100_q_FREE_20Wi-Fi.html"
  },
  {
-  "url": "https://www.city.chuo.lg.jp/documents/984/bunkazai.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=OpenRoaming",
   "status": 200,
-  "final": "https://www.city.chuo.lg.jp/documents/984/bunkazai.csv",
-  "type": "text/csv",
-  "bytes": 24711,
-  "file": "www.city.chuo.lg.jp/5e134de2__documents_984_bunkazai.csv_.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=OpenRoaming",
+  "type": "application/json;charset=utf-8",
+  "bytes": 230,
+  "file": "catalog.data.metro.tokyo.lg.jp/061a55cb__api_3_action_package_search_rows_100_q_OpenRoaming.html"
  },
  {
-  "url": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/bunka/cultural_property.files/131202_cultural_property.csv",
+  "url": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=WiFi",
   "status": 200,
-  "final": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/bunka/cultural_property.files/131202_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 75065,
-  "file": "www.city.nerima.tokyo.jp/fd2f187d__kusei_tokei_opendata_opendatasite_bunka_cultural_property.files_131202_cultural.html"
+  "final": "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search?rows=100&q=WiFi",
+  "type": "application/json;charset=utf-8",
+  "bytes": 230,
+  "file": "catalog.data.metro.tokyo.lg.jp/6b57f69d__api_3_action_package_search_rows_100_q_WiFi.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_02cultural_property.csv",
+  "url": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=Wi-Fi",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_02cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 27369,
-  "file": "www.opendata.metro.tokyo.lg.jp/aecd0b5c__chiyoda_131016_02cultural_property.csv_.html"
+  "final": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=Wi-Fi",
+  "type": "application/json;charset=utf-8",
+  "bytes": 2138124,
+  "file": "data.e-gov.go.jp/87bf14a4__data_api_3_action_package_search_rows_100_q_Wi-Fi.html"
  },
  {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_cultural_property.csv",
+  "url": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
   "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 12687,
-  "file": "www.opendata.metro.tokyo.lg.jp/9565b8d0__itabashi_131199_cultural_property.csv_.html"
+  "final": "https://data.e-gov.go.jp/data/api/3/action/package_search?rows=100&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN",
+  "type": "application/json;charset=utf-8",
+  "bytes": 4078476,
+  "file": "data.e-gov.go.jp/83328531__data_api_3_action_package_search_rows_100_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9A.html"
  },
  {
-  "url": "https://www.city.taito.lg.jp/kusei/online/opendata/iryo/bunkazai.files/20250314_bunkazai.csv",
+  "url": "https://data.bodik.jp/api/3/action/package_search?rows=50&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN%20%E6%9D%B1%E4%BA%AC%E9%83%BD",
   "status": 200,
-  "final": "https://www.city.taito.lg.jp/kusei/online/opendata/iryo/bunkazai.files/20250314_bunkazai.csv",
-  "type": "text/csv",
-  "bytes": 87484,
-  "file": "www.city.taito.lg.jp/20b53e0c__kusei_online_opendata_iryo_bunkazai.files_20250314_bunkazai.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 33411,
-  "file": "www.opendata.metro.tokyo.lg.jp/80182614__katsushika_131229_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89547_02.csv",
-  "status": 200,
-  "final": "https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/031/246/attach_89547_02.csv",
-  "type": "text/csv",
-  "bytes": 4175,
-  "file": "www.city.itabashi.tokyo.jp/99534c64___res_projects_default_project__page__001_031_246_attach_89547_02.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 48488,
-  "file": "www.opendata.metro.tokyo.lg.jp/29d8f433__edogawa_131237_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 77089,
-  "file": "www.opendata.metro.tokyo.lg.jp/20ed5bab__sumida_131075_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_002_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_002_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 483662,
-  "file": "www.opendata.metro.tokyo.lg.jp/3c5d6ab1__koto_131083_002_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 53700,
-  "file": "www.city.arakawa.tokyo.jp/dd9e571d__documents_23112_131181_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.city.suginami.tokyo.jp/documents/7581/131156_cultural_property.csv",
-  "status": 404
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 244987,
-  "file": "www.opendata.metro.tokyo.lg.jp/60137bb9__suisyoudataset_130001_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.city.shinjuku.lg.jp/content/000399966.csv",
-  "status": 200,
-  "final": "https://www.city.shinjuku.lg.jp/content/000399966.csv",
-  "type": "application/octet-stream",
-  "bytes": 233350,
-  "file": "www.city.shinjuku.lg.jp/c663a4f0__content_000399966.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_cultural_property.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_cultural_property.csv",
-  "type": "text/csv",
-  "bytes": 79811,
-  "file": "www.opendata.metro.tokyo.lg.jp/9091f6df__toyoshima_R4_cultural_property.csv_.html"
- },
- {
-  "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_30.csv",
-  "status": 200,
-  "final": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_30.csv",
-  "type": "text/csv",
-  "bytes": 3613,
-  "file": "www.city.taito.lg.jp/3585dbd0__kusei_online_opendata_seikatu_shisethutizujouhou.files_sisetu_30.csv_.html"
- },
- {
-  "url": "https://www.opendata.metro.tokyo.lg.jp/kyouiku/130001culturalproperty.csv",
-  "status": 200,
-  "final": "https://www.opendata.metro.tokyo.lg.jp/kyouiku/130001culturalproperty.csv",
-  "type": "text/csv",
-  "bytes": 9696,
-  "file": "www.opendata.metro.tokyo.lg.jp/9b2ef524__kyouiku_130001culturalproperty.csv_.html"
+  "final": "https://data.bodik.jp/api/3/action/package_search?rows=50&q=%E5%85%AC%E8%A1%86%E7%84%A1%E7%B7%9ALAN%20%E6%9D%B1%E4%BA%AC%E9%83%BD",
+  "type": "application/json;charset=utf-8",
+  "bytes": 213,
+  "file": "data.bodik.jp/ebdc24ca__api_3_action_package_search_rows_50_q_E5_85_AC_E8_A1_86_E7_84_A1_E7_B7_9ALAN_20.html"
  }
 ]

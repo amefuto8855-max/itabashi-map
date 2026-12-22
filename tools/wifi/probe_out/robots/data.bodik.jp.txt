@@ -1,0 +1,47 @@
+# ok
+# /etc/nginx/robots.txt
+
+# --------------------------------------------------
+# 全ボット共通のルール
+# --------------------------------------------------
+User-agent: *
+Disallow: /user/
+Disallow: /admin/
+Disallow: /_tracking
+# 検索・フィルタリング結果（無限クロール・DB負荷対策）
+Disallow: /dataset/*?*
+Disallow: /dataset?*
+# リビジョン履歴（CKAN特有の重い処理）
+Disallow: /revision/
+Disallow: /dataset/*/history
+
+# --------------------------------------------------
+# AI学習・検索エンジン（歓迎：標準的な速度を期待）
+# --------------------------------------------------
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: Applebot
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+# 1リクエストにつき2秒空けるよう依頼（Nginx側の1r/s設定より緩め）
+Crawl-delay: 2
+
+# --------------------------------------------------
+# 行儀が悪い、または負荷が高すぎるボット（制限）
+# --------------------------------------------------
+User-agent: Sogou web spider
+User-agent: Baiduspider
+User-agent: Bytespider
+User-agent: CCBot
+Crawl-delay: 20
+Disallow: /api/
+Disallow: /dataset/*?*
+
+# --------------------------------------------------
+# データ活用ボット（データ取得を優先）
+# --------------------------------------------------
+User-agent: DataForSeoBot
+Crawl-delay: 5
