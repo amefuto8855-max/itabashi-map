@@ -1,4 +1,2 @@
-https://www.ginza-renoir.co.jp/shopsearch/shopsearch.json
-https://shop.pronto.co.jp/detail/46/
-https://search.freshnessburger.co.jp/detail/3031509/
-https://shop.tullys.co.jp/saitama
+https://www.city.itabashi.tokyo.jp/_res/projects/default_project/_page_/001/010/232/attach_96086.csv
+https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html
