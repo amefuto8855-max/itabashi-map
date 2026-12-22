@@ -1,114 +1,234 @@
 [
  {
-  "url": "https://www.city.chiyoda.lg.jp/documents/13449/wi-fi-kyoten.pdf",
+  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/facility/",
   "status": 200,
-  "final": "https://www.city.chiyoda.lg.jp/documents/13449/wi-fi-kyoten.pdf",
-  "type": "application/pdf",
-  "bytes": 289956,
-  "file": "www.city.chiyoda.lg.jp/60f3276a__documents_13449_wi-fi-kyoten.pdf_.html"
- },
- {
-  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/index.html",
-  "status": 200,
-  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/index.html",
+  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/facility/",
   "type": "text/html",
-  "bytes": 29973,
-  "file": "policies.env.go.jp/af1795de__national-garden_shinjukugyoen_guide_index.html_.html"
+  "bytes": 64351,
+  "file": "policies.env.go.jp/ec590989__national-garden_shinjukugyoen_facility__.html"
  },
  {
-  "url": "https://policies.env.go.jp/national-garden/kokyogaien/index.html",
+  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/information/",
+  "status": 200,
+  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/information/",
+  "type": "text/html",
+  "bytes": 38748,
+  "file": "policies.env.go.jp/ce2d80fd__national-garden_shinjukugyoen_guide_information__.html"
+ },
+ {
+  "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/ud/",
+  "status": 200,
+  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/guide/ud/",
+  "type": "text/html",
+  "bytes": 30655,
+  "file": "policies.env.go.jp/13eefaf5__national-garden_shinjukugyoen_guide_ud__.html"
+ },
+ {
+  "url": "https://fng.or.jp/shinjuku/guide/",
+  "status": 200,
+  "final": "https://fng.or.jp/shinjuku/guide/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 49559,
+  "file": "fng.or.jp/a570e0e1__shinjuku_guide__.html"
+ },
+ {
+  "url": "https://fng.or.jp/shinjuku/place/",
+  "status": 200,
+  "final": "https://fng.or.jp/shinjuku/place/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 51745,
+  "file": "fng.or.jp/566244ac__shinjuku_place__.html"
+ },
+ {
+  "url": "https://fng.or.jp/koukyo/place/rest/",
+  "status": 200,
+  "final": "https://fng.or.jp/koukyo/place/rest/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 43615,
+  "file": "fng.or.jp/5964179e__koukyo_place_rest__.html"
+ },
+ {
+  "url": "https://www.env.go.jp/garden/kokyogaien/2_guide/guide.html",
+  "status": 200,
+  "final": "https://www.env.go.jp/garden/kokyogaien/2_guide/guide.html",
+  "type": "text/html",
+  "bytes": 12513,
+  "file": "www.env.go.jp/5db7328c__garden_kokyogaien_2_guide_guide.html_.html"
+ },
+ {
+  "url": "https://www.env.go.jp/garden/kokyogaien/2_guide/ud.html",
+  "status": 200,
+  "final": "https://www.env.go.jp/garden/kokyogaien/2_guide/ud.html",
+  "type": "text/html",
+  "bytes": 12204,
+  "file": "www.env.go.jp/665f7613__garden_kokyogaien_2_guide_ud.html_.html"
+ },
+ {
+  "url": "https://www.nact.jp/information/qa/",
+  "status": 200,
+  "final": "https://www.nact.jp/information/qa/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 32116,
+  "file": "www.nact.jp/361f1087__information_qa__.html"
+ },
+ {
+  "url": "https://www.nact.jp/information/floormap/",
+  "status": 200,
+  "final": "https://www.nact.jp/information/floormap/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 19378,
+  "file": "www.nact.jp/d551be87__information_floormap__.html"
+ },
+ {
+  "url": "https://www.nact.jp/en/info.html",
+  "status": 200,
+  "final": "https://www.nact.jp/en/info.html",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 29541,
+  "file": "www.nact.jp/b95a15e8__en_info.html_.html"
+ },
+ {
+  "url": "https://www.showakan.go.jp/faq/",
+  "status": 200,
+  "final": "https://www.showakan.go.jp/faq/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 59583,
+  "file": "www.showakan.go.jp/57661fc8__faq__.html"
+ },
+ {
+  "url": "https://www.showakan.go.jp/information/floor/",
+  "status": 200,
+  "final": "https://www.showakan.go.jp/information/floor/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 57318,
+  "file": "www.showakan.go.jp/a2b6d32a__information_floor__.html"
+ },
+ {
+  "url": "https://www.heiwakinen.go.jp/goriyou/faq/",
+  "status": 200,
+  "final": "https://www.heiwakinen.go.jp/goriyou/faq/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 283335,
+  "file": "www.heiwakinen.go.jp/beed9251__goriyou_faq__.html"
+ },
+ {
+  "url": "https://www.shokeikan.go.jp/contact/faq",
+  "status": 200,
+  "final": "https://www.shokeikan.go.jp/contact/faq",
+  "type": null,
+  "bytes": 43253,
+  "file": "www.shokeikan.go.jp/98d2d478__contact_faq_.html"
+ },
+ {
+  "url": "https://www.npb.go.jp/museum/about/faq.html",
+  "status": 200,
+  "final": "https://www.npb.go.jp/museum/about/faq.html",
+  "type": "text/html",
+  "bytes": 24407,
+  "file": "www.npb.go.jp/86f4249d__museum_about_faq.html_.html"
+ },
+ {
+  "url": "https://www.tokyorinkai-koen.jp/qaa/",
+  "status": 200,
+  "final": "https://www.tokyorinkai-koen.jp/qaa/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 66260,
+  "file": "www.tokyorinkai-koen.jp/5fdf9715__qaa__.html"
+ },
+ {
+  "url": "https://www.tokyorinkai-koen.jp/info/",
+  "status": 200,
+  "final": "https://www.tokyorinkai-koen.jp/info/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 55720,
+  "file": "www.tokyorinkai-koen.jp/ba39d324__info__.html"
+ },
+ {
+  "url": "https://www.archives.go.jp/guide/faq.html",
+  "status": 200,
+  "final": "https://www.archives.go.jp/guide/faq.html",
+  "type": "text/html",
+  "bytes": 51626,
+  "file": "www.archives.go.jp/b7eeb904__guide_faq.html_.html"
+ },
+ {
+  "url": "https://www.jma.go.jp/jma/menu/shisetsu.html",
+  "status": 200,
+  "final": "https://www.jma.go.jp/jma/menu/shisetsu.html",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 5332,
+  "file": "www.jma.go.jp/35a4190c__jma_menu_shisetsu.html_.html"
+ },
+ {
+  "url": "https://library.city.tokyo-nakano.lg.jp/guide/inside.html",
+  "status": 200,
+  "final": "https://library.city.tokyo-nakano.lg.jp/guide/inside.html",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 41750,
+  "file": "library.city.tokyo-nakano.lg.jp/84598f84__guide_inside.html_.html"
+ },
+ {
+  "url": "https://library.city.tokyo-nakano.lg.jp/facility/",
+  "status": 200,
+  "final": "https://library.city.tokyo-nakano.lg.jp/facility/",
+  "type": "text/html; charset=UTF-8",
+  "bytes": 22953,
+  "file": "library.city.tokyo-nakano.lg.jp/3feef86f__facility__.html"
+ },
+ {
+  "url": "https://www.city.kita.lg.jp/living/community/1002262/1002371/1002372.html",
+  "status": 200,
+  "final": "https://www.city.kita.lg.jp/living/community/1002262/1002371/1002372.html",
+  "type": "text/html",
+  "bytes": 65513,
+  "file": "www.city.kita.lg.jp/9d14347b__living_community_1002262_1002371_1002372.html_.html"
+ },
+ {
+  "url": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/open-data.html",
+  "status": 200,
+  "final": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/open-data.html",
+  "type": "text/html",
+  "bytes": 101021,
+  "file": "www.city.ota.tokyo.jp/bb3374ce__kuseijoho_opendata_open-data.html_.html"
+ },
+ {
+  "url": "https://www.city.kita.lg.jp/city-information/policy/1018355/1011917/index.html",
+  "status": 200,
+  "final": "https://www.city.kita.lg.jp/city-information/policy/1018355/1011917/index.html",
+  "type": "text/html",
+  "bytes": 49027,
+  "file": "www.city.kita.lg.jp/03800951__city-information_policy_1018355_1011917_index.html_.html"
+ },
+ {
+  "url": "https://www.city.sumida.lg.jp/sisetu_info/kuyakusyo/sumidakuyakusyo.html",
+  "status": 200,
+  "final": "https://www.city.sumida.lg.jp/sisetu_info/kuyakusyo/sumidakuyakusyo.html",
+  "type": "text/html",
+  "bytes": 62807,
+  "file": "www.city.sumida.lg.jp/80c4f553__sisetu_info_kuyakusyo_sumidakuyakusyo.html_.html"
+ },
+ {
+  "url": "https://www.library.sumida.tokyo.jp/",
   "status": 403
  },
  {
-  "url": "https://www.env.go.jp/garden/shinjukugyoen/index.html",
+  "url": "https://www.kunaicho.go.jp/event/higashigyoen/higashigyoen.html",
   "status": 200,
-  "final": "https://policies.env.go.jp/national-garden/shinjukugyoen/index.html",
+  "final": "https://www.kunaicho.go.jp/visit/higashigyoen/index.html",
   "type": "text/html",
-  "bytes": 37655,
-  "file": "www.env.go.jp/0332f3e1__garden_shinjukugyoen_index.html_.html"
+  "bytes": 49459,
+  "file": "www.kunaicho.go.jp/7d3e70b7__event_higashigyoen_higashigyoen.html_.html"
  },
  {
-  "url": "https://www.env.go.jp/garden/kokyogaien/index.html",
+  "url": "https://www.nich.go.jp/",
   "status": 200,
-  "final": "https://www.env.go.jp/garden/kokyogaien/index.html",
-  "type": "text/html",
-  "bytes": 17061,
-  "file": "www.env.go.jp/6240ad3a__garden_kokyogaien_index.html_.html"
- },
- {
-  "url": "https://fng.or.jp/shinjuku/",
-  "status": 200,
-  "final": "https://fng.or.jp/shinjuku/",
+  "final": "https://www.nich.go.jp/",
   "type": "text/html; charset=UTF-8",
-  "bytes": 52078,
-  "file": "fng.or.jp/8e21baec__shinjuku__.html"
+  "bytes": 92851,
+  "file": "www.nich.go.jp/a4953c1a___.html"
  },
  {
-  "url": "https://fng.or.jp/koukyo/",
-  "status": 200,
-  "final": "https://fng.or.jp/koukyo/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 51247,
-  "file": "fng.or.jp/af9400a2__koukyo__.html"
- },
- {
-  "url": "https://www.nact.jp/",
-  "status": 200,
-  "final": "https://www.nact.jp/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 34090,
-  "file": "www.nact.jp/bea0a423___.html"
- },
- {
-  "url": "https://www.nact.jp/info.html",
+  "url": "https://www.ndl.go.jp/tokyo/service",
   "status": 404
- },
- {
-  "url": "https://www.nact.jp/visit/",
-  "status": 404
- },
- {
-  "url": "https://www.city.edogawa.tokyo.jp/e004/kuseijoho/opendata/shisetsu.html",
-  "status": 404
- },
- {
-  "url": "https://www.city.ota.tokyo.jp/kuseijoho/opendata/opendata_ichiran.html",
-  "status": 404
- },
- {
-  "url": "https://www.city.taito.lg.jp/kusei/online/wifi/index.html",
-  "status": 404
- },
- {
-  "url": "https://www.city.taito.lg.jp/bunka_kanko/kankoinfo/info/wi-fi.html",
-  "status": 404
- },
- {
-  "url": "https://www.city.sumida.lg.jp/sisetu_info/setsubi_kinou/kosyumusenlan.html",
-  "status": 404
- },
- {
-  "url": "https://jsite.mhlw.go.jp/tokyo-hellowork/",
-  "status": 200,
-  "final": "https://jsite.mhlw.go.jp/tokyo-hellowork/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 69657,
-  "file": "jsite.mhlw.go.jp/705d0ce6__tokyo-hellowork__.html"
- },
- {
-  "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/home.html",
-  "status": 200,
-  "final": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/home.html",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 69740,
-  "file": "jsite.mhlw.go.jp/5296358d__tokyo-roudoukyoku_home.html_.html"
- },
- {
-  "url": "https://www.haneda-tokyo-access.com/",
-  "status": 200,
-  "final": "https://www.haneda-tokyo-access.com/en/",
-  "type": "text/html; charset=UTF-8",
-  "bytes": 68689,
-  "file": "www.haneda-tokyo-access.com/cb5c41d7___.html"
  }
 ]
