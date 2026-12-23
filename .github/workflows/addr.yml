@@ -1,0 +1,33 @@
+name: 住所の街区ごとの位置（位置の点検用）を取る
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/addr.yml', 'tools/addr/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: addr-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 国土交通省の位置参照情報（街区レベル）を取る
+        run: python tools/addr/fetch.py "$RUNNER_TEMP/raw"
+      - name: addr-src ブランチに残す
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          git init -q -b addr-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "住所の街区ごとの位置（$(TZ=Asia/Tokyo date +%F)）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:addr-src
