@@ -101,6 +101,22 @@ def gone_status(o, d):
     return ""
 
 
+def osu_lib(why):
+    """代表する図書館の説明から、カードのひとこと（15文字まで）と説明を作る"""
+    w = why.strip().rstrip("。")
+    m = re.match(r"^(.{1,6}?[区市町村])の図書館の(中央館|本館)です$", w) or re.match(r"^(.{1,6}?[区市町村])立図書館の(中央館|本館)です$", w)
+    if m:
+        return m.group(1) + "の図書館の" + m.group(2), ""
+    m = re.match(r"^(.{1,7}?[区市町村])を代表する図書館です$", w)
+    if m:
+        return m.group(1) + "を代表する図書館", ""
+    for key, h in (("22:00まで", "平日は22時まで開いている"), ("赤レンガ倉庫", "赤レンガ倉庫の中央図書館"), ("カフェもある", "カフェもある中央図書館"),
+                   ("いちばん大きい館", "区立でいちばん大きい図書館"), ("和光市本町", "和光市本町の市立図書館"), ("郷土博物館", "3階に郷土博物館がある")):
+        if key in w:
+            return h, w
+    return re.sub(r"です$", "", w)[:15], ""
+
+
 def main():
     D, K = load(DATA), load(KANKO)
     M = D["meta"]
@@ -547,44 +563,79 @@ def main():
         idx_out["lf"] = {"src": src_all}
     q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"], o.get("sk", "")) if x)] for o in items]
 
-    # ---- おすすめの場所（pick.json）：地図を開いたときのカードで、2つの一覧（23区の100か所・板橋区の公共施設）を交互に出す ----
+    # ---- おすすめの場所（pick.json）：数秒ごとに切り替わるカードと、パネルの「今日のおすすめ」 ----
+    # pick.json・pick_itb.json は、地図のピンの段（pk）と、23区の特に行くべき100か所・板橋区のおすすめ公共施設の一覧
+    # osu.json は、カードに書く文（ひとこと h・説明 s）と、行事・見頃の時期（ev）、休みの日（c）
     picks = None
-    if os.path.exists(os.path.join(here, "pick.json")):
+    if os.path.exists(os.path.join(here, "osu.json")):
         km = {}
         for cand in (os.path.join(OUT, "kanko_more.json"), os.path.join(os.path.dirname(os.path.abspath(KANKO)), "kanko_more.json")):
             if os.path.exists(cand):
                 km = load(cand).get("items", {})
                 break
-        picks = []
-        for fn, title in (("pick.json", "特に行くべき100か所"), ("pick_itb.json", "板橋区のおすすめ公共施設")):
+        flag = {}
+        for bit, fn in ((1, "pick.json"), (2, "pick_itb.json")):
             pth = os.path.join(here, fn)
             if not os.path.exists(pth):
                 continue
-            src_l = load(pth)
-            rows = []
-            for iid, why, tier in src_l["items"]:
+            for iid, why, tier in load(pth)["items"]:
                 o = by_id.get(iid)
                 if not o:
                     print("おすすめの場所が見つかりません", iid)
                     continue
                 if not o.get("pk"):
                     o["pk"] = tier  # 両方の一覧にある場所は、先の一覧（23区の100か所）の段を残す
-                ph = (km.get(iid) or {}).get("p")
-                rows.append([iid, o["n"], areas[o["a"]], why, tier, ph or 0, o["c"]])
-            picks.append({"t": src_l.get("t") or title, "items": rows})
-            print("おすすめの場所", src_l.get("t") or title, len(rows), "（写真あり", sum(1 for r in rows if r[5]), "）")
-        # 足したデータの一覧（区・市・町・村を代表する図書館）：図書館を絞り込んでいるときのカード。地図の段（pk）は変えない。位置（y, x）も付ける
+                flag[iid] = flag.get(iid, 0) | bit
+        OSU = load(os.path.join(here, "osu.json"))
+
+        def osu_row(iid, h, s, nm="", c=None, nt=0, lib_ok=False):
+            o = by_id.get(iid)
+            if not o:
+                print("おすすめの場所が見つかりません", iid)
+                return None
+            if o.get("st") and o["st"] != "一部休止":
+                print("休館などのため、おすすめから外します", o["n"], o["st"])
+                return None
+            if not isinstance(o.get("y"), (int, float)) and not lib_ok:
+                return None
+            name = nm or re.sub(r"（[^）]*）", "", o["n"]).strip() or o["n"]
+            ph = (km.get(iid) or {}).get("p")
+            return [iid, name, areas[o["a"]], o["c"], pos5(o.get("y")), pos5(o.get("x")), flag.get(iid, 0), h, s, ph or 0, c or 0, nt or 0, osu_st(o)]
+
+        def pos5(v):
+            return round(v, 5) if isinstance(v, (int, float)) else None
+
+        def osu_st(o):
+            """最寄駅と徒歩の分（公式の案内があればそのとおり、なければ直線距離から出した目安）。遠い場所は出さない"""
+            for k, v in o.get("sp", []):
+                if labels[k] == "最寄駅":
+                    m = re.search(r"「([^」]+)」[^／]*?(?:徒歩|下車)\s*約?(\d+)分", v or "")
+                    if m:
+                        return re.sub(r"駅$", "", re.sub(r"〈[^〉]*〉", "", m.group(1))) + "駅 徒歩" + m.group(2) + "分"
+            sd = o.get("sd")
+            if sd and sd[0] and sd[1] <= 2000:
+                return re.sub(r"駅$", "", str(sd[0])) + "駅 徒歩" + str(max(1, -(-int(sd[1]) // 80))) + "分"
+            tw = o.get("t") or ""
+            return "" if re.search(r"区内|市内|町内|村内|^$", tw) else tw
+        rows, at = [], {}
+        for r in OSU["items"]:
+            w = osu_row(r["id"], r["h"], r["s"], r.get("nm", ""), r.get("c"), r.get("nt", 0))
+            if w:
+                at[r["id"]] = len(rows)
+                rows.append(w)
+        evs = [[at[e[0]]] + e[1:] for e in OSU["ev"] if e[0] in at]
+        picks = {"v": 3, "it": rows, "ev": evs}
+        print("おすすめの場所", len(rows), "（ひとことあり", sum(1 for r in rows if r[7]), "写真あり", sum(1 for r in rows if r[9]), "）行事と見頃", len(evs))
+        # 区・市・町・村を代表する図書館：図書館を絞り込んでいるときのおすすめ
         for ex in ext_picks:
-            rows = []
+            lib = []
             for iid, why in ex["items"]:
-                o = by_id.get(iid)
-                if not o:
-                    print("おすすめの場所が見つかりません", iid)
-                    continue
-                ph = (km.get(iid) or {}).get("p")
-                rows.append([iid, o["n"], areas[o["a"]], why, 0, ph or 0, o["c"], o.get("y"), o.get("x")])
-            picks.append({"t": ex["t"], "k": ex.get("k", ""), "items": rows})
-            print("おすすめの場所", ex["t"], len(rows))
+                h, s = osu_lib(why)
+                w = osu_row(iid, h, s, "", {"n": [1228, 104]}, 19, True)
+                if w:
+                    lib.append(w)
+            picks[ex.get("k") or "lib"] = {"t": ex["t"], "it": lib}
+            print("おすすめの場所", ex["t"], len(lib))
 
     # ---- 書き出す（全部を作り終えてから。途中で失敗したときに、ファイルどうしが食い違わないように） ----
     def dump(path, obj):
@@ -596,7 +647,7 @@ def main():
     dump(os.path.join(OUT, "q.json"), {"v": 2, "q": q})
     dump(os.path.join(OUT, "idx.json"), idx_out)
     if picks is not None:
-        dump(os.path.join(OUT, "pick.json"), {"v": 2, "lists": picks, "items": picks[0]["items"] if picks else []})
+        dump(os.path.join(OUT, "pick.json"), picks)
     for f in os.listdir(os.path.join(OUT, "d")):
         if f.endswith(".json") and f[:-5] not in files:
             os.remove(os.path.join(OUT, "d", f))
