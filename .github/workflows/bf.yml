@@ -1,0 +1,36 @@
+name: バリアフリー設備のデータを更新
+on:
+  push:
+    branches: [machi]
+    paths: ['.github/workflows/bf.yml', 'tools/bf/fetch.py']
+  schedule:
+    - cron: '20 18 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bf-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: machi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 板橋区のオープンデータ（いたばしバリアフリーマップ）を取る
+        run: python tools/bf/fetch.py "$RUNNER_TEMP/raw"
+      - name: 地図で使う列だけを bf-src ブランチに残す
+        run: |
+          cd "$RUNNER_TEMP/raw"
+          printf '%s\n' "板橋区「いたばしバリアフリーマップ　どこでも誰でもおでかけマップ」のオープンデータ（CC BY 4.0）から、地図で使う列（名前・住所・位置・備考・設備の有無）だけを残したものです。" "https://www.city.itabashi.tokyo.jp/bousai/universal/1006127.html" > README.txt
+          git init -q -b bf-src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "バリアフリー設備の元データ（$(TZ=Asia/Tokyo date +%F)）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:bf-src
