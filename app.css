@@ -787,3 +787,96 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-wf.is-lim svg .d{fill:#3d6f9e}
 #itbM i.c-wf{display:inline-grid;width:15px;height:15px;margin:0 3px;vertical-align:-3px}
 #itbM .c-trsw-wf .c-wf{position:absolute;left:7px;top:7px;width:18px;height:18px}
+/* ===== 東京23区の豆知識：場所ごとの豆知識・行事・老舗・歩いて行ける場所と、豆知識のページ ===== */
+#itbM .c-mm{margin:16px 0 0}
+#itbM .c-mm-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:calc(15px*var(--tz,1));font-weight:900;line-height:1.45;color:var(--ink)}
+#itbM .c-mm-h svg[aria-hidden="true"]{color:var(--forest)}
+#itbM .c-mm-h small{font-size:calc(12px*var(--tz,1));font-weight:500;color:var(--ink2)}
+#itbM .c-mm.is-fact{padding:12px 14px 13px;border-radius:14px;background:#fdf6e3}
+#itbM .c-mm.is-fact .c-mm-h svg[aria-hidden="true"],#itbM .c-mm-q svg[aria-hidden="true"]{color:#8a6a00}
+#itbM .c-mm-l{display:grid;gap:5px;margin:7px 0 0}
+#itbM .c-mm-l li{position:relative;padding-left:15px;font-size:calc(14.5px*var(--tz,1));line-height:1.75}
+#itbM .c-mm-l li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ink3)}
+#itbM .c-mm.is-fact .c-mm-l li::before{background:#c79a1b}
+#itbM .c-mm-l.is-num{counter-reset:mm}
+#itbM .c-mm-l.is-num li{counter-increment:mm;padding-left:28px}
+#itbM .c-mm-l.is-num li::before{content:counter(mm);left:0;top:.3em;width:19px;height:19px;background:var(--panel);font-size:calc(11.5px*var(--tz,1));font-weight:900;line-height:19px;text-align:center;color:var(--ink)}
+#itbM .c-mm-p{margin:6px 0 0;font-size:calc(14px*var(--tz,1));line-height:1.75}
+#itbM .c-mm-src{margin:12px 0 0;font-size:calc(11.5px*var(--tz,1));line-height:1.7;color:var(--ink2)}
+#itbM .c-mm-src a{text-decoration:underline;text-underline-offset:2px}
+#itbM .c-mmk,#itbM button.c-mmk{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#itbM .c-mmk:hover{color:var(--forest2);text-decoration-thickness:2px}
+#itbM .c-mm-e{display:grid;gap:10px;margin:8px 0 0}
+#itbM .c-mm-e li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:start;font-size:calc(14px*var(--tz,1));line-height:1.65}
+#itbM .c-mm-m{display:grid;justify-items:center;padding:4px 4px 5px;border-radius:10px;background:var(--panel);font-size:calc(13px*var(--tz,1));font-weight:900;line-height:1.35;text-align:center}
+#itbM .c-mm-m small{font-size:calc(11px*var(--tz,1));font-weight:700}
+#itbM .c-mm-m.is-near{background:var(--forest);color:#fff}
+#itbM .c-mm-tx{display:grid;gap:1px;justify-items:start;min-width:0}
+#itbM .c-mm-tx b{font-weight:900}
+#itbM .c-mm-tx .c-mmk{margin-top:2px;font-size:calc(13px*var(--tz,1));text-align:left}
+#itbM .c-mm-s{display:grid;gap:7px;margin:7px 0 0}
+#itbM .c-mm-s li{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;font-size:calc(14.5px*var(--tz,1));line-height:1.6}
+#itbM .c-mm-w{font-size:calc(12.5px*var(--tz,1));color:var(--ink2)}
+#itbM .c-mm-n{flex:1 0 100%;font-size:calc(13px*var(--tz,1));line-height:1.6;color:var(--ink)}
+#itbM .c-mm-more{margin:8px 0 0}
+#itbM .c-mm-more>summary{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px 0 14px;border-radius:999px;background:var(--panel);font-size:calc(13px*var(--tz,1));font-weight:700;line-height:1.4;cursor:pointer;list-style:none}
+#itbM .c-mm-more>summary::-webkit-details-marker{display:none}
+#itbM .c-mm-more>summary:hover{background:var(--fwash)}
+#itbM .c-mm-more>summary svg[aria-hidden="true"]{width:15px;height:15px;transform:rotate(90deg);transition:transform .15s}
+#itbM .c-mm-more[open]>summary svg[aria-hidden="true"]{transform:rotate(-90deg)}
+#itbM .c-mm-g{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}
+#itbM .c-mm-go{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-height:38px;padding:7px 14px;border-radius:19px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:calc(13.5px*var(--tz,1));font-weight:700;line-height:1.5;text-align:left}
+#itbM .c-mm-go:hover{box-shadow:inset 0 0 0 2px var(--forest);color:var(--forest2)}
+#itbM .c-mm-go small{font-size:calc(12px*var(--tz,1));font-weight:500;color:var(--ink2)}
+#itbM .c-mm-r{display:grid;gap:6px;margin:8px 0 0}
+#itbM .c-mm-r li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;font-size:calc(14.5px*var(--tz,1));line-height:1.6}
+#itbM .c-mm-r b,#itbM .c-mm-k b{flex:none;min-width:2.7em;font-weight:900;color:#8a6a00}
+#itbM .c-mm-r small{font-size:calc(13px*var(--tz,1));color:var(--ink2)}
+#itbM .c-mm-k{margin:6px 0 0}
+#itbM .c-mm-k li{display:flex;align-items:baseline;gap:9px;padding:6px 0;border-bottom:1px solid var(--line);font-size:calc(14.5px*var(--tz,1));line-height:1.55}
+#itbM .c-mm-k li:last-child{border-bottom:0}
+#itbM .c-mm-k li>span{margin-left:auto;font-weight:700}
+#itbM .c-mm-y{margin:6px 0 0}
+#itbM .c-mm-y li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:calc(14px*var(--tz,1));line-height:1.7}
+#itbM .c-mm-y li:last-child{border-bottom:0}
+#itbM .c-mm-y b{font-weight:900}
+#itbM .c-mm-d{margin:6px 0 0}
+#itbM .c-mm-d>div{padding:6px 0;border-bottom:1px solid var(--line)}
+#itbM .c-mm-d>div:last-child{border-bottom:0}
+#itbM .c-mm-d dt{font-size:calc(14px*var(--tz,1));font-weight:900}
+#itbM .c-mm-d dd{font-size:calc(13.5px*var(--tz,1));line-height:1.7;color:var(--ink2)}
+#itbM .c-mm-ms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0 0}
+#itbM button.c-mm-mb{display:grid;place-content:center;justify-items:center;min-height:42px;border-radius:12px;background:var(--panel);font-size:calc(13.5px*var(--tz,1));font-weight:700;line-height:1.25;text-align:center}
+#itbM button.c-mm-mb:hover{background:var(--fwash)}
+#itbM button.c-mm-mb[aria-pressed="true"]{background:var(--ink);color:#fff}
+#itbM .c-mm-mb small{font-size:calc(10px*var(--tz,1));font-weight:700}
+#itbM .c-mm-t{display:grid;gap:8px;margin:8px 0 0}
+#itbM .c-mm-t li{display:grid;gap:0;padding:9px 12px;border-radius:12px;background:var(--panel);font-size:calc(13.5px*var(--tz,1));line-height:1.65}
+#itbM .c-mm-t b{font-size:calc(14.5px*var(--tz,1));font-weight:900}
+#itbM .c-mm-yen{font-weight:700;color:var(--forest2)}
+#itbM .c-mm-tix{margin:14px 0 0}
+#itbM .c-mm-tel{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 0}
+#itbM .c-mm-tel a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--forest);color:#fff;font-size:calc(15px*var(--tz,1));font-weight:900}
+#itbM .c-mm-tel a:hover{background:var(--forest2)}
+#itbM .c-mm-help{padding:0 0 12px;border-bottom:1px solid var(--line)}
+/* 豆知識のページ：種類のボタンと、区を選ぶ欄 */
+#itbM .c-mmp-tabs{display:flex;gap:7px;margin:12px -18px 0;padding:2px 18px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#itbM .c-mmp-tabs::-webkit-scrollbar{display:none}
+#itbM .c-mmp-tabs .c-gc-chip{flex:none;min-height:38px;white-space:nowrap}
+#itbM .c-mmp-tabs.is-home{flex-wrap:wrap;margin:10px 0 0;padding:0;overflow:visible}
+#itbM .c-mmp-tabs.is-home .c-gc-chip{min-height:36px}
+#itbM .c-mmp-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0}
+#itbM .c-mmp-sel{position:relative;display:inline-flex;align-items:center}
+#itbM select.c-mmsel{appearance:none;-webkit-appearance:none;margin:0;min-height:44px;padding:0 38px 0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:max(16px,calc(16px*var(--tz,1)));font-weight:900;line-height:1.4;cursor:pointer}
+#itbM .c-mmp-sel svg[aria-hidden="true"]{position:absolute;right:12px;top:50%;width:16px;height:16px;transform:translateY(-50%) rotate(90deg);pointer-events:none}
+#itbM .c-mmp-g{font-size:calc(13px*var(--tz,1));font-weight:700;color:var(--ink2)}
+#itbM .c-mmp-top+.c-mm-l{margin-top:12px}
+#itbM .c-mmp-map{width:100%;margin-top:18px}
+/* 最初の画面の「今日の豆知識」 */
+#itbM .c-sb-mm .c-mm{margin:0}
+#itbM .c-mm-q{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;font-size:calc(15px*var(--tz,1));line-height:1.5}
+#itbM .c-mm-q svg[aria-hidden="true"]{align-self:center}
+#itbM .c-mm-q b{font-weight:900}
+#itbM .c-mm-q small{font-size:calc(12px*var(--tz,1));color:var(--ink2)}
+#itbM .c-mm-cal{width:100%;margin:0 0 12px}
+#itbM .c-sb-mm{margin:16px 0 0}

@@ -227,6 +227,26 @@ def main():
         by_id[x["i"]] = x
         n_add += 1
     print("足した場所", n_add)
+    # ---- 東京23区の豆知識に合わせて足した場所（tools/mame/pins.json の add）。書き方は add.json と同じ ----
+    mm_p = os.path.join(os.path.dirname(here), "mame", "pins.json")
+    MM = load(mm_p) if os.path.exists(mm_p) else {}
+    n_mm = 0
+    for e in MM.get("add", []):
+        if e["i"] in by_id:
+            print("足す場所が、もうあります", e["i"])
+            continue
+        x = {k: v for k, v in e.items() if k not in ("a", "tg", "sp")}
+        x["a"] = idx(ai, areas, e["a"])
+        x["tg"] = [idx(ti, tags, t) for t in e.get("tg", [])]
+        x["sp"] = [[idx(li, labels, lab), txt] for lab, txt in e.get("sp", [])]
+        items.append(x)
+        by_id[x["i"]] = x
+        n_mm += 1
+    if n_mm:
+        cats.setdefault("29", {"name": "買い物の場所", "short": "買い物", "icon": "bag", "color": "#00838f"})
+        cats.setdefault("30", {"name": "ホテル・旅館", "short": "ホテル", "icon": "bed", "color": "#1565c0"})
+        subs.update({"29-1": "商業施設・百貨店", "29-2": "老舗の店", "30-1": "ホテル・旅館"})
+    print("豆知識に合わせて足した場所", n_mm)
     # ---- 上書き（extra.json）：公式ページで調べた時間・休み・料金・最寄駅など。項目名で書く ----
     ex_p = os.path.join(here, "extra.json")
     n_ex = 0
@@ -263,6 +283,42 @@ def main():
                 o[k] = e[k]
         n_ex += 1
     print("上書きした場所", n_ex)
+    # ---- 東京23区の豆知識（tools/mame/pins.json の on）：もうあるピンに、足りない行（最寄駅・2023年5月の案内）・タグと、
+    #      豆知識の印（mk）・行事の月（em）・検索の言葉（sk）を足す。豆知識の文は mame.json にある ----
+    n_on = 0
+    if MM:
+        rank[idx(li, labels, "2023年5月の案内")] = rank.get(li.get("料金"), 5) + 0.5
+    for iid, e in MM.get("on", {}).items():
+        o = by_id.get(iid)
+        if not o:
+            print("豆知識を足す場所が見つかりません", iid)
+            continue
+        have = {r[0] for r in o.get("sp", [])}
+        new = [[idx(li, labels, lab), txt] for lab, txt in e.get("sp", [])]
+        new = [r for r in new if r[0] not in have]
+        if new:
+            o["sp"] = list(o.get("sp", [])) + new
+            o["sp"].sort(key=lambda r: rank.get(r[0], rank.get(li.get("補足"), 90) - 0.5))
+        for nm in e.get("tg", []):
+            t = idx(ti, tags, nm)
+            if t not in o.get("tg", []):
+                o["tg"] = list(o.get("tg", [])) + [t]
+        for k in ("mk", "em", "sk", "dk"):
+            if e.get(k):
+                o[k] = e[k]
+        ut = {ti.get(nm) for nm in e.get("untag", [])}
+        if ut:
+            o["tg"] = [t for t in o.get("tg", []) if t not in ut]
+        for k, v in (e.get("set") or {}).items():
+            o[k] = idx(ai, areas, v) if k == "a" else v
+        for k in e.get("del", []):
+            o.pop(k, None)
+        if e.get("pos"):
+            o["y"], o["x"] = e["pos"]
+            o["f"] = (o.get("f") or 0) | 1
+            o["pq"] = "st"  # 最寄駅の位置から決めた、おおよその位置
+        n_on += 1
+    print("豆知識を足した、もうある場所", n_on)
     # ---- 閉館・休館中の施設：ウィキペディアの説明の冒頭とウィキデータの説明から見つけて、状態（st）に書く ----
     # 博物館・動物園・展望台・遊園地などの施設だけ（寺社・史跡・庭園・名所は、建物が閉まっていても外から見られるので見ない）
     # 上書き（extra.json）で状態を書いた場所は、そのまま
@@ -414,10 +470,10 @@ def main():
     t_in, t_kids, t_late = ti.get("時間・天候:屋内"), ti.get("子連れ:子連れ向け"), ti.get("条件:深夜営業")
     t_night = {ti[t] for t in ("時間・天候:夜21時以降も開いている", "時間・天候:24時間") if t in ti}
     t_flower = {ti["季節:" + f] for f in ("梅", "桜", "ツツジ", "バラ", "アジサイ", "紅葉", "モクレン") if "季節:" + f in ti}
-    ok_tags = [(ti.get(t), k) for t, k in (("観光:寺社", "jisha"), ("観光:史跡・文化財", "shiseki"), ("観光:博物館・美術館", "museum"), ("観光:庭園・公園", "garden"),
+    ok_tags = [(ti.get(t), k) for t, k in (("観光:買い物", "shopx"), ("観光:ホテル", "hotel"), ("観光:寺社", "jisha"), ("観光:史跡・文化財", "shiseki"), ("観光:博物館・美術館", "museum"), ("観光:庭園・公園", "garden"),
                                           ("観光:名所", "meisho"), ("観光:動物園・水族館・植物園", "zoo"), ("観光:展望・タワー", "tower"), ("観光:遊園地・テーマパーク", "amuse"))]
     ok_sub = {"7-1": "tower", "7-2": "amuse", "7-3": "jisha", "7-4": "shiseki"}
-    ok_cat = {"5": "museum", "6": "zoo", "21": "jisha", "22": "shiseki", "23": "museum", "24": "zoo", "25": "garden", "26": "tower", "27": "amuse", "28": "meisho"}
+    ok_cat = {"5": "museum", "6": "zoo", "21": "jisha", "22": "shiseki", "23": "museum", "24": "zoo", "25": "garden", "26": "tower", "27": "amuse", "28": "meisho", "29": "shopx", "30": "hotel"}
     live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14"}
     x_wifi = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
 
@@ -451,7 +507,7 @@ def main():
         # 雨の日は屋内の場所（窓口・集会室などは除く）。子どもと遊ぶは、子連れ向けの場所と、児童館・子育てひろば・児童遊園
         rain = t_in is not None and t_in in tg and not desk_or_room(o)
         kids = (t_kids is not None and t_kids in tg) or s in ("1-2", "4-1")
-        if (o.get("f") or 0) & 256 or rain or kids or tg & t_flower or tg & t_night:
+        if (o.get("f") or 0) & 256 or rain or kids or tg & t_flower or tg & t_night or o.get("em"):
             return True
         if int(c) >= 100:
             return t_late is not None and t_late in tg
@@ -489,7 +545,7 @@ def main():
     }
     if src_all:
         idx_out["lf"] = {"src": src_all}
-    q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"]) if x)] for o in items]
+    q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"], o.get("sk", "")) if x)] for o in items]
 
     # ---- おすすめの場所（pick.json）：地図を開いたときのカードで、2つの一覧（23区の100か所・板橋区の公共施設）を交互に出す ----
     picks = None
