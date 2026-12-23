@@ -940,3 +940,50 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-mm-q small{font-size:calc(12px*var(--tz,1));color:var(--ink2)}
 #itbM .c-mm-cal{width:100%;margin:0 0 12px}
 #itbM .c-sb-mm{margin:16px 0 0}
+/* ==== 場所の説明：バリアフリー・子連れの設備 ==== */
+#itbM .c-bf .c-dl{margin:8px 0 0}
+#itbM .c-bf .is-no dd{color:var(--ink2)}
+#itbM .c-bf .c-mm-src{margin:8px 0 0}
+/* ==== 場所の説明：空から見た今と昔（国土地理院の空中写真） ==== */
+#itbM .c-ap-v{position:relative;z-index:0;isolation:isolate;width:100%;aspect-ratio:4/3;margin:8px 0 0;border-radius:14px;overflow:hidden;background:#cbd3ce;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#itbM .c-ap-m{position:absolute;inset:0;z-index:0;background:#cbd3ce}
+#itbM .c-ap-v:not(.is-big) .c-ap-m{pointer-events:none}
+#itbM .c-ap-bg{position:absolute;left:0;top:0;background:#cbd3ce}
+#itbM .c-ap-l{position:absolute;top:8px;z-index:2;padding:2px 10px;border-radius:999px;background:rgba(18,28,23,.8);color:#fff;font-size:calc(12.5px*var(--tz,1));font-weight:700;line-height:1.6;white-space:nowrap;pointer-events:none}
+#itbM .c-ap-l.is-old{left:8px}
+#itbM .c-ap-l.is-now{right:8px}
+#itbM .c-ap-l.is-hide{visibility:hidden}
+#itbM .c-ap-none{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:0 12px;font-size:calc(12.5px*var(--tz,1));font-weight:700;line-height:1.6;color:var(--ink);text-align:center;overflow:hidden;pointer-events:none}
+#itbM .c-ap-d{position:absolute;top:0;bottom:0;left:50%;z-index:2;width:0;pointer-events:none}
+#itbM .c-ap-d::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(18,28,23,.3)}
+#itbM .c-ap-k{position:absolute;top:67.5%;left:-22px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-22px 0 0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.42);cursor:ew-resize;pointer-events:auto;touch-action:none}
+#itbM .c-ap-k svg[aria-hidden="true"]{width:24px;height:24px;stroke-width:2.1}
+#itbM .c-ap-x{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;border-radius:999px;background:#fff;color:var(--ink);font-size:calc(13px*var(--tz,1));font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#itbM .c-ap-p{border:3px solid #fff;border-radius:50%;background:transparent;box-shadow:0 0 0 2px rgba(18,28,23,.8),inset 0 0 0 2px rgba(18,28,23,.8);box-sizing:border-box}
+#itbM .c-ap-p.is-approx{border-width:2px;border-style:dashed;box-shadow:0 0 0 1.5px rgba(18,28,23,.55)}
+/* 昔の写真の年（横にならぶ目盛り） */
+#itbM .c-ap-t{position:relative;display:flex;margin:8px 0 0}
+#itbM .c-ap-t::before{content:"";position:absolute;left:7.14%;right:7.14%;top:12px;height:2px;background:var(--line)}
+#itbM .c-ap-y{position:relative;flex:1 1 0;min-width:0;min-height:48px;padding:24px 0 3px;font-size:calc(13px*var(--tz,1));font-weight:700;line-height:1.4;color:var(--ink2);text-align:center}
+#itbM .c-ap-y::before{content:"";position:absolute;left:50%;top:5px;width:16px;height:16px;margin-left:-8px;box-sizing:border-box;border:2px solid var(--ink3);border-radius:50%;background:#fff}
+#itbM .c-ap-y:hover::before{border-color:var(--forest)}
+#itbM .c-ap-y[aria-pressed="true"]{color:var(--forest)}
+#itbM .c-ap-y[aria-pressed="true"]::before{border-color:var(--forest);background:var(--forest);box-shadow:0 0 0 3px var(--fwash)}
+#itbM .c-ap .c-mm-src{margin:4px 0 0}
+/* 大きく開いた画面 */
+#itbM .c-apx{position:absolute;inset:0;z-index:1400;overflow:hidden;background:#cbd3ce}
+#itbM .c-ap-v.is-big{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;margin:0;border-radius:0;cursor:auto;touch-action:none}
+#itbM .c-ap-v.is-big .c-ap-l{top:calc(max(10px,env(safe-area-inset-top)) + 58px)}
+#itbM .c-ap-v.is-big .c-ap-l.is-old{left:12px}
+#itbM .c-ap-v.is-big .c-ap-l.is-now{right:12px}
+#itbM .c-ap-v.is-big .c-ap-k{top:60%;left:-25px;width:50px;height:50px;margin-top:-25px}
+#itbM .c-apx-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
+#itbM .c-apx-h{flex:0 1 auto;min-width:0;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.32);font-size:calc(15px*var(--tz,1));font-weight:900;line-height:1.5;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#itbM .c-apx-b{flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.32);pointer-events:auto}
+#itbM .c-apx-b svg[aria-hidden="true"]{width:22px;height:22px}
+#itbM .c-apx-top .c-apx-b{margin-left:auto}
+#itbM .c-apx-bot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:10px;padding:0 max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));pointer-events:none}
+#itbM .c-apx-side{align-self:flex-end;display:flex;flex-direction:column;gap:8px}
+#itbM .c-apx-foot{align-self:center;box-sizing:border-box;width:100%;max-width:560px;padding:6px 14px 10px;border-radius:18px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.3);pointer-events:auto}
+#itbM .c-apx-foot .c-ap-t{margin:2px 0 0}
+#itbM .c-apx-foot .c-mm-src{margin:2px 0 0;line-height:1.55}

@@ -11,6 +11,7 @@
 調べた結果は towns.json に控え、次の回はまだ調べていない場所だけを調べる）。
 """
 import json
+import math
 import os
 import re
 import sys
@@ -43,6 +44,13 @@ def load(p):
 
 def nfkc(s):
     return unicodedata.normalize("NFKC", s or "")
+
+
+def meters(y1, x1, y2, x2):
+    """2点の直線距離（m）"""
+    p1, p2 = math.radians(y1), math.radians(y2)
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(x2 - x1) / 2) ** 2
+    return 2 * 6371000 * math.asin(math.sqrt(h))
 
 
 KANSUJI = "〇一二三四五六七八九十"
@@ -368,6 +376,82 @@ def main():
             o["pq"] = e["ds"]  # 位置のもと（地図の説明に出典を書く）
         n_pos += 1
     print("座標を直した場所", n_pos)
+    # ---- 直した位置に、ピンのまとまり（g と gp）と、「あわせて行くなら」の距離（re）を合わせる ----
+    # まとまりは、直す前の位置で作ったもの。位置を直した施設は外し、20m以内に並ぶ施設どうしだけを、新しいまとまりにする
+    gp = [list(q) for q in M.get("gp", [])]
+    fixed = {i for i in (load(pos_p).get("items", {}) if os.path.exists(pos_p) else {}) if i in by_id}
+    grp = {}
+    for o in items:
+        if isinstance(o.get("g"), int) and isinstance(o.get("y"), (int, float)):
+            grp.setdefault(o["g"], []).append(o)
+    n_g = 0
+    for g, lst in sorted(grp.items()):
+        if g >= len(gp) or not any(o["i"] in fixed and meters(o["y"], o["x"], *gp[g][:2]) > 15 for o in lst):
+            continue
+        n_g += 1
+        rest = list(lst)
+        while rest:
+            near = [rest.pop(0)]
+            for o in near:
+                for q in [q for q in rest if meters(o["y"], o["x"], q["y"], q["x"]) <= 20]:
+                    near.append(q)
+                    rest.remove(q)
+            for o in near:
+                o.pop("g", None)
+            if len(near) > 1:
+                gp.append([round(sum(o["y"] for o in near) / len(near), 6), round(sum(o["x"] for o in near) / len(near), 6)])
+                for o in near:
+                    o["g"] = len(gp) - 1
+    M["gp"] = gp
+    n_re = 0
+    for o in items:
+        if not o.get("re") or not isinstance(o.get("y"), (int, float)):
+            continue
+        new = []
+        for q, d in o["re"]:
+            w = by_id.get(q)
+            if w and isinstance(w.get("y"), (int, float)):
+                m = meters(o["y"], o["x"], w["y"], w["x"])
+                r = int(round(m / 10.0) * 10)
+                if abs(m - d) > 15:
+                    n_re += 1
+                    d = r
+                if d > 1500:
+                    continue
+            new.append([q, d])
+        new.sort(key=lambda r: r[1])
+        if new:
+            o["re"] = new
+        else:
+            del o["re"]
+    print("作り直したまとまり", n_g, "／ 直した「あわせて行くなら」の距離", n_re)
+    # ---- バリアフリー・子連れの設備（tools/bf/out.json：板橋区「いたばしバリアフリーマップ」のオープンデータ、CC BY 4.0） ----
+    bf_p = os.path.join(os.path.dirname(here), "bf", "out.json")
+    BF = load(bf_p) if os.path.exists(bf_p) else {}
+    bf_tag = {"j": "バリアフリー:車いす対応トイレ", "k": "バリアフリー:オストメイト対応", "n": "バリアフリー:エレベーター", "p": "バリアフリー:エレベーター",
+              "r": "バリアフリー:障がい者用駐車場", "c": "バリアフリー:スロープ", "G": "バリアフリー:車いすの貸出", "t": "子連れ:おむつ替え", "u": "子連れ:授乳室"}
+    n_bf = 0
+    for iid, e in BF.get("items", {}).items():
+        o = by_id.get(iid)
+        if not o:
+            print("設備を付ける場所が見つかりません", iid)
+            continue
+        have = set(o["tg"])
+        x = dict(e)
+        # 公式ページで「ある」と確かめた設備は、「なし」に出さない
+        no = "".join(c for c in x.pop("n", "") if ti.get(bf_tag[c]) not in have)
+        if no:
+            x["n"] = no
+        o["bf"] = x
+        for c in x["c"]:
+            t = ti.get(bf_tag.get(c, ""))
+            if t is not None and t not in have:
+                o["tg"] = list(o["tg"]) + [t]
+                have.add(t)
+        n_bf += 1
+    if BF:
+        M["bf"] = {"u": BF["u"], "d": BF["d"]}
+        print("バリアフリーの設備を付けた場所", n_bf)
     # ---- 「補足」に紛れている、元データの内部の注記（座標精度）を外す ----
     hs = li.get("補足")
     for o in items:
