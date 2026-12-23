@@ -1,6 +1,6 @@
 番号	だれの	名前	ページ	ライセンス	いつの情報	使いみち
 T1	東京都	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t000029d0000000025	CC BY 4.0	2024-09-01	3
-T2	東京都交通局	訪日外国人向け無料Wi-Fiサービス	https://www.kotsu.metro.tokyo.jp/subway/kanren/wi-fi.html		2026-12-22	1
+T2	都営地下鉄	訪日外国人向け無料Wi-Fiサービス	https://www.kotsu.metro.tokyo.jp/subway/kanren/wi-fi.html		2026-12-22	1
 N1	国立国会図書館	フロア・専門室案内	https://www.ndl.go.jp/tokyo/floorguide		2026-12-23	1
 N2	国際子ども図書館	調べものの部屋	https://kodomo.go.jp/use/room/teens/index.html		2026-12-22	1
 N3	東京国立博物館	無線LAN（Wi-Fi）について	https://www.tnm.jp/modules/r_free_page/index.php?id=1720		2026-12-22	1
@@ -17,9 +17,9 @@ C1/2	千代田区	公衆無線LANアクセスポイント一覧	https://catalog.
 C2	中央区	公衆無線LAN（Wi-Fi）サービスの提供	https://www.city.chuo.lg.jp/a0016/bunkakankou/kankoujouhou/wi-fi.html		2026-12-04	1
 C2/2	中央区	公共無線LAN AP一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000040	CC BY 4.0		2
 C3	港区	公衆無線LAN（Minato City Wi-Fi）	https://www.city.minato.tokyo.jp/jouhokanri/kuse/minatocitywi-fi_01.html		2026-03-11	1
-C3/2	港区	公園・児童遊園のスマートポール	https://www.city.minato.tokyo.jp/dejitarukaikakutan/kouen-wi-fi_installation.html		2026-10-15	1
+C3/2	港区の公園	公園・児童遊園のスマートポール	https://www.city.minato.tokyo.jp/dejitarukaikakutan/kouen-wi-fi_installation.html		2026-10-15	1
 C4	新宿区	無料公衆無線LAN（Wi-Fi）の整備状況	https://www.city.shinjuku.lg.jp/shisetsu/gyosei01_000001_00031.html		2026-05-25	1
-C4b	新宿区	Shinjuku Free Wi-Fi	https://www.city.shinjuku.lg.jp/kanko/Shinjuku_Free_Wi-Fi.html		2025-08-01	1
+C4b	新宿区の街頭	Shinjuku Free Wi-Fi	https://www.city.shinjuku.lg.jp/kanko/Shinjuku_Free_Wi-Fi.html		2025-08-01	1
 C4b/2	新宿区	新宿区の公衆無線LAN情報	https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000118	CC BY 4.0		2
 C5	文京区	公衆無線LAN（Wi-Fi）利用可能施設	https://www.city.bunkyo.lg.jp/b004/p006742/index.html		2026-12-21	1
 C5/2	文京区	公衆無線LAN設置場所	https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0101040001	CC BY 4.0		2
@@ -30,21 +30,21 @@ C8/2	江東区	公衆無線LANアクセスポイント一覧	https://catalog.dat
 C9	品川区	SHINAGAWA FREE Wi-Fi 利用可能エリア	https://www.city.shinagawa.tokyo.jp/kusei/shisakukeikaku/1007102/1007103/1007104.html		2026-10-01	1
 C9/2	品川区	FREE Wi-Fi	https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000022	CC BY 4.0		2
 C10a	目黒区立図書館	無線LANサービス（フリーWi-Fi）	https://www.meguro-library.jp/howtouse/wifi/		2026-12-22	1
-C10b	目黒区	住区センターにおけるWi-Fi環境の整備	https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/juku_wi-fi.html		2026-12-22	1
+C10b	目黒区の住区センター	住区センターにおけるWi-Fi環境の整備	https://www.city.meguro.tokyo.jp/toubu/shisetsu/koukyoushisetsu/juku_wi-fi.html		2026-12-22	1
 C11	大田区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d0000000001	CC BY 4.0		3
 C11/2	大田区立図書館	Wi-Fi	https://www.lib.city.ota.tokyo.jp/contents?1=&pid=17		2026-12-22	1
 C12	世田谷区	せたがやWi-ワイ	https://setagaya-wifi.com/spot/		2026-12-22	1
 C12/2	世田谷区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d0000000004	CC BY 4.0		2
-C13a	渋谷区	屋外用Wi-Fi	https://www.city.shibuya.tokyo.jp/bosai/bosai/bosai-shisetsu/okugai_wifi.html		2026-12-22	1
+C13a	渋谷区の屋外	屋外用Wi-Fi	https://www.city.shibuya.tokyo.jp/bosai/bosai/bosai-shisetsu/okugai_wifi.html		2026-12-22	1
 C13b	渋谷区立図書館	Wi-Fi利用	https://www.lib.city.shibuya.tokyo.jp/guidance/wi-fi/		2026-12-22	1
-C14a	中野区	区民活動センターのフリーWi-Fi	https://www.city.tokyo-nakano.lg.jp/kurashi/chiiki/kukatsuwifi.html		2026-12-22	1
+C14a	中野区の区民活動センター	区民活動センターのフリーWi-Fi	https://www.city.tokyo-nakano.lg.jp/kurashi/chiiki/kukatsuwifi.html		2026-12-22	1
 C14b	中野区立図書館	館内で利用できるサービス	https://library.city.tokyo-nakano.lg.jp/guide/inside.html		2026-12-22	1
 C15	杉並区	区立施設等で利用できるWi-Fi設備	https://www.city.suginami.tokyo.jp/s005/1287.html		2026-10-02	1
 C15/2	杉並区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000215	CC BY 4.0		2
 C16	豊島区	TOSHIMA Free Wi-Fi	https://www.city.toshima.lg.jp/020/wi-fi/top.html		2026-05-11	1
 C16/2	豊島区	公衆無線LANアクセスポイント一覧（利用可能範囲）	https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d0000000011	CC BY 4.0		2
 C17a	北区立図書館	無線LANサービス	https://www.library.city.kita.lg.jp/viewer/info.html?id=4		2026-12-22	1
-C17b	北区	ふれあい館 利用案内	https://www.city.kita.lg.jp/living/community/1002262/1002371/1002372.html		2026-12-22	1
+C17b	北区のふれあい館	ふれあい館 利用案内	https://www.city.kita.lg.jp/living/community/1002262/1002371/1002372.html		2026-12-22	1
 C18	荒川区	荒川区のWi-Fi設置状況	https://www.city.arakawa.tokyo.jp/a008/20210730.html		2026-10-02	1
 C18/2	荒川区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d0000000004	CC BY 4.0		2
 C19	板橋区	公衆無線LAN（Wi-Fi）サービスの提供について	https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html		today	1
@@ -53,6 +53,6 @@ C20	練馬区	公衆無線LANアクセスポイント一覧	https://catalog.data
 C21	足立区	あだちFreeWi-Fi	https://www.city.adachi.tokyo.jp/josys/0205.html		2020-02-10	1
 C21b	足立区立図書館	区立図書館の公衆無線LAN（Wi-Fi）	https://www.city.adachi.tokyo.jp/toshokan/toshokanwifi.html		2021-07-20	1
 C22	葛飾区	Katsushika_Free_Wi-Fi01	https://www.city.katsushika.lg.jp/information/1000084/1006021/1025416.html		2026-05-26	1
-C22/2	葛飾区	Katsushika_Free_Wi-Fi	https://www.city.katsushika.lg.jp/information/1000084/1006021/1016266.html		2026-04-01	1
-C22/3	葛飾区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d0000000008	CC BY 4.0		3
+C22/2	葛飾区の駅前	Katsushika_Free_Wi-Fi	https://www.city.katsushika.lg.jp/information/1000084/1006021/1016266.html		2026-04-01	1
+C22/3	葛飾区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d0000000008	CC BY 4.0		2
 C23	江戸川区	公衆無線LANアクセスポイント一覧	https://catalog.data.metro.tokyo.lg.jp/dataset/t131237d0000000256	CC BY 4.0	2025-03-01	3

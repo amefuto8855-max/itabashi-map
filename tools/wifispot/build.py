@@ -4,7 +4,8 @@
 
 元の一覧
 - places.tsv  … 都・国と、板橋区を除く22区の場所。各区・各館の公式の案内ページで、いま使えると案内されている場所だけを書き出したもの。
-  災害のときだけ使えるもの（避難所の学校など）、終了・休館中のもの、入所・通所の施設、学童クラブ、バスの車内は入れていない。
+  災害のときだけ使えるもの（避難所の学校など）、終了したもの、入所・通所の施設、学童クラブ、バスの車内は入れていない。
+  長く休館する施設は「休み」に期間を書く（地図では、その期間だけ印を出さない）
   「使える人」が書いてある場所（部屋を借りた人向け・子ども向けの施設など）は、地図では薄い印で出す
 - sources.tsv … 出典（場所の一覧のページと、位置に使ったオープンデータ）
 - 板橋区      … 区「公衆無線LAN（Wi-Fi）サービスの提供について」のページの施設の一覧（毎回ページから取る）。位置はオープンデータの CSV（CC BY 4.0）
@@ -13,13 +14,14 @@
 位置の決めかた（上から順に）
 1. 地図に同じ名前の施設のピンがあり、元の位置（オープンデータか住所）から NEAR m 以内（公園は PARK_NEAR m 以内）なら、そのピンの位置。
    地図では、印をピンの右下に添える（公衆トイレは左下）
-2. オープンデータの緯度・経度。住所の位置から FAR m より離れているときは、住所の位置を使う（緯度・経度の書きまちがいがあるため）
+2. オープンデータの緯度・経度。ただし、住所の位置から FAR m より離れているとき（号まで分かった建物の施設は HOUSE m より離れているとき）は、
+   住所の位置を使う（緯度・経度の書きまちがいや、移転の前の位置が残っていることがあるため）
 3. 住所を国土地理院の住所検索で調べた位置（番・号まで分かったものだけ）。結果は geo.json にためて、次の回に使い回す
-その区の外に出た位置は使わない。ほぼ同じ位置（MERGE m 以内）の場所は、1つの印にまとめる
+その区から300m より外に出た位置は使わない。ほぼ同じ位置（MERGE m 以内）の場所は、1つの印にまとめる
 
 wifispot.json：{"v": 2, "date": 作った日, "src": [[区など, 名前, ページ, ライセンス, いつの情報, 何に使ったか（1 場所の一覧・2 位置）], ...],
   "who": ["", 使える人, ...], "net": [[Wi-Fiの名前, だれが用意しているか], ...],
-  "p": [[緯度×1e5, 経度×1e5, ピンに添えるか（1/0）, [[名前, netの番号, 使える所, whoの番号], ...]], ...]}
+  "p": [[緯度×1e5, 経度×1e5, 1 ピンに添える＋2 街頭のもの（公衆電話・案内標識・駅前など）, [[名前, netの番号, 使える所, whoの番号, 休みの期間（ある所だけ。20261001-20270422 の形）], ...]], ...]}
 """
 import csv
 import datetime
@@ -42,12 +44,12 @@ UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
 PAGE = "https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html"
 GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
-NEAR, PARK_NEAR, FAR, MERGE = 200, 700, 300, 12
+NEAR, PARK_NEAR, FAR, HOUSE, MERGE = 200, 700, 300, 120, 12
 GEO_BUDGET = 45 * 60  # 住所検索にかける時間の上限（秒）
 WARDS = {"千代田区": "13101", "中央区": "13102", "港区": "13103", "新宿区": "13104", "文京区": "13105", "台東区": "13106", "墨田区": "13107", "江東区": "13108",
          "品川区": "13109", "目黒区": "13110", "大田区": "13111", "世田谷区": "13112", "渋谷区": "13113", "中野区": "13114", "杉並区": "13115", "豊島区": "13116",
          "北区": "13117", "荒川区": "13118", "板橋区": "13119", "練馬区": "13120", "足立区": "13121", "葛飾区": "13122", "江戸川区": "13123"}
-PARKY = re.compile(r"公園|庭園|緑地|広場|ひろば|遊園|の森|御苑|外苑|濠")
+PARKY = re.compile(r"(公園|庭園|緑地|広場|遊園|の森|御苑|外苑|グラウンド|運動場)($|（)")  # 敷地が広いので、位置の差を大きく見る
 HIDDEN = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")  # 地図に出していない項目
 LAST, ROBOTS = {}, {}
 
@@ -156,7 +158,7 @@ def itabashi():
         c = sorted(((same(k, x[0]), x[1]) for x in pts), key=lambda t: -t[0])
         pos = c[0][1] if c and c[0][0] else ("", "")
         out.append({"だれの": "区", "区": "板橋区", "名前": name, "住所": "", "緯度": pos[0], "経度": pos[1], "Wi-Fiの名前": net,
-                    "使える所": note or "建物の一部のフロア", "使える人": "", "出典": "C19", "街頭": ""})
+                    "使える所": note or "建物の一部のフロア", "使える人": "", "出典": "C19", "街頭": "", "休み": ""})
     return out
 
 
@@ -195,8 +197,8 @@ def geocode(addrs, path):
 
 def level(addr, title):
     """住所検索の結果の細かさ：3 号まで、2 番（街区・番地）まで、1 丁目・町名まで"""
-    a = re.sub(r"^東京都", "", nfkc(addr))
-    t = re.sub(r"^東京都", "", nfkc(title))
+    a = re.sub(r"^東京都", "", nfkc(addr)).replace("ヶ", "ケ")
+    t = re.sub(r"^東京都", "", nfkc(title)).replace("ヶ", "ケ")
     m = re.match(r"^(.*?)(\d+(?:-\d+)*)$", a)
     if not m:
         return 2 if t == a else 1
@@ -212,6 +214,8 @@ def level(addr, title):
         if p != q:
             break
         n += 1
+    if len(got) < 2 and mm:
+        return 1  # 丁目までしか分からない
     if n >= len(want):
         return 3 if len(want) >= 3 else 2
     if n and "番" in tail or n >= 2:
@@ -244,10 +248,16 @@ def inside(rs, y, x):
     return c
 
 
-def near_ward(rs, y, x):
-    """区の中か、境から約60m以内（区の境は約20mの幅で簡単にしてあり、駅や橋は境の上にあるため）"""
-    d = 0.0006
-    return any(inside(rs, y + a, x + b) for a, b in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d)))
+def near_ward(rs, y, x, tol=0):
+    """区の中か、境から tol m 以内（区の境は約20mの幅で簡単にしてあり、駅・橋・ふ頭は境の上や外にあるため）"""
+    if inside(rs, y, x):
+        return True
+    for r in range(60, tol + 1, 60):
+        for k in range(12):
+            t = math.pi * k / 6
+            if inside(rs, y + r * math.sin(t) / 111000, x + r * math.cos(t) / 90300):
+                return True
+    return False
 
 
 def main():
@@ -271,22 +281,24 @@ def main():
             if isinstance(o.get("y"), (int, float)) and int(str(o["c"])) < 100 and not HIDDEN.match(o["n"]):
                 pins[w].append((key(o["n"], w), o["y"], o["x"], o["n"]))
 
-    got, miss, moved, outside, stat = [], [], [], [], {}
+    got, miss, moved, outside, apart, stat = [], [], [], [], [], {}
     for r in rows:
         w, name = r["区"], r["名前"]
         csvp = (r["緯度"], r["経度"]) if r["緯度"] is not None else None
         g = geo.get("東京都" + w + r["住所"]) if r["住所"] else None
         lv = level(w + r["住所"], g[2]) if g else 0
         gp = (g[0], g[1]) if g and lv >= 2 else None
-        if csvp and not near_ward(ring[w], *csvp):
+        if csvp and not near_ward(ring[w], *csvp, 300):
             outside.append((w, name, csvp))
             csvp = None
-        if gp and not near_ward(ring[w], *gp):
+        if gp and not near_ward(ring[w], *gp, 300):
             gp = None
         base = csvp or gp
-        if csvp and gp and lv >= 2 and meters(csvp, gp) > (FAR if not PARKY.search(name) else 1500):
-            moved.append((w, name, r["住所"], g[2], round(meters(csvp, gp))))
-            base = gp
+        if csvp and gp:
+            lim = 1500 if PARKY.search(name) else HOUSE if lv == 3 and r["街頭"] != "1" and r["だれの"] == "区" else FAR
+            if meters(csvp, gp) > lim:
+                moved.append((w, name, r["住所"], g[2], round(meters(csvp, gp))))
+                base = gp
         best = None
         if r["街頭"] != "1":
             k = key(name, w)
@@ -297,6 +309,8 @@ def main():
                     continue
                 d = meters(base, (y, x)) if base else 0
                 if base and d > (lim if s == 2 else NEAR):
+                    if s == 2:
+                        apart.append((w, name, r["住所"], pn, round(d)))
                     continue
                 if best is None or (s, -d) > best[0]:
                     best = ((s, -d), y, x, pn)
@@ -307,7 +321,7 @@ def main():
         else:
             miss.append((w, name, r["住所"], g[2] if g else ""))
             continue
-        got.append({"w": w, "own": r["だれの"], "name": name, "net": r["Wi-Fiの名前"], "note": r["使える所"], "who": r["使える人"], "pos": pos, "pin": pin, "st": r["街頭"] == "1", "src": r["出典"]})
+        got.append({"w": w, "own": r["だれの"], "name": name, "net": r["Wi-Fiの名前"], "note": r["使える所"], "who": r["使える人"], "pos": pos, "pin": pin, "st": r["街頭"] == "1", "src": r["出典"], "off": r["休み"]})
         c = stat.setdefault((r["だれの"], w), [0, 0])
         c[0] += 1
         c[1] += pin
@@ -340,8 +354,13 @@ def main():
         return lst.index(v)
 
     for s in sorted(spots, key=lambda s: (s["pos"][0], s["pos"][1])):
-        e = [[o["name"], idx(nets, [o["net"], owner.get(o["own"], o["w"])]), o["note"], idx(whos, o["who"])] for o in s["e"]]
-        p.append([int(round(s["pos"][0] * 1e5)), int(round(s["pos"][1] * 1e5)), s["pin"], e])
+        e = []
+        for o in s["e"]:
+            e.append([o["name"], idx(nets, [o["net"], owner.get(o["own"], o["w"])]), o["note"], idx(whos, o["who"])])
+            if o["off"] and o["off"].split("/")[1] >= TODAY:
+                e[-1].append(o["off"].replace("-", "").replace("/", "-"))
+        flag = (1 if s["pin"] else 0) + (2 if all(o["st"] for o in s["e"]) else 0)
+        p.append([int(round(s["pos"][0] * 1e5)), int(round(s["pos"][1] * 1e5)), flag, e])
     used = {o["src"] for o in got}
     src = [[s["だれの"], s["名前"], s["ページ"], s["ライセンス"], s["いつの情報"], int(s["使いみち"])] for s in srcs if s["番号"].split("/")[0] in used]
     data = {"v": 2, "date": TODAY, "src": src, "who": whos, "net": nets, "p": p}
@@ -349,15 +368,19 @@ def main():
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
 
     # ---- 結果の一覧 ----
-    log("場所", len(got), "→ 地図の印", len(p), "（ピンに添える", sum(1 for s in spots if s["pin"]), "）", os.path.getsize(outfile), "バイト")
+    log("場所", len(got), "→ 地図の印", len(p), "（ピンに添える", sum(1 for q in p if q[2] & 1), "・街頭", sum(1 for q in p if q[2] & 2), "）", os.path.getsize(outfile), "バイト")
     for o in ("都", "区", "国"):
         log(o, sum(v[0] for k, v in stat.items() if k[0] == o), " ".join("%s%d(%d)" % (k[1], v[0], v[1]) for k, v in sorted(stat.items(), key=lambda t: WARDS[t[0][1]]) if k[0] == o))
+    log("休みの期間を付けた場所", " ".join(o["name"] + "(" + o["off"] + ")" for o in got if o["off"]))
     log("使える人が決まっている場所", sum(1 for o in got if o["who"]), "／街頭", sum(1 for o in got if o["st"]))
     log("位置が分からず出さない場所", len(miss))
     for m in miss:
         log("  ", *m)
     log("元の位置が区の外だったので使わなかったもの", len(outside))
     for m in outside:
+        log("  ", *m)
+    log("同じ名前のピンが地図にあるが、離れているので添えなかったもの", len(apart))
+    for m in apart:
         log("  ", *m)
     log("元の位置が住所から離れていたので、住所の位置にしたもの", len(moved))
     for m in moved:
