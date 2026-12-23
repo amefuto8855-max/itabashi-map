@@ -1,0 +1,12 @@
++ python tools/know/step1.py tools/know/names.json tools/know/out1
+CKAN 食品営業許可 286
+CKAN 食品等営業許可 1977
+CKAN 食品営業 248
+CKAN 飲食店 114
+CKAN 公衆浴場 128
+CKAN 旅館業 302
+CKAN 環境衛生 787
+CKAN 商店街 57
+CKAN 伝統工芸 5
+CKAN 観光 164
+WD 153 件

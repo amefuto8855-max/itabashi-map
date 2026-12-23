@@ -1,0 +1,1203 @@
+[
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "国立国会図書館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"inception": "1948-02-25T00:00:00Z",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "東京本館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"inception": "1948-02-25T00:00:00Z",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "国立国会図書館東京本館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"inception": "1948-02-25T00:00:00Z",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "国立国会図書館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"inception": "1948-02-25T00:00:00Z",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q864490",
+"name": "AKB48劇場",
+"coord": "Point(139.772 35.7008)",
+"site": "https://www.akb48.co.jp/theater/",
+"desc": "AKB48専用のライブハウス"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1134652",
+"name": "東京宝塚劇場",
+"coord": "Point(139.759 35.673)",
+"site": "https://kageki.hankyu.co.jp/theater/tokyo/ https://kageki.hankyu.co.jp/english/theater/tokyo.html https://kageki.hankyu.co.jp/chinese/theater/tokyo.html http://takarazukarevue.tw/theater/tokyo.html",
+"inception": "1934-01-01T00:00:00Z",
+"desc": "東京の劇場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1338856",
+"name": "国会議事堂",
+"coord": "Point(139.744811111 35.675711111)",
+"site": "https://www.shugiin.go.jp/internet/itdb_english.nsf/html/statics/guide/tours.htm",
+"inception": "1936-11-07T00:00:00Z",
+"desc": "日本の国会の議事堂",
+"addr": "100-0014東京都千代田区永田町一丁目7番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1359892",
+"name": "東京国際フォーラム",
+"coord": "Point(139.764166666 35.676944444)",
+"site": "https://www.t-i-forum.co.jp/en/ https://www.t-i-forum.co.jp/",
+"inception": "1996-05-01T00:00:00Z",
+"desc": "東京都千代田区にある総合文化施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5363328",
+"name": "秋葉原ラジオ会館",
+"coord": "Point(139.77166667 35.69777778)",
+"site": "http://akihabara-radiokaikan.co.jp/",
+"inception": "1953-12-01T00:00:00Z",
+"desc": "東京・秋葉原にある商業ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11528332",
+"name": "東証Arrows",
+"coord": "Point(139.779094 35.68245)",
+"site": "",
+"desc": "東京証券取引所内にある情報提供スペース"
+},
+{
+"item": "http://www.wikidata.org/entity/Q28685888",
+"name": "GINZA SIX",
+"coord": "Point(139.764080555 35.669569444)",
+"site": "https://ginza6.tokyo/",
+"inception": "2017-01-01T00:00:00Z",
+"desc": "東京都中央区の商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q28685888",
+"name": "GINZA SIX",
+"coord": "Point(139.764080555 35.669569444)",
+"site": "https://ginza6.tokyo/",
+"inception": "2017-01-01T00:00:00Z",
+"desc": "東京都中央区の商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q47495157",
+"name": "領土・主権展示館",
+"coord": "Point(139.7555 35.671416944)",
+"site": "https://www.cas.go.jp/jp/ryodo/tenjikan/",
+"desc": "東京都千代田区の展示施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q48752023",
+"name": "東京ミッドタウン日比谷",
+"coord": "Point(139.75925 35.67372222)",
+"site": "https://www.hibiya.tokyo-midtown.com/",
+"inception": "2018-02-01T00:00:00Z",
+"desc": "東京都千代田区の複合ビル",
+"addr": "東京都千代田区有楽町1-1-2"
+},
+{
+"item": "http://www.wikidata.org/entity/Q109160363",
+"name": "かちどき 橋の資料館",
+"coord": "Point(139.77366 35.66305)",
+"site": "https://www.kensetsu.metro.tokyo.lg.jp/jigyo/road/kanri/gaiyo/kachidoki/index.html",
+"desc": "東京都中央区にある橋の資料館",
+"addr": "東京都中央区築地六丁目地先"
+},
+{
+"item": "http://www.wikidata.org/entity/Q109160363",
+"name": "橋の資料館",
+"coord": "Point(139.77366 35.66305)",
+"site": "https://www.kensetsu.metro.tokyo.lg.jp/jigyo/road/kanri/gaiyo/kachidoki/index.html",
+"desc": "東京都中央区にある橋の資料館",
+"addr": "東京都中央区築地六丁目地先"
+},
+{
+"item": "http://www.wikidata.org/entity/Q109160363",
+"name": "かちどき橋の資料館",
+"coord": "Point(139.77366 35.66305)",
+"site": "https://www.kensetsu.metro.tokyo.lg.jp/jigyo/road/kanri/gaiyo/kachidoki/index.html",
+"desc": "東京都中央区にある橋の資料館",
+"addr": "東京都中央区築地六丁目地先"
+},
+{
+"item": "http://www.wikidata.org/entity/Q109362313",
+"name": "COREDO室町テラス",
+"coord": "Point(139.7725924 35.68783814)",
+"site": "https://www.muromachi-mitsui-tower.jp/",
+"inception": "2019-03-28T00:00:00Z",
+"desc": "東京都中央区のビル",
+"addr": "三丁目2番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11406902",
+"name": "千鳥ヶ淵緑道",
+"coord": "Point(139.7471034 35.6914267)",
+"site": ""
+},
+{
+"item": "http://www.wikidata.org/entity/Q17221580",
+"name": "国会前庭",
+"coord": "Point(139.748139 35.675583)",
+"site": "http://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kensei/zentei.htm",
+"inception": "1900-01-01T00:00:00Z",
+"addr": "東京都千代田区永田町1"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5206990",
+"name": "新宿武蔵野館",
+"coord": "Point(139.7021 35.6911)",
+"site": "",
+"addr": "東京都新宿区新宿3-27-10 武蔵野ビル3階",
+"inception": "1920-01-01T00:00:00Z",
+"desc": "東京都新宿区にある映画館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5259646",
+"name": "カレッタ汐留",
+"coord": "Point(139.76237 35.66437)",
+"site": "",
+"inception": "2002-10-01T00:00:00Z",
+"desc": "東京都港区にある超高層ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q14862239",
+"name": "国立競技場",
+"coord": "Point(139.7145 35.6778)",
+"site": "https://jns-e.com/",
+"addr": "〒160-0013 東京都新宿区霞ヶ丘町10-1",
+"desc": "東京都新宿区にある競技場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q17217568",
+"name": "新宿東宝ビル",
+"coord": "Point(139.701989 35.695261)",
+"site": "https://www.toho.co.jp/shinjukutoho/",
+"addr": "東京都新宿区歌舞伎町1丁目19-1",
+"inception": "2015-03-25T00:00:00Z",
+"desc": "東京都新宿区にある複合ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q21019351",
+"name": "ニュー新橋ビル",
+"coord": "Point(139.75736111 35.66627778)",
+"site": "",
+"addr": "二丁目16番1号",
+"desc": "東京都港区にあるビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q21654020",
+"name": "ニコンミュージアム",
+"coord": "Point(139.7241 35.6027)",
+"site": "https://www.nikon.co.jp/corporate/museum/",
+"inception": "2015-10-17T00:00:00Z",
+"desc": "東京都品川区のニコン本社にある、同社の企業博物館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q24191410",
+"name": "東京都庁第一本庁舎",
+"coord": "Point(139.69169 35.68952)",
+"site": "",
+"desc": "東京都庁舎で最も高いビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q104698226",
+"name": "旧新橋停車場 鉄道歴史展示室",
+"coord": "Point(139.761469 35.665978)",
+"site": "http://www.ejrcf.or.jp/shinbashi/",
+"addr": "東京都港区東新橋1-5-3",
+"desc": "東京都港区にある博物館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q104698226",
+"name": "旧新橋停車場鉄道歴史展示室",
+"coord": "Point(139.761469 35.665978)",
+"site": "http://www.ejrcf.or.jp/shinbashi/",
+"addr": "東京都港区東新橋1-5-3",
+"desc": "東京都港区にある博物館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q109595002",
+"name": "東急歌舞伎町タワー",
+"coord": "Point(139.7003756 35.6958971)",
+"site": "https://www.tokyu-kabukicho-tower.jp/",
+"addr": "〒160-0021 東京都新宿区歌舞伎町一丁目29番1号",
+"inception": "2023-04-14T00:00:00Z",
+"desc": "東京都新宿区にある超高層ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q110884990",
+"name": "東京ミッドタウン八重洲",
+"coord": "Point(139.768611111 35.680555555)",
+"site": "https://www.yaesu.tokyo-midtown.com/",
+"inception": "2022-08-31T00:00:00Z",
+"desc": "東京都中央区の超高層ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q128417904",
+"name": "新橋駅西口広場",
+"coord": "Point(139.757584879 35.667089872)",
+"site": "",
+"desc": "JR新橋駅西口にある駅前広場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q128417904",
+"name": "SL広場",
+"coord": "Point(139.757584879 35.667089872)",
+"site": "",
+"desc": "JR新橋駅西口にある駅前広場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q131904628",
+"name": "ヨックモックミュージアム",
+"coord": "Point(139.714 35.6596)",
+"site": "https://yokumokumuseum.com",
+"addr": "〒107−0062　東京都港区南青山6-15−1",
+"inception": "2016-10-11T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q137392701",
+"name": "カレッタ汐留",
+"coord": "Point(139.7624734 35.6648751)",
+"site": ""
+},
+{
+"item": "http://www.wikidata.org/entity/Q111973",
+"name": "東京都庁第一本庁舎",
+"coord": "Point(139.69171 35.68951)",
+"site": "https://www.yokoso.metro.tokyo.lg.jp/en/ https://www.yokoso.metro.tokyo.lg.jp/",
+"addr": "2-8-1 Nishishinjuku, Shinjuku-ku, Tokyo 163-8001 Japan",
+"inception": "1991-01-01T00:00:00Z",
+"desc": "東京都新宿区にある行政施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q249139",
+"name": "増上寺",
+"coord": "Point(139.748376 35.657479)",
+"site": "https://www.zojoji.or.jp/ https://www.zojoji.or.jp/en/",
+"addr": "東京都港区芝公園4-7-35",
+"inception": "1393-01-01T00:00:00Z",
+"desc": "東京都港区にある仏教寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q330033",
+"name": "国立競技場",
+"coord": "Point(139.714722 35.678056)",
+"site": "http://jpnsport.go.jp/kokuritu",
+"inception": "1958-01-01T00:00:00Z",
+"desc": "かつて日本の東京都新宿区にあった陸上競技場",
+"end": "2015-01-01T00:00:00Z",
+"closed": "2014-05-31T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1071084",
+"name": "六本木ヒルズ",
+"coord": "Point(139.73 35.66)",
+"site": "https://www.roppongihills.com",
+"inception": "2003-04-25T00:00:00Z",
+"desc": "東京都港区の複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1364393",
+"name": "東京ミッドタウン",
+"coord": "Point(139.731111 35.665833)",
+"site": "https://www.tokyo-midtown.com/jp/ https://en.tokyo-midtown.com/about_kr/ https://en.tokyo-midtown.com/about_cn/ https://en.tokyo-midtown.com/about_cht/ https://en.tokyo-midtown.com/",
+"addr": "東京都港区赤坂9-7-1",
+"inception": "2007-01-01T00:00:00Z",
+"desc": "東京都港区のビル群"
+},
+{
+"item": "http://www.wikidata.org/entity/Q28068157",
+"name": "有明アリーナ",
+"coord": "Point(139.7943 35.6434)",
+"site": "https://ariake-arena.tokyo/",
+"desc": "東京都江東区にある競技施設",
+"addr": "東京都江東区有明1丁目11番1号",
+"inception": "2019-12-09T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q41795362",
+"name": "海の森水上競技場",
+"coord": "Point(139.807777777 35.601666666)",
+"site": "https://www.uminomori.tokyo/en/ https://www.uminomori.tokyo/",
+"desc": "東京都江東区にある漕艇場",
+"inception": "2019-05-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q96357524",
+"name": "藝大アートプラザ",
+"coord": "Point(139.772491768 35.718618479)",
+"site": "https://artplaza.geidai.ac.jp/",
+"desc": "東京藝術大学内にあるギャラリー･ショップ"
+},
+{
+"item": "http://www.wikidata.org/entity/Q111841421",
+"name": "臨川寺",
+"coord": "Point(139.79769 35.68179)",
+"site": "http://www.rinsen-ji.jp/",
+"desc": "江東区清澄にある寺院",
+"addr": "東京都江東区清澄3-4-6"
+},
+{
+"item": "http://www.wikidata.org/entity/Q114795170",
+"name": "カメイドクロック",
+"coord": "Point(139.829222222 35.696)",
+"site": "https://www.kameidoclock.jp/",
+"desc": "東京都江東区にある大型商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q128865747",
+"name": "護国寺",
+"coord": "Point(139.534889 35.865389)",
+"site": "",
+"desc": "富士見市にある寺院",
+"addr": "埼玉県富士見市勝瀬723"
+},
+{
+"item": "http://www.wikidata.org/entity/Q133796803",
+"name": "東京ミズマチ",
+"coord": "Point(139.8036013 35.7110932)",
+"site": "",
+"desc": "東京都墨田区にある商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q2439074",
+"name": "東京ドーム",
+"coord": "Point(139.7536882 35.7039833)",
+"site": "https://www.tokyo-dome.jp/",
+"desc": "日本のアミューズメント企業",
+"inception": "1936-12-25T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q3019280",
+"name": "大井競馬場",
+"coord": "Point(139.739 35.5983)",
+"site": "https://www.keikyu.co.jp/ride/kakueki/KK06.html",
+"desc": "東京都品川区東大井にある京浜急行電鉄の駅",
+"addr": "東京都品川区東大井二丁目23-1",
+"inception": "1904-05-08T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q3120746",
+"name": "お茶の水",
+"coord": "Point(139.764167 35.698333)",
+"site": "",
+"desc": "千代田区神田駿河台を中心とした一帯の地名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q4346431",
+"name": "国際子ども図書館",
+"coord": "Point(139.773722 35.719583)",
+"site": "https://www.kodomo.go.jp/",
+"desc": "2000年に開館した日本の国立図書館",
+"addr": "東京都台東区上野公園12-49",
+"inception": "2000-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q7080668",
+"name": "大井競馬場",
+"coord": "Point(139.74260833 35.59133889)",
+"site": "https://www.tokyocitykeiba.com/han/ https://www.tokyocitykeiba.com/en/ https://www.tokyocitykeiba.com/cn/ https://www.tokyocitykeiba.com/",
+"desc": "東京都品川区にある競馬場",
+"addr": "東京都品川区勝島2-1-2"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11235194",
+"name": "東京ソラマチ",
+"coord": "Point(139.812222 35.710333)",
+"site": "https://www.tokyo-solamachi.jp/",
+"desc": "東京都墨田区にあるショッピングセンター",
+"addr": "東京都墨田区押上一丁目1番2号",
+"inception": "2012-05-22T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11333689",
+"name": "浅草東洋館",
+"coord": "Point(139.793028 35.7135)",
+"site": "https://www.asakusatoyokan.com/",
+"desc": "東京都台東区にある演芸場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11357080",
+"name": "三菱史料館",
+"coord": "Point(139.765944 35.709611)",
+"site": "http://www.meri.or.jp/shiryo/mer300j.htm",
+"desc": "東京都文京区湯島にある史料館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q18339573",
+"name": "木馬亭",
+"coord": "Point(139.79475 35.714389)",
+"site": "",
+"desc": "浅草の寄席"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97203037",
+"name": "有明ガーデン",
+"coord": "Point(139.793416666 35.638583333)",
+"site": "https://www.shopping-sumitomo-rd.com/ariake/shopping",
+"addr": "東京都江東区有明二丁目"
+},
+{
+"item": "http://www.wikidata.org/entity/Q101084953",
+"name": "すみだリバーウォーク",
+"coord": "Point(139.80102 35.712)",
+"site": ""
+},
+{
+"item": "http://www.wikidata.org/entity/Q139814437",
+"name": "池波正太郎記念文庫",
+"coord": "Point(139.789538 35.717383)",
+"site": "https://library.city.taito.lg.jp/ikenami/",
+"addr": "〒111-8621　東京都台東区西浅草3-25-16"
+},
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "国立国会図書館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号",
+"inception": "1948-02-25T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q477675",
+"name": "国立国会図書館",
+"coord": "Point(139.744166666 35.678333333)",
+"site": "https://www.ndl.go.jp/en/ https://www.ndl.go.jp/",
+"desc": "日本の国立図書館",
+"addr": "東京都千代田区永田町一丁目10番1号",
+"inception": "1948-02-25T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q733748",
+"name": "東京ドーム",
+"coord": "Point(139.751944444 35.705555555)",
+"site": "https://www.tokyo-dome.co.jp/zh-CHT/tourists/dome/ https://www.tokyo-dome.co.jp/zh-CHS/tourists/dome/ https://www.tokyo-dome.co.jp/ko/tourists/dome/ https://www.tokyo-dome.co.jp/en/tourists/dome/ https://www.tokyo-dome.co.jp/dome/",
+"desc": "東京都文京区にある多目的ドーム球場",
+"addr": "〒112-0004 東京都文京区後楽1-3-61",
+"inception": "1988-03-17T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1036261",
+"name": "東洋文庫ミュージアム",
+"coord": "Point(139.748611111 35.731388888)",
+"site": "https://toyo-bunko.or.jp/en/ https://toyo-bunko.or.jp/",
+"desc": "文京区にある私立図書館",
+"addr": "東京都文京区本駒込2丁目28番21号",
+"inception": "1924-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1153515",
+"name": "東京藝術大学",
+"coord": "Point(139.7726862 35.7195782)",
+"site": "https://www.geidai.ac.jp/",
+"desc": "東京都台東区にある国立大学",
+"addr": "〒110-8714　東京都台東区上野公園12-8",
+"inception": "1949-05-31T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1534481",
+"name": "護国寺",
+"coord": "Point(139.725555555 35.721666666)",
+"site": "http://www.gokokuji.or.jp/english http://www.gokokuji.or.jp/",
+"desc": "東京都文京区にある寺院",
+"addr": "東京都文京区大塚五丁目40番1号",
+"inception": "1480-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q685328",
+"name": "SHIBUYA109",
+"coord": "Point(139.699011 35.659544)",
+"site": "https://www.shibuya109.jp/",
+"inception": "1979-01-01T00:00:00Z",
+"desc": "東急グループが展開する商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q746573",
+"name": "Harajuku",
+"coord": "Point(139.702689 35.670169)",
+"site": "",
+"desc": "東京都渋谷区の一地区"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1138457",
+"name": "国立能楽堂",
+"coord": "Point(139.70813889 35.68027778)",
+"site": "https://www.ntj.jac.go.jp/nou.html https://www.ntj.jac.go.jp/en/theatre/noh/",
+"desc": "東京都渋谷区にある公演場",
+"addr": "〒151-0051　東京都渋谷区千駄ヶ谷4-18-1"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1770607",
+"name": "ラフォーレ原宿",
+"coord": "Point(139.7055 35.669083)",
+"site": "https://www.laforet.ne.jp/",
+"inception": "1978-02-11T00:00:00Z",
+"desc": "東京都・表参道にあるファッションビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11496415",
+"name": "戸栗美術館",
+"coord": "Point(139.692931 35.6614)",
+"site": "http://www.toguri-museum.or.jp/english/ http://www.toguri-museum.or.jp/",
+"desc": "東京都渋谷区にある美術館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q18457569",
+"name": "Harajuku",
+"coord": "Point(139.305644444 35.597891666)",
+"site": "",
+"desc": "神奈川県相模原市緑区の地名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q85870294",
+"name": "WITH HARAJUKU",
+"coord": "Point(139.703194 35.670556)",
+"site": "https://withharajuku.jp/",
+"inception": "2020-06-05T00:00:00Z",
+"desc": "東京都渋谷区にある商業施設",
+"addr": "郵便番号〒150-0001 東京都渋谷区神宮前１丁目14−30"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97159113",
+"name": "HANEDA INNOVATION CITY",
+"coord": "Point(139.755675 35.548197222)",
+"site": "https://haneda-innovation-city.com/",
+"desc": "東京都大田区羽田空港の複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97371284",
+"name": "大田区立勝海舟記念館",
+"coord": "Point(139.692248441 35.602402004)",
+"site": "https://www.city.ota.tokyo.jp/shisetsu/hakubutsukan/katsu_kinenkan/",
+"desc": "東京都大田区にある博物館"
+},
+{
+"item": "http://www.wikidata.org/entity/Q99961928",
+"name": "MIYASHITA PARK",
+"coord": "Point(139.7017 35.6612)",
+"site": "",
+"desc": "東京都渋谷区にある複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q99961928",
+"name": "MIYASHITA PARK",
+"coord": "Point(139.7017 35.6612)",
+"site": "",
+"desc": "東京都渋谷区にある複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q111133615",
+"name": "下北沢SHELTER",
+"coord": "Point(139.669416666 35.661527777)",
+"site": "http://www.loft-prj.co.jp/SHELTER/",
+"inception": "1991-10-01T00:00:00Z",
+"desc": "ライブハウス"
+},
+{
+"item": "http://www.wikidata.org/entity/Q114579943",
+"name": "ミカン下北",
+"coord": "Point(139.668416666 35.661194444)",
+"site": "https://mikanshimokita.jp/",
+"desc": "東京都世田谷区にある商業施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q130746555",
+"name": "セルリアンタワー能楽堂",
+"coord": "Point(139.699429 35.656439)",
+"site": "https://www.ceruleantower-noh.com",
+"desc": "東京都渋谷区の能楽堂",
+"addr": "〒150-851　東京都渋谷区桜丘町26-1"
+},
+{
+"item": "http://www.wikidata.org/entity/Q104309220",
+"name": "恵比寿ガーデンプレイスタワー",
+"coord": "Point(139.713402465 35.642150092)",
+"site": "https://gardenplace.jp/shop/area.php?a=1#AreaList"
+},
+{
+"item": "http://www.wikidata.org/entity/Q127692420",
+"name": "明治神宮ミュージアム",
+"coord": "Point(139.702319 35.672287)",
+"site": "https://www.meijijingu.or.jp/en/whattosee/museum/ https://www.meijijingu.or.jp/museum/"
+},
+{
+"item": "http://www.wikidata.org/entity/Q62124995",
+"name": "忠犬ハチ公像",
+"coord": "Point(139.700583333 35.659055555)",
+"site": "",
+"inception": "1934-04-21T00:00:00Z",
+"desc": "渋谷にある銅像"
+},
+{
+"item": "http://www.wikidata.org/entity/Q64026922",
+"name": "渋谷スクランブルスクエア",
+"coord": "Point(139.701611111 35.658277777)",
+"site": "https://www.shibuya-scramble-square.com/",
+"desc": "東京都渋谷区の超高層ビル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q107583845",
+"name": "浅草仲見世",
+"coord": "Point(139.796496207 35.712045677)",
+"site": "http://www.asakusa-nakamise.jp/korea/ http://www.asakusa-nakamise.jp/china02/ http://www.asakusa-nakamise.jp/china01/ http://www.asakusa-nakamise.jp/ http://asakusa-nakamise.jp/e-index.html",
+"desc": "東京都台東区にある商店街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q859471",
+"name": "築地場外市場",
+"coord": "Point(139.769722222 35.661388888)",
+"site": "",
+"inception": "1935-01-01T00:00:00Z",
+"desc": "かつて東京都中央区築地に存在した公設卸売市場",
+"addr": "東京都中央区築地5-2-1",
+"end": "2018-10-10T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1076070",
+"name": "表参道ヒルズ",
+"coord": "Point(139.70874 35.66725)",
+"site": "https://www.omotesandohills.com/ http://www.omotesandohills.com",
+"inception": "2006-02-11T00:00:00Z",
+"desc": "東京都渋谷区の複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1186018",
+"name": "サンシャインシティ",
+"coord": "Point(139.718056 35.729167)",
+"site": "https://sunshinecity.jp/",
+"inception": "1966-10-14T00:00:00Z",
+"desc": "東京都豊島区の複合施設",
+"addr": "東京都豊島区東池袋3-1-3"
+},
+{
+"item": "http://www.wikidata.org/entity/Q2977163",
+"name": "かっぱ橋道具街",
+"coord": "Point(139.78915 35.71675)",
+"site": "https://www.kappabashi.or.jp/",
+"desc": "東京都台東区の浅草と上野の中間に位置する問屋街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q3275957",
+"name": "神楽坂",
+"coord": "Point(139.739 35.702461111)",
+"site": "",
+"desc": "東京都新宿区の町名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5059296",
+"name": "渋谷センター街",
+"coord": "Point(139.70015833 35.65981389)",
+"site": "http://center-gai.jp/",
+"desc": "東京都渋谷区の商店街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5363705",
+"name": "新宿ゴールデン街",
+"coord": "Point(139.705 35.6939)",
+"site": "http://golden-gai.tokyo/ http://goldengai.jp/",
+"inception": "1949-01-01T00:00:00Z",
+"desc": "東京都新宿区にある街区",
+"addr": "東京都新宿区歌舞伎町1丁目"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11259433",
+"name": "恵比寿ガーデンプレイス",
+"coord": "Point(139.714166666 35.642222222)",
+"site": "https://gardenplace.jp/",
+"inception": "1988-06-28T00:00:00Z",
+"desc": "東京都渋谷区の複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11458601",
+"name": "将棋会館",
+"coord": "Point(139.709444 35.677222)",
+"site": "https://www.shogi.or.jp/about/base/tokyo/",
+"inception": "2024-09-02T00:00:00Z",
+"desc": "日本将棋連盟の本部がある建物",
+"addr": "〒151-0051東京都渋谷区千駄ヶ谷1丁目18-5"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11501868",
+"name": "思い出横丁",
+"coord": "Point(139.6995 35.69307)",
+"site": "https://shinjuku-omoide.com/ https://en.shinjuku-omoide.com/",
+"desc": "東京都新宿区の商店街",
+"addr": "東京都新宿区西新宿1丁目"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11552244",
+"name": "池袋演芸場",
+"coord": "Point(139.710111 35.731806)",
+"site": "",
+"desc": "東京都豊島区にある寄席"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11587492",
+"name": "砂町銀座商店街",
+"coord": "Point(139.831305555 35.679694444)",
+"site": "",
+"desc": "東京都江東区にある商店街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11618636",
+"name": "都電おもいで広場",
+"coord": "Point(139.75194444 35.75119444)",
+"site": "",
+"desc": "都電荒川線の営業所"
+},
+{
+"item": "http://www.wikidata.org/entity/Q20045092",
+"name": "杉並区立郷土博物館",
+"coord": "Point(139.645447 35.685917)",
+"site": "https://www.city.suginami.tokyo.jp/histmus/",
+"desc": "東京都杉並区にある博物館",
+"addr": "東京都杉並区大宮1-20-8"
+},
+{
+"item": "http://www.wikidata.org/entity/Q21083961",
+"name": "渋谷スクランブル交差点",
+"coord": "Point(139.700544444 35.659502777)",
+"site": "",
+"desc": "東京都渋谷区にある交差点"
+},
+{
+"item": "http://www.wikidata.org/entity/Q794294",
+"name": "吾妻橋",
+"coord": "Point(139.798888888 35.71)",
+"site": "",
+"desc": "東京都の橋",
+"inception": "1774-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q3080489",
+"name": "両国橋",
+"coord": "Point(139.788719 35.69431)",
+"site": "",
+"desc": "東京都の橋",
+"inception": "1932-05-18T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q3179287",
+"name": "竹下通り",
+"coord": "Point(139.70481 35.67125)",
+"site": "https://www.takeshita-street.com/",
+"desc": "東京都渋谷区原宿にある商店通り"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11324609",
+"name": "日暮里繊維街",
+"coord": "Point(139.774782 35.728461)",
+"site": "https://www.nippori-senigai.com/",
+"desc": "荒川区東日暮里にある繊維小売店街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11362623",
+"name": "両国橋",
+"coord": "Point(139.113333333 35.539444444)",
+"site": "",
+"desc": "国道413号の橋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11367443",
+"name": "中野サンプラザ",
+"coord": "Point(139.664684 35.707522)",
+"site": "",
+"desc": "かつて東京都中野区にあった複合施設",
+"inception": "1973-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11367445",
+"name": "中野サンモール商店街",
+"coord": "Point(139.6635806 35.7064765)",
+"site": "",
+"desc": "東京都中野区にある商店街"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11367944",
+"name": "丸の内仲通り",
+"coord": "Point(139.762833333 35.68)",
+"site": "",
+"desc": "東京都千代田区の通り"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11405344",
+"name": "千住大橋",
+"coord": "Point(139.797416666 35.739388888)",
+"site": "",
+"desc": "東京都の橋",
+"inception": "1594-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11549876",
+"name": "永代橋",
+"coord": "Point(139.7875 35.676388888)",
+"site": "",
+"desc": "東京都の橋",
+"inception": "1698-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q14018597",
+"name": "吾妻橋",
+"coord": "Point(139.803216666 35.709436111)",
+"site": "",
+"desc": "東京都墨田区にある町名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q17228156",
+"name": "カフェーパウリスタ",
+"coord": "Point(139.761484 35.668087)",
+"site": "https://www.paulista.co.jp/",
+"inception": "1911-01-01T00:00:00Z",
+"desc": "かつて日本の東京府京橋区銀座にあったカフェー"
+},
+{
+"item": "http://www.wikidata.org/entity/Q48764050",
+"name": "日本橋弁松総本店",
+"coord": "Point(139.77583056 35.68537778)",
+"site": "https://www.benmatsu.com/",
+"inception": "1850-01-01T00:00:00Z",
+"desc": "東京都中央区日本橋室町一丁目にある惣菜と折詰料理の店舗"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11104500",
+"name": "日比谷松本楼",
+"coord": "Point(139.755733 35.673761)",
+"site": "http://www.matsumotoro.co.jp/",
+"inception": "1903-06-01T00:00:00Z",
+"desc": "日本の東京都千代田区日比谷公園内にある洋風レストラン"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11264550",
+"name": "かんだやぶそば",
+"coord": "Point(139.768694 35.697028)",
+"site": "https://www.yabusoba.net/",
+"inception": "1880-01-01T00:00:00Z",
+"desc": "東京都千代田区にある蕎麦屋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11508322",
+"name": "人形町",
+"coord": "Point(139.783011111 35.685525)",
+"site": "",
+"desc": "東京都中央区の地名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11524692",
+"name": "東京大学本郷キャンパス",
+"coord": "Point(139.76177778 35.71269444)",
+"site": "",
+"desc": "東京都文京区本郷・弥生に所在する東京大学のキャンパス"
+},
+{
+"item": "http://www.wikidata.org/entity/Q7842",
+"name": "東京大学",
+"coord": "Point(139.76232 35.71339)",
+"site": "https://www.u-tokyo.ac.jp/zh/index.html https://www.u-tokyo.ac.jp/ko/index.html https://www.u-tokyo.ac.jp/ja/index.html https://www.u-tokyo.ac.jp/en/index.html",
+"inception": "1877-04-12T00:00:00Z",
+"desc": "東京都文京区にある国立大学"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11519630",
+"name": "末げん",
+"coord": "Point(139.75683333 35.6665)",
+"site": "",
+"desc": "1909年創業の老舗料理屋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11567697",
+"name": "煉瓦亭",
+"coord": "Point(139.766017 35.672711)",
+"site": "",
+"inception": "1895-01-01T00:00:00Z",
+"desc": "東京都中央区銀座にある洋食レストラン",
+"addr": "東京都中央区銀座3丁目5番16号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11635013",
+"name": "資生堂パーラー",
+"coord": "Point(139.76189286 35.668556182)",
+"site": "https://parlour.shiseido.co.jp/en/ https://parlour.shiseido.co.jp/",
+"inception": "1902-01-01T00:00:00Z",
+"desc": "洋食・喫茶店の運営や洋菓子の販売を行う企業"
+},
+{
+"item": "http://www.wikidata.org/entity/Q24863951",
+"name": "総本家更科堀井",
+"coord": "Point(139.73288333 35.65677778)",
+"site": "https://www.sarashina-horii.com/en/ https://www.sarashina-horii.com/",
+"inception": "1789-01-01T00:00:00Z",
+"desc": "東京都港区にあるそば屋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q24863951",
+"name": "総本家 更科堀井",
+"coord": "Point(139.73288333 35.65677778)",
+"site": "https://www.sarashina-horii.com/en/ https://www.sarashina-horii.com/",
+"inception": "1789-01-01T00:00:00Z",
+"desc": "東京都港区にあるそば屋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q85877882",
+"name": "新宿らんぶる",
+"coord": "Point(139.703944444 35.690583333)",
+"site": "",
+"inception": "1950-01-01T00:00:00Z",
+"desc": "東京都新宿区にある喫茶店"
+},
+{
+"item": "http://www.wikidata.org/entity/Q215646",
+"name": "大江戸",
+"coord": "Point(139.774444444 35.683888888)",
+"site": "",
+"end": "1868-09-03T00:00:00Z",
+"desc": "日本の江戸幕府の拠点都市"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11668351",
+"name": "駒形どぜう",
+"coord": "Point(139.795 35.7075)",
+"site": "https://www.dozeu.com/en/ https://www.dozeu.com/",
+"desc": "東京都台東区にある飲食店",
+"inception": "1801-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q24865068",
+"name": "砂場総本家",
+"coord": "Point(139.79081944 35.73324167)",
+"site": "",
+"desc": "東京都荒川区にあるそば屋"
+},
+{
+"item": "http://www.wikidata.org/entity/Q85877886",
+"name": "名曲喫茶ライオン",
+"coord": "Point(139.696361111 35.659277777)",
+"site": "https://lion.main.jp/",
+"desc": "東京都渋谷区にある名曲喫茶",
+"inception": "1926-01-01T00:00:00Z"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11651579",
+"name": "長命寺",
+"coord": "Point(139.80905556 35.71783333)",
+"site": "",
+"addr": "東京都墨田区向島五丁目4番4号",
+"desc": "東京都墨田区向島にある寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11651584",
+"name": "長命寺",
+"coord": "Point(139.61452778 35.74380556)",
+"site": "http://chomeiji.org/",
+"inception": "1613-01-01T00:00:00Z",
+"addr": "東京都練馬区高野台3丁目10番3号",
+"desc": "東京都練馬区高野台にある寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97163671",
+"name": "いせ辰",
+"coord": "Point(139.76495 35.72429)",
+"site": "https://www.isetatsu.com/",
+"inception": "1864-01-01T00:00:00Z",
+"addr": "東京都台東区谷中2-18-9",
+"desc": "江戸千代紙、おもちゃ絵の老舗"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97311702",
+"name": "長命寺",
+"coord": "Point(139.867722222 35.937694444)",
+"site": "",
+"addr": "千葉県野田市上花輪1358",
+"desc": "千葉県野田市にある真宗大谷派の寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q97613708",
+"name": "長命寺",
+"coord": "Point(139.687416666 35.755083333)",
+"site": "",
+"addr": "東京都板橋区東山町48-5",
+"desc": "東京都板橋区にある寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q119928793",
+"name": "長命寺",
+"coord": "Point(139.535111111 35.783833333)",
+"site": "",
+"addr": "東京都清瀬市下清戸2-470",
+"desc": "東京都清瀬市にある浄土宗の寺院"
+},
+{
+"item": "http://www.wikidata.org/entity/Q134054028",
+"name": "飯田屋",
+"coord": "Point(139.791592 35.714083)",
+"site": "https://dozeu-iidaya.com/",
+"addr": "東京都台東区西浅草三丁目３番２号",
+"desc": "浅草合羽橋にあるどじょう料理店"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11408761",
+"name": "南青山",
+"coord": "Point(139.717416666 35.665822222)",
+"site": "",
+"desc": "東京都港区の町名"
+},
+{
+"item": "http://www.wikidata.org/entity/Q136919861",
+"name": "ルパン",
+"coord": "Point(139.763340033 35.671097339)",
+"site": "http://home.u06.itscom.net/lupin/",
+"desc": "東京都中央区のバー",
+"addr": "5-5-11, Ginza, Chuo, Tokyo"
+},
+{
+"item": "http://www.wikidata.org/entity/Q5911367",
+"name": "ホテル椿山荘東京",
+"coord": "Point(139.726944 35.711111)",
+"site": "https://www.hotel-chinzanso-tokyo.com/ https://hotel-chinzanso-tokyo.jp/",
+"inception": "1992-01-16T00:00:00Z",
+"desc": "東京都文京区にあるホテル",
+"addr": "東京都文京区関口2丁目10-8"
+},
+{
+"item": "http://www.wikidata.org/entity/Q712476",
+"name": "帝国ホテル東京",
+"coord": "Point(139.75891 35.67213)",
+"site": "https://www.imperialhotel.co.jp/tc/tokyo/ https://www.imperialhotel.co.jp/sc/tokyo/ https://www.imperialhotel.co.jp/kr/tokyo/ https://www.imperialhotel.co.jp/j/tokyo/ https://www.imperialhotel.co.jp/e/tokyo/",
+"desc": "東京都千代田区にあるホテル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q712476",
+"name": "帝国ホテル",
+"coord": "Point(139.75891 35.67213)",
+"site": "https://www.imperialhotel.co.jp/tc/tokyo/ https://www.imperialhotel.co.jp/sc/tokyo/ https://www.imperialhotel.co.jp/kr/tokyo/ https://www.imperialhotel.co.jp/j/tokyo/ https://www.imperialhotel.co.jp/e/tokyo/",
+"desc": "東京都千代田区にあるホテル"
+},
+{
+"item": "http://www.wikidata.org/entity/Q1490",
+"name": "Tokyo",
+"coord": "Point(139.691666666 35.689444444)",
+"site": "https://www.english.metro.tokyo.lg.jp/ https://www.metro.tokyo.lg.jp/",
+"inception": "1868-09-06T00:00:00Z",
+"desc": "日本国の首都、日本国の都道府県の1つ"
+},
+{
+"item": "http://www.wikidata.org/entity/Q7473516",
+"name": "Tokyo",
+"coord": "Point(139.774444 35.683889)",
+"site": "https://www.gotokyo.org",
+"inception": "1868-09-03T00:00:00Z",
+"desc": "関東地方の南西部にある、日本の事実上の首都"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11306496",
+"name": "ザ・キャピトルホテル 東急",
+"coord": "Point(139.74115 35.67416)",
+"site": "https://www.tokyuhotelsjapan.com/global/capitol-h/ https://www.tokyuhotels.com.cn/hotels/kanto/capitol-h/ https://www.tokyuhotels.co.jp/capitol-h/index.html https://tw.tokyuhotelsjapan.com/hotels/kanto/capitol-h/ https://kr.tokyuhotelsjapan.com/hotels/kanto/capitol-h/ https://www.tokyuhotels.co.jp/capitol-h/",
+"desc": "東京都千代田区永田町にあるホテル",
+"addr": "100-0014 東京都千代田区永田町2丁目10-3"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11306496",
+"name": "ザ・キャピトルホテル東急",
+"coord": "Point(139.74115 35.67416)",
+"site": "https://www.tokyuhotelsjapan.com/global/capitol-h/ https://www.tokyuhotels.com.cn/hotels/kanto/capitol-h/ https://www.tokyuhotels.co.jp/capitol-h/index.html https://tw.tokyuhotelsjapan.com/hotels/kanto/capitol-h/ https://kr.tokyuhotelsjapan.com/hotels/kanto/capitol-h/ https://www.tokyuhotels.co.jp/capitol-h/",
+"desc": "東京都千代田区永田町にあるホテル",
+"addr": "100-0014 東京都千代田区永田町2丁目10-3"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11437923",
+"name": "Tokyo",
+"coord": "Point(139.760111 35.580556)",
+"site": "",
+"desc": "日本の東京都大田区に所在する公設卸売市場"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11524193",
+"name": "東京ステーションホテル",
+"coord": "Point(139.76584 35.681)",
+"site": "https://www.tokyostationhotel.jp/",
+"desc": "東京都千代田区丸の内にあるホテル",
+"addr": "〒100-0005 東京都千代田区丸の内一丁目9番1号"
+},
+{
+"item": "http://www.wikidata.org/entity/Q58161897",
+"name": "ザ・プリンス パークタワー東京",
+"coord": "Point(139.74701 35.65519)",
+"site": "https://www.princehotels.com/parktower/zh-hant/ https://www.princehotels.com/parktower/ko/ https://www.princehotels.com/parktower/ https://www.princehotels.cn/parktower/zh-hans/ https://www.princehotels.co.jp/parktower/",
+"desc": "東京都港区にあるホテル",
+"addr": "105-8563 東京都港区芝公園4丁目8-1"
+},
+{
+"item": "http://www.wikidata.org/entity/Q106009563",
+"name": "滝野川稲荷湯",
+"coord": "Point(139.7244 35.7447)",
+"site": "https://takinogawa-inariyu.com/",
+"inception": "1913-01-01T00:00:00Z",
+"desc": "東京都北区の銭湯",
+"addr": "東京都北区滝野川6丁目27-14"
+},
+{
+"item": "http://www.wikidata.org/entity/Q110033985",
+"name": "タカラ湯",
+"coord": "Point(139.79427 35.75593)",
+"site": "",
+"desc": "東京都足立区にある銭湯",
+"addr": "東京都足立区千住元町27-1"
+},
+{
+"item": "http://www.wikidata.org/entity/Q117084892",
+"name": "サウナセンター",
+"coord": "Point(139.781805555 35.720972222)",
+"site": "https://sauna-center.jp/",
+"desc": "東京・鶯谷のサウナ施設",
+"addr": "〒110-0004 東京都台東区下谷2-4-7"
+},
+{
+"item": "http://www.wikidata.org/entity/Q141598928",
+"name": "黄金湯",
+"coord": "Point(139.815277777 35.702222222)",
+"site": "https://koganeyu.com/",
+"desc": "東京都墨田区と新宿区にある銭湯"
+},
+{
+"item": "http://www.wikidata.org/entity/Q112008946",
+"name": "メズム東京、オートグラフ コレクション",
+"coord": "Point(139.76286 35.655956)",
+"site": "https://www.mesm.jp/",
+"addr": "105-0022 東京都港区海岸1丁目10-30"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11581684",
+"name": "ホテル雅叙園東京",
+"coord": "Point(139.71397 35.631435)",
+"site": "https://www.hotelgajoen-tokyo.com/",
+"end": "2025-09-30T00:00:00Z",
+"inception": "2003-05-01T00:00:00Z",
+"desc": "東京都目黒区にある複合施設"
+},
+{
+"item": "http://www.wikidata.org/entity/Q11565824",
+"name": "澤の屋",
+"coord": "Point(139.764861 35.720972)",
+"site": ""
+}
+]
