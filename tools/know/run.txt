@@ -1,0 +1,1 @@
+python tools/know/step1.py tools/know/names.json tools/know/out1

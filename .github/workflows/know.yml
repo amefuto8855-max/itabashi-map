@@ -1,0 +1,34 @@
+name: 足したい場所の下調べ
+on:
+  push:
+    branches: [wifi-probe]
+    paths: ['tools/know/run.txt']
+permissions:
+  contents: write
+concurrency:
+  group: know-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wifi-probe
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run.txt に書いた手順を動かす
+        run: |
+          pip install -q openpyxl xlrd
+          bash -eux tools/know/run.txt 2>&1 | tee tools/know/run.log | tail -n 60
+      - name: 結果を残す
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/know
+          git commit -qm "下調べの結果（場所）" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin wifi-probe && git push -q origin HEAD:wifi-probe && exit 0; sleep 5; done
+          exit 1
