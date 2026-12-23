@@ -781,4 +781,8 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-wf svg[aria-hidden="true"]{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;vertical-align:0}
 #itbM .c-wf svg .d{fill:#fff;stroke:none}
 #itbM .leaflet-marker-icon.c-wf{opacity:.94}
+#itbM .c-wf.is-lim{background:#fff;box-shadow:0 0 0 1.5px #3d6f9e,0 1px 3px rgba(0,0,0,.3)}
+#itbM .c-wf.is-lim svg[aria-hidden="true"]{stroke:#3d6f9e}
+#itbM .c-wf.is-lim svg .d{fill:#3d6f9e}
+#itbM i.c-wf{display:inline-grid;width:15px;height:15px;margin:0 3px;vertical-align:-3px}
 #itbM .c-trsw-wf .c-wf{position:absolute;left:7px;top:7px;width:18px;height:18px}
