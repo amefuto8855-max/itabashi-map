@@ -489,8 +489,9 @@
       if (it.sameAs) { return ["旧名", "is-old"]; }
       var s = it.status;
       if (!s) { return null; }
-      if (s === "閉店" || s === "閉館" || s === "閉園" || s === "休館中" || s === "工事中" || s === "休止中") { return [s, "is-closed"]; }
+      if (/^(閉[店館園]|閉[鎖園]中|休[館園止場]中|工事中)$/.test(s)) { return [s, "is-closed"]; }
       if (s === "一部休止") { return ["一部休止中", "is-part"]; }
+      if (s === "一時移転中") { return [s, "is-part"]; }
       if (s === "休館のお知らせ") { return ["休館のお知らせあり", "is-part"]; }
       if (s === "要確認") { return ["状態は要確認", "is-unk"]; }
       return [s, "is-unk"];
@@ -2466,6 +2467,8 @@
             (s.lic ? "（" + (s.licUrl ? '<a href="' + esc(s.licUrl) + '" target="_blank" rel="noopener">' + esc(s.lic) + "</a>" : esc(s.lic)) + "、加工して掲載）" : ""));
         }
       });
+      var lk = LF && LF.src && it.lq >= 0 ? LF.src[it.lq] : null;  // 同じ場所の区の施設の、住所や説明を使ったとき
+      if (lk && lk[5] === "ku") { a.push('<a href="' + esc(lk[1]) + '" target="_blank" rel="noopener">' + esc(lk[3]) + "「" + esc(lk[0]) + "」</a>（" + CCBY + "、加工して掲載）"); }
       var h = "東京23区の観光スポットとして、" + jdate(KK.made || M.date) + "に集めた情報です。" + (a.length ? "出典：" + a.join("、") + "。" : "");
       h += posAddr(it);
       return '<div class="c-src">' + icon("info") + "<p>" + h + "</p></div>";
@@ -2524,7 +2527,7 @@
       if (it.lq >= 0 && LF && LF.src && LF.src[it.lq] && it.sub === "3-9") {
         var lb2 = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>区・市・町・村を代表する図書館として載せています。名前と所在地は、国立国会図書館の「" + esc(lb2[0]) + "」（" + jdate(lb2[2]) + "版）によります。" +
-          "開館時間・休館日は載っていないので、公式ページで確かめてください。" +
+          (it.specs.some(function (s) { return /^(時間|休み)$/.test(s[0]); }) ? "開館時間・休館日は公式ページのもので、変わることがあります。" : "開館時間・休館日は載っていないので、公式ページで確かめてください。") +
           posGsi(it) +
           '出典：<a href="' + esc(lb2[1]) + '" target="_blank" rel="noopener">国立国会図書館</a>。</p></div>';
       }
@@ -2742,11 +2745,16 @@
       AP.io = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { go(); } }, { root: sheet, rootMargin: "80px 0px" });
       AP.io.observe(box);
     }
+    // 拡大・縮小の動きの途中で閉じても、消した地図を Leaflet が動かそうとしないようにする
+    function apDrop(v) {
+      v.map._animatingZoom = false;
+      v.map.remove();
+    }
     function apOff() {
       if (!AP) { return; }
       apClose();
       if (AP.io) { AP.io.disconnect(); AP.io = null; }
-      if (AP.v) { AP.v.map.remove(); AP.v = null; }
+      if (AP.v) { apDrop(AP.v); AP.v = null; }
     }
     function apBig(from) {
       var box = $(".c-ap-v", sheet), it = box && byId[box.getAttribute("data-id")], el = AP.el;
@@ -2772,7 +2780,7 @@
     function apClose() {
       if (!AP.b) { return; }
       if (AP.v) { AP.v.set(AP.b.x); }
-      AP.b.map.remove();
+      apDrop(AP.b);
       AP.b = null;
       AP.el.hidden = true;
       AP.el.innerHTML = "";
@@ -6105,14 +6113,20 @@
     // その日の開いている時刻（分）。「平日 9:00〜20:00、土日祝 9:00〜18:00」「3〜11月 10:00〜16:30」「（11〜2月は16:00まで）」を読み分ける
     function hrsOn(text, J) {
       if (/^(いつでも入れる|常時開[園放]|24時間)/.test(text)) { return null; }
-      var best = null, bs = -1, m, last = -1, re = /([^、。（）]*?)(\d{1,2}):(\d{2})〜(?:翌)?(\d{1,2}):(\d{2})(頃?)/g;
+      var best = null, bs = -1, m, last = -1, skip = -1, rej = -1, re = /([^、。（）]*?)(\d{1,2}):(\d{2})〜(?:翌)?(\d{1,2}):(\d{2})(頃?)/g;
       while ((m = re.exec(text))) {
-        var p = m[1].replace(/^・/, ""), d = dayHit(p, J), k = monHit(p, J), sc = (d ? 2 : 0) + (k ? 1 : 0), a = +m[2] * 60 + +m[3], b = +m[4] * 60 + +m[5];
+        // 「9:00〜21:30。中高生向けの「i-youth」は平日 13:00〜21:00、土曜 〜」：建物の一部だけの時間は、その文の終わりまで読まない
+        if (best && /[^\d〜・、 曜日祝]は(平日|土日|[月火水木金土日](曜|〜))/.test(m[1]) && text.slice(last, m.index + 1).indexOf("。") !== -1) { skip = text.indexOf("。", re.lastIndex); if (skip < 0) { skip = text.length; } }
+        if (m.index < skip) { continue; }
+        // 祝日は、「月〜金曜 〜、土曜・日曜・祝日 〜」のうち、祝日と書いてある方の時間にする
+        var p = m[1].replace(/^・/, ""), d = dayHit(p, J), k = monHit(p, J), sc = (d ? J.hol && /祝|休日/.test(p) ? 4 : 2 : 0) + (k ? 1 : 0), a = +m[2] * 60 + +m[3], b = +m[4] * 60 + +m[5];
         if (/^(頃?は(休|閉|昼)|を除く|の間)/.test(text.slice(re.lastIndex))) { continue; }
         if (b <= a) { b += 1440; }
         // 「11:30〜14:00・17:00〜22:00」のような、昼休みをはさむ2つ目の時間
         if (best && last === m.index && /^・$/.test(m[1])) { best.push(a, b); last = re.lastIndex; continue; }
-        if (d === false || k === false || (best && /入館|入場|受付|窓口|スタッフ|プール|事務所|朱印|ショップ|カフェ/.test(p))) { continue; }
+        if (rej === m.index && /^・$/.test(m[1])) { rej = re.lastIndex; continue; }  // 読まなかった曜日の、2つ目の時間
+        if (d === false || k === false) { rej = re.lastIndex; continue; }
+        if (best && /入館|入場|受付|窓口|スタッフ|プール|事務所|朱印|ショップ|カフェ/.test(p)) { continue; }
         if (sc > bs) { best = [a, b]; bs = sc; last = re.lastIndex; }
       }
       if (!best) { return null; }
