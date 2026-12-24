@@ -62,7 +62,16 @@ jobs:
           git commit -qm "22区の施設を地図に入れる"
           for i in 1 2 3 4 5; do
             git fetch -q origin machi
-            git rebase -q origin/machi
+            if ! git rebase -q origin/machi; then
+              # 作業の間に、ほかの更新で d/ などが変わったとき：新しい方に、集め直した施設を入れて、分け直す
+              git rebase --abort
+              cp ku.json "$RUNNER_TEMP/"
+              git reset -q --hard origin/machi
+              cp "$RUNNER_TEMP/ku.json" .
+              python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/split"
+              git add ku.json idx.json q.json pick.json d
+              git commit -qm "22区の施設を地図に入れる" || { echo "ほかの更新で、同じ内容になりました"; exit 0; }
+            fi
             printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
             git add manifest.json
             git commit -qm "読み込む版の指定を更新"

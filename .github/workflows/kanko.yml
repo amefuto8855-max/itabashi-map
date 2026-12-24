@@ -60,7 +60,16 @@ jobs:
           git commit -qm "23区の観光スポットのデータを更新"
           for i in 1 2 3 4 5; do
             git fetch -q origin machi
-            git rebase -q origin/machi
+            if ! git rebase -q origin/machi; then
+              # 作業の間に、ほかの更新で d/ などが変わったとき：新しい方に、集め直した観光スポットを入れて、分け直す
+              git rebase --abort
+              cp kanko.json kanko_more.json "$RUNNER_TEMP/"
+              git reset -q --hard origin/machi
+              cp "$RUNNER_TEMP/kanko.json" "$RUNNER_TEMP/kanko_more.json" .
+              python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/raw"
+              git add kanko.json kanko_more.json idx.json q.json pick.json d
+              git commit -qm "23区の観光スポットのデータを更新" || { echo "ほかの更新で、同じ内容になりました"; exit 0; }
+            fi
             printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json
             git add manifest.json
             git commit -qm "読み込む版の指定を更新"

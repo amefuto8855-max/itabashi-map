@@ -521,8 +521,23 @@ def main():
         if s.get("pq"):
             o["pq"] = s["pq"]
         n_pos += 1
+    # 位置を住所検索で決めた施設に、同じ場所の観光スポット（dk）があるとき：住所検索の位置は敷地の角になるので、観光スポットの位置に合わせる
+    # （空中写真で見くらべた34か所のうち、30か所で観光スポットの位置のほうが公園・建物の中だった。残りは pos.json に書いた）
+    n_dk = 0
+    for o in items:
+        w = by_id.get(o.get("dk") or "")
+        if not w or o["i"] in fixed or w["i"] in fixed or o.get("pq") not in ("gsi", "isj") or w["a"] != o["a"] or not isinstance(w.get("y"), (int, float)):
+            continue
+        if 15 < meters(o["y"], o["x"], w["y"], w["x"]) <= 120:
+            fixed.add(o["i"])
+            o["y"], o["x"] = w["y"], w["x"]
+            o["f"] = ((o.get("f") or 0) & ~(1 | 8 | 32 | 128)) | ((w.get("f") or 0) & (1 | 8 | 32 | 128))
+            o.pop("pq", None)
+            if w.get("pq"):
+                o["pq"] = w["pq"]
+            n_dk += 1
     fixed |= {iid for iid, e in FX.get("set", {}).items() if "y" in e}
-    print("座標を直した場所", n_pos)
+    print("座標を直した場所", n_pos, "／同じ場所の観光スポットの位置に合わせた施設", n_dk)
     # ---- 直した位置に、ピンのまとまり（g と gp）と、「あわせて行くなら」の距離（re）を合わせる ----
     # まとまりは、直す前の位置で作ったもの。位置を直した施設は外し、20m以内に並ぶ施設どうしだけを、新しいまとまりにする
     gp = [list(q) for q in M.get("gp", [])]
