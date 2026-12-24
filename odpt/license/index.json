@@ -1,0 +1,32 @@
+[
+ {
+  "file": "odpt/license/00.txt",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "ok": true
+ },
+ {
+  "file": "odpt/license/01.txt",
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "title": "CC0 1.0",
+  "ok": true
+ },
+ {
+  "file": "odpt/license/02.txt",
+  "url": "https://d1yl7kw204zjxn.cloudfront.net/gbfs/v2/public/hellocycling_gbfs_licence.txt",
+  "title": "CC BY 4.0, ODC BY 1.0, ODbL 1.0",
+  "ok": true
+ },
+ {
+  "file": "odpt/license/03.txt",
+  "url": "https://developer.odpt.org/terms",
+  "title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "ok": true
+ },
+ {
+  "file": "odpt/license/04.txt",
+  "url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "ok": true
+ }
+]

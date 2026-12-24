@@ -1,0 +1,4618 @@
+[
+ {
+  "name": "hokkaido_takushoku_bus_takusyoku_regular_line",
+  "title": "拓殖バス　一般路線 / Takusyoku Bus Regular Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hokkaido_takushoku_bus",
+  "org": "北海道拓殖バス株式会社 / Hokkaido...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "hakodate_city_alllines",
+  "title": "函館市電 / Hakodate City Tram - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hakodate_city",
+  "org": "函館市企業局 / Hakodate City Tram",
+  "license_url": null,
+  "license_title": "ライセンス\n その他ライセンス（認証なし）/ Other license (no authentication required)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "nagoya_housing_city_planning_bureau_nagoya_srt_all_lines",
+  "title": "名古屋市　SRT - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nagoya_housing_city_planning_bureau",
+  "org": "名古屋市住宅都市局 / City of Nagoya...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_kochi_tabi_myyubus",
+  "title": "【リアルタイム情報】高知県観光コンベンション協会 MY遊バス / [realtime information] Kochi Visitors & Convention Association MY-YU BUS - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_tabi",
+  "org": "高知県観光コンベンション協会 / Kochi...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "kochi_tabi_myyubus",
+  "title": "高知県観光コンベンション協会 MY遊バス / Kochi Visitors & Convention Association MY-YU BUS - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_tabi",
+  "org": "高知県観光コンベンション協会 / Kochi...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_koryo_kotsu_localbus",
+  "title": "高知高陵交通 路線バス / Kochi Koryo Kotsu Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_koryo_kotsu",
+  "org": "高知高陵交通株式会社 / Kochi Kouryou...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "akiha_bus_service_all_lines",
+  "title": "秋葉バス / Akiha Bus Service - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "akiha_bus_service",
+  "org": "秋葉バスサービス株式会社 / Akiha Bus...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kan_etsu_transportation_all_lines",
+  "title": "関越交通バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kan_etsu_transportation",
+  "org": "関越交通株式会社 / Kan-etsu...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "iyotetsu_bus_all_lines",
+  "title": "伊予鉄バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "iyotetsu_bus",
+  "org": "伊予鉄バス株式会社 / Iyotetsu Bus Co.,Ltd.",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "sendai_municipal_bus_realtime_information",
+  "title": "仙台市交通局　バス関連情報（GTFS-JP及びGTFSリアルタイム） / Bus infomation of Transportation Bureau, City of Sendai（GTFS-JP and GTFS-Realtime data） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sendai_municipal",
+  "org": "仙台市交通局 / Transportation...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kanto_bus_all_lines",
+  "title": "関東バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanto_bus",
+  "org": "関東バス株式会社 / Kanto-bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "meimon_taiyo_ferry_all_lines",
+  "title": "株式会社名門大洋フェリー - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "meimon_taiyo_ferry",
+  "org": "株式会社名門大洋フェリー / Meimon...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "asahi_bus_20261001",
+  "title": "朝日自動車株式会社 / Asahi motor corporation - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "asahi_bus",
+  "org": "朝日自動車株式会社 / ASAHI Motor Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kyoto_bus_all_lines",
+  "title": "京都バス / Kyotobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_bus",
+  "org": "京都バス株式会社 / KyotoBus Co., Ltd",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kyoto_bus_all_lines_anotherversion",
+  "title": "京都バス / Kyotobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_bus",
+  "org": "京都バス株式会社 / KyotoBus Co., Ltd",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "uno_bus_all_lines",
+  "title": "宇野自動車（路線バス） / UNOBUS GTFS - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "uno_bus",
+  "org": "宇野自動車株式会社 / UNOBUS",
+  "license_url": null,
+  "license_title": "ライセンス\n その他ライセンス（認証なし）/ Other license (no authentication required)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyo_suginami_city_green_slow_mobility",
+  "title": "杉並区グリーンスローモビリティ / Suginami City Green Slow Mobility - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_suginami_city",
+  "org": "杉並区 / Suginami City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "joshin_kanko_bus_all_lines",
+  "title": "株式会社上信観光バス　乗合事業課 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "joshin_kanko_bus",
+  "org": "株式会社上信観光バス / Joshin-bus",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keio_bus_all_lines",
+  "title": "京王バス / Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "aomori_city_all_lines",
+  "title": "青森市営バス路線情報 / Aomori City Bus information - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "aomori_city",
+  "org": "青森市企業局交通部 / Aomori City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "akaiwa_city_all_lines",
+  "title": "赤磐市広域路線バス・市民バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "akaiwa_city",
+  "org": "赤磐市 / Akaiwa City",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_title": "CC0 1.0",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "transportation_bureau_city_of_kawasaki_all_lines",
+  "title": "川崎市バス / Kawasaki City Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "transportation_bureau_city_of_kawasaki",
+  "org": "川崎市交通局 / Transportation...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "matsue_city_traffic_office_all_lines",
+  "title": "松江市交通局 / Matsue City Traffic Office - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "matsue_city_traffic_office",
+  "org": "松江市交通局 / Matsue City Traffic Office",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "izuhakone_bus_izhb",
+  "title": "伊豆箱根バス株式会社 / IZUHAKONE BUS CO.,LTD - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "izuhakone_bus",
+  "org": "伊豆箱根バス株式会社 / IZUHAKONE BUS CO.,LTD",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keifuku_bus_keifuku_rosen",
+  "title": "京福バス（路線バス） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keifuku_bus",
+  "org": "京福バス株式会社 / Keifuku Bus Co., Ltd.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_seinan_traffic_localbus",
+  "title": "高知西南交通 路線バス / Kochi Seinan Traffic Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tosaden_traffic_airportbus",
+  "title": "とさでん交通 空港連絡バス / Tosaden Traffic Airport Limousine Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosaden_traffic",
+  "org": "とさでん交通株式会社 / Tosaden...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "hankyu_ferry_schedul_hankyu",
+  "title": "阪九フェリー株式会社 / Hankyu Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hankyu_ferry",
+  "org": "阪九フェリー株式会社 / Hankyu Ferry...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "higashiyamato_city_all_lines_ccby4",
+  "title": "東大和市コミュニティバス「ちょこバス」 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "higashiyamato_city",
+  "org": "東大和市 / Higashiyamato City Hall",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "higashiyamato_city_all_lines_odpt",
+  "title": "東大和市コミュニティバス「ちょこバス」 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "higashiyamato_city",
+  "org": "東大和市 / Higashiyamato City Hall",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "higashiyamato_city_all_lines_cc0",
+  "title": "東大和市コミュニティバス「ちょこバス」 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "higashiyamato_city",
+  "org": "東大和市 / Higashiyamato City Hall",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_title": "CC0 1.0",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tosaden_traffic_regularbus",
+  "title": "とさでん交通 路線バス / Tosaden Traffic Regular Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosaden_traffic",
+  "org": "とさでん交通株式会社 / Tosaden...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "hokkaido_takushoku_bus_takusyoku_highway_line",
+  "title": "拓殖バス　都市間高速バス・空港連絡バス（市内ホテル回り線） / Takusyoku Bus Highway Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hokkaido_takushoku_bus",
+  "org": "北海道拓殖バス株式会社 / Hokkaido...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "sentetsu_bus_all_lines",
+  "title": "船木鉄道株式会社 / Funaki Tetsudou Corporation - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sentetsu_bus",
+  "org": "船木鉄道株式会社 / Funaki Tetsudou...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_tosaden_traffic_regularbus",
+  "title": "【リアルタイム情報】とさでん交通 路線バス / [realtime information] Tosaden Traffic Regular Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosaden_traffic",
+  "org": "とさでん交通株式会社 / Tosaden...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "takasaki_city_yosiibus",
+  "title": "よしいバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "takasaki_city",
+  "org": "高崎市 / takasaki city",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "nishi_tokyo_bus_nt_bus",
+  "title": "西東京バス / Nisitokyobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kyoto_municipal_transportation_kyoto_city_bus_gtfs",
+  "title": "京都市営バス / Kyoto City Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_municipal_transportation",
+  "org": "京都市交通局 / Kyoto Municipal...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "machida_city_all_lines",
+  "title": "東京都町田市　コミュニティバス、市民バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "machida_city",
+  "org": "町田市 / Machidacity",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_title": "CC0 1.0",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyo_taito_city_megurin_ccby40",
+  "title": "台東区コミュニティバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_taito_city",
+  "org": "台東区 / Taito City Office",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kawasaki_tsurumi_rinko_bus_allrinko",
+  "title": "川崎鶴見臨港バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kawasaki_tsurumi_rinko_bus",
+  "org": "川崎鶴見臨港バス株式会社 / KAWASAKI...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "akita_city_akita_city_bus",
+  "title": "秋田市　マイタウン・バス、中心市街地循環バスぐるる / Akita City（My-Town Bus・GURURU Bus） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "akita_city",
+  "org": "秋田市 / Akita City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_kochi_koryo_kotsu_localbus",
+  "title": "【リアルタイム情報】高知高陵交通 路線バス / [realtime information] Kochi Koryo Kotsu Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_koryo_kotsu",
+  "org": "高知高陵交通株式会社 / Kochi Kouryou...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "yokohama_municipal_bus",
+  "title": "横浜市営バス / Yokohama Municipal Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "orange_ferry_all_lines",
+  "title": "四国開発フェリー株式会社（オレンジフェリー） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "orange_ferry",
+  "org": "四国開発フェリー株式会社 / Shikoku...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "jreast_tokyo_area",
+  "title": "JR東日本 鉄道関連情報 / Train information of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "jrc_nwd_ikebukuro",
+  "title": "歩行空間ネットワークデータ（JR東日本 池袋駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "jr",
+  "title": "歩行空間ネットワークデータ（JR東日本 渋谷駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "jrc_nwd_shinagawa",
+  "title": "歩行空間ネットワークデータ（JR東日本 品川駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "jrc_nwd_shinjuku",
+  "title": "歩行空間ネットワークデータ（JR東日本 新宿駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "jrc_nwd_takanawa_gateway",
+  "title": "歩行空間ネットワークデータ（JR東日本 高輪ゲートウェイ駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "jrc_nwd_tokyo",
+  "title": "歩行空間ネットワークデータ（JR東日本 東京駅） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrc",
+  "org": "JR東日本コンサルタンツ / JR East...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "juo_bus_isesaki_honjo_line",
+  "title": "十王自動車 / Juo Jidosha Corporation - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "juo_bus",
+  "org": "十王自動車株式会社 / Juo Jidousha...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_juo_bus_isesaki_honjo_line",
+  "title": "【リアルタイム情報】十王自動車 / [realtime information] Juo Jidosha Corporation - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "juo_bus",
+  "org": "十王自動車株式会社 / Juo Jidousha...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "kenko_hokubu_kotsu_localbus",
+  "title": "県交北部交通 路線バス / Kenko Hokubu Kotsu Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kenko_hokubu_kotsu",
+  "org": "株式会社県交北部交通 / Kenko Hokubu...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tosa_city_all_lines",
+  "title": "土佐市ドラゴンバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosa_city",
+  "org": "土佐市 / Tosashi",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_kenko_hokubu_kotsu_localbus",
+  "title": "【リアルタイム情報】県交北部交通 路線バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kenko_hokubu_kotsu",
+  "org": "株式会社県交北部交通 / Kenko Hokubu...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_susaki_city_citybus",
+  "title": "【リアルタイム情報】須崎市 市営バス / [realtime information] Susaki City Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "susaki_city",
+  "org": "須崎市企画情報課 / Planning　and",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_tosa_city_all_lines",
+  "title": "【リアルタイム情報】土佐市ドラゴンバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosa_city",
+  "org": "土佐市 / Tosashi",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "susaki_city_citybus",
+  "title": "須崎市 市営バス / Susaki City Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "susaki_city",
+  "org": "須崎市企画情報課 / Planning　and",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "susaki_city_cityferry",
+  "title": "須崎市 市営巡航船 / Susaki City Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "susaki_city",
+  "org": "須崎市企画情報課 / Planning　and",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyo_cruise_ship_all_lines",
+  "title": "TOKYO CRUISE / TOKYO CRUISE SHIP - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_cruise_ship",
+  "org": "東京都観光汽船株式会社 / TOKYO CRUISE...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_kochi_seinan_traffic_localbus",
+  "title": "【リアルタイム情報】高知西南交通 路線バス / [realtime information] Kochi Seinan Traffic Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_tosaden_traffic_airportbus",
+  "title": "【リアルタイム情報】とさでん交通 空港連絡バス / [realtime information] Tosaden Traffic Airport Limousine Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosaden_traffic",
+  "org": "とさでん交通株式会社 / Tosaden...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_urban_development_aomori_city_all_lines",
+  "title": "【リアルタイム情報】青森県青森市　コミュニティバス / [realtime information] Aomori city Community Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "urban_development_aomori_city",
+  "org": "青森市 / Aomori City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "urban_development_aomori_city_all_lines",
+  "title": "青森県青森市　コミュニティバス / Aomori city Community Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "urban_development_aomori_city",
+  "org": "青森市 / Aomori City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "gunma_bus_all_lines",
+  "title": "株式会社群馬バス / Gunma Bus Co., Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "gunma_bus",
+  "org": "株式会社群馬バス / Gunma-Bus Corporation",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shodoshima_olive_bus_alllines",
+  "title": "小豆島オリーブバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shodoshima_olive_bus",
+  "org": "小豆島オリーブバス株式会社 / Shodoshima...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shimanto_kotsu_feederbus",
+  "title": "株式会社四万十交通 路線バス フィーダー線 / Shimanto Bus Transport Feeder Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimanto_kotsu",
+  "org": "株式会社四万十交通 / Shimanto Bus...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shimanto_kotsu_localbus",
+  "title": "株式会社四万十交通 路線バス / Shimanto Bus Transport Co., Ltd Local Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimanto_kotsu",
+  "org": "株式会社四万十交通 / Shimanto Bus...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_seinan_traffic_shimaashibus",
+  "title": "高知西南交通 しまんと・あしずり号 / Kochi Seinan Traffic Shimanto Ashizuri Area Tour Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_seinan_traffic_loopbus",
+  "title": "高知西南交通 四万十まちなか循環周遊バス / Kochi Seinan Traffic Shimanto City Downtown Loop Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_seinan_traffic_riverbus",
+  "title": "高知西南交通 四万十川バス / Kochi Seinan Traffic Shimanto River Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kochi_seinan_traffic_express",
+  "title": "高知西南交通 高速バス / Kochi Seinan Traffic Express Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kochi_seinan_traffic",
+  "org": "高知西南交通株式会社 / Kochi Seinan...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tosaden_traffic_streetcar",
+  "title": "とさでん交通 路面電車 / Tosaden Traffic Streetcar - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tosaden_traffic",
+  "org": "とさでん交通株式会社 / Tosaden...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokai_kisen_all_lines",
+  "title": "東海汽船 / Tokai Kisen Co.,Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokai_kisen",
+  "org": "東海汽船株式会社 / Tokai Kisen Co.,Ltd.",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_joshin_kanko_bus_all_lines",
+  "title": "【リアルタイム情報】株式会社上信観光バス　乗合事業課 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "joshin_kanko_bus",
+  "org": "株式会社上信観光バス / Joshin-bus",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "monet_goshogawara_goshokuru",
+  "title": "五所川原市 AIデマンド交通「ごしょくる」 / Goshogawara City AI-powered on-demand transportation service \"Goshokuru\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "miraishare_maebashi_demand",
+  "title": "前橋市 デマンド交通 / Maebashi City On-Demand Transport - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "miraishare",
+  "org": "未来シェア / Mirai Share",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "tokyu_bus_tokyubus_community_meguro_city",
+  "title": "目黒区コミュニティバス / Community Bus (Meguro City) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyu_bus_tokyubus_community_ota_city",
+  "title": "大田区コミュニティバス / Community Bus (Ota City) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyu_bus_tokyubus_community_shinagawa_city",
+  "title": "品川区コミュニティバス / Community Bus (Shinagawa City) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "uwajima_unyu_all_lines",
+  "title": "宇和島運輸株式会社 / Uwajima Unyu Ferries - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "uwajima_unyu",
+  "org": "宇和島運輸株式会社 / Uwajima Unyu Ferries",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odakyu_bus_aii_lines",
+  "title": "小田急バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu_bus",
+  "org": "小田急バス / Odakyu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "itsukishima_kisen_all_lines",
+  "title": "斎島汽船 フェリー関連情報 / Ferry information of Itsukishima Kisen - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "itsukishima_kisen",
+  "org": "斎島汽船 / Itsukishima Kisen",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_uno_bus_all_lines",
+  "title": "【リアルタイム情報】宇野自動車（路線バス） / [realtime information] UNOBUS GTFS - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "uno_bus",
+  "org": "宇野自動車株式会社 / UNOBUS",
+  "license_url": null,
+  "license_title": "ライセンス\n その他ライセンス（認証なし）/ Other license (no authentication required)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "mizuho_town_mizuho_area",
+  "title": "瑞穂町デマンド交通「チョイソコみずほまち」 / Mizuho Town Demand Responsive Transport - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mizuho_town",
+  "org": "瑞穂町 / Mizuho Town",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex"
+  ]
+ },
+ {
+  "name": "nagai_transportation_all_lines",
+  "title": "永井バス（永井運輸株式会社） / Nagai Transportation Co., Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nagai_transportation",
+  "org": "永井運輸株式会社 / Nagai...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "train-toei",
+  "title": "東京都交通局 鉄道関連情報 / Train information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shimoden_shimoden_bus_gtfs_realtime",
+  "title": "下津井電鉄株式会社（路線バス ODPTライセンス版  GTFS/GTFS Realtime / Shimoden BUS GTFS Static / GTFS Realtime - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimoden",
+  "org": "下津井電鉄株式会社 /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shimoden_shimoden_gtfs_static",
+  "title": "下津井電鉄株式会社（路線バス GTFS-RUライセンス版） / Shimoden BUS GTFS - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimoden",
+  "org": "下津井電鉄株式会社 /...",
+  "license_url": null,
+  "license_title": "ライセンス\n その他ライセンス（認証なし）/ Other license (no authentication required)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "swat_hakuba_demand_taxi",
+  "title": "白馬村 ナイトデマンドタクシー / Hakuba Night Demand Taxi - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "swat",
+  "org": "SWAT Mobility",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "miraishare_fukuchi_fukurubus",
+  "title": "福智町 予約型乗合バス「ふく～るバス」 / Fukuchi Town Reservation-Based Shared Bus \"Fukuru Bus\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "miraishare",
+  "org": "未来シェア / Mirai Share",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "nextmobility_umi_knowroute",
+  "title": "宇美町 AIオンデマンドバス「のるーと宇美」 / Umi Town AI On-Demand Bus \"KNOWROUTE Umi\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "next-mobility",
+  "org": "ネクスト・モビリティ / Next Mobility",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "munakata-city-on-demand-bus-knowroute",
+  "title": "宗像市 オンデマンドバス「のるーと」 / Munakata City On-Demand Bus \"KNOWROUTE\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "next-mobility",
+  "org": "ネクスト・モビリティ / Next Mobility",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "junpuzi_kawagoe_kawamaru",
+  "title": "川越市 デマンド型交通「かわまる」 / Kawagoe City Demand-Oriented Transportation \"Kawamaru\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "junpuzi",
+  "org": "順風路 / JUNPUZI",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "ai-hakuba-village-on-demand-taxi-fure-ai",
+  "title": "白馬村 デマンドタクシー「ふれAI号」 / Hakuba Village On-Demand Taxi \"Fure AI\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "swat",
+  "org": "SWAT Mobility",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "kinokawa-city-demand-shared-transportation-norinori-transportation",
+  "title": "紀の川市 デマンド乗合交通「のりのり交通」 / Kinokawa City Demand Shared Transportation \"Norinori Transportation\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "monet_annaka_ai_shinkotsu",
+  "title": "安中市 AI新交通「あんなカー」 / Annaka City AI Shin-Kotsu \"Annacar\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "monet_tomioka_ai_taku",
+  "title": "富岡市 デマンド型乗合タクシー「愛タク」 / Tomioka City Demand Type Shuttle Taxi \"Ai Taku\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "ai-showa-village-ai-on-demand-bus-veggie-bus",
+  "title": "昭和村 AIデマンドバス「ベジバス」 / Showa Village AI On-Demand Bus \"Veggie Bus\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "go-tamamura-town-on-demand-taxi-tama-go",
+  "title": "玉村町 デマンドタクシー「たまGO」 / Tamamura Town On-Demand Taxi \"Tama GO\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "sakai-city-on-demand-transportation-etaku",
+  "title": "坂井市 オンデマンド型交通「イータク」 / Sakai City On-Demand Transportation \"Etaku\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "monet_hirakawa_norassa",
+  "title": "平川市 デマンド交通「のらっさ」 / Hirakawa City Demand Responsive Transportation \"Norassa\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "monet",
+  "org": "MONET Technologies",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs-flex",
+   "zip"
+  ]
+ },
+ {
+  "name": "oshima_bus_all_lines",
+  "title": "大島バス / Oshima Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "oshima_bus",
+  "org": "大島旅客自動車株式会社 / oshima-bus...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keio__r_train_location",
+  "title": "京王電鉄 列車ロケーション情報 / Train location information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-keio",
+  "title": "京王電鉄 鉄道関連リアルタイム情報 / Train realtime information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_nippon_chuo_bus_maebashi_area",
+  "title": "【リアルタイム情報】日本中央バス　全線 (2025.9/30までは奥多野線を除く) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nippon_chuo_bus",
+  "org": "日本中央バス株式会社 / Nippon Chuo...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "joshin_hire_all_lines",
+  "title": "上信ハイヤー株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "joshin_hire",
+  "org": "上信ハイヤー株式会社 / Joshin-hire...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kokusai_kogyo_bus__b_bus_timetable",
+  "title": "国際興業 バス時刻表 / Bus timetable of Kokusai Kogyo - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kokusai_kogyo_bus",
+  "org": "国際興業 / Kokusai Kogyo",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kokusai_kogyo_bus__b_busstop",
+  "title": "国際興業 バス停情報 / Bus stop information of Kokusai Kogyo - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kokusai_kogyo_bus",
+  "org": "国際興業 / Kokusai Kogyo",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kokusai_kogyo_bus__b_busroute",
+  "title": "国際興業 バス路線情報 / Bus route information of Kokusai Kogyo - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kokusai_kogyo_bus",
+  "org": "国際興業 / Kokusai Kogyo",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odpt_kanto_bus_all_lines",
+  "title": "【リアルタイム情報】関東バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanto_bus",
+  "org": "関東バス株式会社 / Kanto-bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "kunitachi_city_kunitachi_city_kunikko",
+  "title": "国立市コミュニティバスくにっこ - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kunitachi_city",
+  "org": "国立市道路交通課 / Kunitachi-city...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tobu_bus__b_busroute",
+  "title": "東武バス バス路線情報 / Bus route information of Tobu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu_bus",
+  "org": "東武バス / Tobu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu_bus__b_busstop",
+  "title": "東武バス バス停情報 / Bus stop information of Tobu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu_bus",
+  "org": "東武バス / Tobu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu_bus__b_bus_timetable",
+  "title": "東武バス バス時刻表 / Bus timetable of Tobu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu_bus",
+  "org": "東武バス / Tobu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "suonada_ferry_all_lines",
+  "title": "周防灘フェリー フェリー関連情報 / Ferry information of Suonada Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "suonada_ferry",
+  "org": "周防灘フェリー株式会社 /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyo_chuo_city_alldata",
+  "title": "コミュニティバス（江戸バス） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_chuo_city",
+  "org": "中央区役所 / Chuo City Office",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "jreast__r_station",
+  "title": "JR東日本 駅情報 / Station information of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odpt_jreast_tokyo_area",
+  "title": "JR東日本 鉄道関連リアルタイム情報 / Train realtime information of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "jreast__r_train_timetable",
+  "title": "JR東日本 列車時刻表 / Train timetable of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "jreast__r_route",
+  "title": "JR東日本 路線系統情報 / Route information of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "jreast__r_passenger_survey",
+  "title": "JR東日本 乗降者数情報 / Passenger survey of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "jreast__r_train_location",
+  "title": "JR東日本 列車ロケーション情報 / Train location information of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "jreast__r_station_timetable",
+  "title": "JR東日本 駅時刻表 / Station timetable of JR East - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jreast",
+  "org": "JR東日本 / JR East",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kagoshima_city_maritime_bureau_all_lines",
+  "title": "桜島フェリー定期航路 / Sakurajima Ferry Regular Routes - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kagoshima_city_maritime_bureau",
+  "org": "鹿児島市船舶局 / Kagoshima City...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "jrfreight_chonly_container",
+  "title": "JR貨物 コンテナ時刻表 鉄道関連情報 / JR Freight Container transportation timetable - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jrfreight",
+  "org": "JR貨物 / JR Freight",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odakyu__r_station",
+  "title": "小田急電鉄 駅情報 / Station information of Odakyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu",
+  "org": "小田急電鉄 / Odakyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odakyu__r_route",
+  "title": "小田急電鉄 路線系統情報 / Route information of Odakyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu",
+  "org": "小田急電鉄 / Odakyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odakyu__r_station_timetable",
+  "title": "小田急電鉄 駅時刻表 / Station timetable of Odakyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu",
+  "org": "小田急電鉄 / Odakyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odakyu__r_passenger_survey",
+  "title": "小田急電鉄 乗降者数情報 / Passenger survey of Odakyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu",
+  "org": "小田急電鉄 / Odakyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_station",
+  "title": "京急電鉄 駅情報 / Station information of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_train_status",
+  "title": "京急電鉄 運行情報 / Train status information of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_route",
+  "title": "京急電鉄 路線系統情報 / Route information of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_train_location",
+  "title": "京急電鉄 列車ロケーション情報 / Train location information of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_passenger_survey",
+  "title": "京急電鉄 乗降者数情報 / Passenger survey of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_station_timetable",
+  "title": "京急電鉄 駅時刻表 / Station timetable of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keikyu__r_fare",
+  "title": "京急電鉄 運賃情報 / Fare information of Keikyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keikyu",
+  "org": "京急電鉄 / Keikyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "midori_city_all_lines",
+  "title": "群馬県みどり市路線バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "midori_city",
+  "org": "みどり市 / Midori City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "sotetsu__r_train_timetable",
+  "title": "相模鉄道 列車時刻表 / Train timetable of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu__r_station",
+  "title": "相模鉄道 駅情報 / Station information of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu__r_route",
+  "title": "相模鉄道 路線系統情報 / Route information of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu__r_fare",
+  "title": "相模鉄道 運賃情報 / Fare information of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu__r_station_timetable",
+  "title": "相模鉄道 駅時刻表 / Station timetable of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu__r_passenger_survey",
+  "title": "相模鉄道 乗降者数情報 / Passenger survey of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu_train",
+  "title": "相模鉄道 鉄道関連情報 / Train information of Sotetsu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu",
+  "org": "相模鉄道",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_keisei_transit_bus_all_lines",
+  "title": "【リアルタイム情報】京成バス千葉ウエスト / [realtime information] KEISEI BUS CHIBA WEST - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keisei_transit_bus",
+  "org": "京成バス千葉ウエスト株式会社 / KEISEI...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "kyoto_municipal_transportation_kyoto_city_subway_gtfs",
+  "title": "京都市営地下鉄 / Kyoto City Subway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_municipal_transportation",
+  "org": "京都市交通局 / Kyoto Municipal...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keio_train",
+  "title": "京王電鉄 鉄道関連情報 / Train information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keio__r_fare",
+  "title": "京王電鉄 運賃情報 / Fare information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_passenger_survey",
+  "title": "京王電鉄 乗降者数情報 / Passenger survey of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_train_timetable",
+  "title": "京王電鉄 列車時刻表 / Train timetable of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_station",
+  "title": "京王電鉄 駅情報 / Station information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_station_timetable",
+  "title": "京王電鉄 駅時刻表 / Station timetable of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_route",
+  "title": "京王電鉄 路線系統情報 / Route information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_station",
+  "title": "東武鉄道 駅情報 / Station information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_route",
+  "title": "東武鉄道 路線系統情報 / Route information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_fare",
+  "title": "東武鉄道 運賃情報 / Fare information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_passenger_survey",
+  "title": "東武鉄道 乗降者数情報 / Passenger survey of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_train_timetable",
+  "title": "東武鉄道 列車時刻表 / Train timetable of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_station_timetable",
+  "title": "東武鉄道 駅時刻表 / Station timetable of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu_train",
+  "title": "東武鉄道 鉄道関連情報 / Train information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tobu__r_train_location",
+  "title": "東武鉄道 列車ロケーション情報 / Train location information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-tobu",
+  "title": "東武鉄道 鉄道関連リアルタイム情報 / Train realtime information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "seibu__r_station",
+  "title": "西武鉄道 駅情報 / Station information of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu__r_route",
+  "title": "西武鉄道 路線系統情報 / Route information of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu__r_fare",
+  "title": "西武鉄道 運賃情報 / Fare information of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu__r_station_timetable",
+  "title": "西武鉄道 駅時刻表 / Station timetable of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu__r_passenger_survey",
+  "title": "西武鉄道 乗降者数情報 / Passenger survey of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu__r_train_status",
+  "title": "西武鉄道 運行情報 / Train status information of Seibu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu",
+  "org": "西武鉄道 / Seibu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-jre-is",
+  "title": "JR東日本アイステイションズ 鉄道関連リアルタイム情報 / Train realtime information by JR East i-Stations - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jre-is",
+  "org": "JR東日本アイステイションズ / JR East i-Stations",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "jr-train-status-information-by-jr-east-i-stations",
+  "title": "JR東日本アイステイションズ 運行情報 / Train status information by JR East i-Stations - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jre-is",
+  "org": "JR東日本アイステイションズ / JR East i-Stations",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kanachu__b_busfare",
+  "title": "神奈川中央交通 バス運賃情報 / Bus fare information of Kanachu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanachu",
+  "org": "神奈川中央交通 / Kanachu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kanachu__b_bus_timetable",
+  "title": "神奈川中央交通 バス時刻表 / Bus timetable of Kanachu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanachu",
+  "org": "神奈川中央交通 / Kanachu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kanachu__b_busstop",
+  "title": "神奈川中央交通 バス停情報 / Bus stop information of Kanachu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanachu",
+  "org": "神奈川中央交通 / Kanachu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "kanachu__b_busroute",
+  "title": "神奈川中央交通 バス路線情報 / Bus route information of Kanachu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kanachu",
+  "org": "神奈川中央交通 / Kanachu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_arrival_info-tiat",
+  "title": "東京国際空港ターミナル リアルタイム到着情報 / Flight arrival information of Tokyo International Air Terminal - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tiat",
+  "org": "東京国際空港ターミナル / Tokyo...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_departure_info-tiat",
+  "title": "東京国際空港ターミナル リアルタイム出発情報 / Flight departure information of Tokyo International Air Terminal - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tiat",
+  "org": "東京国際空港ターミナル / Tokyo...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flightschedule-tiat",
+  "title": "東京国際空港ターミナル フライト時刻表 / Flight timetable of Tokyo International Air Terminal - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tiat",
+  "org": "東京国際空港ターミナル / Tokyo...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "keio__r_train_status",
+  "title": "京王電鉄 運行情報 / Train status information of Keio - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio",
+  "org": "京王電鉄 / Keio",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tobu__r_train_status",
+  "title": "東武鉄道 運行情報 / Train status information of Tobu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tobu",
+  "org": "東武鉄道 / Tobu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_station",
+  "title": "東急電鉄 駅情報 / Station information of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_route",
+  "title": "東急電鉄 路線系統情報 / Route information of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_station_timetable",
+  "title": "東急電鉄 駅時刻表 / Station timetable of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_passenger_survey",
+  "title": "東急電鉄 乗降者数情報 / Passenger survey of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_fare",
+  "title": "東急電鉄 運賃情報 / Fare information of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu__r_train_status",
+  "title": "東急電鉄 運行情報 / Train status information of Tokyu - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu",
+  "org": "東急電鉄 / Tokyu",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータチャレンジ限定ライセンス / Public Transport Open Data Challenge Limited License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "hitachi_automobile_transportation_all_lines",
+  "title": "文京区コミュニティバス「Bーぐる」 / Bunkyo City Community Bus ”B-guru” - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hitachi_automobile_transportation",
+  "org": "日立自動車交通株式会社 / Hitachi...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "hitachi_automobile_transportation_chiyoda_alllines",
+  "title": "千代田区地域福祉交通「風ぐるま」 / Tokyo Chiyoda City Community Bus「KAZAGURUMA」 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hitachi_automobile_transportation",
+  "org": "日立自動車交通株式会社 / Hitachi...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "hitachi_automobile_transportation_kita_all_lines",
+  "title": "北区コミュニティバス「Kバス」 / Tokyo Kita City Community Bus \"K-bus\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hitachi_automobile_transportation",
+  "org": "日立自動車交通株式会社 / Hitachi...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "nippon_chuo_bus_okutano_area",
+  "title": "日本中央バス　奥多野線 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nippon_chuo_bus",
+  "org": "日本中央バス株式会社 / Nippon Chuo...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_takasaki_city_yosiibus",
+  "title": "【リアルタイム情報】よしいバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "takasaki_city",
+  "org": "高崎市 / takasaki city",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "gunmachuo_bus_all_lines",
+  "title": "群馬中央バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "gunmachuo_bus",
+  "org": "群馬中央バス株式会社 / Gunmachuo-bus...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "higashi_murayama_city_alllines",
+  "title": "東村山市コミュニティバス グリーンバス / Higashimurayama City Community Bus \"Green Bus\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "higashi_murayama_city",
+  "org": "東村山市 / Higashimurayama City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_matsue_city_traffic_office_all_lines",
+  "title": "【リアルタイム情報】松江市交通局 / [realtime information] Matsue City Traffic Office - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "matsue_city_traffic_office",
+  "org": "松江市交通局 / Matsue City Traffic Office",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_joshin_hire_all_lines",
+  "title": "【リアルタイム情報】上信ハイヤー株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "joshin_hire",
+  "org": "上信ハイヤー株式会社 / Joshin-hire...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "otone_kotsu_all_lines",
+  "title": "大利根交通バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "otone_kotsu",
+  "org": "大利根交通自動車株式会社 / Otone Kotsu...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kiyose_city_kiyo_bus",
+  "title": "きよバス / Kiyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kiyose_city",
+  "org": "清瀬市 / Kiyose City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "keisei_transit_bus_all_lines",
+  "title": "京成バス千葉ウエスト / KEISEI BUS CHIBA WEST - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keisei_transit_bus",
+  "org": "京成バス千葉ウエスト株式会社 / KEISEI...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "shichigahama_town_all_gururinko",
+  "title": "七ヶ浜町民バス「ぐるりんこ」 /  Shichigahama Town Bus \"Gururinko\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shichigahama_town",
+  "org": "七ヶ浜町 / Shichigahama",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "tachikawa_city_kururin_bus_alllines",
+  "title": "立川市　くるりんバス / Tachikawa City Kururin Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tachikawa_city",
+  "org": "立川市 / Tachikawa City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "nishitokyo_city_all_lines",
+  "title": "西東京市はなバス / Nishitokyo City Hana Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishitokyo_city",
+  "org": "西東京市 / Nishitokyo City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tsukuba_kankou_kotsu_co_co_bus_nogawa",
+  "title": "小金井市CoCoバス（野川・七軒家循環） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tsukuba_kankou_kotsu",
+  "org": "つくば観光交通株式会社 /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_akita_city_akita_city_bus",
+  "title": "【リアルタイム情報】秋田市　マイタウン・バス、中心市街地循環バスぐるる / [realtime information] Akita City（My-Town Bus・GURURU Bus） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "akita_city",
+  "org": "秋田市 / Akita City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "nippon_chuo_bus_maebashi_area",
+  "title": "日本中央バス　全線 (2025.9/30までは奥多野線を除く) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nippon_chuo_bus",
+  "org": "日本中央バス株式会社 / Nippon Chuo...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "mlit_nwd_oedo_aoyama-itchome",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 青山一丁目駅）/ Pedestrian Network Data (Toei Oedo Line Aoyama-itchome Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_shinjuku-nishiguchi",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿西口駅）/ Pedestrian Network Data (Toei Oedo Line Shinjuku-nishiguchi Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_akabanebashi",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 赤羽橋駅）/ Pedestrian Network Data (Toei Oedo Line Akabanebashi Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_kokuritsu-kyogijo",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 国立競技場駅）/ Pedestrian Network Data (Toei Oedo Line Kokusai-kyogijo Station) [CSV] - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_daimon",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 大門駅）/ Pedestrian Network Data (Toei Oedo Line Daimon Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_shinjuku",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 新宿駅）/ Pedestrian Network Data (Toei Oedo Line Shinjuku Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_tochomae",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 都庁前駅）/ Pedestrian Network Data (Toei Oedo Line Tochomae Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_azabu-juban",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 麻布十番駅）/ Pedestrian Network Data (Toei Oedo Line Azabu-juban Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_higashi-shinjuku",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 東新宿駅）/ Pedestrian Network Data (Toei Oedo Line Higashi-shinjuku Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_roppongi",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 六本木駅）/ Pedestrian Network Data (Toei Oedo Line Roppongi Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_ueno-okachimachi",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 上野御徒町駅）/ Pedestrian Network Data (Toei Oedo Line Ueno-okachimachi Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "mlit_nwd_oedo_yoyogi",
+  "title": "【公開終了】歩行空間ネットワークデータ（都営地下鉄大江戸線 代々木駅）/ Pedestrian Network Data (Toei Oedo Line Yoyogi Station) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mlit",
+  "org": "国土交通省 / Ministry of Land,...",
+  "license_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "license_title": "公共データ利用規約（第1.0版）/ Public Data License (Version 1.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "daishinto_radiantcity_yokohama",
+  "title": "大新東株式会社 / Daishinto.Inc - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "daishinto",
+  "org": "大新東株式会社 / DAISHINTO Inc.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kunitachi_city_kunitachi_city_aoyagikko",
+  "title": "東京都国立市コミュニティワゴンあおやぎっこ - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kunitachi_city",
+  "org": "国立市道路交通課 / Kunitachi-city...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "mizuho_town_all_lines",
+  "title": "瑞穂町コミュニティバス / Mizuho Town Community Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mizuho_town",
+  "org": "瑞穂町 / Mizuho Town",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_sendai_municipal_bus_realtime_information",
+  "title": "【リアルタイム情報】仙台市交通局　バス関連リアルタイム情報 / [realtime information] Bus realtime information of Transportation Bureau, City of Sendai - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sendai_municipal",
+  "org": "仙台市交通局 / Transportation...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_nagoya_housing_city_planning_bureau_nagoya_srt_all_lines",
+  "title": "【リアルタイム情報】名古屋市　SRT - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nagoya_housing_city_planning_bureau",
+  "org": "名古屋市住宅都市局 / City of Nagoya...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_kawasaki_tsurumi_rinko_bus_allrinko",
+  "title": "【リアルタイム情報】川崎鶴見臨港バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kawasaki_tsurumi_rinko_bus",
+  "org": "川崎鶴見臨港バス株式会社 / KAWASAKI...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_kan_etsu_transportation_all_lines",
+  "title": "【リアルタイム情報】関越交通バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kan_etsu_transportation",
+  "org": "関越交通株式会社 / Kan-etsu...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "sanwa_merchant_vessel_all_lines",
+  "title": "三和商船株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sanwa_merchant_vessel",
+  "org": "三和商船株式会社 / Sanwa Merchant...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "okushiri_island_ferry_okushiri_esashi_ferry_route",
+  "title": "オクシリアイランドフェリー / Okushiri Island Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "okushiri_island_ferry",
+  "org": "オクシリアイランドフェリー株式会社 /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kokubunji_city_kokubunji_city_bunbus",
+  "title": "東京都国分寺市地域バスぶんバス / Kokubunji city area bus \"bun bus\" - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kokubunji_city",
+  "org": "国分寺市 / Kokubunji-city",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "yokohama_municipal_train",
+  "title": "横浜市営地下鉄 / Yokohama Municipal Subway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "marubun_kisen_all_lines",
+  "title": "丸文松島汽船 フェリー関連情報 / Ferry information of Marubun Matsushima Kisen - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "marubun_kisen",
+  "org": "丸文松島汽船 / Marubun Matsushima Kisen",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "bingo_shosen_all_lines",
+  "title": "備後商船 フェリー関連情報 / Ferry information of Bingo Shosen - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "bingo_shosen",
+  "org": "備後商船 / Bingo Shosen",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "taneyaku_kousokusen_all_lines",
+  "title": "種子屋久高速船 フェリー関連情報 / Ferry information of Taneyaku Kousokusen - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "taneyaku_kousokusen",
+  "org": "種子屋久高速船 / Taneyaku Kousokusen",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "kyusho_ferry_all_lines",
+  "title": "九商フェリー フェリー関連情報 / Ferry information - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyusho_ferry",
+  "org": "九商フェリー / Kyusho Ferry",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyo_taito_city_megurin",
+  "title": "台東区コミュニティバス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_taito_city",
+  "org": "台東区 / Taito City Office",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "himeshima_vill_all_lines",
+  "title": "姫島村（大分県） フェリー関連情報 / Ferry information of Himeshima Village (Oita Pref.) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "himeshima_vill",
+  "org": "姫島村（大分県） / Himeshima...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_sentetsu_bus_all_lines",
+  "title": "【リアルタイム情報】船木鉄道株式会社 / [realtime information] Funaki Tetsudou Corporation - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sentetsu_bus",
+  "org": "船木鉄道株式会社 / Funaki Tetsudou...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odakyu_bus__b-busroute",
+  "title": "【提供終了】小田急バス バス路線情報 / Bus route information of Odakyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu_bus",
+  "org": "小田急バス / Odakyu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "odakyu_bus__b-busstop",
+  "title": "【提供終了】小田急バス バス停情報 / Bus stop information of Odakyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu_bus",
+  "org": "小田急バス / Odakyu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "odakyu_bus__b-bus_timetable",
+  "title": "【提供終了】小田急バス バス時刻表 / Bus timetable of Odakyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "odakyu_bus",
+  "org": "小田急バス / Odakyu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "miyake_vill_all_line",
+  "title": "三宅村営バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "miyake_vill",
+  "org": "三宅村 / Miyake village",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "a_line_ferry_all_lines",
+  "title": "マルエーフェリー フェリー関連情報 / Ferry information of A-Line Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "a_line_ferry",
+  "org": "マルエーフェリー / A-Line Ferry",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_aomori_city_all_lines",
+  "title": "【リアルタイム情報】青森市営バス路線情報 / [realtime information] Aomori City Bus information - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "aomori_city",
+  "org": "青森市企業局交通部 / Aomori City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "keio_bus__b-busstop_timetable",
+  "title": "【提供終了】京王バス バス停時刻表 / Bus stop timetable of Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "keio_bus__b-busstop",
+  "title": "【提供終了】京王バス バス停情報 / Bus stop information of Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "keio_bus__b-busroute",
+  "title": "【提供終了】京王バス バス路線情報 / Bus route information of Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "keio_bus__b-bus_timetable",
+  "title": "【提供終了】京王バス バス時刻表 / Bus timetable of Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "nishi_tokyo_bus__b-busfare",
+  "title": "【提供終了】西東京バス バス運賃情報 / Bus fare information of Nishi Tokyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "nishi_tokyo_bus__b-busstop",
+  "title": "【提供終了】西東京バス バス停情報 / Bus stop information of Nishi Tokyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "nishi_tokyo_bus__b-bus_timetable",
+  "title": "【提供終了】西東京バス バス時刻表 / Bus timetable of Nishi Tokyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "nishi_tokyo_bus__b-busroute",
+  "title": "【提供終了】西東京バス バス路線情報 / Bus route information of Nishi Tokyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "odpt_nagai_transportation_all_lines",
+  "title": "【リアルタイム情報】永井バス（永井運輸株式会社） / [realtime information] Nagai Transportation Co., Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nagai_transportation",
+  "org": "永井運輸株式会社 / Nagai...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_iyotetsu_bus_all_lines",
+  "title": "【リアルタイム情報】伊予鉄バス - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "iyotetsu_bus",
+  "org": "伊予鉄バス株式会社 / Iyotetsu Bus Co.,Ltd.",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "b_busroute-yokohamamunicipal",
+  "title": "横浜市交通局 バス路線情報 / Bus route information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_busfare-yokohamamunicipal",
+  "title": "横浜市交通局 バス運賃情報 / Bus fare information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_rt-yokohamamunicipal",
+  "title": "横浜市交通局 バス関連リアルタイム情報 / Bus realtime information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "b_bus_location-yokohamamunicipal",
+  "title": "横浜市交通局 バスロケーション情報 / Bus location information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_busstop-yokohamamunicipal",
+  "title": "横浜市交通局 バス停情報 / Bus stop information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_bus_timetable-yokohamamunicipal",
+  "title": "横浜市交通局 バス時刻表 / Bus timetable of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-yokohamamunicipal",
+  "title": "横浜市交通局 路線系統情報 / Route information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-yokohamamunicipal",
+  "title": "横浜市交通局 駅情報 / Station information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_fare-yokohamamunicipal",
+  "title": "横浜市交通局 運賃情報 / Fare information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-yokohamamunicipal",
+  "title": "横浜市交通局 乗降者数情報 / Passenger survey of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-yokohamamunicipal",
+  "title": "横浜市交通局 運行情報 / Train status information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station_timetable-yokohamamunicipal",
+  "title": "横浜市交通局 駅時刻表 / Station timetable of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_timetable-yokohamamunicipal",
+  "title": "横浜市交通局 列車時刻表 / Train timetable of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_location-yokohamamunicipal",
+  "title": "横浜市交通局 列車ロケーション情報 / Train location information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-yokohamamunicipal",
+  "title": "横浜市交通局 鉄道関連リアルタイム情報 / Train realtime information of Transportation Bureau, City of Yokohama - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yokohama_municipal",
+  "org": "横浜市交通局 / City of Yokohama,...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_gunmachuo_bus_all_lines",
+  "title": "【リアルタイム情報】群馬中央バス株式会社 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "gunmachuo_bus",
+  "org": "群馬中央バス株式会社 / Gunmachuo-bus...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "fuji_express_chiibus",
+  "title": "株式会社フジエクスプレス （港区コミュニティバス　ちぃばす） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "fuji_express",
+  "org": "株式会社フジエクスプレス / FujiExpress.co.,ltd",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "odpt_gunma_bus_all_lines",
+  "title": "【リアルタイム情報】株式会社群馬バス / [realtime information] Gunma Bus Co., Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "gunma_bus",
+  "org": "株式会社群馬バス / Gunma-Bus Corporation",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_tokyo_suginami_city_green_slow_mobility",
+  "title": "【リアルタイム情報】杉並区グリーンスローモビリティ / [realtime information] Suginami City Green Slow Mobility - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyo_suginami_city",
+  "org": "杉並区 / Suginami City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_hakodate_city_alllines",
+  "title": "【リアルタイム情報】函館市電 / [realtime information] Hakodate City Tram - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hakodate_city",
+  "org": "函館市企業局 / Hakodate City Tram",
+  "license_url": null,
+  "license_title": "ライセンス\n その他ライセンス（認証なし）/ Other license (no authentication required)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_akiha_bus_service_all_lines",
+  "title": "【リアルタイム情報】秋葉バス / [realtime information] Akiha Bus Service - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "akiha_bus_service",
+  "org": "秋葉バスサービス株式会社 / Akiha Bus...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_shimoden_shimoden_bus_gtfs_realtime",
+  "title": "【リアルタイム情報】下津井電鉄株式会社（路線バス ODPTライセンス版  GTFS/GTFS Realtime / [realtime information] Shimoden BUS GTFS Static / GTFS Realtime - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimoden",
+  "org": "下津井電鉄株式会社 /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_kyoto_bus_all_lines_anotherversion",
+  "title": "【リアルタイム情報】京都バス / [realtime information] Kyotobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_bus",
+  "org": "京都バス株式会社 / KyotoBus Co., Ltd",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_nishi_tokyo_bus_nt_bus",
+  "title": "【リアルタイム情報】西東京バス / [realtime information] Nisitokyobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nishi_tokyo_bus",
+  "org": "西東京バス / Nishi Tokyo Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_kyoto_bus_all_lines",
+  "title": "【リアルタイム情報】京都バス / [realtime information] Kyotobus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kyoto_bus",
+  "org": "京都バス株式会社 / KyotoBus Co., Ltd",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_izuhakone_bus_izhb",
+  "title": "【リアルタイム情報】伊豆箱根バス株式会社 / [realtime information] IZUHAKONE BUS CO.,LTD - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "izuhakone_bus",
+  "org": "伊豆箱根バス株式会社 / IZUHAKONE BUS CO.,LTD",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "nagai_transportation_tamarin",
+  "title": "（2024年10月1日廃止）玉村町乗合タクシーたまりん / (Abolished on October 1, 2024)Tamarin (Tamamura Town) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nagai_transportation",
+  "org": "永井運輸株式会社 / Nagai...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "odpt_hokkaido_takushoku_bus_takusyoku_regular_line",
+  "title": "【リアルタイム情報】拓殖バス　一般路線 / [realtime information] Takusyoku Bus Regular Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "hokkaido_takushoku_bus",
+  "org": "北海道拓殖バス株式会社 / Hokkaido...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "inagi_city_ibas_a_course",
+  "title": "東京都稲城市　コミュニティバス（iバス） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "inagi_city",
+  "org": "稲城市 / inagi city",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "a_flightschedule-jal",
+  "title": "日本航空 フライト時刻表 / Flight timetable of Japan Airlines - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jal",
+  "org": "日本航空 / Japan Airlines",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_departure_info-jal",
+  "title": "日本航空 リアルタイム出発情報 / Flight departure information of Japan Airlines - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jal",
+  "org": "日本航空 / Japan Airlines",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_arrival_info-jal",
+  "title": "日本航空 リアルタイム到着情報 / Flight arrival information of Japan Airlines - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "jal",
+  "org": "日本航空 / Japan Airlines",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_arrival_info-ana",
+  "title": "全日空 リアルタイム到着情報 / Flight arrival information of All Nippon Airways - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "ana",
+  "org": "全日空 / All Nippon Airways",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flight_departure_info-ana",
+  "title": "全日空 リアルタイム出発情報 / Flight departure information of All Nippon Airways - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "ana",
+  "org": "全日空 / All Nippon Airways",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_flightschedule-ana",
+  "title": "全日空 フライト時刻表 / Flight timetable of All Nippon Airways - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "ana",
+  "org": "全日空 / All Nippon Airways",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 鉄道関連リアルタイム情報 / Train realtime information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-tamamonorail",
+  "title": "多摩都市モノレール 鉄道関連リアルタイム情報 / Train realtime information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-tokyometro",
+  "title": "東京メトロ 鉄道関連リアルタイム情報 / Train realtime information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-twr",
+  "title": "東京臨海高速鉄道 鉄道関連リアルタイム情報 / Train realtime information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "train-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 鉄道関連情報 / Train information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "r_train_gtfs_rt-odpt_train-toei",
+  "title": "東京都交通局 鉄道関連リアルタイム情報 / Train realtime information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_rt-toei",
+  "title": "東京都交通局 バス関連リアルタイム情報 / Bus realtime information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_tokai_kisen_all_lines",
+  "title": "【リアルタイム情報】東海汽船 / [realtime information] Tokai Kisen Co.,Ltd. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokai_kisen",
+  "org": "東海汽船株式会社 / Tokai Kisen Co.,Ltd.",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "train-tamamonorail",
+  "title": "多摩都市モノレール 鉄道関連情報 / Train information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "train-twr",
+  "title": "東京臨海高速鉄道 鉄道関連情報 / Train information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "train-tokyometro",
+  "title": "東京メトロ 鉄道関連情報 / Train information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "maebashi_city_alllines",
+  "title": "前橋市 - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "maebashi_city",
+  "org": "前橋市交通政策課 / MaebashiCity",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "f_ferry_gtfs-sakataferryoffice",
+  "title": "酒田市定期航路事業所 フェリー関連情報 / Ferry information of Sakata Ferry Office - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sakataferryoffice",
+  "org": "酒田市定期航路事業所 / Sakata Ferry Office",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "tokyu_bus__b-busstop_timetable",
+  "title": "東急バス バス停時刻表 / Bus stop timetable of Tokyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu_bus__b-image",
+  "title": "東急バス 画像情報(バス関連) / Image data (bus-related) of Tokyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "ai",
+   "pdf"
+  ]
+ },
+ {
+  "name": "tokyu_bus__b-busroute",
+  "title": "東急バス バス路線情報 / Bus route information of Tokyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu_bus__b-bus_timetable",
+  "title": "東急バス バス時刻表 / Bus timetable of Tokyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "tokyu_bus__b-busstop",
+  "title": "東急バス バス停情報 / Bus stop information of Tokyu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyu_bus",
+  "org": "東急バス株式会社 / Tokyu Bus Corporation",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-bus_location",
+  "title": "西武バス バスロケーション情報 / Bus location information of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-busstop",
+  "title": "西武バス バス停情報 / Bus stop information of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-bus_timetable",
+  "title": "西武バス バス時刻表 / Bus timetable of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-bus_gtfs_rt",
+  "title": "西武バス バス関連リアルタイム情報 / Bus realtime information of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-busroute",
+  "title": "西武バス バス路線情報 / Bus route information of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "seibu_bus__b-bus_gtfs",
+  "title": "西武バス バス関連情報 / Bus information of Seibu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "seibu_bus",
+  "org": "西武バス / Seibu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "sotetsu_bus__b-busstop",
+  "title": "相鉄バス バス停情報 / Bus stop information of Sotetsu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu_bus",
+  "org": "相鉄バス / Sotetsu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu_bus__b-busroute",
+  "title": "相鉄バス バス路線情報 / Bus route information of Sotetsu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu_bus",
+  "org": "相鉄バス / Sotetsu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "sotetsu_bus__b-bus_timetable",
+  "title": "相鉄バス バス時刻表 / Bus timetable of Sotetsu Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "sotetsu_bus",
+  "org": "相鉄バス / Sotetsu Bus",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "odpt_keifuku_bus_keifuku_rosen",
+  "title": "【リアルタイム情報】京福バス（路線バス） - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keifuku_bus",
+  "org": "京福バス株式会社 / Keifuku Bus Co., Ltd.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "karatsu_city_ogawashima",
+  "title": "唐津市（佐賀県） 小川島航路 / Ogawashima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_kakarashima",
+  "title": "唐津市（佐賀県） 加唐島航路 / Kakarashima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_mukushima",
+  "title": "唐津市（佐賀県） 向島航路 / Mukushima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_kashiwajima",
+  "title": "唐津市（佐賀県） 神集島航路 / Kashiwajima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_matsushima",
+  "title": "唐津市（佐賀県） 松島航路 / Matsushima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_takashima",
+  "title": "唐津市（佐賀県） 高島航路 / Takashima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "karatsu_city_madarashima",
+  "title": "唐津市（佐賀県） 馬渡島航路 / Madarashima sea route - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "karatsu_city",
+  "org": "唐津市 / Karatsu City",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "odpt_kiyose_city_kiyo_bus",
+  "title": "【リアルタイム情報】きよバス / [realtime information] Kiyo Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "kiyose_city",
+  "org": "清瀬市 / Kiyose City",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "c_bikeshare_gbfs-d-nationwide-bikeshare",
+  "title": "ドコモ・バイクシェア バイクシェア関連情報 / Bikeshare information of DOCOMO BIKESHARE, INC. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "d-bikeshare",
+  "org": "ドコモ・バイクシェア / DOCOMO BIKESHARE, INC.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gbfs"
+  ]
+ },
+ {
+  "name": "c_bikeshare_gbfs-d-bikeshare",
+  "title": "ドコモ・バイクシェア バイクシェア関連情報（東京エリア） / Bikeshare information in Tokyo area of DOCOMO BIKESHARE, INC. - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "d-bikeshare",
+  "org": "ドコモ・バイクシェア / DOCOMO BIKESHARE, INC.",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gbfs"
+  ]
+ },
+ {
+  "name": "odpt_transportation_bureau_city_of_kawasaki_all_lines",
+  "title": "【リアルタイム情報】川崎市バス / [realtime information] Kawasaki City Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "transportation_bureau_city_of_kawasaki",
+  "org": "川崎市交通局 / Transportation...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "odpt_keio_bus_all_lines",
+  "title": "【リアルタイム情報】京王バス / [realtime information] Keio Bus - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "keio_bus",
+  "org": "京王電鉄バス株式会社 / Keio Dentetsu...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "protocol buffers"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_jp-city_joetsu_niigata",
+  "title": "上越市（新潟県） バス関連情報 / Bus information of Joetsu City (Niigata Pref.) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "city_joetsu_niigata",
+  "org": "上越市（新潟県） / Joetsu City...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "b_busstop-toei",
+  "title": "東京都交通局 バス停情報 / Bus stop information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 乗降者数情報 / Passenger survey of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-twr",
+  "title": "東京臨海高速鉄道 路線系統情報 / Route information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-tamamonorail",
+  "title": "多摩都市モノレール 運行情報 / Train status information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_image-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 画像情報(鉄道関連) / Image data (railway-related) of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "r_fare-yurikamome",
+  "title": "ゆりかもめ 運賃情報 / Fare information of Yurikamome - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yurikamome",
+  "org": "ゆりかもめ / Yurikamome",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-twr",
+  "title": "東京臨海高速鉄道 運行情報 / Train status information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_fare-tokyometro",
+  "title": "東京メトロ 運賃情報 / Fare information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_fare-toei",
+  "title": "東京都交通局 運賃情報 / Fare information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "f_ferry_gtfs-fujikyumarineresort",
+  "title": "富士急マリンリゾート フェリー関連情報 / Ferry information of Fujikyu Marine Resort - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "fujikyumarineresort",
+  "org": "富士急マリンリゾート / Fujikyu Marine Resort",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "r_train_timetable-toei",
+  "title": "東京都交通局 列車時刻表 / Train timetable of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-tamamonorail",
+  "title": "多摩都市モノレール 路線系統情報 / Route information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "a_image-ana",
+  "title": "全日空 画像情報(航空関連) / Image data (airline-related) of All Nippon Airways - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "ana",
+  "org": "全日空 / All Nippon Airways",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "b_busroute-toei",
+  "title": "東京都交通局 バス路線情報 / Bus route information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-tokyometro",
+  "title": "東京メトロ 駅情報 / Station information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 運行情報 / Train status information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-twr",
+  "title": "東京臨海高速鉄道 乗降者数情報 / Passenger survey of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station_timetable-twr",
+  "title": "東京臨海高速鉄道 駅時刻表 / Station timetable of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_jp-town_shodoshima_kagawa",
+  "title": "小豆島町（香川県） バス関連情報 / Bus information of Shodoshima Town (Kagawa Pref.) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "town_shodoshima_kagawa",
+  "org": "小豆島町（香川県） / Shodoshima...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "b_busstop_timetable-toei",
+  "title": "東京都交通局 バス停時刻表 / Bus stop timetable of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-tokyometro",
+  "title": "東京メトロ 路線系統情報 / Route information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_location-toei",
+  "title": "東京都交通局 列車ロケーション情報 / Train location information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station_timetable-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 駅時刻表 / Station timetable of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "f_ferry_gtfs-haboroenkaiferry",
+  "title": "羽幌沿海フェリー フェリー関連情報 / Ferry information of Haboro Enkai Ferry - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "haboroenkaiferry",
+  "org": "羽幌沿海フェリー / Haboro Enkai Ferry",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "r_train_timetable-twr",
+  "title": "東京臨海高速鉄道 列車時刻表 / Train timetable of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_jp-city_mitoyo_kagawa",
+  "title": "三豊市（香川県） バス関連情報 / Bus information of Mitoyo City (Kagawa Pref.) - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "city_mitoyo_kagawa",
+  "org": "三豊市（香川県） / Mitoyo City...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "r_route-yurikamome",
+  "title": "ゆりかもめ 路線系統情報 / Route information of Yurikamome - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yurikamome",
+  "org": "ゆりかもめ / Yurikamome",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_bus_timetable-toei",
+  "title": "東京都交通局 バス時刻表 / Bus timetable of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_image-toei",
+  "title": "東京都交通局 画像情報(鉄道関連) / Image data (railway-related) of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "pdf"
+  ]
+ },
+ {
+  "name": "r_fare-twr",
+  "title": "東京臨海高速鉄道 運賃情報 / Fare information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-toei",
+  "title": "東京都交通局 路線系統情報 / Route information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_timetable-tamamonorail",
+  "title": "多摩都市モノレール 列車時刻表 / Train timetable of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_fare-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 運賃情報 / Fare information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station_timetable-tokyometro",
+  "title": "東京メトロ 駅時刻表 / Station timetable of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_fare-tamamonorail",
+  "title": "多摩都市モノレール 運賃情報 / Fare information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-twr",
+  "title": "東京臨海高速鉄道 駅情報 / Station information of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-toei",
+  "title": "東京都交通局 駅情報 / Station information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-tokyometro",
+  "title": "東京メトロ 運行情報 / Train status information of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "f_ferry_gtfs-shimizucruise",
+  "title": "富士山清水港クルーズ フェリー関連情報 / Ferry information of Mt.Fuji Shimizu Port Cruise - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "shimizucruise",
+  "org": "富士山清水港クルーズ / Mt.Fuji...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "r_station_timetable-tamamonorail",
+  "title": "多摩都市モノレール 駅時刻表 / Station timetable of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-tamamonorail",
+  "title": "多摩都市モノレール 乗降者数情報 / Passenger survey of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_image-twr",
+  "title": "東京臨海高速鉄道 画像情報(鉄道関連) / Image data (railway-related) of TWR Rinkai Line - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "twr",
+  "org": "東京臨海高速鉄道 / TWR Rinkai Line",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "png",
+   "zip"
+  ]
+ },
+ {
+  "name": "r_image-tokyometro",
+  "title": "東京メトロ 画像情報(鉄道関連) / Image data (railway-related) of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "zip"
+  ]
+ },
+ {
+  "name": "r_station_timetable-toei",
+  "title": "東京都交通局 駅時刻表 / Station timetable of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_image-yurikamome",
+  "title": "ゆりかもめ 画像情報(鉄道関連) / Image data (railway-related) of Yurikamome - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yurikamome",
+  "org": "ゆりかもめ / Yurikamome",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "png",
+   "zip"
+  ]
+ },
+ {
+  "name": "r_train_timetable-tokyometro",
+  "title": "東京メトロ 列車時刻表 / Train timetable of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-yurikamome",
+  "title": "ゆりかもめ 駅情報 / Station information of Yurikamome - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yurikamome",
+  "org": "ゆりかもめ / Yurikamome",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station_timetable-yurikamome",
+  "title": "ゆりかもめ 駅時刻表 / Station timetable of Yurikamome - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "yurikamome",
+  "org": "ゆりかもめ / Yurikamome",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "c_bikeshare_gbfs-openstreet",
+  "title": "OpenStreet（ハローサイクリング） バイクシェア関連情報 / Bikeshare information of OpenStreet - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "openstreet",
+  "org": "OpenStreet（ハローサイクリング） / OpenStreet",
+  "license_url": "https://d1yl7kw204zjxn.cloudfront.net/gbfs/v2/public/hellocycling_gbfs_licence.txt",
+  "license_title": "CC BY 4.0, ODC BY 1.0, ODbL 1.0",
+  "res": [],
+  "formats": [
+   "gbfs"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-toei",
+  "title": "東京都交通局 乗降者数情報 / Passenger survey of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_status-toei",
+  "title": "東京都交通局 運行情報 / Train status information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "b_busfare-toei",
+  "title": "東京都交通局 バス運賃情報 / Bus fare information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_route-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 路線系統情報 / Route information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_train_timetable-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 列車時刻表 / Train timetable of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "f_ferry_gtfs-nippokisen",
+  "title": "日豊汽船 フェリー関連情報 / Ferry information of Nippo Kisen - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "nippokisen",
+  "org": "日豊汽船 / Nippo Kisen",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "b_bus_gtfs_jp-toei",
+  "title": "東京都交通局 バス関連情報 / Bus information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "gtfs/gtfs-jp"
+  ]
+ },
+ {
+  "name": "b_bus_location-toei",
+  "title": "東京都交通局 バスロケーション情報 / Bus location information of Bureau of Transportation, Tokyo Metropolitan Government - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "toei",
+  "org": "東京都交通局 / Bureau of...",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_passenger_survey-tokyometro",
+  "title": "東京メトロ 乗降者数情報 / Passenger survey of Tokyo Metro - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tokyometro",
+  "org": "東京メトロ / Tokyo Metro",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "r_station-mir",
+  "title": "首都圏新都市鉄道（つくばエクスプレス） 駅情報 / Station information of Metropolitan Intercity Railway - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mir",
+  "org": "首都圏新都市鉄道（つくばエクスプレス） /...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ },
+ {
+  "name": "ext-mg_tokyo-geosp-tochomae-3d-pointcloud",
+  "title": "都営大江戸線 都庁前駅 ３D点群データ - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "mg_tokyo",
+  "org": "東京都 / Tokyo Metropolitan Government",
+  "license_url": null,
+  "license_title": "ライセンス\n ライセンスが提示されていません",
+  "res": [],
+  "formats": []
+ },
+ {
+  "name": "r_station-tamamonorail",
+  "title": "多摩都市モノレール 駅情報 / Station information of Tokyo Tama Intercity Monorail - データセット - 公共交通オープンデータセンター データカタログサイト",
+  "org_name": "tamamonorail",
+  "org": "多摩都市モノレール / Tokyo Tama...",
+  "license_url": "https://developer.odpt.org/terms",
+  "license_title": "公共交通オープンデータ基本ライセンス / Public Transportation Open Data Basic License",
+  "res": [],
+  "formats": [
+   "json"
+  ]
+ }
+]
