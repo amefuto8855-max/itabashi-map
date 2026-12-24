@@ -9151,7 +9151,7 @@
       else { w = ok.filter(function (x) { return x.s === "open" || x.s === "any"; }).length; c.l = (late ? "次の休みに・" + n : "今日は" + w) + "か所" + (late ? "" : "開いています"); }
       c.h = (function () {
         var v = ok.slice(0, 7).map(function (x) { return x.o.n; }), i, q, x;
-        for (i = 0; i < v.length; i++) { for (q = i + 1; q < v.length; q++) { x = v[i] + "・" + v[q] + " ほか" + (n - 2) + u; if (v[i] !== v[q] && osuLen(x) <= max) { return x; } } }
+        for (i = 0; i < v.length; i++) { for (q = i + 1; q < v.length; q++) { x = v[i] + "・" + v[q] + " ほか" + (n - 2) + u; if (v[i].slice(0, 2) !== v[q].slice(0, 2) && osuLen(x) <= max) { return x; } } } // 同じチェーンの店は並べない
         for (i = 0; i < v.length; i++) { x = v[i] + " ほか" + (n - 1) + u; if (osuLen(x) <= max) { return x; } }
         return (v[0] || t.n) + " ほか" + (n - 1) + u;
       })();
