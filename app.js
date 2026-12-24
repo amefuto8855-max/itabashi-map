@@ -45,7 +45,7 @@
     pinsOn: sget('pins', true) !== false, selPin: -1, selK: -1, parksOn: sget('parks', true) !== false, selPark: -1, black: false,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
-    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, walk: [], lastGesture: 0
+    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, pastSay: sget('pastsay', true) !== false, walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -1834,6 +1834,7 @@
     r._w = null;
     saveCurrentSoon();
     updateHud();
+    try { pastStep(); } catch (e) {}
   }
   function countPts(r) { var n = 0; r.segs.forEach(function (s) { n += s.length; }); return n; }
   function lastPointTime(r) {
@@ -1846,6 +1847,7 @@
     var now = Date.now();
     S.rec = { v: 1, id: 'r' + now, start: now, end: null, dist: 0, segs: [[]] };
     S.newSeg = false;
+    pastStart();
     if (S.fix && now - S.lastFixAt < 15000) addPoint({ lat: S.fix.lat, lon: S.fix.lon, acc: S.fix.acc, t: now }, 0);
     saveCurrent();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
@@ -1903,6 +1905,7 @@
     S.newSeg = true;
     startGPS();
     enableOrientation();
+    pastStart();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
     requestWake();
     followStart(true);
@@ -3549,6 +3552,156 @@
   })();
   /* ROUTER-END */
 
+  /* PAST-BEGIN */
+  /* ---------- 過去に通った道の日付（記録中の音声）: 過去の記録も今の歩きも、道路に合わせてから比べる
+     （線どうしの近さで比べると、GPS のずれで隣の道と取り違えるため） ---------- */
+  var PW = (function () {
+    var TOL_M = 24;     // a point of the walk may be this far from its road
+    var STEP_M = 10;    // the walk is looked at every this much
+    var SPUR_M = 12;    // shorter turns back are wobbles of the GPS
+    var SMOOTH_M = 12;  // the wobbles of the walk are evened out over this much on each side
+    var NEED_M = 13;    // the day is known after this much of the road
+    var SURE_N = 2;     // and when this many points of the walk in a row agree
+    var SAME_M = 11;    // a road this close going the same way is the same road (the pavement beside a road)
+    var OFF_M = 16;     // after this much on roads not walked before, the day is said again
+    var AGAIN_M = 45, SIDE_M = 12;   // the same straight road: no farther than this from the last place, along and across it
+    var LOOK_M = 110;   // the last part of the walk that is looked at
+    var TURN_MIN = 45 * Math.PI / 180, TURN_MAX = 140 * Math.PI / 180;
+    var COS_SAME = Math.cos(40 * Math.PI / 180), COS_PAR = Math.cos(30 * Math.PI / 180);
+    function snap(Gd, p) { return RT.snapTrace(Gd, smooth(p, SMOOTH_M / Gd.mpu), { tol: TOL_M / Gd.mpu, step: STEP_M / Gd.mpu, spur: SPUR_M / Gd.mpu, snap: 0 }); }
+    /* the line without its small wobbles: each point = the middle of the points within r of it along the line */
+    function smooth(p, r) {
+      var n = p.length >> 1, s = [0], out = [], i, a = 0, b = 0, sx = 0, sy = 0;
+      if (n < 3) return p.slice();
+      for (i = 1; i < n; i++) s.push(s[i - 1] + Math.sqrt((p[2 * i] - p[2 * i - 2]) * (p[2 * i] - p[2 * i - 2]) + (p[2 * i + 1] - p[2 * i - 1]) * (p[2 * i + 1] - p[2 * i - 1])));
+      for (i = 0; i < n; i++) {
+        var w = Math.min(r, s[i], s[n - 1] - s[i]);
+        while (b < n && s[b] <= s[i] + w + 1e-9) { sx += p[2 * b]; sy += p[2 * b + 1]; b++; }
+        while (s[a] < s[i] - w - 1e-9) { sx -= p[2 * a]; sy -= p[2 * a + 1]; a++; }
+        while (b - 1 > i && s[b - 1] > s[i] + w + 1e-9) { b--; sx -= p[2 * b]; sy -= p[2 * b + 1]; }
+        out.push(sx / (b - a), sy / (b - a));
+      }
+      return out;
+    }
+    /* the days: the parts of the roads walked in the records, as short lines on the roads [x0, y0, dx, dy, day], in a grid */
+    function make(mpu) { return { c: {}, C: 24 / mpu, n: 0, mpu: mpu }; }
+    function put(ix, x0, y0, x1, y1, day) {
+      var dx = x1 - x0, dy = y1 - y0, L = Math.sqrt(dx * dx + dy * dy), cnt = Math.max(1, Math.ceil(L / ix.C)), i;
+      if (L < 1e-6) return;
+      for (i = 0; i < cnt; i++) {
+        var ax = x0 + dx * i / cnt, ay = y0 + dy * i / cnt, k = Math.floor((ax + dx / cnt / 2) / ix.C) + ',' + Math.floor((ay + dy / cnt / 2) / ix.C);
+        (ix.c[k] || (ix.c[k] = [])).push([ax, ay, dx / cnt, dy / cnt, day]);
+        ix.n++;
+      }
+    }
+    /* a walk of a record (flat world coordinates) on the day `day` (a number that grows with time) */
+    function add(ix, Gd, p, day) {
+      if (p.length < 4) return;
+      snap(Gd, p).forEach(function (M) {
+        M.forEach(function (m) {
+          var l = part(Gd, m.e, Math.min(m.d0, m.d1), Math.max(m.d0, m.d1));
+          for (var j = 2; j < l.length; j += 2) put(ix, l[j - 2], l[j - 1], l[j], l[j + 1], day);
+        });
+      });
+    }
+    /* the last day a road here, going the way (ux, uy) or back, was walked, or 0 */
+    function dayAt(ix, x, y, ux, uy) {
+      var cx = Math.floor(x / ix.C), cy = Math.floor(y / ix.C), near = SAME_M / ix.mpu, d = 0, gx, gy, k;
+      for (gy = cy - 1; gy <= cy + 1; gy++) for (gx = cx - 1; gx <= cx + 1; gx++) {
+        var l = ix.c[gx + ',' + gy];
+        if (l) for (k = 0; k < l.length; k++) {
+          var g = l[k];
+          if (g[4] <= d) continue;
+          var L2 = g[2] * g[2] + g[3] * g[3], t = Math.max(0, Math.min(1, ((x - g[0]) * g[2] + (y - g[1]) * g[3]) / L2));
+          var ex = g[0] + g[2] * t - x, ey = g[1] + g[3] * t - y;
+          if (ex * ex + ey * ey <= near * near && Math.abs(g[2] * ux + g[3] * uy) >= COS_PAR * Math.sqrt(L2)) d = g[4];
+        }
+      }
+      return d;
+    }
+    /* road e from lo to hi, as a flat line */
+    function part(Gd, e, lo, hi) {
+      var a = at(Gd, e, lo), out = [a[0], a[1]], s = 0;
+      for (var k = Gd.eo[e] + 1; k < Gd.eo[e + 1]; k++) {
+        var dx = Gd.px[k] - Gd.px[k - 1], dy = Gd.py[k] - Gd.py[k - 1];
+        s += Math.sqrt(dx * dx + dy * dy);
+        if (s >= hi - 1e-9) break;
+        if (s > lo + 1e-9) out.push(Gd.px[k], Gd.py[k]);
+      }
+      a = at(Gd, e, hi); out.push(a[0], a[1]);
+      return out;
+    }
+    /* the point of road e at s */
+    function at(Gd, e, s) {
+      for (var k = Gd.eo[e] + 1; k < Gd.eo[e + 1]; k++) {
+        var dx = Gd.px[k] - Gd.px[k - 1], dy = Gd.py[k] - Gd.py[k - 1], L = Math.sqrt(dx * dx + dy * dy);
+        if (s <= L || k === Gd.eo[e + 1] - 1) { var t = L ? Math.max(0, Math.min(1, s / L)) : 0; return [Gd.px[k - 1] + dx * t, Gd.py[k - 1] + dy * t]; }
+        s -= L;
+      }
+      return [Gd.px[Gd.eo[e]], Gd.py[Gd.eo[e]]];
+    }
+    /* the walk p so far (its last part): {day: the last day the road here was walked (0 = not walked before, -1 = not
+       known yet), x, y: the place on the road, ux, uy: the way the road goes here} */
+    function look(ix, Gd, p) {
+      var no = { day: -1 }, n = p.length, mpu = Gd.mpu, len = 0, k = n - 2;
+      if (n < 4) return no;
+      while (k >= 2 && len < LOOK_M / mpu) { len += Math.sqrt((p[k] - p[k - 2]) * (p[k] - p[k - 2]) + (p[k + 1] - p[k - 1]) * (p[k + 1] - p[k - 1])); k -= 2; }
+      if (len < NEED_M * 0.8 / mpu) return no;
+      var walks = snap(Gd, p.slice(k)), M = walks[walks.length - 1];
+      if (!M || !M.length) return no;
+      var m = M[M.length - 1], e1 = at(Gd, m.e, m.d1);
+      if (Math.sqrt((e1[0] - p[n - 2]) * (e1[0] - p[n - 2]) + (e1[1] - p[n - 1]) * (e1[1] - p[n - 1])) > (TOL_M + 8) / mpu) return no;
+      // back from here in small steps along the road, up to the last turn: the day of each step
+      var h = 2 / mpu, run = 0, day = -1, need = NEED_M / mpu, x, i, g = 8 / mpu, far = null;
+      for (x = M.length - 1; x >= 0; x--) {
+        m = M[x];
+        if (x < M.length - 1) {
+          // the way the roads meet: 8 m before and after the corner
+          var nx = M[x + 1], c = at(Gd, m.e, m.d1), sm = m.d1 > m.d0 ? 1 : -1, sn = nx.d1 > nx.d0 ? 1 : -1;
+          var a = at(Gd, m.e, m.d1 - sm * Math.min(g, Math.abs(m.d1 - m.d0))), b = at(Gd, nx.e, nx.d0 + sn * Math.min(g, Math.abs(nx.d1 - nx.d0)));
+          var t = Math.atan2(b[1] - c[1], b[0] - c[0]) - Math.atan2(c[1] - a[1], c[0] - a[0]);
+          t = Math.abs(Math.atan2(Math.sin(t), Math.cos(t)));
+          if (m.e !== nx.e && t > TURN_MIN && t < TURN_MAX) break;
+        }
+        var L = Math.abs(m.d1 - m.d0), dir = m.d1 > m.d0 ? -1 : 1, cnt = Math.max(1, Math.round(L / h));
+        for (i = 0; i < cnt; i++) {
+          var w0 = at(Gd, m.e, m.d1 + dir * L * i / cnt), w1 = at(Gd, m.e, m.d1 + dir * L * (i + 1) / cnt), wx = w1[0] - w0[0], wy = w1[1] - w0[1], wl = Math.sqrt(wx * wx + wy * wy);
+          if (!wl) continue;
+          var dd = dayAt(ix, (w0[0] + w1[0]) / 2, (w0[1] + w1[1]) / 2, wx / wl, wy / wl);
+          if (day < 0) day = dd;
+          if (dd !== day) { x = -1; break; }
+          run += L / cnt;
+          far = w1;
+          if (run >= need) { x = -1; break; }
+        }
+      }
+      if (run < need || !far) return no;
+      var ux = e1[0] - far[0], uy = e1[1] - far[1], u = Math.sqrt(ux * ux + uy * uy);
+      if (u < need * 0.4) return no;
+      return { day: day, x: e1[0], y: e1[1], ux: ux / u, uy: uy / u };
+    }
+    /* the day to say now, or 0. st = what was said last ({} at the start of a record). The same day is said again on another
+       road (after a turn), and after OFF_M on roads not walked before; going straight on, it is not */
+    function next(st, r, mpu) {
+      if (r.day < 0) return 0;
+      if (r.day !== st.cand) { st.cand = r.day; st.cn = 1; } else st.cn++;
+      if (!r.day) {
+        st.off = (st.off || 0) + (st.zx === undefined || st.cn < 2 ? 0 : Math.min(15, Math.sqrt((r.x - st.zx) * (r.x - st.zx) + (r.y - st.zy) * (r.y - st.zy)) * mpu));
+        st.zx = r.x; st.zy = r.y;
+        if (st.off >= OFF_M) st.day = 0;
+        return 0;
+      }
+      if (st.cn < SURE_N) return 0;
+      st.off = 0;
+      var dx = r.x - st.x, dy = r.y - st.y;
+      var same = st.day === r.day && Math.sqrt(dx * dx + dy * dy) * mpu < AGAIN_M && Math.abs(r.ux * st.ux + r.uy * st.uy) > COS_SAME && Math.abs(dx * st.uy - dy * st.ux) * mpu < SIDE_M;
+      st.x = r.x; st.y = r.y; st.ux = r.ux; st.uy = r.uy; st.day = r.day;
+      return same ? 0 : r.day;
+    }
+    return { make: make, put: put, add: add, dayAt: dayAt, look: look, next: next };
+  })();
+  /* PAST-END */
+
   /* ---------- 配るルート（板橋区のどこでも）：開始地点から、集合住宅の多い所を先に、配らない移動が少なくなるように回る
      ルートと、移動中の案内。ルートは区切りごとに作り、終わりが近づくと次の区切りを足していく ---------- */
   var RT_OFF_M = 20;          // farther than this from the route = off the route
@@ -3623,14 +3776,27 @@
   }
 
   /* ---- speech (読み上げ) ---- */
-  function say(text) {
-    if (!S.voice || !text) return;
+  function say(text, any) {
+    if ((!S.voice && !any) || !text) return;
     var ss = window.speechSynthesis;
     if (!ss || !window.SpeechSynthesisUtterance) return;
     try {
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP'; u.rate = 1.05;
       ss.speak(u);
+    } catch (e) {}
+  }
+
+  /* the iPhone speaks later only after a word inside a tap: a silent one */
+  var voiceOk = false;
+  function voiceReady() {
+    var ss = window.speechSynthesis;
+    if (voiceOk || !ss || !window.SpeechSynthesisUtterance) return;
+    try {
+      var u = new SpeechSynthesisUtterance('あ');
+      u.lang = 'ja-JP'; u.volume = 0;
+      ss.speak(u);
+      voiceOk = true;
     } catch (e) {}
   }
 
@@ -3825,6 +3991,63 @@
       if (mask) out.push([ei, mask]);
     });
     return out;
+  }
+  /* ---- 記録中: 過去の記録で通った道に重なったら、最後に通った日付（○月○日）だけを音声で言う ---- */
+  var PX = { ix: null, sig: '', st: {}, run: 0, busy: false, triedAt: 0 };
+  function dayNum(ms) { var d = new Date(ms); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function pastRecord(ix, r) {
+    if (r.hand) {
+      // traced on the map: the lines are on the roads already
+      handPieces(r).forEach(function (g) { for (var i = 1; i < g.w.length; i++) PW.put(ix, g.w[i - 1][0], g.w[i - 1][1], g.w[i][0], g.w[i][1], dayNum(r.start)); });
+      return;
+    }
+    var had = r._w, cdx = S.corr.dx, cdy = S.corr.dy, jump = 80 * unitsPerMeter();
+    routeW(r).forEach(function (wp) {
+      var p = [], day = 0;
+      wp.forEach(function (q, i) {
+        var d = dayNum(r.start + (q[2] || 0) * 1000), x = q[0] + cdx, y = q[1] + cdy, n = p.length;
+        // cut at a jump of the GPS and at midnight
+        var far = n && Math.sqrt((x - p[n - 2]) * (x - p[n - 2]) + (y - p[n - 1]) * (y - p[n - 1])) > jump;
+        if (n && (far || d !== day)) { PW.add(ix, GRAPH, p, day); p = far ? [] : [p[n - 2], p[n - 1]]; }
+        day = d; p.push(x, y);
+      });
+      PW.add(ix, GRAPH, p, day);
+    });
+    if (!had) r._w = null;
+  }
+  /* made when a record starts, and again when the records change; a little at a time, so that the phone does not stop */
+  function pastBuild() {
+    if (!S.pastSay || !S.rec) return;
+    var sig = S.corr.dx + ',' + S.corr.dy + ';' + S.routes.map(function (r) { return r.id; }).join();
+    if (PX.sig === sig && (PX.ix || PX.busy)) return;
+    if (!GRAPH) {
+      if (Date.now() - PX.triedAt < 30000) return;
+      PX.triedAt = Date.now();
+      loadGraph(function (ok) { if (ok) pastBuild(); });
+      return;
+    }
+    var run = ++PX.run, jobs = S.routes.filter(function (r) { return r && Array.isArray(r.segs); }), ix = PW.make(GRAPH.mpu);
+    PX.sig = sig; PX.ix = null; PX.busy = true;
+    (function step() {
+      if (run !== PX.run) return;
+      var t = Date.now();
+      while (jobs.length && Date.now() - t < 20) { try { pastRecord(ix, jobs.shift()); } catch (e) {} }
+      if (jobs.length) { setTimeout(step, 15); return; }
+      PX.ix = ix; PX.busy = false;
+    })();
+  }
+  function pastStart() {
+    PX.st = {};
+    if (S.pastSay) { voiceReady(); setTimeout(pastBuild, 0); }
+  }
+  function pastStep() {
+    if (!S.pastSay || !S.rec) return;
+    pastBuild();
+    if (!PX.ix || !PX.ix.n || !GRAPH) return;
+    var sg = S.rec.segs[S.rec.segs.length - 1], p = [];
+    for (var i = Math.max(0, sg.length - 45); i < sg.length; i++) { var w = toW(sg[i][0], sg[i][1]); p.push(w[0], w[1]); }
+    var d = PW.next(PX.st, PW.look(PX.ix, GRAPH, p), GRAPH.mpu);
+    if (d && !(S.nav && !S.voice)) say(Math.floor(d / 100) % 100 + '月' + d % 100 + '日', true);
   }
   /* the sides of a road at (x, y), direction a, walked in the records typed by hand: once = the side on the right of
      the way it was walked, twice or more = both */
@@ -5312,7 +5535,8 @@
 
   /* ---------- route list ---------- */
   function renderList() {
-    var add = '<div class="izm-addrow"><button type="button" class="izm-btn" data-act="hand">' + ICON.hand + '<span>通った道を指でなぞって入力</span></button></div>';
+    var add = '<div class="izm-addrow"><button type="button" class="izm-btn" data-act="hand">' + ICON.hand + '<span>通った道を指でなぞって入力</span></button></div>' +
+      '<div class="izm-addrow"><button type="button" class="izm-btn' + (S.pastSay ? ' izm-sel' : '') + '" data-act="pastsay"><span>過去に通った道の日付を音声で言う：' + (S.pastSay ? 'あり' : 'なし') + '</span></button></div>';
     if (!S.routes.length) { elList.innerHTML = add + '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録とメモを戻せます</div>'; return; }
     var yr = new Date().getFullYear(), h = add;
     S.routes.forEach(function (r) {
@@ -5712,6 +5936,13 @@
       case 'fix': if (S.corrMode) closeCorr(); else openCorr(); break;
       case 'list': if (S.sheet) closeSheet(); else openSheet(); break;
       case 'closelist': closeSheet(); break;
+      case 'pastsay':
+        S.pastSay = !S.pastSay;
+        sset('pastsay', S.pastSay);
+        if (S.pastSay && S.rec) pastStart(); else if (S.pastSay) voiceReady();
+        renderList();
+        toast(S.pastSay ? '記録中に過去に通った道に重なると、通った日付を音声で言います' : '過去に通った道の日付を言わないようにしました', 2600);
+        break;
       case 'full': if (S.fs) exitFs(); else enterFs(); break;
       case 'parks':
         S.parksOn = !S.parksOn; S.selPark = -1;
@@ -5917,6 +6148,8 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') { saveCurrent(); if (RP.restored) rtSave(); }
     else {
+      // words cut off when the app went away can block the ones after them
+      if ((S.rec || S.nav) && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
       if (S.gpsOn) watchGPS();
       if (S.rec || S.nav) requestWake();
       updateStatus(); draw();
