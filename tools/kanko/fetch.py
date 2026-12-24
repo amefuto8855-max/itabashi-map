@@ -13,6 +13,7 @@
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import traceback
@@ -384,6 +385,10 @@ def main():
     PREV = sys.argv[2] if len(sys.argv) > 2 and os.path.isdir(sys.argv[2]) else ""
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
+    # 前の回に調べた町名・写真の控え。このあとの作業が途中で止まっても、控えが消えないように先に写しておく
+    for fn in ("towns.json", "media.json"):
+        if PREV and os.path.exists(os.path.join(PREV, fn)):
+            shutil.copyfile(os.path.join(PREV, fn), os.path.join(OUT, fn))
     try:
         wards = fetch_wards()
         items = fetch_items(wards)

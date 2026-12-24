@@ -612,7 +612,10 @@ def main():
         fixed = json.load(open(pos_p, encoding="utf-8")).get("items", {})
         for e in data["items"]:
             if e["i"] in fixed:
-                e["y"], e["x"] = fixed[e["i"]]["y"], fixed[e["i"]]["x"]
+                q = fixed[e["i"]]
+                q = fixed.get(q.get("same"), q)  # もう片方の項目の位置に合わせるもの
+                if "y" in q:
+                    e["y"], e["x"] = q["y"], q["x"]
     print("元データ: 区", len(wards), "項目", len(items), "詳しい情報", len(det))
     if len(wards) < 20 or len(items) < 1000:
         sys.exit("元データが足りないので作りません")

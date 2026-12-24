@@ -814,6 +814,9 @@ def main():
             cache = get_json(PREV, timeout=60)
         except Exception as e:  # noqa: BLE001
             print("前回の町名の控えはありません", repr(e)[:80])
+            tp = os.path.join(RAW, "towns.json")
+            if os.path.exists(tp):
+                cache = json.load(open(tp, encoding="utf-8"))
     asked = 0
     t0 = time.time()
     unknown = 0
