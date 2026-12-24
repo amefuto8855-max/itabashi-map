@@ -177,6 +177,12 @@ def main(train_zip, bus_zip, out):
                 col = "sunday" if dt == 2 else ("saturday" if dt == 1 else "monday")
                 on = {s for s, c in base.items() if c[col] == "1" and c["start_date"] <= ds and (ds <= c["end_date"] or ds > end)}
             act += [svc_ix[tag + ":" + s] for s in on if tag + ":" + s in svc_ix]
+        if k < 24:
+            # 点検用：いつ、どのダイヤで動くことになっているか（年末年始の扱いを確かめるため）
+            for tag, (base, exc, exc_max) in calendars.items():
+                n = collections.Counter(svcs[i].split(":", 1)[1].split("-")[-1] if tag == "b" else svcs[i][2:] for i in act if svcs[i].startswith(tag + ":"))
+                ex = exc.get(ds, {})
+                print(ds, "月火水木金土日"[d.weekday()], "平日 土曜 休日".split()[dt], tag, dict(sorted(n.items())), "例外", len(ex), "例外の最後", exc_max, "期間", ends[tag])
         key = tuple(sorted(act))
         if key not in set_ix:
             set_ix[key] = len(sets)
