@@ -32,9 +32,11 @@ jobs:
       - name: 地図用のデータを作る（ku.json）
         run: |
           if [ ! -f tools/ku/build.py ]; then echo "build.py がまだありません"; exit 0; fi
-          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json --need-geo
+          git clone -q --depth 1 -b addr-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/addr" || echo "住所の街区の位置はありません"
+          A="--addr=$RUNNER_TEMP/addr/addr.tsv.gz"
+          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json --need-geo "$A"
           python tools/ku/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev" --geo
-          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json
+          python tools/ku/build.py "$RUNNER_TEMP/raw" . ku.json "$A"
       - name: 元データを ku-src ブランチに残す
         if: always()
         run: |
@@ -55,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -f ku.json ] && git add ku.json idx.json q.json d
+          [ -f ku.json ] && git add ku.json idx.json q.json pick.json d
           if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
           git commit -qm "22区の施設を地図に入れる"
           for i in 1 2 3 4 5; do
