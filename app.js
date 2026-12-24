@@ -771,6 +771,18 @@
     if (L && L.map) {
       map = L.map(mapEl, { zoomControl: false, scrollWheelZoom: true, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, attributionControl: true, zoomSnap: 0.5 });
       map.setView([35.766, 139.684], 13);
+      // Leaflet は、拡大・縮小の動きの途中で頼まれた移動を無視する。動きが終わってから、最後に頼まれた1回だけを行う
+      (function () {
+        var sv = map.setView, next = null;
+        map.setView = function (c, z, o) {
+          if (!this._animatingZoom) { next = null; return sv.call(this, c, z, o); }
+          next = [c, z, o];
+          return this;
+        };
+        map.on("zoomend", function () {
+          setTimeout(function () { var n = next; next = null; if (n && map._mapPane) { map.setView(n[0], n[1], n[2]); } }, 0);
+        });
+      })();
       setBaseLayer(map, S.base);
       if (window.ResizeObserver) { new ResizeObserver(debounce(function () { map.invalidateSize(); }, 80)).observe(mapEl); }
       map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
@@ -1298,9 +1310,9 @@
       return KU23.map(function (k) { var p = map.project([k[1], k[2]], z), w = k[0].length * f * 0.56 + 1, h = f / 2 + 1; return [p.x - w, p.y - h, p.x + w, p.y + h]; });
     }
     function lmFont(lv) { return (lv === 2 ? "700 " : "900 ") + LM.fz + "px " + PIN_FONT; }
-    // 絵に白い縁を付ける（航空写真の上でも形がわかるように）
+    // 絵に白い縁を付ける（航空写真の上でも形がわかるように）。影も初めに付けておき、地図を描くたびに計算しない
     function lmSprite(k, s, lv) {
-      var key = k + s + "/" + lv, sp = LM.sp[key], im = LM.img[k], pad = 7, size = s + pad * 2, W = Math.ceil(size * SDPR), a, b, x;
+      var key = k + s + "/" + lv, sp = LM.sp[key], im = LM.img[k], pad = lv ? 7 : 13, size = s + pad * 2, W = Math.ceil(size * SDPR), a, b, c, x;
       if (sp) { return sp; }
       if (!im || !im.complete || !im.naturalWidth) { return null; }
       function cv() { var c = document.createElement("canvas"); c.width = c.height = W; return c; }
@@ -1319,6 +1331,15 @@
       if (lv < 2) { rim(x, "#40524a", 3); }
       rim(x, "#fff", lv < 2 ? 2.2 : 1.6);
       x.drawImage(a, 0, 0);
+      if (!lv) {
+        c = cv();
+        x = c.getContext("2d");
+        x.shadowColor = "rgba(0,0,0,.4)";
+        x.shadowBlur = 5 * SDPR;
+        x.shadowOffsetY = 1.5 * SDPR;
+        x.drawImage(b, 0, 0);
+        b = c;
+      }
       sp = LM.sp[key] = { cv: b, size: size, pad: pad };
       return sp;
     }
@@ -1344,9 +1365,7 @@
           sp = lmSprite(m.k, s, lv);
           if (sp) {
             ctx.globalAlpha = lv === 2 ? 0.62 : TH.num ? 0.72 : 1;
-            if (!lv) { ctx.save(); ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 5 * SDPR; ctx.shadowOffsetY = 1.5 * SDPR; }
             ctx.drawImage(sp.cv, p.x - sp.size / 2, p.y - s - sp.pad, sp.size, sp.size);
-            if (!lv) { ctx.restore(); }
             drawn.push([null, p.x, p.y - s / 2, s / 2 + 3, null, m, [p.x - o.hw - 3, p.y - s - 3, p.x + o.hw + 3, p.y + 3]]);
           }
         } else {
@@ -8418,6 +8437,7 @@
       var j = osuDate(), top = 0;
       function g(lab, f) { var a = TH.list.filter(f); return a.length ? '<p class="c-sb-h c-th-g">' + lab + '<span class="c-sb-n"><b>' + a.length + '</b>件</span></p><ul class="c-sb-rows">' + a.map(thLine).join("") + "</ul>" : ""; }
       showPanel({ type: "themes" }, headHTML(TH_COL, "target", "目的で選ぶ", "目的の一覧（" + TH.list.length + "件）") + '<p class="c-course-t">選ぶと、当てはまる場所だけを地図に出し、番号順の一覧にします。</p>' +
+        (SSS.it.length ? '<ul class="c-sb-rows"><li><button type="button" class="c-sb-row c-th-t" data-act="sss"><span class="c-sb-ic"><span class="c-th-i is-sss">' + SSS_B + '</span></span><span class="c-sb-tx"><span class="c-sb-name">知ると暮らしが変わる場所</span><span class="c-sb-meta">都内全体から選んだ、国立国会図書館など</span></span><span class="c-th-c"><b>' + SSS.it.length + "</b>か所</span></button></li></ul>" : "") +
         g("今の時期", function (t) { return t.p && thSeason(t, j); }) + g("出かける", function (t) { return !t.p && t.m === "out"; }) + g("食べる", function (t) { return !t.p && t.m === "food"; }) +
         g("暮らす", function (t) { return !t.p && t.m === "live"; }) + g("ほかの時期", function (t) { return t.p && !thSeason(t, j); }));
       sheet.scrollTop = top;
@@ -8550,18 +8570,23 @@
       if (!map) { return; }
       toStage();
       NR.find = false;
-      if (pos) { nrGo({ lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 }); return; }
-      c = sbView().getCenter();
-      nrGo({ lat: c.lat, lng: c.lng, name: "地図の真ん中", mid: 1 });
+      if (pos) { nrGo({ lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 }); }
+      else {
+        c = sbView().getCenter();
+        nrGo({ lat: c.lat, lng: c.lng, name: "地図の真ん中", mid: 1 });
+      }
+      // 位置情報を許可してあるときは、いまの位置を取り直す
       if (geoSt === "granted") { nrMe(true); }
     }
     function nrMe(quiet) {
       if (!navigator.geolocation) { toast("このブラウザでは現在地を取得できません。「場所を指定」から探せます"); return; }
       if (!quiet) { toast("現在地を取得しています"); }
       navigator.geolocation.getCurrentPosition(function (p) {
+        var b = NR.b;
         pos = { lat: p.coords.latitude, lng: p.coords.longitude };
         locateMe(true);
-        if (nrOn() && (!quiet || (NR.b && NR.b.mid))) { NR.find = false; nrGo({ lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 }); }
+        // 開いたときの自動の取り直しでは、地図の真ん中から出しているときか、80m以上動いていたときだけ、選び直す（場所を開いているときや、名前を入れているときは変えない）
+        if (nrOn() && (!quiet || (b && S.panel && S.panel.type === "theme" && !NR.find && (b.mid || (b.me && meters(b, pos) > 80))))) { NR.find = false; nrGo({ lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 }); }
       }, function () { if (!quiet) { toast("現在地を取得できませんでした。ブラウザで位置情報の利用を許可するか、「場所を指定」から探してください"); } },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
     }
@@ -8569,6 +8594,7 @@
     function nrGo(b) {
       var tk = ++NR.tk, r = 2700, dy = r / NKY, dx = r / NKX;
       if (!thOn()) { TH.ret = { s: JSON.stringify(stateObj(false)), c: map.getCenter(), z: map.getZoom() }; }
+      if (S.rings) { setRings(false); }
       S.q = ""; S.ws = []; qIn.value = "";
       S.area = ""; S.town = ""; S.tag = ""; S.presets = []; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
       S.hint = "t-near";
