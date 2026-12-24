@@ -2,6 +2,7 @@
 
 使い方: python look.py <look_req.json> <出力フォルダ>
 look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768, "far": 100（省略可）}]}
+  "p": [[緯度, 経度], ...] を書くと、その位置を緑の四角で描く（ほかの一覧の座標と見くらべる用）
   far があるときは、住所検索の位置が c から far m より離れているものだけ、地図を描く
   地図の中心は c、なければ住所検索の1件目。住所検索の結果は赤の丸、c は青の十字で描く
 出力: look/<i>.png と look/look.json（住所検索の結果、地図の中心・ズーム・大きさ）
@@ -102,6 +103,8 @@ def draw(path, lat, lon, z, size, marks):
         if m[2] == "b":
             dr.line([x - 14, y, x + 14, y], fill=(20, 80, 230, 255), width=3)
             dr.line([x, y - 14, x, y + 14], fill=(20, 80, 230, 255), width=3)
+        elif m[2] == "g":
+            dr.rectangle([x - 8, y - 8, x + 8, y + 8], outline=(0, 140, 60, 255), width=3)
         else:
             dr.ellipse([x - 9, y - 9, x + 9, y + 9], outline=(230, 30, 30, 255), width=3)
     dr.rectangle([size - 150, size - 14, size, size], fill=(255, 255, 255, 230))
@@ -125,7 +128,7 @@ def main():
                 r["center"] = c
                 res[e["i"]] = r
                 continue
-            marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else [])
+            marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else []) + [[x[0], x[1], "g"] for x in e.get("p") or []]
             try:
                 draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks)
                 r.update({"center": c, "z": z, "px": size})
