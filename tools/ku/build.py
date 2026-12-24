@@ -58,7 +58,7 @@ POI = {"1003": "公園", "1512": "図書館", "1110": "体育館", "1106": "運�
        "3731": "駐車", "1006": "防災", "1409": "通所", "1407": "福祉事務所", "1405": "保育"}
 
 R = lambda p: re.compile(p, re.M)  # 「$」は名前の行の終わり（名前と種別の列を改行でつないで調べる）
-EXCL = R(r"ストックヤード|セレモニー|職員会館|区長室|プレハブ|パークセンター|フィールドハウス|わんぱくクラブ|幼児グループ|口腔保健|総合相談|ナーサリー|すくすくルーム|出張所Felice|"
+EXCL = R(r"\+[A-Z]\d|特設窓口|ストックヤード|セレモニー|職員会館|区長室|プレハブ|パークセンター|フィールドハウス|わんぱくクラブ|幼児グループ|口腔保健|総合相談|ナーサリー|すくすくルーム|出張所Felice|"
          r"更衣室|小学校|中学校|高校|高等学校|学校|学園|幼稚園|保育|こども園|子ども園|学童|ねりっこ|放課後|キッズクラブ|こどもクラブ|子どもクラブ|倉庫|備蓄|防災|"
          r"避難|駐輪|駐車|自転車|清掃|リサイクル|資源|ごみ|作業所|授産|グループホーム|ホーム$|デイサービス|デイホーム|通所|在宅|包括支援|障害|障がい|"
          r"就労|福祉事務所|特別養護|老人ホーム|ケアハウス|病院|診療|急病|消防|警察|交番|寮|住宅|公舎|宿舎|水防|ポンプ|排水|下水|処理場|霊園|墓地|斎場|"
@@ -67,19 +67,19 @@ EXCL = R(r"ストックヤード|セレモニー|職員会館|区長室|プレ�
          r"相談室|教育センター|教育相談|研究所|試験所|検査|動物愛護|動物病院|動物管理|ペット|犬|自動車|バス|船着場|発着場|乗船場|係留|貸しボート|ボート場|公園出張所|土木|工事|"
          r"道路管理|道路事務|議会|国道|"
          r"法務局|税務署|年金事務所|ハローワーク|職業安定所|裁判所|検察|郵便局|事務室|サービスセンター|管理棟|案内所|\(旧\)|（旧）|^旧")
-GOV = R(r"区役所|区庁舎|総合庁舎|本庁舎|分庁舎|区民事務所|特別出張所|出張所|地域事務所|行政サービス|区民サービスコーナー|保健所|保健センター|"
+GOV = R(r"総合支所(?!区民集会所)|区役所|区庁舎|総合庁舎|本庁舎|分庁舎|区民事務所|特別出張所|出張所|地域事務所|行政サービス|区民サービスコーナー|保健所|保健センター|"
         r"保健相談所|健康センター|健康福祉センター|地域活動センター$|まちづくりセンター")
 WEAK_EXCL = R(r"事務所|管理所|詰所|作業場|事業所|研修所|機械室|ポンプ所|分館倉庫|資材|置場")
 GREEN = ("1", "1-1", ["施設の種類:緑地", "時間・天候:屋外"])
 RULES = [
     (R(r"図書館|図書室|図書サービス|図書コーナー|図書文化館|ライブラリ"), ("3", "", ["施設の種類:図書館", "時間・天候:屋内"])),
-    (R(r"児童館|児童センター|子どもセンター|こどもセンター|こども館|子ども館|ジャンプ|ティーンズ|中高生センター|ふれあい館"),
+    (R(r"児童館|児童センター|子どもセンター|こどもセンター|こども館|子ども館|ジャンプ|ティーンズ|中高生センター|中高生プラザ|児童高齢者交流プラザ|ふれあい館"),
      ("4", "4-1", ["施設の種類:児童館", "時間・天候:屋内"])),
-    (R(r"子育てひろば|子育て広場|親子ひろば|子どもひろば|こどもひろば|子供ひろば|子ども家庭支援センター|子育て支援センター|子育てプラザ|子ども・子育てプラザ|ひろば館|区民ひろば|すくすく|ぴよぴよ|児童ひろば|子育てステーション|ひろば室"),
+    (R(r"子育てひろば|子育て広場|親子ひろば|子どもひろば|こどもひろば|子供ひろば|子ども家庭支援センター|子育て支援センター|子育てプラザ|子育て応援プラザ|子ども・子育てプラザ|ひろば館|区民ひろば|すくすく|ぴよぴよ|児童ひろば|子育てステーション|ひろば室"),
      ("4", "4-1", ["施設の種類:地域の交流施設", "時間・天候:屋内"])),
     (R(r"敬老館|いこいの家|憩いの家|老人福祉センター|高齢者センター|高齢者会館|シニア|ことぶき|老人憩|ゆうゆう"),
      ("4", "4-2", ["施設の種類:高齢者向けの施設", "時間・天候:屋内"])),
-    (R(r"野球場|テニス|庭球場|グラウンド|グランド|球技場|競技場|スポーツ広場|多目的広場|運動広場|運動場|陸上|ゲートボール|フットサル|サッカー場|屋外プール|少年広場|"
+    (R(r"野球場|テニス|庭球場|グラウンド|グランド|球技場|競技場|スポーツ広場|多目的広場|運動広場|運動場|陸上|ゲートボール|フットサル|サッカー場|屋外プール|公園水泳場|少年広場|"
        r"ソフトボール|ラグビー|庭球|スケートボード|スタジアム|ビーチバレー|スポーツ場$|(?:公園|広場)スポーツ施設"),
      ("2", "2-2", ["施設の種類:運動場", "時間・天候:屋外"])),
     (R(r"体育館|スポーツセンター|スポーツ会館|スポーツプラザ|スポーツ・コミュニティ|スポーツ健康|スポーツ交流|スポーツハウス|武道館|武道場|プール|トレーニング|屋内運動|弓道場|相撲場|スポーツ施設"),
@@ -115,6 +115,7 @@ POSFIX = {
     ("新宿区", "荒井山公園"): "ad", ("新宿区", "落合公園"): "ad", ("新宿区", "淀橋せせらぎ公園"): "ad",
     ("江東区", "大島九丁目すくすく公園"): "ad", ("江東区", "潮見しぶさわ公園"): "ad", ("江東区", "北砂小名木川児童遊園"): "ad",
     ("江戸川区", "スポーツセンター"): "ad", ("目黒区", "駒場公園"): "ad", ("大田区", "池上図書館"): "ad",
+    ("港区", "三田図書館"): "ad",  # 座標が前の場所（芝5-28）のまま
     ("葛飾区", "白鳥児童館"): "ad", ("文京区", "音羽地域活動センター"): "ad", ("荒川区", "町屋区民事務所"): "ad",
     ("渋谷区", "代々木深町小公園"): (35.669548, 139.69053),
     ("新宿区", "東新宿保健センター"): (35.69916, 139.7092),  # 2つの一覧で128mずれている。住所の街区に合う方
@@ -144,6 +145,17 @@ FIX = {
         "n": "水元スポーツセンター公園子ども動物広場（ポニースクールかつしか）", "r": ("6", "", ["目的:動物や植物を見る", "施設の種類:動物園", "子連れ:子連れ向け", "時間・天候:屋外"])},
     ("墨田区", "文花テニスコート"): {"ad": "文花1-19-12"},  # スポーツ施設の一覧の住所（1-32-9）は、公共施設一覧・座標と合わない
     ("江東区", "江東区立白河一丁目公園"): {"ad": "白河1-5-4"},
+    ("世田谷区", "岡本公園民家園"): None, ("世田谷区", "次大夫堀公園民家園"): None,  # 出かけるの場所にある
+    ("港区", "郷土歴史館"): None, ("港区", "みなと科学館"): None, ("港区", "伝統文化交流館"): None,  # 出かけるの場所にある（下の2つは tools/split/add.json）
+    ("港区", "松ヶ丘児童遊園"): {"ad": "高輪1丁目"},  # 一覧に住所がない。座標は高輪一丁目11番のところ
+    ("港区", "子育てひろばあっぴぃ麻布"): {"ad": "六本木5-12-24 港区立麻布図書館1階"},
+    ("港区", "みなとふれあい館"): {"r": ("8", "8-1", ["施設の種類:集会所", "時間・天候:屋内"])},
+    ("港区", "介護予防総合センター(ラクっちゃ)"): {"r": ("4", "4-2", ["施設の種類:高齢者向けの施設", "時間・天候:屋内"])},
+    ("港区", "健康増進センター(ヘルシーナ)"): {"r": ("2", "2-1", ["施設の種類:体育館", "時間・天候:屋内"])},
+    ("杉並区", "永福図書館"): {"ad": "永福3-51-17"},  # 一覧の「3-51-7」は書きまちがい（公共施設一覧・国立国会図書館の台帳は 3-51-17）
+    ("墨田区", "横川出張所"): {"ad": "横川5-10-1 111室"},  # 一覧は「10-1111室」と、番地と部屋の番号がつながっている
+    ("墨田区", "文花出張所"): {"ad": "文花1-32-1 102室"},
+    ("荒川区", "南千住駅前ふれあい館"): {"ad": "南千住7-1-1-208"},
     ("江戸川区", "江戸川区立東部図書館"): {"ad": "江戸川2-35-6"},  # 公共施設一覧（2026-11-20）では新しい住所。図書館の一覧（2025-12-12）は前の住所
     ("文京区", "白山五丁目児童遊園"): {"ad": "白山5丁目"},  # 一覧の番地は、別の場所の第二児童遊園と同じ
     ("江戸川区", "江戸川サッカー場"): {"ad": "上篠崎1丁目"}, ("江戸川区", "江戸川少年サッカー場"): {"ad": "上篠崎1丁目"},
@@ -230,6 +242,152 @@ def meters(a, b):
 STATUS_NOTE = re.compile(r"\s*[(（](休館中|休止中|工事中|閉館)[)）]")
 
 
+def remark(v, day):
+    """備考や説明の欄に、今の状態だけが短く書いてあるもの（「休園中」「一時閉鎖中」「区分所有・一時移転中」「改築工事中」）を読む。
+
+    返すのは（地図の状態, お知らせの文）。いつの一覧かを文に入れる（区の一覧は、更新が年に数回のため）"""
+    v = nf(v).strip(" 。")
+    if not v or len(v) > 24:
+        return None
+    m0 = re.match(r"(\d{4})-(\d{2})", day or "")
+    head = "区の一覧" + ("（%s年%d月）" % (m0.group(1), int(m0.group(2))) if m0 else "") + "では、"
+    m = re.fullmatch(r"(?:現在|一時)?\s*(休園中|休館中|休止中|休場中|閉鎖中|閉園中)", v)
+    if m:
+        return m.group(1), head + ("一時" if v.startswith("一時") else "") + m.group(1) + "です。行く前に、公式ページなどで確かめてください。"
+    if re.search(r"(^|・)一時移転中$", v):
+        return "一時移転中", head + "一時移転中です。今の場所は、行く前に公式ページで確かめてください。"
+    m = re.fullmatch(r"(?:大規模)?((?:改築|改修|建て?替え?)工事中)", v)
+    if m:
+        return "", head + m.group(1) + "です。行く前に、公式ページなどで確かめてください。"
+    return None
+
+
+# ---- 港区の公共施設情報（t131032d0000000014）：分類ごとに12のファイルに分かれていて、名前の列は「ページタイトル」。
+#      開館時間・休業日・電車・説明の列があるので、地図の説明にも使う ----
+MINATO = "t131032d0000000014"
+MINATO_FILES = re.compile(r"区役所|健康・福祉|学校教育|公園|図書館|区民センター|複合施設")
+MINATO_NG = re.compile(r"喫煙|橋梁|斎場|ハイツ|学校教育$|病児|児童相談所|関係機関")
+LABELS = ["時間", "休み", "最寄駅"]
+
+
+def mn_text(v):
+    """開館時間・休業日の書き方をそろえる（「月曜から土曜　午前9時から午後9時30分」→「月〜土曜 9:00〜21:30」）"""
+    s = unicodedata.normalize("NFKC", v or "").replace("\r", "").replace("･", "・").replace("~", "〜").replace("～", "〜")
+    s = re.sub(r"[(]", "（", s)
+    s = re.sub(r"[)]", "）", s)
+
+    def clock(m):
+        h, mi = int(m.group(2)), int(m.group(3) or 0)
+        if m.group(1) == "午後" and h < 12:
+            h += 12
+        return "%d:%02d" % (h, mi)
+    s = s.replace("正午", "12:00")
+    s = re.sub(r"(?:(午前|午後)\s*)?(\d{1,2})時(?:(\d{1,2})分)?", clock, s)
+    s = re.sub(r"(\d{1,2})月(\d{1,2})日", r"\1/\2", s)
+    s = re.sub(r"(?<=\d)\s*(?:から|〜)\s*(?=\d)", "〜", s)
+    s = re.sub(r"(?<=[\d曜日])まで", "", s)
+    s = re.sub(r"([月火水木金土日])曜日?\s*(?:から|〜)\s*([月火水木金土日])曜日?", r"\1〜\2曜", s)
+    s = re.sub(r"([月火水木金土日])曜日", r"\1曜", s)
+    s = re.sub(r"毎月(?=第)|毎週(?=[月火水木金土日]曜)", "", s)
+    s = re.sub(r"(?<=[曜日）0-9])\s*:\s*(?=\d)(?!\d\d(?!:))", " ", s)
+    return s
+
+
+def mn_hours(v):
+    s = re.sub(r"^\s*(?:利用時間|開館時間)\s*[:は]?\s*", "", mn_text(v))
+    if re.search(r"■|乳幼児|小学生|予約|臨時開館|新型", s):
+        s = re.sub(r"ただし、?利用予約が無い場合、?閉館時間は(\d+:\d+)です。?", r"（予約がないときは\1まで）", s)
+        if re.search(r"■|乳幼児|小学生|新型|臨時開館|・あっぴぃ", s):
+            return ""
+    out = []
+    for x in s.split("\n"):
+        x = re.sub(r"^開館時間は|です。?$|に?開館$", "", x.strip()).strip(" 、。")
+        x = re.sub(r"^毎日(?=\d)", "毎日 ", x)
+        if not x or x.startswith("※"):
+            continue
+        if re.fullmatch(r"(?:\d+:\d+〜\d+:\d+、?)+を除く", x) and out:
+            out[-1] += "（" + x + "）"
+        elif x.startswith("（") and out:
+            out[-1] += x
+        elif out and not re.search(r"\d:\d\d", out[-1]):
+            out[-1] += " " + x  # 「火曜〜土曜」の次の行に時刻
+        else:
+            out.append(x)
+    s = "、".join(out)
+    s = re.sub(r"(\d+:\d\d〜\d+:\d\d)、(?=\d+:\d\d〜\d+:\d\d(?!を除く))(?![^（]*）)", r"\1・", s)  # 昼休みをはさむ2つの時間
+    s = re.sub(r"(曜|祝日|休日|12/28)\s*[:：]?\s*(?=\d+:\d\d)", r"\1 ", s)
+    s = re.sub(r"(?<=\d)\s*〜\s*(?=\d)", "〜", s).replace("曜、祝日 ", "曜・祝日 ")
+    return s if re.match(r"^(?:[月火水木金土日]|毎日|\d|第)", s) and re.search(r"\d+:\d\d〜\d+:\d\d", s) and len(s) <= 120 else ""
+
+
+def mn_closed(v):
+    s = mn_text(v).split("※令和")[0]
+    s = re.sub(r"^\s*休館日\s*:?\s*", "", s)
+    out = []
+    for x in [y for z in re.split(r"\n|(?=※)", s) for y in ([z] if z.strip().startswith("※") else re.split("、", z))]:
+        x = x.strip(" 　・、。")
+        x = re.sub(r"^その他、?", "", x)
+        if not x:
+            continue
+        if re.search(r"臨時休館", x):
+            x = "臨時休館日" if re.search(r"することが|する場合が|あり$|^臨時休館日$", x) else x.lstrip("※")
+        if x.startswith("※"):
+            continue
+        x = re.sub(r"年末年始\s*(?=\d)", "年末年始（", x)
+        if "（" in x and "）" not in x:
+            x += "）"
+        x = re.sub(r"^(1[12]/\d+〜1/\d+)$", r"年末年始（\1）", x)
+        x = re.sub(r"及び(1[12]/\d+〜1/\d+)$", r"、年末年始（\1）", x)
+        x = re.sub(r"は休み$", "", x)
+        x = re.sub(r"^臨時休館日（(第\d[月火水木金土日]曜)）$", r"\1", x)
+        x = re.sub(r"^館内整理日（(?:原則として)?(第\d[月火水木金土日]曜)）$", r"\1（館内整理日）", x)
+        x = re.sub(r"国民の祝日(?:に関する法律に定める休日)?", "祝日", x)
+        if x not in out and not (x == "臨時休館日" and any(y.startswith("臨時休館日") for y in out)):
+            out.append(x)
+    s = "、".join(out).replace("祝日・年末年始", "祝日、年末年始")
+    return s if s and len(s) <= 140 else ""
+
+
+def mn_access(v):
+    """「･地下鉄三田線･浅草線⏎三田駅A9番出口徒歩1分」→「地下鉄三田線・浅草線「三田」A9番出口 徒歩1分」。読みにくい行は使わない"""
+    s = unicodedata.normalize("NFKC", v or "").replace("\r", "").replace("･", "・")
+    buf, out = "", []
+    for x in s.split("\n"):
+        x = re.sub(r"^\s*(?:[・■]|\d+\.|電車:)\s*", "", x).strip().replace("線:", "線")
+        if re.search(r"バス", x):
+            break
+        if x in ("", "地下鉄", "JR", "東京メトロ"):
+            buf = x if x else ""
+            continue
+        buf += x
+        m = re.search(r"徒歩約?(\d+)分", buf)
+        if not m:
+            continue
+        g = re.match(r"^(.*?(?:線|ゆりかもめ|モノレール))\s*「?([^\s「」・線、]+?)駅」?\s*(?:下車)?(.*?)\s*(?:下車)?(?:より|から)?徒歩約?\d+分", buf)
+        ex = re.sub(r"[(]", "（", re.sub(r"[)]", "）", g.group(3))).strip("、・ ") if g else ""
+        if g and "駅" not in ex and len(ex) <= 14:
+            out.append(re.sub(r"、\s*", "・", g.group(1)) + "「" + g.group(2) + "」" + (ex + " " if ex else "") + "徒歩" + m.group(1) + "分")
+        buf = ""
+    return "／".join(out[:3])
+
+
+def mn_lead(d, park):
+    """紹介文・施設の概要から、場所の説明になる文を1〜2つ取る（管理運営・面積・遊具の数の行は使わない）"""
+    for k in ("紹介文", "施設の概要"):
+        for q in re.split(r"[\r\n]+", unicodedata.normalize("NFKC", d.get(k) or "").replace("･", "・")):
+            q = q.strip()
+            if len(q) < 24 or "。" not in q or re.search(r"指定管理|ホームページ|関連リンク|お知らせ|予約|料金|:|※|詳しく|竣工|ご覧|お待ち|貸付|トイレは|利用登録", q):
+                continue
+            t = ""
+            for z in re.findall(r"[^。]+。", q):
+                if t and len(t) + len(z) > 130:
+                    break
+                t += z
+            if 20 <= len(t) <= 190:
+                return t
+    return ""
+
+
 def clean_name(n):
     n = nf(n)
     n = re.sub(r"\s*(※.*)$", "", n)
@@ -288,7 +446,7 @@ def full_addr(a, ward):
 
 def show_addr(a, ward, loc):
     """地図に書く住所（建物の名前の前の空白や、2つめ以降の町も残す）。書き方のそろえ方は tools/split/clean.py"""
-    a = re.sub(r"\s*[\r\n]+\s*", "・", (a or "").strip())
+    a = re.sub(r"\s*[\r\n]+\s*", "・", (a or "").strip()).replace("ニ丁目", "二丁目")  # 片仮名の「ニ」
     a = re.sub(r"[ \u3000\t]+", " ", unicodedata.normalize("NFKC", a))
     m = MOVED.search(a)
     if m:
@@ -318,7 +476,7 @@ def by_name(name):
     """名前で決まる種類。括弧の前を先に見る（「玉川区民会館(玉川せせらぎホール)」は区民会館）。
     公園の名前が付いた建物（「石神井公園区民交流センター」など）は、公園・緑地にしない"""
     main = re.sub(r"[(（].*$", "", name).strip() or name
-    if re.search(r"(館|センター|ホール|会議室|集会室|集会所)$", main):
+    if re.search(r"(館|センター|ホール|会議室|集会室|集会所|スペース)$", main):
         r = next((res for rx, res in RULES if res[0] != "1" and rx.search(main)), None)
         if r and r[1] == "8-1" and re.search(r"[(（][^)）]*ホール[)）]$", name):
             return by_rules("ホール")  # 「砧区民会館(成城ホール)」
@@ -397,6 +555,25 @@ def same(a, b, d):
     return len(s) >= 3 and s in l and d <= 250
 
 
+def block(a):
+    """住所の街区まで（「東京都世田谷区砧6-10-3」→「世田谷区砧6-10」）"""
+    a = re.sub(r"^東京都", "", addr_key(a))
+    m = re.match(r"^\D+\d+-\d+", a)
+    return m.group(0) if m else a
+
+
+def dup(o, k):
+    """同じ区の一覧の中で、同じ施設か。名前が同じなら600m以内か同じ住所。片方の名前がもう片方を含むだけのとき
+    （山野公園と西山野公園、東立石地区センターと別館、平和の森公園とアーチェリー場）は、街区まで同じ住所で40m以内にあって、
+    分類も同じときだけ同じ施設とみる"""
+    d = meters(o["pos"], k["pos"])
+    if o["key"] == k["key"]:
+        return d <= 600 or addr_key(o["addr"]) == addr_key(k["addr"])
+    if not same(o["key"], k["key"], d) or d > 40 or o["s"] != k["s"] or block(o["addr"]) != block(k["addr"]):
+        return False
+    return not re.search(r"(フィールドアスレチック|アーチェリー場|キャンプ場|民家園|テラス|分室|分館|別館)$", max(o["name"], k["name"], key=len))
+
+
 def main():
     ds = json.load(open(os.path.join(RAW, "datasets.json"), encoding="utf-8"))
     geo = {}
@@ -406,6 +583,8 @@ def main():
     area = json.load(open(os.path.join(MAP, "area.json"), encoding="utf-8"))["a"]
     stats = collections.Counter()
     srcs, rows_out, need = [], [], set()
+    notes = {}  # 備考に書いてある、今の状態（区・名前ごと）
+    info = {}  # 開館時間・休業日・説明（港区）
     for d in ds:
         ward = d.get("muni")
         if ward not in WARDS:
@@ -418,19 +597,24 @@ def main():
         files = [f for f in d.get("files", []) if f["format"] == "csv" and f["bytes"] < 20_000_000] or \
                 [f for f in d.get("files", []) if f["bytes"] < 20_000_000]
         seen_file = False
-        for f in files[:1]:
+        mn = d.get("name") == MINATO
+        for f in ([f for f in files if MINATO_FILES.search(f.get("name") or "")] if mn else files[:1]):
             try:
                 h, rows = read_rows(os.path.join(RAW, f["file"]))
             except Exception as e:  # noqa: BLE001
                 print("読めません", ward, d["title"], f["file"], repr(e)[:120])
                 continue
-            ni = col(h, "名称", "施設名", "施設名称", "公園名", "名前", "館名")
+            ni = col(h, "名称", "施設名", "施設名称", "公園名", "名前", "館名", "ページタイトル")
             if ni is None and "地方公共団体名" in h:
                 ni = h.index("地方公共団体名") + 1
             ai = col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地", "施設所在地")
             la, lo = col(h, "緯度", "Y", "lat", "LAT"), col(h, "経度", "X", "lon", "lng", "LON")
             ex_cols = [i for i in (col(h, "種別"), col(h, "カテゴリ"), col(h, "分類"), col(h, "施設分類"), col(h, "種類")) if i is not None]
-            pi, ui = col(h, "POIコード"), col(h, "URL")
+            pi, ui = col(h, "POIコード"), col(h, "URL", "ファイルパス")
+            if mn:
+                ex_cols = [i for i in (col(h, "第2分類"),) if i is not None]
+                kind = "park" if "公園" in (f.get("name") or "") else "std"
+            rem_cols = [i for i, c in enumerate(h) if re.search(r"備考|説明|特記|概要|紹介", c) and not re.search(r"英|連絡先|カナ", c)]
             if ni is None:
                 print("名前の列がありません", ward, d["title"], [re.sub(r"[^\w・]", "", c)[:12] for c in h[:8]])
                 continue
@@ -446,6 +630,8 @@ def main():
             for r in rows:
                 if cell(r, ni) == h[ni] or re.fullmatch(r"(名称|施設名|施設名称|公園名|館名)", cell(r, ni)):
                     continue  # 見出しがもう1行ある（大田区の公園の一覧）
+                if mn and (re.match(r"Ver\d", cell(r, ni)) or MINATO_NG.search(cell(r, ex_cols[0]) if ex_cols else "")):
+                    continue  # 最後の行の「Ver20261111」と、喫煙所・橋・斎場など
                 name = clean_name(cell(r, ni))
                 # 名前に付いた「(休館中)」などは、名前から外して、地図の状態（休館中の印）にする
                 st = ""
@@ -463,6 +649,10 @@ def main():
                 if ward == "港区" and kind == "sport":
                     name = re.sub(r"[(（].*$", "", name).strip() or name  # 「青山運動場(庭球場)」：場所は1つ
                 extra = " ".join(cell(r, i) for i in ex_cols)
+                if mn:
+                    name = name.replace("~", "〜")
+                    if "子育て関連施設" in extra:
+                        extra = ""  # 保育施設も同じ分類に入っているので、名前だけで分ける
                 poi = re.sub(r"[^0-9]", "", cell(r, pi))[:4]
                 if poi in POI:
                     extra += " " + POI[poi]
@@ -485,6 +675,14 @@ def main():
                     y, x = x, y
                 pos, how, lv = None, "", 3
                 kname = key(name, ward)
+                if mn:
+                    v = dict(zip(h, r))
+                    sp = [[k, t] for k, t in enumerate((mn_hours(v.get("開館時間")), mn_closed(v.get("休業日")), mn_access(v.get("電車")))) if t]
+                    info[(ward, kname)] = {"sp": sp, "ld": mn_lead(v, kind == "park"), "u": cell(r, ui)}
+                for i in rem_cols:
+                    q = remark(cell(r, i), d.get("modified") or "")
+                    if q:
+                        notes[(ward, kname)] = q
                 pf = POSFIX.get((ward, kname))
                 if isinstance(pf, tuple):
                     pos, how = pf, "data"
@@ -541,8 +739,14 @@ def main():
     for o in rows_out:
         fam = FAMILY.get(o["s"]) or FAMILY.get(o["c"])
         o["fam"] = fam
-        if any(same(o["key"], k["key"], meters(o["pos"], k["pos"])) or o["key"] == k["key"] and addr_key(o["addr"]) == addr_key(k["addr"]) for k in by[(o["ward"], fam)]):
+        tw = next((k for k in by[(o["ward"], fam)] if dup(o, k)), None)
+        if tw:
             stats["区の中で重複"] += 1
+            if o["key"] != tw["key"]:
+                print("同じ施設とみた", o["ward"], o["name"], "→", tw["name"], o["addr"])
+                tw.setdefault("aka", [])
+                if o["name"] not in tw["aka"] and not re.search(r"[+=:]|仮", o["name"]):
+                    tw["aka"].append(o["name"])
             continue
         by[(o["ward"], fam)].append(o)
         kept.append(o)
@@ -550,8 +754,12 @@ def main():
     # 区の境にある施設は、両方の区の一覧に載っていることがある（妙正寺川公園運動広場など）。同じ名前で100m以内なら1つにする
     kept2, seen = [], collections.defaultdict(list)
     for o in kept:
-        if any(meters(o["pos"], k["pos"]) <= 100 for k in seen[(o["fam"], o["key"])]):
+        tw = next((k for k in seen[(o["fam"], o["key"])] if meters(o["pos"], k["pos"]) <= 100), None)
+        if tw:
             stats["隣の区と重複"] += 1
+            q = info.get((o["ward"], o["key"]))
+            if q and not info.get((tw["ward"], tw["key"])):
+                info[(tw["ward"], tw["key"])] = q  # 説明がある方の区の説明を使う（東八ツ山公園）
             continue
         seen[(o["fam"], o["key"])].append(o)
         kept2.append(o)
@@ -629,6 +837,23 @@ def main():
             x["u"] = o["url"]
         if o.get("st"):
             x["st"] = o["st"]
+        if o.get("aka"):
+            x["k"] = " ".join(o["aka"])  # 1つにまとめた施設の、もう片方の名前でも検索できるようにする
+        q = info.get((o["ward"], o["key"]))
+        if q:
+            if q["sp"]:
+                x["sp"] = q["sp"]
+            if q["ld"]:
+                x["ld"] = q["ld"]
+            if q["u"].startswith("http"):
+                x["u"] = q["u"]
+        q = notes.get((o["ward"], o["key"]))
+        if q:
+            if q[0] and not x.get("st"):
+                x["st"] = q[0]
+            x["no"] = [q[1]]
+            stats["備考に今の状態が書いてある"] += 1
+            print("備考に書いてある状態", o["ward"], o["name"], q[1])
         tw = sorted((meters(o["pos"], kp), kid) for kid, kp in kk_by.get(o["key"], []) if meters(o["pos"], kp) <= 600)
         if tw:
             x["dk"] = tw[0][1]
@@ -643,7 +868,7 @@ def main():
         x["ad"] = show_addr(raw, x.pop("_w"), wards[x["a"]]) or x["ad"]
         x["gq"] = (x["n"] + " " + x["ad"]).strip()
     items.sort(key=lambda o: (o["a"], o["c"], o.get("s", ""), o["t"], o["n"]))
-    out = {"v": 1, "made": TODAY, "areas": wards, "cats": {}, "subs": NEW_SUBS, "labels": [], "tags": tags, "src": srcs, "items": items}
+    out = {"v": 1, "made": TODAY, "areas": wards, "cats": {}, "subs": NEW_SUBS, "labels": LABELS, "tags": tags, "src": srcs, "items": items}
     with open(OUT, "w", encoding="utf-8") as fo:
         json.dump(out, fo, ensure_ascii=False, separators=(",", ":"))
     cnt = collections.Counter((o["ward"], o["fam"]) for o in final)

@@ -332,6 +332,18 @@ def main():
         if {"a", "ad", "n"} & set(e) and "gq" not in e:
             o["gq"] = (o["n"] + " " + (o.get("ad") or "東京都" + areas[o["a"]])).strip()
         n_fx += 1
+    # 今の公式ページの住所（url.json）。もとのデータの住所が古い・ない場所に使う
+    up = os.path.join(here, "url.json")
+    n_u = 0
+    for iid, u in (load(up).get("u", {}) if os.path.exists(up) else {}).items():
+        o = get(iid)
+        if not o:
+            print("公式ページを付ける場所が見つかりません", iid)
+            continue
+        if o.get("u") != u:
+            o["u"] = u
+            n_u += 1
+    print("公式ページの住所を直した場所", n_u)
     for iid, k in FX.get("dk", {}).items():
         o, w = by_id.get(iid), get(k)
         if o and w:
@@ -353,10 +365,35 @@ def main():
         m = re.match(r"^(.*[\d）])\s*([^\d）]+(?:（[^）]*）)?)$", ad)
         if m and re.sub(r"[ 　]", "", nfkc(m.group(2))) == nm:
             ad = m.group(1).strip()  # 住所の終わりに、その場所の名前がもう一度書いてあるもの
+        elif " " in ad and len(nm) >= 4:
+            # 「恵林マンション1F やきとりひなもも」のように、建物の名前のあとにその場所の名前があるもの
+            h, b = ad.split(" ", 1)
+            nb = re.sub(r"(?:店舗|ボロ市通りの)?\s*" + r"\s*".join(re.escape(c) for c in nm) + r"(?:店)?$", "", nfkc(b)).strip()
+            if nb != nfkc(b).strip():
+                ad = (h + " " + nb).strip()
         if ad != (o.get("ad") or ""):
             o["ad"] = ad
             n_ad += 1
     print("住所の書き方をそろえた場所", n_ad)
+    # ---- 出かけるの場所と同じ場所の、区の施設（dk）の住所と説明を使う ----
+    # 住所がない観光スポットには施設の住所を書き、説明が「東京都港区の公園」だけのときは施設の説明にする（出典は lq で、区のデータも書く）
+    n_tw = 0
+    for o in items:
+        w = by_id.get(o.get("dk"))
+        if not w or w["a"] != o["a"] or not isinstance(o.get("lq"), int):
+            continue
+        ch = False
+        if not re.search(r"\d", w.get("ad") or "") and re.search(r"\d", o.get("ad") or ""):
+            w["ad"], ch = o["ad"], True
+        if len(o.get("ld") or "") >= 40 and re.fullmatch(r"(?:東京都)?.{0,12}(?:の|にある)(?:区立|海上|都立)?公園|", w.get("ld") or ""):
+            w["ld"], ch = o["ld"], True
+        if ch:
+            w["lq"] = o["lq"]
+            n_tw += 1
+    for o in items:
+        if re.match(r"日本の東京都", o.get("ld") or ""):
+            o["ld"] = o["ld"][3:]
+    print("同じ場所の施設の住所・説明を使った観光スポット", n_tw)
     # ---- 上書き（extra.json）：公式ページで調べた時間・休み・料金・最寄駅など。項目名で書く ----
     ex_p = os.path.join(here, "extra.json")
     n_ex = 0

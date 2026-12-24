@@ -77,6 +77,7 @@ def addr(ad, area, towns=None):
     # 数字・英字だけを半角にする（かっこ・波線・読点はそのまま）
     s = "".join(unicodedata.normalize("NFKC", c) if ("０" <= c <= "９" or "Ａ" <= c <= "Ｚ" or "ａ" <= c <= "ｚ" or c == "　") else c for c in s)
     s = re.sub(r"[ \t]+", " ", re.sub(r"\s*[\r\n]+\s*", "・", s))
+    s = re.sub(r"(?<=\d) +(?=(?:番地?|号|丁目)(?![室棟館]))|(?<=[丁目番地]) +(?=\d+ *(?:番|号))", "", s)  # 「3丁目29 番」「18 番 1 号」
     s = re.sub(r"^日本[、,\s]*(?=東京都|埼玉県|〒)", "", s)
     s = re.sub(r"^〒?\s*\d{3}\s*[-" + DASH + r"]\s*\d{4}\s*", "", s)
     s = re.sub(r"[;；]\s*", "、", s)
@@ -103,7 +104,8 @@ def addr(ad, area, towns=None):
     s = re.sub(r"(" + n + r")丁目\s*(\d+)の(\d+)(?:号|(?!\d))", cho, s)
     s = re.sub(r"(" + n + r")丁目\s*(\d+)-(\d+(?:-\d+)*)(?:号(?![室棟館])|(?!\d))", cho, s)
     s = re.sub(r"(" + n + r")丁目\s*(\d+)()(?:番地?(?![町丁])|号(?![室棟館])|(?=$|[ （、・先])|(?=[ぁ-んァ-ヶ一-龥])(?![番号先地階棟室のかまと]))", cho, s)
-    s = re.sub(r"(" + n + r")丁目", lambda m: str(kan(m.group(1))) + "丁目", s)
+    # 番地のあとの建物の名前の中（「青山一丁目タワー」など）は、そのままにする
+    s = re.sub(r"(" + n + r")丁目", lambda m: m.group(0) if re.search(r"\d-\d+(?:-\d+)?\s*[^\d\s、・〜-]", m.string[:m.start()]) else str(kan(m.group(1))) + "丁目", s)
     s = re.sub(r"(\d+)番地?\s*の?\s*(\d+)(?:号|(?![\d号]))", lambda m: m.group(1) + "-" + m.group(2) + (" " if re.match(r"[\dA-Za-z]", m.string[m.end():]) else ""), s)
     s = re.sub(r"(\d+)番地(?!先)", r"\1", s)
     s = re.sub(r"(\d+)番(?=$|[ （、・先])", r"\1", s)
