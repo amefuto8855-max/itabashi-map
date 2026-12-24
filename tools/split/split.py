@@ -19,6 +19,11 @@ import time
 import unicodedata
 import urllib.request
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import clean  # noqa: E402  住所と町名の書き方をそろえる
+import near as nst  # noqa: E402  最寄り駅
+
 DATA, KANKO, OUT = sys.argv[1:4]
 RAW = sys.argv[4] if len(sys.argv) > 4 else ""
 UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
@@ -66,6 +71,7 @@ def town_name(s):
 
 
 def town_from_addr(ad, area):
+    """郵便番号の一覧に町名がない市・町・村の住所から、町名を取り出す"""
     a = re.sub(r"^東京都|^埼玉県", "", nfkc(ad)).strip()
     if not a.startswith(area):
         return ""
@@ -129,8 +135,21 @@ def main():
     D, K = load(DATA), load(KANKO)
     M = D["meta"]
 
+    root = os.path.dirname(os.path.abspath(DATA))
+    TOWNS = clean.Towns(os.path.join(root, "zip.json"))
+    # ---- 直しの表（fix.json。書き方はファイルの note） ----
+    fx_p, kf_p = os.path.join(HERE, "fix.json"), os.path.join(os.path.dirname(HERE), "kanko", "fix.json")
+    FX = load(fx_p) if os.path.exists(fx_p) else {}
+    KF = load(kf_p) if os.path.exists(kf_p) else {}
+    AL = {k: v for k, v in {**KF.get("same", {}), **KF.get("drop", {}), **KF.get("join", {}), **FX.get("al", {})}.items() if v}
+
     # ---- 一覧（分類・タグ・項目名）を、観光スポットの分も入れた形にする ----
-    areas, tags, labels = list(M["areas"]), list(M["tags"]), list(M["labels"])
+    # 駅の名前の書き方は、鉄道会社の書き方にそろえる（雑司ヶ谷 → 雑司が谷）
+    offi = {nst.key(t): t for t in nst.OFFICIAL}
+    areas, tags, labels = list(M["areas"]), [
+        "最寄り駅:" + offi.get(nst.key(t[5:]), t[5:]) if t.startswith("最寄り駅:") else t for t in M["tags"]], list(M["labels"])
+    if len(set(tags)) != len(tags):
+        sys.exit("タグの名前が重なっています")
     ai = {v: i for i, v in enumerate(areas)}
     ti = {v: i for i, v in enumerate(tags)}
     li = {v: i for i, v in enumerate(labels)}
@@ -155,6 +174,14 @@ def main():
     # Googleマップの口コミの件数（rv）は、地図のデータに入れない
     items = [{k: v for k, v in o.items() if k != "rv"} for o in D["items"]]
     by_id = {o["i"]: o for o in items}
+
+    def get(iid):
+        """ID から場所を引く（まとめた場所・ID が変わった場所は、今の場所）"""
+        for _ in range(5):
+            if iid in by_id or iid not in AL:
+                break
+            iid = AL[iid]
+        return by_id.get(iid)
     for s in K.get("same", []):
         o = by_id.get(s[0])
         if o:
@@ -216,7 +243,7 @@ def main():
         if E.get("on"):
             tp, n_on = idx(ti, tags, "支払い:いたばしPay"), 0
             for iid in E["on"]:
-                o = by_id.get(iid)
+                o = get(iid)
                 if o is not None and tp not in o.get("tg", []):
                     o["tg"] = list(o.get("tg", [])) + [tp]
                     n_on += 1
@@ -225,7 +252,7 @@ def main():
         if E.get("tagon"):
             n_on = 0
             for iid, names in E["tagon"].items():
-                o = by_id.get(iid)
+                o = get(iid)
                 if o is None:
                     continue
                 for nm in names:
@@ -271,6 +298,65 @@ def main():
         cats.setdefault("30", {"name": "ホテル・旅館", "short": "ホテル", "icon": "bed", "color": "#1565c0"})
         subs.update({"29-1": "商業施設・百貨店", "29-2": "老舗の店", "30-1": "ホテル・旅館"})
     print("豆知識に合わせて足した場所", n_mm)
+    # ---- 直しの表（fix.json）：区・住所・名前などの直し。消す場所は、いちばん最後に消す（ほかの表の ID を、今の場所に引き継ぐため） ----
+    n_fx = 0
+    for iid, e in FX.get("set", {}).items():
+        o = by_id.get(iid)
+        if not o:
+            print("直しの表の場所が見つかりません", iid)
+            continue
+        for k, v in e.items():
+            if k == "a":
+                old = areas[o["a"]]
+                o["a"] = idx(ai, areas, v)
+                tx, tn = ti.get("エリア:" + old), "エリア:" + v
+                if tx is not None and tx in o.get("tg", []):
+                    o["tg"] = [idx(ti, tags, tn) if t == tx else t for t in o["tg"]]
+            elif k == "tg+":
+                o["tg"] = list(o.get("tg", [])) + [t for t in (idx(ti, tags, nm) for nm in v) if t not in o.get("tg", [])]
+            elif k == "tg-":
+                ng = {ti.get(nm) for nm in v}
+                o["tg"] = [t for t in o.get("tg", []) if t not in ng]
+            elif k == "sp":
+                # もとの行がある項目は、同じ場所で差し替える。空の文字は、行を消す
+                new = {idx(li, labels, lab): txt for lab, txt in v}
+                old = [r[0] for r in o.get("sp", [])]
+                o["sp"] = [[r[0], new.get(r[0], r[1])] for r in o.get("sp", [])] + [[lab, txt] for lab, txt in new.items() if lab not in old]
+                o["sp"] = sorted((r for r in o["sp"] if r[1]), key=lambda r: r[0] != li.get("できること"))
+            elif k == "un+":  # 「確認できていない項目」に足す
+                o["un"] = list(o.get("un", [])) + [x for x in (idx(li, labels, nm) for nm in v) if x not in o.get("un", [])]
+            elif v is None:
+                o.pop(k, None)
+            else:
+                o[k] = v
+        if {"a", "ad", "n"} & set(e) and "gq" not in e:
+            o["gq"] = (o["n"] + " " + (o.get("ad") or "東京都" + areas[o["a"]])).strip()
+        n_fx += 1
+    for iid, k in FX.get("dk", {}).items():
+        o, w = by_id.get(iid), get(k)
+        if o and w:
+            o["dk"] = w["i"]
+        else:
+            print("直しの表の場所が見つかりません（dk）", iid, k)
+    print("直しの表で直した場所", n_fx, "／同じ場所の観光スポットを付けた施設", len(FX.get("dk", {})))
+    for iid, us in FX.get("so", {}).items():
+        o = get(iid)
+        if o:
+            o["so"] = us + [u for u in o.get("so", []) if u not in us]
+        else:
+            print("直しの表の場所が見つかりません（so）", iid)
+    # ---- 住所の書き方をそろえる ----
+    n_ad = 0
+    for o in items:
+        ad = clean.addr(o.get("ad"), areas[o["a"]], TOWNS)
+        nm = re.sub(r"[ 　]", "", nfkc(o["n"]))
+        m = re.match(r"^(.*[\d）])\s*([^\d）]+(?:（[^）]*）)?)$", ad)
+        if m and re.sub(r"[ 　]", "", nfkc(m.group(2))) == nm:
+            ad = m.group(1).strip()  # 住所の終わりに、その場所の名前がもう一度書いてあるもの
+        if ad != (o.get("ad") or ""):
+            o["ad"] = ad
+            n_ad += 1
+    print("住所の書き方をそろえた場所", n_ad)
     # ---- 上書き（extra.json）：公式ページで調べた時間・休み・料金・最寄駅など。項目名で書く ----
     ex_p = os.path.join(here, "extra.json")
     n_ex = 0
@@ -282,7 +368,7 @@ def main():
         if lab in li:
             rank[li[lab]] = n
     for iid, e in (load(ex_p).get("items", {}) if os.path.exists(ex_p) else {}).items():
-        o = by_id.get(iid)
+        o = get(iid)
         if not o:
             print("上書きする場所が見つかりません", iid)
             continue
@@ -313,7 +399,7 @@ def main():
     if MM:
         rank[idx(li, labels, "2023年5月の案内")] = rank.get(li.get("料金"), 5) + 0.5
     for iid, e in MM.get("on", {}).items():
-        o = by_id.get(iid)
+        o = get(iid)
         if not o:
             print("豆知識を足す場所が見つかりません", iid)
             continue
@@ -365,21 +451,28 @@ def main():
     # 直した場所は「おおよその位置」の印を外す。approx が 2 の場所は、住所の街区（番地）の代表点（f の 1 と 128）
     pos_p = os.path.join(here, "pos.json")
     n_pos = 0
+    fixed = set()
     for iid, e in (load(pos_p).get("items", {}) if os.path.exists(pos_p) else {}).items():
         o = by_id.get(iid)
         if not o:
-            print("座標を直す場所が見つかりません", iid)
+            if iid not in AL and iid not in FX.get("del", []):
+                print("座標を直す場所が見つかりません", iid)
             continue
+        # 調べたときと住所が変わった場所は、直さない（移転したかもしれないので、もとの位置のまま）
+        if e.get("ad") and clean.addr(e["ad"], areas[o["a"]], TOWNS) != clean.addr(o.get("ad"), areas[o["a"]], TOWNS):
+            print("住所が変わったので、座標を直しません", iid, o["n"], e["ad"], "→", o.get("ad"))
+            continue
+        fixed.add(iid)
         o["y"], o["x"] = e["y"], e["x"]
         o["f"] = ((o.get("f") or 0) & ~(1 | 8 | 32 | 128)) | {1: 1, 2: 1 | 128}.get(e.get("approx"), 0)
         if e.get("ds"):
             o["pq"] = e["ds"]  # 位置のもと（地図の説明に出典を書く）
         n_pos += 1
+    fixed |= {iid for iid, e in FX.get("set", {}).items() if "y" in e}
     print("座標を直した場所", n_pos)
     # ---- 直した位置に、ピンのまとまり（g と gp）と、「あわせて行くなら」の距離（re）を合わせる ----
     # まとまりは、直す前の位置で作ったもの。位置を直した施設は外し、20m以内に並ぶ施設どうしだけを、新しいまとまりにする
     gp = [list(q) for q in M.get("gp", [])]
-    fixed = {i for i in (load(pos_p).get("items", {}) if os.path.exists(pos_p) else {}) if i in by_id}
     grp = {}
     for o in items:
         if isinstance(o.get("g"), int) and isinstance(o.get("y"), (int, float)):
@@ -409,8 +502,12 @@ def main():
             continue
         new = []
         for q, d in o["re"]:
-            w = by_id.get(q)
-            if w and isinstance(w.get("y"), (int, float)):
+            w = get(q)
+            if not w or w is o or any(r[0] == w["i"] for r in new):
+                n_re += 1
+                continue
+            q = w["i"]
+            if isinstance(w.get("y"), (int, float)):
                 m = meters(o["y"], o["x"], w["y"], w["x"])
                 r = int(round(m / 10.0) * 10)
                 if abs(m - d) > 15:
@@ -432,7 +529,9 @@ def main():
               "r": "バリアフリー:障がい者用駐車場", "c": "バリアフリー:スロープ", "G": "バリアフリー:車いすの貸出", "t": "子連れ:おむつ替え", "u": "子連れ:授乳室"}
     n_bf = 0
     for iid, e in BF.get("items", {}).items():
-        o = by_id.get(iid)
+        o = by_id.get(iid) or (None if AL.get(iid) in BF["items"] else get(iid))
+        if not o and AL.get(iid) in BF["items"]:
+            continue  # まとめた先の場所に、同じ設備が付いている
         if not o:
             print("設備を付ける場所が見つかりません", iid)
             continue
@@ -452,6 +551,195 @@ def main():
     if BF:
         M["bf"] = {"u": BF["u"], "d": BF["d"]}
         print("バリアフリーの設備を付けた場所", n_bf)
+    # ---- 期間のあるお知らせ（fix.json の wh）：[始まり, 終わり, 状態, 文]。終わったものは入れない。地図でも、終わりの日を過ぎたら出さない ----
+    today = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
+    n_wh = 0
+    for iid, rows in FX.get("wh", {}).items():
+        o = get(iid)
+        if not o:
+            print("期間のあるお知らせの場所が見つかりません", iid)
+            continue
+        rows = [r for r in rows if r[1] >= today]
+        if rows:
+            o["wh"] = rows
+            n_wh += 1
+        # 状態のタグは、期間が終わっても残ってしまうので付けない
+        o["tg"] = [t for t in o.get("tg", []) if not tags[t].startswith("状態:")]
+    print("期間のあるお知らせ", n_wh)
+    # ---- 項目どうしの食い違いを直す ----
+    # 「不明」（un）は、値の行がある項目から外す。最寄駅の行に徒歩の分があれば「駅から」のタグをそろえる。開館日の書き方をそろえる
+    n_un = n_wk = n_dy = 0
+
+    l_un, l_st, l_hr = li.get("最寄駅"), {ti.get(t) for t in ("駅から:徒歩5分以内", "駅から:徒歩10分以内", "駅から:徒歩15分以内")}, {li.get("時間・休み"), li.get("時間")}
+    w_days = "月火水木金土日"
+
+    def days_text(v):
+        """「月火水木金土日 9:00〜17:00」「火水木金土日 10:00〜18:00」を「毎日 9:00〜17:00」「月曜以外 10:00〜18:00」にする"""
+        m = re.match(r"^([月火水木金土日]{4,7})(?=[ 。]|$)[ ]?", v)
+        if m and len(set(m.group(1))) == len(m.group(1)):
+            on = sorted(w_days.index(c) for c in m.group(1))
+            off = [w_days[i] for i in range(7) if i not in on]
+            head = "毎日" if not off else off[0] + "曜以外" if len(off) == 1 else \
+                w_days[on[0]] + "〜" + w_days[on[-1]] + "曜" if on[-1] - on[0] == len(on) - 1 else "・".join(off) + "曜以外"
+            v = head + (" " if v[m.end():] and v[m.end()] != "。" else "") + v[m.end():]
+        v = re.sub(r"^([月火水木金土日])(?=[ 。]|$)", r"\1曜", v)
+        v = re.sub(r"^(毎日 )?0:00〜(23:59|24:00|0:00)(?=。|$)", "いつでも入れる", v)
+        # 「毎日 9:00〜17:00。第3火曜日休館」のように、あとに決まった休みが書いてあるものは「毎日」を外す
+        if re.search(r"第\d|毎週|[月火水木金土日]曜日?(定休|休)|定休日\s*[月火水木金土日第毎]", v):
+            v = re.sub(r"^毎日 (?=\d)", "", v)
+        return v
+
+    # 記号・かっこ・時刻の書き方をそろえる（「午前9時~午後5時」「9〜17時」→「9:00〜17:00」）
+    l_hr2 = {li.get(k) for k in ("時間・休み", "時間", "休み", "営業時間")}
+    n_tx = n_nm = 0
+    for o in items:
+        pub = bool(o.get("kk")) or o["i"].startswith(("kk-", "ku-"))
+        nm = clean.name(o["n"], pub)
+        if nm != o["n"]:
+            o["n"] = nm
+            n_nm += 1
+        if pub and o.get("ld"):
+            o["ld"] = clean.text(o["ld"])
+        rows = []
+        for r in o.get("sp", []):
+            v = r[1]
+            if isinstance(v, str):
+                if o.get("kk") and r[0] in l_hr2:
+                    v = days_text(v)
+                v = clean.hours(v) if r[0] in l_hr2 else clean.text(v, True)
+                if o.get("kk") and r[0] == li.get("最寄駅"):
+                    v = clean.access(v)
+                # 「要確認」「詳細はホームページをご覧ください」だけの行・ただし書きは、何も伝えていないので出さない
+                v = re.sub(r"（[^（）]*要確認[^（）]*）|。?[^。（）]*は要確認(?=$|。)|・要確認", "", v)
+                if v in ("要確認", "") or re.match(r"^詳細はホームページをご覧ください。?$", v):
+                    n_tx += 1
+                    continue
+            if v != r[1]:
+                n_tx += 1
+            rows.append([r[0], v] + list(r[2:]))
+        # 「補足」が「駐車場：〜」「障害者用設備：〜」だけのときは、その項目の行にする（もう行があれば、「駐車場」のほうは消す）
+        for r in list(rows):
+            m = re.match(r"^(駐車場|障害者用設備|【障害者用設備】)[：\s]*([^。]+(?:。[^。：]+)*)$", r[1]) if o.get("kk") and r[0] == li.get("補足") and isinstance(r[1], str) else None
+            if m:
+                lab = li.get("駐車場") if m.group(1) == "駐車場" else idx(li, labels, "バリアフリー")
+                if not any(q[0] == lab for q in rows):
+                    r[0], r[1] = lab, m.group(2)
+                elif m.group(1) == "駐車場":
+                    rows.remove(r)
+        if rows != o.get("sp", []):
+            o["sp"] = rows
+            if not rows:
+                del o["sp"]
+    print("書き方をそろえた行", n_tx, "／名前", n_nm)
+    for o in items:
+        rows = o.get("sp", [])
+        if o.get("un"):
+            have = {r[0] for r in rows if r[1]}
+            un = [k for k in o["un"] if k not in have]
+            if len(un) != len(o["un"]):
+                n_un += 1
+                o["un"] = un
+            if not un:
+                del o["un"]
+        for r in rows:
+            if o.get("kk") and r[0] in l_hr and isinstance(r[1], str):
+                v = days_text(r[1])
+                if v != r[1]:
+                    r[1] = v
+                    n_dy += 1
+        # もとからタグの付いている施設（区の公式ページで調べた場所）だけ
+        if not o.get("kk") and int(o["c"]) < 100 and o["i"][0].isdigit() and not l_st & set(o.get("tg", [])):
+            mm = [int(m) for r in rows if r[0] == l_un for m in re.findall(r"(?:徒歩|下車)\s*約?(\d+)分", r[1])]
+            near_st = any(r[0] == l_un and re.search(r"からすぐ|直結|に直結", r[1]) for r in rows)
+            k = 5 if near_st or mm and min(mm) <= 5 else 10 if mm and min(mm) <= 10 else 15 if mm and min(mm) <= 15 else 0
+            if k and ti.get("駅から:徒歩%d分以内" % k) is not None:
+                o["tg"] = list(o["tg"]) + [ti["駅から:徒歩%d分以内" % k]]
+                n_wk += 1
+    print("「不明」から外した場所", n_un, "／「駅から」のタグを足した場所", n_wk, "／開館日の書き方をそろえた行", n_dy)
+    # ---- 位置を直した場所の、最寄り駅（sd）とその距離を出し直す ----
+    net_p, area_p = os.path.join(root, "tr", "net.json"), os.path.join(root, "area.json")
+    n_sd = 0
+    if os.path.exists(net_p) and os.path.exists(area_p):
+        ST = nst.Stations(net_p, area_p, [t[5:] for t in tags if t.startswith("最寄り駅:")])
+        for o in items:
+            if o["i"] not in fixed or not o.get("sd"):
+                continue
+            q = ST.near((o["y"], o["x"]), 1)
+            if not q:
+                continue
+            m, nm = q[0]
+            m = max(10, int(round(m / 10.0) * 10)) if o.get("kk") else int(round(m))
+            if nm != o["sd"][0]:
+                ot = ti.get("最寄り駅:" + o["sd"][0])
+                o["tg"] = [t for t in o["tg"] if t != ot]
+            if nm != o["sd"][0] or abs(m - o["sd"][1]) > 15:
+                o["sd"] = [nm, m]
+                n_sd += 1
+            t = idx(ti, tags, "最寄り駅:" + nm)
+            if t not in o["tg"]:
+                o["tg"] = list(o["tg"]) + [t]
+    print("最寄り駅を出し直した場所", n_sd)
+    # ---- 最寄り駅の案内がない場所（ほかの区の施設・美容室など）にも、いちばん近い駅と、直線距離を付ける ----
+    # 公式の「最寄駅」の行がある場所・位置が町の中心の場所には付けない。もとの最寄り駅のタグと違う駅になるときも付けない
+    n_ns = 0
+    if os.path.exists(net_p) and os.path.exists(area_p):
+        for o in items:
+            if o.get("sd") or (o.get("f") or 0) & 8 or any(r[0] == l_un for r in o.get("sp", [])) or o.get("st") == "旧名":
+                continue
+            p = (o["y"], o["x"]) if isinstance(o.get("y"), (int, float)) else tuple(gp[o["g"]][:2]) if isinstance(o.get("g"), int) else None
+            q = ST.near(p, 1) if p else None
+            own = {tags[t][5:] for t in o.get("tg", []) if tags[t].startswith("最寄り駅:")}
+            if not q or not ST.sure(p, q[0][0]) or (own and q[0][1] not in own) or re.match(re.escape(q[0][1]) + r"駅", o["n"]):
+                continue
+            o["sd"] = [q[0][1], max(10, int(round(q[0][0] / 10.0) * 10))]
+            n_ns += 1
+    print("最寄り駅を付けた場所", n_ns)
+    # ---- まとめた場所（fix.json の del）を消す ----
+    # 閉店・閉館した場所（fix.json の gone と、状態が閉館・閉店・閉園の場所）も消す
+    shut = {o["i"] for o in items if (o.get("st") or "") in ("閉館", "閉店", "閉園", "閉場")} | set(FX.get("gone", {}))
+    for iid in sorted(shut):
+        o = by_id.get(iid)
+        print("閉まったので消す場所", iid, o["n"] if o else "（見つかりません）", (o or {}).get("st", ""), FX.get("gone", {}).get(iid, ""))
+    gone = set(FX.get("del", []))
+    for iid in sorted(gone):
+        if iid not in by_id:
+            print("消す場所が見つかりません", iid)
+        elif iid not in AL:
+            sys.exit("消す場所の、まとめた先がありません " + iid)
+    gone |= shut
+    items = [o for o in items if o["i"] not in gone]
+    for iid in gone:
+        w, o = by_id.pop(iid, None), None
+        o = get(iid)
+        if w and o:
+            # タグも引き継ぐ。ただし、飲食店と施設の間では引き継がず、チェーン店に「個人店」は付けない
+            have = {tags[t] for t in o["tg"]}
+            if (int(w["c"]) >= 100) == (int(o["c"]) >= 100):
+                skip = {"施設の種類:その他"} | ({"条件:個人店"} if "条件:チェーン店" in have else set())
+                o["tg"] = list(o["tg"]) + [t for t in w["tg"] if t not in o["tg"] and tags[t] not in skip and (w["c"] == o["c"] or not tags[t].startswith("施設の種類:"))]
+            for k in ("bf", "mk", "em", "sk", "oh"):
+                if w.get(k) and not o.get(k):
+                    o[k] = w[k]
+    for o in items:
+        if o.get("re"):
+            o["re"] = [r for r in o["re"] if r[0] not in gone]
+            if not o["re"]:
+                del o["re"]
+        if o.get("dk") and o["dk"] not in by_id:
+            w = get(o["dk"])
+            if w:
+                o["dk"] = w["i"]
+            else:
+                del o["dk"]
+    # 1か所だけになったまとまりは外す
+    cnt = {}
+    for o in items:
+        if isinstance(o.get("g"), int):
+            cnt[o["g"]] = cnt.get(o["g"], 0) + 1
+    for o in items:
+        if isinstance(o.get("g"), int) and cnt[o["g"]] < 2:
+            del o["g"]
+    print("まとめて消した場所", len(gone))
     # ---- 「補足」に紛れている、元データの内部の注記（座標精度）を外す ----
     hs = li.get("補足")
     for o in items:
@@ -478,10 +766,11 @@ def main():
     unknown = 0
     for o in items:
         area = areas[o["a"]]
-        t = o.get("t", "")
-        if area == "板橋区" and t and t != "板橋区内":
-            continue  # 板橋区の場所は、もとの町名を使う
-        t = town_from_addr(o.get("ad", ""), area)
+        t = FX.get("town", {}).get(o["i"]) or TOWNS.of(o.get("ad"), area)
+        if not t and area == "板橋区":
+            t = TOWNS.of(o.get("t"), area)  # 住所のない板橋区の店は、もとの町名を使う
+        if not t and area not in CODES:
+            t = town_from_addr(o.get("ad", ""), area)
         if not t and isinstance(o.get("y"), (int, float)):
             key = "%.5f,%.5f" % (o["y"], o["x"])
             if key not in cache and RAW and time.time() - t0 < 20 * 60:
@@ -494,8 +783,9 @@ def main():
                 asked += 1
                 time.sleep(0.3)
             c = cache.get(key)
-            if c and c[1] and c[1] != "－":
-                t = town_name(c[1])
+            # 川の橋などで、となりの区の町名が返ってきたときは使わない
+            if c and c[1] and c[1] not in "－−-" and (area not in CODES or not c[0] or str(int(c[0])) == CODES[area]):
+                t = TOWNS.of(town_name(c[1]), area) or town_name(c[1])
         if not t:
             t = area + "内"  # 町名がわからない場所（一覧では「町名の記載がない場所」）
             unknown += 1
@@ -645,6 +935,11 @@ def main():
     }
     if src_all:
         idx_out["lf"] = {"src": src_all}
+    # 前の ID → 今の ID（共有したリンクと、端末に残した「行きたい」「行った」の記録を、今の場所につなぐ）
+    al = {k: get(k)["i"] for k in sorted(AL) if k not in by_id and get(k)}
+    if al:
+        idx_out["al"] = al
+    print("ID を引き継ぐ場所", len(al))
     q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"], o.get("sk", "")) if x)] for o in items]
 
     # ---- おすすめの場所（pick.json）：数秒ごとに切り替わるカードと、パネルの「今日のおすすめ」 ----
@@ -663,7 +958,8 @@ def main():
             if not os.path.exists(pth):
                 continue
             for iid, why, tier in load(pth)["items"]:
-                o = by_id.get(iid)
+                o = get(iid)
+                iid = o["i"] if o else iid
                 if not o:
                     print("おすすめの場所が見つかりません", iid)
                     continue
@@ -673,12 +969,14 @@ def main():
         OSU = load(os.path.join(here, "osu.json"))
 
         def osu_row(iid, h, s, nm="", c=None, nt=0, lib_ok=False):
-            o = by_id.get(iid)
+            o = get(iid)
+            iid = o["i"] if o else iid
             if not o:
                 print("おすすめの場所が見つかりません", iid)
                 return None
-            if o.get("st") and o["st"] != "一部休止":
-                print("休館などのため、おすすめから外します", o["n"], o["st"])
+            shut_now = next((r[2] for r in o.get("wh", []) if r[0] <= today <= r[1] and r[2] and r[2] != "一部休止"), "")
+            if shut_now or o.get("st") and o["st"] != "一部休止":
+                print("休館などのため、おすすめから外します", o["n"], shut_now or o["st"])
                 return None
             if not isinstance(o.get("y"), (int, float)) and not lib_ok:
                 return None
