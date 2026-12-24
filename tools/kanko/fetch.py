@@ -350,13 +350,38 @@ def fetch_ckan():
                      "license_id": p.get("license_id", ""), "license_url": p.get("license_url", ""), "notes": (p.get("notes") or "")[:400],
                      "modified": p.get("metadata_modified", ""), "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/" + p["name"], "files": files})
         log("  ", ward, title, len(files), "ファイル", p.get("license_title", ""))
+    if PREV:
+        carry(keep)
     save("ckan/datasets.json", keep)
     save("ckan/search.json", [{"title": p.get("title"), "org": (p.get("organization") or {}).get("title"), "name": p.get("name")} for p in pk.values()])
 
 
+def carry(keep):
+    """今回ファイルを取れなかった一覧（港区のサーバーは、つながるときとつながらないときがある）は、前回のファイルを使う"""
+    try:
+        old = {d["name"]: d for d in json.load(open(os.path.join(PREV, "ckan", "datasets.json"), encoding="utf-8"))}
+    except Exception as e:  # noqa: BLE001
+        log("前回の一覧を読めません", repr(e)[:160])
+        return
+    for d in keep:
+        o = old.get(d["name"])
+        if d["files"] or not o:
+            continue
+        files = [f for f in o.get("files", []) if os.path.exists(os.path.join(PREV, "ckan", f["file"]))]
+        for f in files:
+            dst = os.path.join(OUT, "ckan", f["file"])
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(os.path.join(PREV, "ckan", f["file"]), "rb") as a, open(dst, "wb") as b:
+                b.write(a.read())
+        if files:
+            d["files"], d["carried"] = files, o.get("carried") or o.get("modified") or ""
+            log("  今回は取れなかったので、前回のファイルを使う:", d["ward"], d["title"], len(files), "ファイル")
+
+
 def main():
-    global OUT
+    global OUT, PREV
     OUT = sys.argv[1]
+    PREV = sys.argv[2] if len(sys.argv) > 2 and os.path.isdir(sys.argv[2]) else ""
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
     try:

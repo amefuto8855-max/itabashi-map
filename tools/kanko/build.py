@@ -408,7 +408,8 @@ def ward_rec(row, ward):
         "name": mend(name), "kana": col(row, "名称_カナ", "名称カナ", "カナ", "ふりがな", "よみがな"), "ward": ward, "pos": pos, "addr": addr,
         "times": semi(times), "fee": semi(fee), "desc": mend(semi(col(row, "説明", "概要", "紹介", ex=("英語",)))), "access": semi(col(row, "アクセス方法", "アクセス", "交通")),
         "parking": semi(col(row, "駐車場情報", "駐車場")), "bf": semi(col(row, "バリアフリー情報", "バリアフリー")), "contact": contact, "tel": tel,
-        "url": col(row, "URL", "ホームページ", "url", ex=("画像",)), "note": col(row, "備考"), "cat": col(row, "種別", "小分類", "分類", "カテゴリ", "ジャンル", "種類"),
+        "url": col(row, "URL", "ホームページ", "url", ex=("画像",)), "note": re.sub(r"・?座標精度[:：]\S*", "", col(row, "備考") or ""), "rough": "代表点" in (col(row, "備考") or "") and "街区代表点" not in (col(row, "備考") or ""),
+        "cat": col(row, "種別", "小分類", "分類", "カテゴリ", "ジャンル", "種類"),
         "no": col(row, "NO", "No", "No.", "番号", "ID"),
     }
 
@@ -446,6 +447,40 @@ def bunka_name(n):
             continue
         out.append(t)
     return " ".join(out)
+
+
+def bunka_text(row, ward):
+    """文化財の一覧の分類・種類・指定日から、「江東区登録文化財（史跡）、1987年3月26日登録」のような文を作る"""
+    nf = lambda v: re.sub(r"[(（]", "（", re.sub(r"[)）]", "）", re.sub(r"\s+", "", unicodedata.normalize("NFKC", v or ""))))  # noqa: E731
+    bun, shu, note, day = (nf(col(row, k)) for k in ("文化財分類", "種類", "備考", "文化財指定日"))
+    if not bun:
+        return ""
+    m = re.match(r"(登録|指定)\d{4}/", note)  # 港区は、登録か指定かを備考に書いている
+    if m:
+        t, verb = ward + m.group(1) + "文化財（" + (shu if shu and bun == "有形文化財" else bun) + "）", m.group(1)
+    else:
+        bun = re.sub(r"^(有形|有形民俗|無形民俗|無形)$", r"\1文化財", bun)
+        if ward == "新宿区" and re.match(r"(登録|指定)", bun):
+            bun = ward + bun  # 「登録史跡」→「新宿区登録史跡」
+        own = re.match(r"(国|東京都|都|.{1,3}区|区)(?=[民指登])", bun)
+        if own and own.group(1) in ("都", "区"):
+            bun = ("東京都" if own.group(1) == "都" else ward) + bun[1:]
+        verb = "指定" if "指定" in bun else "登録" if own and "登録" in bun else ""
+        t = bun + ("（" + shu + "）" if shu and shu not in bun else "") + ("" if own else "。" + ward + "の文化財の一覧に載っています")
+    d = re.match(r"(\d{4})[/-](\d{1,2})(?:[/-](\d{1,2}))?$", day)
+    if verb and d:
+        t += "、%s年%d月%s%s" % (d.group(1), int(d.group(2)), "%d日" % int(d.group(3)) if d.group(3) else "", verb)
+    return t
+
+
+def bunka_note(v):
+    """文化財の一覧の備考のうち、読む人に役立つものだけを、読みやすくして返す"""
+    v = unicodedata.normalize("NFKC", v or "").strip()
+    if re.match(r"(登録|指定)\s*\d{4}/", v):
+        return ""  # 指定日は「文化財」の行に書く
+    v = re.sub(r"最終確認日\s*[\d-]+|・?座標精度:\S*", "", v).strip("・ ")
+    v = re.sub(r"緯度経度の設定は説明板・標柱の位置による", "地図の位置は、説明板・標柱のところです", v)
+    return re.sub(r"(昭|平|令)(\d+)(?=[都国区]?(?:指定|追加|改称|登録))", lambda m: {"昭": "昭和", "平": "平成", "令": "令和"}[m.group(1)] + m.group(2) + "年に", v)
 
 
 def bunka_ok(row, r):
@@ -504,6 +539,14 @@ def load_ward_lists():
                     continue
                 r["cat"] = "文化財 " + r.get("cat", "")
                 r["bunka"] = True
+                r["her"] = bunka_text(row, ds["ward"])
+                r["note"] = bunka_note(r.get("note"))
+                pl = clean(unicodedata.normalize("NFKC", col(row, "場所名称") or ""))
+                if pl and nk(pl) not in nk(r["name"]) and nk(r["name"]) not in nk(pl) and re.search(r"(寺|院|神社|宮|堂|公園|庭園|緑地|館|センター|霊園|墓地|森|稲荷|不動|社|園)$", pl):
+                    r["place"] = pl
+                m = re.match(r"^(.{1,8}に)(ある|あり)$", r["note"])
+                if m:
+                    r["note"] = m.group(1) + "あります"
             key = (nk(r["name"]), round(r["pos"][0], 3) if r["pos"] else None)
             if key in seen:
                 continue  # 同じ一覧の、別の版のファイルにある同じ行
@@ -853,11 +896,19 @@ def main():
         desc = next((short_text(r["desc"]) for r in rows if r.get("desc")), "") or clean(d.get("desc", ""))
         sp = []
         her = [classes.get(h, {}).get("ja", "") for h in (o["heritage"] if o else [])]
-        her = [h for h in her if h]
+        her = [re.sub(r"^日本国指定", "国指定", h) for h in her if h and h != "建造物"]
         if her:
             sp.append([L("文化財"), "・".join(dict.fromkeys(her))])
+        else:
+            # お寺などに、その中の門や墓の行が重なったときは、お寺の文化財とは書かない
+            v = next((r["her"] for r in rows if r.get("her") and (not o or nk(r["name"]) == nk(name))), "")
+            if v:
+                sp.append([L("文化財"), v])
         for key, lb in (("times", "時間・休み"), ("fee", "料金"), ("access", "最寄駅"), ("parking", "駐車場"), ("bf", "バリアフリー"), ("note", "補足")):
-            v = next((short_text(r[key], 240) for r in rows if r.get(key)), "")
+            v = next((short_text(r[key], 240) for r in rows if r.get(key) and not (key == "note" and o and r.get("bunka") and nk(r["name"]) != nk(name))), "")
+            pl = next((r["place"] for r in rows if r.get("place")), "") if key == "note" and not o else ""
+            if pl:  # 「増林寺の墓地内にあります」「津梁院にあります」
+                v = pl + ("の" + v if re.match(r"^.{1,8}にあります$", v) else "にあります" + ("。" + v if v else ""))
             if v and v not in ("-", "－", "なし", "無し", "特になし") or (key == "parking" and v):
                 sp.append([L(lb), v])
         tg = [T("観光:" + kind), T("エリア:" + ward)]
@@ -899,7 +950,8 @@ def main():
             if dd <= 1000:
                 rel.append((dd, qid))
         rel.sort()
-        x = {"i": pid, "c": KINDS[kind][2], "n": name, "t": town, "a": areas.index(ward), "y": round(pos[0], 6), "x": round(pos[1], 6), "f": 0,
+        x = {"i": pid, "c": KINDS[kind][2], "n": name, "t": town, "a": areas.index(ward), "y": round(pos[0], 6), "x": round(pos[1], 6),
+             "f": 1 if not o and any(r.get("rough") for r in rows) else 0,  # 一覧の座標が丁目・町の代表点（台東区・江東区など）のときは「おおよそ」
              "tg": tg, "ck": TODAY, "ks": ks}
         a0 = re.sub(r"^東京都", "", unicodedata.normalize("NFKC", addr))
         x["gq"] = (name + " 東京都" + (a0 if a0.startswith(ward) else ward + " " + a0)).strip()

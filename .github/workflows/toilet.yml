@@ -25,9 +25,10 @@ jobs:
       - name: 各区・市のオープンデータから公衆トイレの一覧を取る
         run: |
           pip install -q openpyxl xlrd
-          python tools/toilet/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev"
+          git clone -q --depth 1 -b addr-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/addr" || echo "住所の街区の位置はありません"
+          ADDR_TSV="$RUNNER_TEMP/addr/addr.tsv.gz" python tools/toilet/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev"
       - name: 地図用のデータを作る（toilet.json）
-        run: python tools/toilet/build.py "$RUNNER_TEMP/raw" toilet.json
+        run: python tools/toilet/build.py "$RUNNER_TEMP/raw" toilet.json --addr="$RUNNER_TEMP/addr/addr.tsv.gz"
       - name: 元データを toilet-src ブランチに残す
         if: always()
         run: |

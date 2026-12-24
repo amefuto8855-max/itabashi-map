@@ -4042,7 +4042,7 @@
       if (fl & 4) { eq.push("オストメイト対応"); }
       return "<b>" + esc(nm) + "</b>" + (/トイレ|便所/.test(nm) ? "" : "のトイレ") +
         (p[6] ? '<br><span class="c-tr-rts">' + esc(p[6]) + "</span>" : "") +
-        (eq.length ? "<br>" + esc(eq.join("・")) : "") + (p[4] ? "<br>使える時間 " + esc(p[4]) : "");
+        (eq.length ? "<br>" + esc(eq.join("・")) : "") + (p[4] ? "<br>使える時間 " + esc(p[4]) : "") + (fl & 8 ? '<br><span class="c-tr-rts">位置はおおよそ（番地まで）</span>' : "");
     }
     // 名前の吹き出し：指で押したときは、地図のほかの所を押すまで出しておく（印に結びつけると、指を離したときに消えることがあるため）
     function wcTipOff() { if (wcTipNow) { map.closeTooltip(wcTipNow); wcTipNow = null; } }
@@ -4071,7 +4071,7 @@
       var d = /^(\d+)-(\d+)-(\d+)$/.exec(WC.date || ""), miss = WC_AREAS.filter(function (a) { return names.indexOf(a) === -1; });
       return "公衆トイレ：" + lics.map(function (lic) {
         return by[lic].join("・") + (lic ? "（" + esc(/PDL/.test(lic) ? "公共データ利用規約 第1.0版" : lic) + "）" : "");
-      }).join("、") + "を加工して作成。" + (WC.fix ? "位置の一部は、国土地理院の住所検索で住所から細かくしています。" : "") +
+      }).join("、") + "を加工して作成。" + (WC.fix || WC.blk ? "位置の一部は、国土地理院の住所検索" + (WC.blk ? "と、位置参照情報（国土交通省）" : "") + "で、住所から決めています。" : "") +
         (d ? "データは" + d[1] + "年" + Number(d[2]) + "月" + Number(d[3]) + "日に取得しました。" : "") +
         (miss.length ? esc(miss.join("・")) + "は、公衆トイレの公開データがないか、取得できなかったため出していません。" : "");
     }

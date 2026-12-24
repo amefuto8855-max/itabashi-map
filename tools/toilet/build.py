@@ -1,6 +1,6 @@
 """公衆トイレの元データ（fetch.py の出力）から、地図用の toilet.json を作る。
 
-  python build.py <元データのフォルダ> <出力ファイル> [地図の場所のデータのフォルダ（d）]
+  python build.py <元データのフォルダ> <出力ファイル> [地図の場所のデータのフォルダ（d）] [--addr=<addr.tsv.gz>]
 
 toilet.json
   date  作った日
@@ -18,6 +18,14 @@ toilet.json
   - 約100m単位の行で、地図に公園のピンがない公園（名前が PARKY に当たるもの）は、
     国土地理院の住所検索で住所が号まで（「43番1号」＝「43-1」）か街区（番）まで一致した位置（公園の住所の位置）に置く
   - そのほか（駅前などの公衆便所）の約100m単位の行は、住所の位置が元の座標から±0.0006度（丸めの幅とほぼ同じ）に入るときだけ使う
+
+座標のまちがいを直す（--addr：国土交通省「位置参照情報」の街区の代表点。addr-src ブランチ）
+  - 住所と合わない座標（中央区は39か所に区役所の座標が入っている。港区・江戸川区にも別の場所の座標がある）と、座標のない行は、
+    同じ名前の公園のピン → 住所検索で号・番まで合った位置 → 街区の代表点 の順に決める。どれもなければ外す
+  - 丁目は合っているが街区の代表点から遠い座標（港区の南麻布三丁目など）は、住所検索が号まで合い、その位置とも離れているときだけ直す
+  - 新宿区の一覧は、公園の名前が住所・座標と1行ずれているところがある（「早稲田公園」の行の住所は漱石公園）。住所の公園の名前に直し、
+    設備はどちらの公園のものかわからないので書かない
+  - 「休止中」と書いてあるトイレは外す。備考に「車椅子使用者用トイレ閉鎖中」「だれでもトイレ閉鎖中」とあれば、車いすの印を外す
 """
 import csv
 import datetime
@@ -29,11 +37,19 @@ import re
 import sys
 import unicodedata
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "addr"))
+import isj  # noqa: E402
+
 # 地図の範囲（23区と、板橋区の隣の市が入る広さ）
 BOX = (35.5, 36.0, 139.45, 139.95)
 PARKY = re.compile(r"公園|遊園|緑地|緑道|広場|ひろば|庭園|遊び場|森|パ[ー-]ク|植物園")
 PIN_SNAP = 250
 PIN_NEAR = 40
+# 住所の街区の代表点からこれより離れていて、丁目も違う座標は、まちがいとみる（敷地の広い公園は、離れていてもおかしくない）
+FAR, FAR_PARK = 200, 350
+# 一覧の座標が200m以上ずれている公園。国土地理院の地図・空中写真で、地図のピンのほうが公園の位置と合うことを確かめたもの
+PIN_OK = {"落合公園", "高砂南公園", "東新小岩一丁目公園"}
+STOP = re.compile(r"休止中|閉鎖中|使用中止|利用中止")
 
 
 def norm(v):
@@ -187,6 +203,94 @@ def addr_point(geo, addr, block_ok=False):
     return None
 
 
+def fix_addr(muni, addr):
+    """住所の書きまちがいを直す：中央区の一覧は、銀座の住所の前に「1-」が付いている（銀座1-5-1-1 → 銀座5-1-1）"""
+    if muni == "中央区":
+        addr = re.sub(r"銀座1-(\d)-(\d+)-(\d+)", r"銀座\1-\2-\3", addr)
+        addr = re.sub(r"新川-(?=9-13)", "新川2-", addr)  # 高橋際。高橋は、亀島橋（新川2-9-1）の1つ南の橋
+    addr = re.sub(r"丁目-(?=\d)", "丁目", addr)  # 葛飾区の一覧の「柴又七丁目-7-11」
+    return re.sub(r"(\d)\s*(先|地先)?\s*$", r"\1", addr)
+
+
+def columns(h):
+    return {
+        "name": col(h, "名称"),
+        "addr": col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地"),
+        "lat": col(h, "緯度"), "lng": col(h, "経度"),
+        "pos": col(h, "設置位置"),
+        "wheel": col(h, "車椅子使用者用トイレ有無", "車いす使用者用トイレ有無"),
+        "bf": col(h, "バリアフリートイレ数", "多機能トイレ数", "だれでもトイレ数"),
+        "baby": col(h, "乳幼児用設備設置トイレ有無", "乳幼児用設備有無"),
+        "ost": col(h, "オストメイト設置トイレ有無", "オストメイト対応トイレ有無"),
+        "t0": col(h, "利用開始時間"), "t1": col(h, "利用終了時間"),
+        "tn": col(h, "利用可能時間特記事項"), "note": col(h, "備考"),
+    }
+
+
+def latlng(r, ci):
+    lat, lng = num(cell(r, ci["lat"])), num(cell(r, ci["lng"]))
+    if lat is None or lng is None:
+        return None
+    return (lng, lat) if lat > 90 and lng < 90 else (lat, lng)
+
+
+def far_m(name):
+    return FAR_PARK if PARKY.search(key(name)) else FAR
+
+
+def wrong(rows, ci, muni, table):
+    """座標がない行と、座標が住所と合わない行 → {行の番号: (住所の街区か丁目の代表点, 細かさ, 半径, 確かかどうか)}
+    確かでない（False）のは、丁目は合っているが街区の代表点から遠い行（広い街区のこともある）"""
+    out, same = {}, {}
+    if not table or not muni.endswith("区"):
+        return out  # 和光市などは地番の住所で、街区の代表点と比べられない
+    for i, r in enumerate(rows):
+        name, ad, p = cell(r, ci["name"]), fix_addr(muni, cell(r, ci["addr"])), latlng(r, ci)
+        if not name or not ad:
+            continue
+        q = table.find(ad, muni)
+        if not q or q[1] == "t":
+            continue
+        if p is None:
+            out[i] = q + (True,)
+            continue
+        same.setdefault(p, []).append((i, q))
+        d = dist(q[0], p)
+        k, n = table.near(p), table.parse(ad, muni)
+        if d > far_m(name) + (q[2] if q[1] == "c" else 0):
+            out[i] = q + (not (k and k[0][:3] == n[:3]),)
+    # 5か所より多くの、番地の違うトイレに同じ座標が入っているとき（区役所の座標など）
+    for p, l in same.items():
+        if len({q[0] for _, q in l}) >= 5:
+            out.update({i: q + (True,) for i, q in l if dist(q[0], p) > 60})
+    return out
+
+
+def geo_exact(geo, table, muni, addr):
+    """住所検索の位置と細かさ（3＝号まで合った、2＝番（街区）まで）。町・丁目・番が違う結果は使わない"""
+    g = geo.get(addr)
+    if not g:
+        return None
+    a, b = table.parse(addr, muni), table.parse(g[2], muni)
+    if not a or a != b or a[3] is None:
+        return None
+    n = re.findall(r"\d+", unicodedata.normalize("NFKC", g[2]))
+    m = re.findall(r"\d+", re.sub(r"[一二三四五六七八九十]+丁目", "", unicodedata.normalize("NFKC", addr)))
+    return (g[0], g[1]), 3 if n and m and re.search(r"号$", unicodedata.normalize("NFKC", g[2])) and n[-2:] == m[-2:] else 2
+
+
+def right_name(pins, table, muni, name, ad, p):
+    """名前と住所がずれている行（新宿区）：住所に別の公園があれば、その公園のピン"""
+    if muni != "新宿区" or not table:
+        return None
+    a, b, l = table.parse(ad, muni), base_name(name), pins.get(muni, [])
+    mine = [x for x in l if x[0] == b]
+    if not mine or not a or a[3] is None or any(table.parse(x[4], muni) == a for x in mine):
+        return None
+    c = [x for x in l if table.parse(x[4], muni) == a and dist((x[1], x[2]), p) <= PIN_SNAP and re.search(r"公園$", x[0])]
+    return c[0] if len(c) == 1 else None
+
+
 def refine(geo, addr, lat, lng):
     g = addr_point(geo, addr)
     if not g or abs(g[0] - lat) > 0.0006 or abs(g[1] - lng) > 0.0006:
@@ -208,24 +312,34 @@ def park_pins(ddir):
         for it in j.get("items") or []:
             if str(it.get("c")) != "1" or it.get("y") is None or it.get("x") is None:
                 continue
-            out.setdefault(j.get("area") or "", []).append((key(it.get("n")), float(it["y"]), float(it["x"])))
+            out.setdefault(j.get("area") or "", []).append((key(it.get("n")), float(it["y"]), float(it["x"]), it.get("n"), it.get("ad") or ""))
     return out
 
 
 def base_name(n):
     n = key(n)
     n = re.sub(r"[（(][^）)]*[）)]", "", n)
-    return re.sub(r"(公衆トイレ|公衆便所|トイレ|便所)\d*$", "", n)
+    n = re.sub(r"(公衆トイレ|公衆便所|トイレ|便所)\d*$", "", n)
+    return re.sub(r"(?<=[園地場])内(?:[東西南北]側)?$", "", n)
 
 
 def pin_of(pins, muni, name, lat, lng, lim):
     b, best = base_name(name), None
-    for k, y, x in pins.get(muni, []):
+    for k, y, x, _, _ in pins.get(muni, []):
         if k == b:
             d = dist((y, x), (lat, lng))
             if d <= lim and (best is None or d < best[0]):
                 best = (d, y, x)
     return best
+
+
+def pin_addr(pins, table, muni, name, ad):
+    """名前も住所の街区も同じ公園のピン（成増北第一公園のように街区が広く、住所の代表点がピンから離れているとき）"""
+    a = table.parse(ad, muni) if table else None
+    if not a or a[3] is None:
+        return None
+    c = [x for x in pins.get(muni, []) if x[0] == base_name(name) and table.parse(x[4], muni) == a]
+    return (0, c[0][1], c[0][2]) if len(c) == 1 else None
 
 
 def label(names):
@@ -242,13 +356,16 @@ def label(names):
 
 
 def main():
-    src_dir, out = sys.argv[1], sys.argv[2]
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    src_dir, out = args[0], args[1]
+    ap = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--addr=")), "")
+    table = isj.Addr(ap) if ap and os.path.exists(ap) else None
     ds = json.load(open(os.path.join(src_dir, "datasets.json"), encoding="utf-8"))
     gp = os.path.join(src_dir, "geo.json")
     geo = json.load(open(gp, encoding="utf-8")) if os.path.exists(gp) else {}
-    pins = park_pins(sys.argv[3] if len(sys.argv) > 3 else "d")
+    pins = park_pins(args[2] if len(args) > 2 else "d")
     pts, src, report = [], [], []
-    stat = {"約100m単位": 0, "公園のピン": 0, "公園の住所": 0, "住所（丸めの幅の中）": 0}
+    stat = {"約100m単位": 0, "公園のピン": 0, "公園の住所": 0, "住所（丸めの幅の中）": 0, "座標のまちがい・座標なし→公園のピン": 0, "→住所検索": 0, "→街区": 0, "→外した": 0, "休止中": 0, "名前を直した": 0}
     for d in ds:
         if not d.get("use"):
             report.append("%s「%s」: 地図には使わない（中身を確かめる用）" % (d["muni"], d["title"]))
@@ -260,35 +377,59 @@ def main():
             if not h:
                 report.append("  見出しが見つからない: %s %s" % (d["muni"], f["file"]))
                 continue
-            ci = {
-                "name": col(h, "名称"),
-                "addr": col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地"),
-                "lat": col(h, "緯度"), "lng": col(h, "経度"),
-                "pos": col(h, "設置位置"),
-                "wheel": col(h, "車椅子使用者用トイレ有無", "車いす使用者用トイレ有無"),
-                "bf": col(h, "バリアフリートイレ数", "多機能トイレ数", "だれでもトイレ数"),
-                "baby": col(h, "乳幼児用設備設置トイレ有無", "乳幼児用設備有無"),
-                "ost": col(h, "オストメイト設置トイレ有無", "オストメイト対応トイレ有無"),
-                "t0": col(h, "利用開始時間"), "t1": col(h, "利用終了時間"),
-                "tn": col(h, "利用可能時間特記事項"),
-            }
-            for r in rows:
+            ci = columns(h)
+            bads = wrong(rows, ci, d["muni"], table)
+            for ri, r in enumerate(rows):
                 name = cell(r, ci["name"])
                 if not name:
                     bad["名前なし"] += 1
                     continue
-                lat, lng = num(cell(r, ci["lat"])), num(cell(r, ci["lng"]))
-                if lat is None or lng is None:
+                if STOP.search(name):
+                    stat["休止中"] += 1
+                    continue
+                p0 = latlng(r, ci)
+                if p0 is None and ri not in bads:
                     bad["座標なし"] += 1
                     continue
-                if lat > 90 and lng < 90:
-                    lat, lng = lng, lat
-                onpin = 0
-                if coarse(cell(r, ci["lat"])) and coarse(cell(r, ci["lng"])):
+                lat, lng = p0 or (None, None)
+                about = False  # 位置が街区（番）までのおおよそか
+                onpin, ad, noinfo = 0, fix_addr(d["muni"], cell(r, ci["addr"])), False
+                rn = right_name(pins, table, d["muni"], name, ad, p0) if p0 else None
+                if rn:
+                    report.append("  名前が住所と合わないので直した: %s %s → %s %s" % (d["muni"], name, rn[3], ad))
+                    name, noinfo = rn[3], True
+                    stat["名前を直した"] += 1
+                q = bads.get(ri)
+                if q and not q[3]:
+                    # 丁目は合っているとき：同じ名前の公園のピンが住所のところにあるか、住所検索が号まで合って、その位置とも離れているときだけ直す
+                    pn, g = pin_of(pins, d["muni"], name, q[0][0], q[0][1], 100), geo_exact(geo, table, d["muni"], ad)
+                    if "先" in cell(r, ci["addr"]) or not pn and not (g and g[1] == 3 and dist(g[0], p0) > far_m(name)):
+                        q = None  # 「東篠崎2-3先」は河川敷で、街区から離れていてよい
+                if q:
+                    pn = pin_of(pins, d["muni"], name, q[0][0], q[0][1], PIN_SNAP + (q[2] if q[1] == "c" else 100))
+                    g = geo_exact(geo, table, d["muni"], ad)
+                    if pn:
+                        lat, lng, onpin = pn[1], pn[2], 1
+                        stat["座標のまちがい・座標なし→公園のピン"] += 1
+                    elif g:
+                        lat, lng = g[0]
+                        about = g[1] < 3
+                        stat["→住所検索"] += 1
+                    elif q[1] == "b":
+                        lat, lng = q[0]
+                        about = True
+                        stat["→街区"] += 1
+                    else:
+                        stat["→外した"] += 1
+                        report.append("  位置がわからないので外した: %s %s %s" % (d["muni"], name, ad))
+                        continue
+                    if p0:
+                        report.append("  住所と合わない座標を直した: %s %s %s %dm" % (d["muni"], name, ad, dist(p0, (lat, lng))))
+                elif coarse(cell(r, ci["lat"])) and coarse(cell(r, ci["lng"])):
                     stat["約100m単位"] += 1
                     ap = addr_point(geo, cell(r, ci["addr"]), bool(PARKY.search(key(name))))
                     ref = ap or (lat, lng)
-                    pn = pin_of(pins, d["muni"], name, ref[0], ref[1], PIN_SNAP)
+                    pn = pin_of(pins, d["muni"], name, ref[0], ref[1], PIN_SNAP) or pin_addr(pins, table, d["muni"], name, ad)
                     if pn:
                         lat, lng, onpin = pn[1], pn[2], 1
                         stat["公園のピン"] += 1
@@ -302,6 +443,13 @@ def main():
                             stat["住所（丸めの幅の中）"] += 1
                 else:
                     pn = pin_of(pins, d["muni"], name, lat, lng, PIN_NEAR)
+                    if not pn:
+                        pa = pin_addr(pins, table, d["muni"], name, ad)
+                        far = dist((pa[1], pa[2]), (lat, lng)) if pa else 0
+                        if far > 150:
+                            ok = key(name) in PIN_OK
+                            pn = pa if ok else None
+                            report.append("  %s: %s %s %s %dm" % ("公園のピンに合わせた" if ok else "公園のピンから離れている（大きい公園など。一覧の座標のまま）", d["muni"], name, ad, far))
                     if pn:
                         lat, lng, onpin = pn[1], pn[2], 1
                         stat["公園のピン"] += 1
@@ -309,12 +457,16 @@ def main():
                     bad["範囲外"] += 1
                     continue
                 fl = 0
-                if yes(cell(r, ci["wheel"])) or yes(cell(r, ci["bf"])):
+                if (yes(cell(r, ci["wheel"])) or yes(cell(r, ci["bf"]))) and not re.search(r"(車椅子|車いす|だれでも|多機能|バリアフリー).{0,8}(閉鎖|休止|使用不可|使用中止)中?$", cell(r, ci["note"])):
                     fl |= 1
                 if yes(cell(r, ci["baby"])):
                     fl |= 2
                 if yes(cell(r, ci["ost"])):
                     fl |= 4
+                if noinfo:
+                    fl = 0
+                if about:
+                    fl |= 8
                 pos = cell(r, ci["pos"])[:40]
                 if pos in ("-", "なし") or pos == name:
                     pos = ""
@@ -343,7 +495,7 @@ def main():
         sys.exit("公衆トイレのデータが1件も作れませんでした")
     pts.sort(key=lambda p: (-p[0], p[1]))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
-    obj = {"date": today, "src": src, "fix": stat["公園の住所"] + stat["住所（丸めの幅の中）"],
+    obj = {"date": today, "src": src, "fix": stat["公園の住所"] + stat["住所（丸めの幅の中）"] + stat["→住所検索"], "blk": stat["→街区"],
            "p": [[int(round(p[0] * 1e5)), int(round(p[1] * 1e5)), label(p[2]), p[3], p[4], p[5], "・".join(p[6])[:40], p[7]] for p in pts]}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))

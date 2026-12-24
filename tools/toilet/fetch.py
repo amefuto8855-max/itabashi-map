@@ -7,7 +7,8 @@
   saitama/<データセット>/  埼玉県オープンデータポータルサイトにある、和光市・戸田市・朝霞市のトイレの一覧
   datasets.json           取ったデータセット（区・市、名前、ライセンス、ページ、ファイル、use＝地図に使うか）
   packages.json           カタログの検索で見つかったデータセットの情報（そのまま）
-  geo.json                座標が小数3桁まで（約100m単位）の行の住所を、国土地理院の住所検索で調べた結果
+  geo.json                座標が小数3桁まで（約100m単位）の行と、座標がない行・座標が住所と合わない行の住所を、国土地理院の住所検索で調べた結果
+                          （住所と合わない行を探すのに、環境変数 ADDR_TSV の位置参照情報を使う）
   scan.json               トイレの一覧が見つからない区・市の、データセットの一覧（調べる用）
   log.txt                 取得の記録
 区・市のデータが取れなかったとき（サイトに断られたときなど）は、前回の元データ（toilet-src ブランチ）を引き継ぎます。
@@ -45,6 +46,8 @@ SKIP = re.compile(r"災害|マンホール|仮設|防災|携帯|改修|計画|�
 # 名前が「公衆トイレ」だけのものと、ファイルの名前が「公衆・公園トイレ」のもの（台東区の「トイレ情報」）も、同じ一覧として使う
 STANDARD = re.compile(r"(公衆|公園)(トイレ|便所)一覧|^(公衆|公園)(トイレ|便所)$")
 STANDARD_FILE = re.compile(r"公衆・公園(トイレ|便所)|^(公衆|公園)(トイレ|便所)(一覧)?$")
+# 港区は、施設の種類ごとのファイルをまとめた1つのデータセットの中に、公衆便所の一覧がある
+PART = {"t131032d0000000014": (re.compile(r"公衆(便所|トイレ)"), "公衆便所一覧")}
 # 住所検索にかける時間の上限（残りは次の回に調べる。前回の結果は geo.json から引き継ぐ）
 GEO_BUDGET = 25 * 60
 GSI = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
@@ -167,8 +170,11 @@ def standard(p):
 
 
 def take(muni, pref, p, page):
-    files = []
+    files, failed = [], []
+    part = PART.get(p.get("name"))
     for r in p.get("resources") or []:
+        if part and not part[0].search(r.get("name") or ""):
+            continue
         url = (r.get("url") or r.get("download_url") or "").strip()
         fmt = (r.get("format") or "").lower().strip(". ")
         if "view.officeapps.live.com" in url:
@@ -189,6 +195,7 @@ def take(muni, pref, p, page):
             data = get(url, timeout=90)
         except Exception as e:  # noqa: BLE001
             log("    ファイルを取れませんでした", muni, url[:160], repr(e)[-300:])
+            failed.append(rel)
             continue
         with open(os.path.join(OUT, rel), "wb") as f:
             f.write(data)
@@ -197,11 +204,11 @@ def take(muni, pref, p, page):
         log("    取った", rel, len(data), "バイト")
     org = p.get("organization") or {}
     rl = sorted({str(r.get("resource_license_id")) for r in p.get("resources") or [] if r.get("resource_license_id")})
-    return {"muni": muni, "pref": pref, "title": p.get("title") or "", "name": p.get("name") or "", "id": p.get("id"),
+    return {"muni": muni, "pref": pref, "title": part[1] if part else p.get("title") or "", "name": p.get("name") or "", "id": p.get("id"),
             "use": standard(p),
             "org": org.get("title") or "", "license": p.get("license_title") or "", "license_id": p.get("license_id") or "",
             "resource_license": ",".join(rl), "license_url": p.get("license_url") or "",
-            "page": page or p.get("package_url") or "", "modified": p.get("metadata_modified") or "", "files": files}
+            "page": page or p.get("package_url") or "", "modified": p.get("metadata_modified") or "", "files": files, "failed": failed}
 
 
 def tokyo(found):
@@ -221,7 +228,7 @@ def tokyo(found):
         for p in seen.values():
             found.append({"where": "tokyo", "muni": muni, "package": p})
             title = p.get("title") or ""
-            if not usable(title):
+            if not usable(title) and p.get("name") not in PART:
                 log("  使わない", muni, title)
                 continue
             log("  取る", muni, title, p.get("license_title"))
@@ -304,11 +311,13 @@ def coarse(v):
 
 
 def geocode(keep):
-    # 座標が小数3桁まで（約100m単位に丸めてある）の行は、住所を国土地理院の住所検索で調べておく。
+    # 座標が小数3桁まで（約100m単位に丸めてある）の行と、座標がない行・住所と合わない行は、住所を国土地理院の住所検索で調べておく。
     # 使うかどうかは build.py が決める（丸める前の位置の範囲に入るときだけ使う）
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import build
     geo = {}
+    ap = os.environ.get("ADDR_TSV") or ""
+    table = build.isj.Addr(ap) if ap and os.path.exists(ap) else None
     for d in keep:
         if not d["use"]:
             continue
@@ -317,15 +326,16 @@ def geocode(keep):
             h, rows = build.read_rows(os.path.join(OUT, f["file"]))
             if not h:
                 continue
-            ai = build.col(h, "所在地_連結表記", "所在地_連結標記", "住所", "所在地")
-            la, lo = build.col(h, "緯度"), build.col(h, "経度")
-            if ai is None or la is None or lo is None:
+            ci = build.columns(h)
+            if ci["addr"] is None or ci["lat"] is None or ci["lng"] is None:
                 continue
-            for r in rows:
-                if coarse(build.cell(r, la)) and coarse(build.cell(r, lo)):
-                    a = build.cell(r, ai)
-                    if a:
-                        geo.setdefault(a, None)
+            bads = build.wrong(rows, ci, d["muni"], table)
+            for i, r in enumerate(rows):
+                a = build.cell(r, ci["addr"])
+                if i in bads:
+                    geo.setdefault(build.fix_addr(d["muni"], a), None)
+                elif a and coarse(build.cell(r, ci["lat"])) and coarse(build.cell(r, ci["lng"])):
+                    geo.setdefault(a, None)
     old = {}
     if len(sys.argv) > 2:
         try:
@@ -335,7 +345,7 @@ def geocode(keep):
     for a in geo:
         if old.get(a):
             geo[a] = old[a]
-    log("住所から位置を調べる（座標が小数3桁までの行）", len(geo), "件（前回の結果を使う", sum(1 for v in geo.values() if v), "件）")
+    log("住所から位置を調べる（座標が小数3桁までの行・座標がない行・住所と合わない行）", len(geo), "件（前回の結果を使う", sum(1 for v in geo.values() if v), "件）")
     t0 = time.time()
     for a in [a for a, v in geo.items() if not v]:
         if time.time() - t0 > GEO_BUDGET:
@@ -361,6 +371,16 @@ def carry(keep, prev):
     except Exception as e:  # noqa: BLE001
         log("前回の元データを読めません", repr(e)[:160])
         return
+    # カタログには今もあるのに、今回つながらなかったファイル（港区のサーバーは、つながらないときがある）は、前回のファイルを使う
+    before = {f["file"]: f for d in old for f in d.get("files", [])}
+    for d in keep:
+        for rel in d.pop("failed", []):
+            src = os.path.join(prev, rel)
+            if rel in before and os.path.exists(src):
+                with open(src, "rb") as a, open(os.path.join(OUT, rel), "wb") as b:
+                    b.write(a.read())
+                d["files"].append(before[rel])
+                log("つながらなかったので、前回のファイルを使う", d["muni"], d["title"], rel)
     for muni in list(TOKYO_ORGS) + SAITAMA_CITIES:
         if any(d["muni"] == muni and d["use"] and d["files"] for d in keep):
             continue

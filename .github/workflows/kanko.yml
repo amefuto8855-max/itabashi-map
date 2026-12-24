@@ -22,7 +22,8 @@ jobs:
       - name: Wikidataと各区のオープンデータから元データを集める
         run: |
           pip install -q openpyxl xlrd
-          python tools/kanko/fetch.py "$RUNNER_TEMP/raw"
+          git clone -q --depth 1 -b kanko-src "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/prev" || echo "前回の元データはありません"
+          python tools/kanko/fetch.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/prev"
       - name: 地図用のデータを作る
         if: hashFiles('tools/kanko/build.py') != ''
         run: python tools/kanko/build.py "$RUNNER_TEMP/raw" data.json kanko.json

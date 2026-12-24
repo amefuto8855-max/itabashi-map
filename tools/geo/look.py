@@ -3,6 +3,7 @@
 使い方: python look.py <look_req.json> <出力フォルダ>
 look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768, "far": 100（省略可）}]}
   "p": [[緯度, 経度], ...] を書くと、その位置を緑の四角で描く（ほかの一覧の座標と見くらべる用）
+  "lyr": "photo" で、地図の代わりに空中写真（地理院タイル）にする
   far があるときは、住所検索の位置が c から far m より離れているものだけ、地図を描く
   地図の中心は c、なければ住所検索の1件目。住所検索の結果は赤の丸、c は青の十字で描く
 出力: look/<i>.png と look/look.json（住所検索の結果、地図の中心・ズーム・大きさ）
@@ -23,7 +24,7 @@ from PIL import Image, ImageDraw
 REQ, OUT = sys.argv[1:3]
 UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
 SEARCH = "https://msearch.gsi.go.jp/address-search/AddressSearch?q="
-TILE = "https://cyberjapandata.gsi.go.jp/xyz/std/%d/%d/%d.png"
+TILE = {"std": "https://cyberjapandata.gsi.go.jp/xyz/std/%d/%d/%d.png", "photo": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/%d/%d/%d.jpg"}
 TCACHE = {}
 
 
@@ -67,12 +68,12 @@ def tile_xy(lat, lon, z):
     return x, y
 
 
-def tile(z, x, y):
-    k = (z, x, y)
+def tile(z, x, y, lyr="std"):
+    k = (z, x, y, lyr)
     if k not in TCACHE:
         img = None
         try:
-            img = Image.open(io.BytesIO(get(TILE % (z, x, y)))).convert("RGB")
+            img = Image.open(io.BytesIO(get(TILE[lyr] % (z, x, y)))).convert("RGB")
         except Exception:  # noqa: BLE001
             pass
         TCACHE[k] = img or Image.new("RGB", (256, 256), (230, 230, 230))
@@ -80,7 +81,7 @@ def tile(z, x, y):
     return TCACHE[k]
 
 
-def draw(path, lat, lon, z, size, marks):
+def draw(path, lat, lon, z, size, marks, lyr="std"):
     cx, cy = tile_xy(lat, lon, z)
     left, top = cx * 256 - size / 2, cy * 256 - size / 2
     tx0, ty0 = int(left // 256), int(top // 256)
@@ -88,7 +89,7 @@ def draw(path, lat, lon, z, size, marks):
     img = Image.new("RGB", (n * 256, n * 256))
     for i in range(n):
         for j in range(n):
-            img.paste(tile(z, tx0 + i, ty0 + j), (i * 256, j * 256))
+            img.paste(tile(z, tx0 + i, ty0 + j, lyr), (i * 256, j * 256))
     ox, oy = left - tx0 * 256, top - ty0 * 256
     img = img.crop((int(ox), int(oy), int(ox) + size, int(oy) + size))
     dr = ImageDraw.Draw(img, "RGBA")
@@ -108,7 +109,7 @@ def draw(path, lat, lon, z, size, marks):
         else:
             dr.ellipse([x - 9, y - 9, x + 9, y + 9], outline=(230, 30, 30, 255), width=3)
     dr.rectangle([size - 150, size - 14, size, size], fill=(255, 255, 255, 230))
-    dr.text((size - 147, size - 12), "z%d GSI std" % z, fill=(0, 0, 0, 255))
+    dr.text((size - 147, size - 12), "z%d GSI %s" % (z, lyr), fill=(0, 0, 0, 255))
     img.save(path, optimize=True)
 
 
@@ -130,7 +131,7 @@ def main():
                 continue
             marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else []) + [[x[0], x[1], "g"] for x in e.get("p") or []]
             try:
-                draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks)
+                draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks, e.get("lyr", "std"))
                 r.update({"center": c, "z": z, "px": size})
             except Exception as ex:  # noqa: BLE001
                 r["error"] = repr(ex)[:200]

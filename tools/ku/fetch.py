@@ -159,7 +159,7 @@ def lic_of(p):
 
 
 def take(muni, p):
-    files = []
+    files, failed = [], []
     for r in p.get("resources") or []:
         url = (r.get("url") or r.get("download_url") or "").strip()
         fmt = (r.get("format") or "").lower().strip(". ")
@@ -179,6 +179,7 @@ def take(muni, p):
             data = get(url, timeout=90)
         except Exception as e:  # noqa: BLE001
             log("    ファイルを取れませんでした", muni, url[:160], repr(e)[-300:])
+            failed.append(rel)
             continue
         with open(os.path.join(OUT, rel), "wb") as f:
             f.write(data)
@@ -189,7 +190,7 @@ def take(muni, p):
             "org": (p.get("organization") or {}).get("title") or "", "license": p.get("license_title") or "",
             "license_id": p.get("license_id") or "", "license_all": lic_of(p), "license_url": p.get("license_url") or "",
             "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/" + (p.get("name") or ""), "modified": p.get("metadata_modified") or "",
-            "files": files}
+            "files": files, "failed": failed}
 
 
 def brief(p):
@@ -241,6 +242,16 @@ def carry(keep, prev):
     except Exception as e:  # noqa: BLE001
         log("前回の元データを読めません", repr(e)[:160])
         return
+    # カタログには今もあるのに、今回つながらなかったファイル（港区のサーバーは、つながらないときがある）は、前回のファイルを使う
+    before = {f["file"]: f for d in old for f in d.get("files", [])}
+    for d in keep:
+        for rel in d.pop("failed", []):
+            src = os.path.join(prev, rel)
+            if rel in before and os.path.exists(src):
+                with open(src, "rb") as a, open(os.path.join(OUT, rel), "wb") as b:
+                    b.write(a.read())
+                d["files"].append(before[rel])
+                log("つながらなかったので、前回のファイルを使う", d["muni"], d["title"], rel)
     for muni in WARDS:
         if any(d["muni"] == muni and d["files"] for d in keep):
             continue
