@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -f ku.json ] && git add ku.json idx.json q.json pick.json d
+          [ -f ku.json ] && git add ku.json idx.json q.json pick.json lm.json d
           if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
           git commit -qm "22区の施設を地図に入れる"
           for i in 1 2 3 4 5; do
@@ -69,7 +69,7 @@ jobs:
               git reset -q --hard origin/machi
               cp "$RUNNER_TEMP/ku.json" .
               python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/split"
-              git add ku.json idx.json q.json pick.json d
+              git add ku.json idx.json q.json pick.json lm.json d
               git commit -qm "22区の施設を地図に入れる" || { echo "ほかの更新で、同じ内容になりました"; exit 0; }
             fi
             printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json

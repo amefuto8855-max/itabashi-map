@@ -55,7 +55,7 @@ jobs:
           git add kanko.json
           if [ -f kanko_more.json ]; then git add kanko_more.json; fi
           if [ -f idx.json ]; then git add idx.json q.json d; fi
-          if [ -f pick.json ]; then git add pick.json; fi
+          if [ -f pick.json ]; then git add pick.json; fi; if [ -f lm.json ]; then git add lm.json; fi
           if git diff --cached --quiet; then echo "観光スポットのデータに変更はありません"; exit 0; fi
           git commit -qm "23区の観光スポットのデータを更新"
           for i in 1 2 3 4 5; do
@@ -67,7 +67,7 @@ jobs:
               git reset -q --hard origin/machi
               cp "$RUNNER_TEMP/kanko.json" "$RUNNER_TEMP/kanko_more.json" .
               python tools/split/split.py data.json kanko.json . "$RUNNER_TEMP/raw"
-              git add kanko.json kanko_more.json idx.json q.json pick.json d
+              git add kanko.json kanko_more.json idx.json q.json pick.json lm.json d
               git commit -qm "23区の観光スポットのデータを更新" || { echo "ほかの更新で、同じ内容になりました"; exit 0; }
             fi
             printf '{"ref":"%s","date":"%s"}\n' "$(git rev-parse HEAD)" "$(TZ=Asia/Tokyo date +%F)" > manifest.json

@@ -220,6 +220,45 @@ def themes(TH, rows, osu_c, get, items, areas, tags, pos5, osu_st, km):
     return {"pl": keep, "it": out}
 
 
+def sss_list(SS, get, areas, pos5, osu_st, km):
+    """SSSランクの場所（sss.json）：[ID, 名前, 区, 分類, 緯度, 経度, 休みの決まり, 駅, 写真, 分類の番号, 値打ち, 理由, 費用, 使える人, はじめ方]"""
+    out, bad = [], 0
+    for e in SS["it"]:
+        o = get(e[0])
+        if not o or not isinstance(o.get("y"), (int, float)) or (o.get("st") and o["st"] != "一部休止"):
+            print("SSS：出せない場所", e[0], (o or {}).get("n"), (o or {}).get("st") or "データか位置がない")
+            bad += 1
+            continue
+        c = e[7]
+        x = [[int(r[0].replace("-", "")), int(r[1].replace("-", ""))] for r in o.get("wh", []) if r[2] and r[2] != "一部休止"]
+        if x:
+            c = dict(c or {})
+            c["x"] = c.get("x", []) + x
+        name = re.sub(r"（[^）]*）", "", o["n"]).strip() or o["n"]
+        out.append([o["i"], name, areas[o["a"]], o["c"], pos5(o["y"]), pos5(o["x"]), 0 if c is None else c, osu_st(o), (km.get(o["i"]) or {}).get("p") or 0, e[1], e[2], e[3], e[4], e[5], e[6]])
+    print("SSSの場所", len(out), "気になる点", bad)
+    return {"ck": SS["ck"], "g": SS["g"], "it": out}
+
+
+def landmarks(LM, get, areas, pos5):
+    """ランドマーク（landmark.json）→ lm.json：ic 絵、w 横幅のせまい絵、it [絵, 名前, 緯度, 経度, 段, ID, 区か市]"""
+    out = []
+    for e in LM["it"]:
+        k, n, iid, t = e[:4]
+        if iid:
+            o = get(iid)
+            if not o or not isinstance(o.get("y"), (int, float)):
+                print("ランドマーク：場所が見つかりません", iid, n)
+                continue
+            out.append([k, n, pos5(o["y"]), pos5(o["x"]), t, o["i"], areas[o["a"]]])
+        else:
+            out.append([k, n, pos5(e[4][0]), pos5(e[4][1]), t, "", e[4][2]])
+        if k not in LM["ic"]:
+            print("ランドマーク：絵がありません", k, n)
+    print("ランドマーク", len(out))
+    return {"v": LM["v"], "w": LM["w"], "ic": LM["ic"], "it": out}
+
+
 def main():
     D, K = load(DATA), load(KANKO)
     M = D["meta"]
@@ -354,6 +393,8 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----
     add_p = os.path.join(here, "add.json")
+    if os.path.exists(add_p):
+        subs.update(load(add_p).get("subs", {}))
     n_add = 0
     for e in (load(add_p).get("items", []) if os.path.exists(add_p) else []):
         if e["i"] in by_id:
@@ -1044,7 +1085,7 @@ def main():
         c, s, tg, n = str(o["c"]), o.get("s") or "", set(o["tg"]), o.get("n") or ""
         if c == "12":
             return not x_wifi.search(n) and o["i"] not in lk_hall and "公園" not in n
-        if s in ("8-4", "4-2"):
+        if s in ("8-4", "8-5", "4-2"):
             return True
         return s == "8-1" and (t_hall is None or t_hall not in tg)
 
@@ -1189,6 +1230,12 @@ def main():
         # 目的のカード（theme.json）：1枚で、いくつかの場所を出すおすすめ
         if os.path.exists(os.path.join(here, "theme.json")):
             picks["th"] = themes(load(os.path.join(here, "theme.json")), rows, {r["id"]: r.get("c") for r in OSU["items"]}, get, items, areas, tags, pos5, osu_st, km)
+        # SSSランクの場所（sss.json）
+        if os.path.exists(os.path.join(here, "sss.json")):
+            picks["sss"] = sss_list(load(os.path.join(here, "sss.json")), get, areas, pos5, osu_st, km)
+    # ランドマーク（landmark.json）
+    lm_p = os.path.join(here, "landmark.json")
+    lm_out = landmarks(load(lm_p), get, areas, lambda v: round(v, 5)) if os.path.exists(lm_p) else None
 
     # ---- 書き出す（全部を作り終えてから。途中で失敗したときに、ファイルどうしが食い違わないように） ----
     def dump(path, obj):
@@ -1201,6 +1248,8 @@ def main():
     dump(os.path.join(OUT, "idx.json"), idx_out)
     if picks is not None:
         dump(os.path.join(OUT, "pick.json"), picks)
+    if lm_out is not None:
+        dump(os.path.join(OUT, "lm.json"), lm_out)
     for f in os.listdir(os.path.join(OUT, "d")):
         if f.endswith(".json") and f[:-5] not in files:
             os.remove(os.path.join(OUT, "d", f))
@@ -1210,6 +1259,8 @@ def main():
     os.replace(os.path.join(OUT, "idx.json.tmp"), os.path.join(OUT, "idx.json"))
     if picks is not None:
         os.replace(os.path.join(OUT, "pick.json.tmp"), os.path.join(OUT, "pick.json"))
+    if lm_out is not None:
+        os.replace(os.path.join(OUT, "lm.json.tmp"), os.path.join(OUT, "lm.json"))
     for r in area_rows:
         print("  ", r[1], r[0], r[2], "件", "町名", len(r[4]))
     print("idx.json", os.path.getsize(os.path.join(OUT, "idx.json")) // 1024, "KB ／ q.json", os.path.getsize(os.path.join(OUT, "q.json")) // 1024, "KB ／ 場所", len(items))

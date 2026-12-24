@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/bf/out.json idx.json q.json d pick.json
+          git add tools/bf/out.json idx.json q.json d pick.json lm.json
           if git diff --cached --quiet; then echo "変更はありません"; exit 0; fi
           git commit -qm "バリアフリー・子連れの設備のデータを更新"
           for i in 1 2 3 4 5; do
