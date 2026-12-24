@@ -9,6 +9,8 @@ area.json
   a    {区市町村名: {"p": 都県, "c": [中心の緯度, 経度], "b": [南, 西, 北, 東], "r": [輪郭, ...]}}
        輪郭は、緯度・経度を1万倍した整数を [緯度, 経度, 差分の緯度, 差分の経度, ...] と並べたもの
        「東京都」は、島を除く東京都全体の輪郭
+       「東京の島」は、伊豆諸島と、小笠原諸島の父島・母島のまわりの輪郭（b は伊豆諸島だけの範囲。
+       小笠原まで入れると、地図が小さくなりすぎて島が見えないため）
 取る前に nlftp.mlit.go.jp の robots.txt を読み、取ってよいURLだけを取る。
 """
 import io
@@ -30,7 +32,11 @@ DATA = HOST + "/ksj/gml/data/"
 VERS = ["2026", "2025", "2024"]        # 新しい版から順に探す
 PREFS = ["13", "11"]                   # 東京都・埼玉県
 BOX_SAITAMA = (35.74, 139.40, 36.00, 139.95)   # 南・西・北・東
-TOKYO_MIN_LAT = 35.45                  # これより南にある東京都の町村（島）は入れない
+TOKYO_MIN_LAT = 35.45                  # これより南にある東京都の町村（島）は「東京の島」に分ける
+ISLES = "東京の島"
+IZU_MIN_LAT = 32.0                     # 伊豆諸島（大島〜青ヶ島）の南の端
+BOX_OGASAWARA = (26.5, 141.9, 27.8, 142.4)     # 父島・母島のまわり：南・西・北・東
+ISLE_MIN = 1e-4                        # 約1平方キロメートルより小さい島・岩は入れない
 SIMPLE = 0.0002                        # 区・市の輪郭を簡単にする幅（度。約20m）
 SIMPLE_PREF = 0.0008                   # 東京都全体の輪郭
 SRC = '「<a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">国土数値情報（行政区域）</a>」（国土交通省）を加工'
@@ -152,10 +158,24 @@ def entry(pref, g, tol):
     return {"p": pref, "c": [round(c.y, 4), round(c.x, 4)], "b": [round(so, 4), round(w, 4), round(n, 4), round(e, 4)], "r": rings(s)}
 
 
+def isles_entry(gs):
+    ps = [p for g in gs for p in (g.geoms if isinstance(g, MultiPolygon) else [g]) if isinstance(p, Polygon) and p.area >= ISLE_MIN]
+    izu = [p for p in ps if p.centroid.y >= IZU_MIN_LAT]
+    s, w, n, e = BOX_OGASAWARA
+    oga = [p for p in ps if s <= p.centroid.y <= n and w <= p.centroid.x <= e]
+    if not izu:
+        return None
+    res = entry("東京都", MultiPolygon(izu), SIMPLE_PREF)
+    if oga:
+        res["r"] += entry("東京都", MultiPolygon(oga), SIMPLE_PREF)["r"]
+    log("東京の島", "伊豆諸島", len(izu), "小笠原諸島", len(oga), "範囲", res["b"])
+    return res
+
+
 def main():
     out = sys.argv[1]
     rp = robots()
-    res, ver, tokyo = {}, None, []
+    res, ver, tokyo, isles = {}, None, [], []
     for pref in PREFS:
         zb = None
         for v in VERS:
@@ -183,6 +203,7 @@ def main():
             w, so, e, n = g.bounds
             if pref == "13":
                 if g.centroid.y < TOKYO_MIN_LAT:
+                    isles.append(g)
                     continue
                 tokyo.append(g)
             elif not (so <= BOX_SAITAMA[2] and n >= BOX_SAITAMA[0] and w <= BOX_SAITAMA[3] and e >= BOX_SAITAMA[1]):
@@ -192,6 +213,9 @@ def main():
     if not tokyo or "板橋区" not in res:
         sys.exit("東京都のデータが読めませんでした")
     res["東京都"] = entry("東京都", unary_union(tokyo), SIMPLE_PREF)
+    isl = isles_entry(isles)
+    if isl:
+        res[ISLES] = isl
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"ver": ver, "src": SRC, "a": res}, f, ensure_ascii=False, separators=(",", ":"))
     log("書き出し:", out, os.path.getsize(out), "bytes", len(res), "か所", "（版", ver, "）")
