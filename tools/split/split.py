@@ -1159,7 +1159,8 @@ def main():
             for k, v in o.get("sp", []):
                 if labels[k] == "最寄駅":
                     m = re.search(r"「([^」]+)」[^／]*?(?:徒歩|下車)\s*約?(\d+)分", v or "")
-                    if m:
+                    # 「」の前が「バス」のものは停留所の名前なので、駅としては出さない
+                    if m and not re.search(r"バス[^「」]{0,14}$", v[:m.start()]):
                         return re.sub(r"駅$", "", re.sub(r"〈[^〉]*〉", "", m.group(1))) + "駅 徒歩" + m.group(2) + "分"
             sd = o.get("sd")
             if sd and sd[0] and sd[1] <= 2000:

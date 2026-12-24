@@ -883,7 +883,9 @@ def main():
         d = det.get(o["id"], {}) if o else {}
         name = o["name"] if o else r0["name"]
         aka = []
-        for x in (d.get("kana", []) + d.get("aliases", []) + [r.get("kana", "") for r in rows] + [r["name"] for r in rows]):
+        # Wikidataの別名は取るたびに順番が変わるので、並べ替えて、中身が同じなら同じ文にする
+        for x in (sorted(d.get("kana", [])) + sorted(d.get("aliases", []), key=lambda s: (len(s), s)) +
+                  [r.get("kana", "") for r in rows] + [r["name"] for r in rows]):
             x = clean(x)
             if x and x != name and x not in aka and len("・".join(aka + [x])) <= 140:
                 aka.append(x)
