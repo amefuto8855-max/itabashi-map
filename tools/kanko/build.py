@@ -22,6 +22,9 @@ import unicodedata
 import urllib.parse
 
 RAW, DATA, OUT = sys.argv[1:4]
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "split"))
+import near as tr_near  # noqa: E402
 WARDS = ["千代田区", "中央区", "港区", "新宿区", "文京区", "台東区", "墨田区", "江東区", "品川区", "目黒区", "大田区", "世田谷区",
          "渋谷区", "中野区", "杉並区", "豊島区", "北区", "荒川区", "板橋区", "練馬区", "足立区", "葛飾区", "江戸川区"]
 WARD_CODE = {w: 13101 + i for i, w in enumerate(WARDS)}
@@ -52,6 +55,10 @@ CATS = {
 LIC_URL = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/deed.ja", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"}
 
 
+with open(os.path.join(HERE, "fix.json"), encoding="utf-8") as _f:
+    FIX = json.load(_f)  # 元データの誤りの直し（ID で書く）
+
+
 def load(name, default=None):
     p = os.path.join(RAW, name)
     if not os.path.exists(p):
@@ -80,6 +87,16 @@ def clean(s):
     s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"[\r\n\t]+", " ", s)
     return re.sub(r"\s{2,}", " ", s).strip()
+
+
+# 区の一覧で、文字が「?」になったり抜けたりしている所の直し
+MEND = {"宝?山": "宝莱山", "?製(ぼうせい)": "仿製(ぼうせい)", "愛馬をぎ": "愛馬を繋ぎ", "江 戸の": "江戸の", "南側の 国": "南側の国", "古墳 と": "古墳と"}
+
+
+def mend(s):
+    for a, b in MEND.items():
+        s = s.replace(a, b)
+    return s
 
 
 # 旧字体・異体字（新しく足す場所が、すでにある場所と同じかを見るときだけ、新字体にそろえる。「新宿末廣亭」と「末広亭」など）
@@ -388,8 +405,8 @@ def ward_rec(row, ward):
     if contact and TRADE.search(contact):
         contact, tel = "", ""  # 商店会などの連絡先は載せない
     return {
-        "name": name, "kana": col(row, "名称_カナ", "名称カナ", "カナ", "ふりがな", "よみがな"), "ward": ward, "pos": pos, "addr": addr,
-        "times": semi(times), "fee": semi(fee), "desc": semi(col(row, "説明", "概要", "紹介", ex=("英語",))), "access": semi(col(row, "アクセス方法", "アクセス", "交通")),
+        "name": mend(name), "kana": col(row, "名称_カナ", "名称カナ", "カナ", "ふりがな", "よみがな"), "ward": ward, "pos": pos, "addr": addr,
+        "times": semi(times), "fee": semi(fee), "desc": mend(semi(col(row, "説明", "概要", "紹介", ex=("英語",)))), "access": semi(col(row, "アクセス方法", "アクセス", "交通")),
         "parking": semi(col(row, "駐車場情報", "駐車場")), "bf": semi(col(row, "バリアフリー情報", "バリアフリー")), "contact": contact, "tel": tel,
         "url": col(row, "URL", "ホームページ", "url", ex=("画像",)), "note": col(row, "備考"), "cat": col(row, "種別", "小分類", "分類", "カテゴリ", "ジャンル", "種類"),
         "no": col(row, "NO", "No", "No.", "番号", "ID"),
@@ -546,11 +563,20 @@ def main():
     data = json.load(open(DATA, encoding="utf-8"))
     meta = data["meta"]
     towns = set(meta.get("kana", {}).keys())
+    # 地図の場所の位置は、直した位置（tools/split/pos.json）で比べる
+    pos_p = os.path.join(os.path.dirname(HERE), "split", "pos.json")
+    if os.path.exists(pos_p):
+        fixed = json.load(open(pos_p, encoding="utf-8")).get("items", {})
+        for e in data["items"]:
+            if e["i"] in fixed:
+                e["y"], e["x"] = fixed[e["i"]]["y"], fixed[e["i"]]["x"]
     print("元データ: 区", len(wards), "項目", len(items), "詳しい情報", len(det))
     if len(wards) < 20 or len(items) < 1000:
         sys.exit("元データが足りないので作りません")
 
     # ---- Wikidata の項目 ----
+    root = os.path.dirname(os.path.abspath(DATA))
+    TRW = tr_near.Wards(os.path.join(root, "area.json")) if os.path.exists(os.path.join(root, "area.json")) else None
     wd = {}
     for o in items:
         p = point(o["coord"])
@@ -559,9 +585,14 @@ def main():
         o["pos"] = p
         o["ward"] = o["wards"][0]
         if len(o["wards"]) > 1:
-            # 2つの区にまたがる項目：区役所が近いほうの区にする
+            # 2つの区にまたがる項目：ピンが入っている区にする。わからないときは、区役所が近いほうの区
             wc = {w["name"]: point(w.get("coord", "")) for w in wards}
             o["ward"] = min(o["wards"], key=lambda w: meters(p, wc[w]) if wc.get(w) else 1e9)
+            at = TRW.of(p) if TRW else ""
+            if at in o["wards"]:
+                o["ward"] = at
+        fx = FIX["set"].get("kk-" + o["id"], {})
+        o["pos"], o["ward"] = tuple(fx.get("pos") or o["pos"]), fx.get("ward") or o["ward"]
         d = det.get(o["id"], {})
         o["name"] = re.sub(r"\s*[(（][^)）]*(区|市|東京都)[)）]$", "", clean(d.get("label") or o.get("label") or ""))
         o["name"] = re.sub(r"\s*\(([^)]+)\)$", r"（\1）", o["name"])
@@ -681,11 +712,26 @@ def main():
         loose_by_name.setdefault(n, []).append((key, r["pos"]))
 
     print("文化財の一覧の行のうち、ほかの場所と重なるので足さないもの", n_stack)
+    for pid in FIX["drop"]:
+        if places.pop(pid, None) is None:
+            print("直しの表の場所が見つかりません（drop）", pid)
+    for pid, to in FIX.get("join", {}).items():
+        if pid not in places or to not in places:
+            print("直しの表の場所が見つかりません（join）", pid, to)
+            continue
+        places[to]["rows"] += places.pop(pid)["rows"]
+    for pid, fx in FIX["set"].items():
+        pl = places.get(pid)
+        if not pl:
+            print("直しの表の場所が見つかりません（set）", pid, fx.get("n"))
+        elif not pl["wd"]:
+            pl["rows"][0]["pos"], pl["rows"][0]["ward"] = tuple(fx.get("pos") or pl["rows"][0]["pos"]), fx.get("ward") or pl["rows"][0]["ward"]
 
     # ---- 地図にすでにある場所と同じものは足さない ----
     ex = [o for o in data["items"] if o.get("c") in ("1", "5", "6", "7", "11") and isinstance(o.get("y"), (int, float))]
     egrid = Grid([(o["y"], o["x"]) for o in ex])
     ex_areas = meta["areas"]
+    ex_by = {e["i"]: e for e in data["items"]}
     ex_once = {}
     for e in ex:
         key = (ex_areas[e["a"]], nk(e["n"]))
@@ -696,12 +742,17 @@ def main():
         pos = o["pos"] if o else rows[0]["pos"]
         names = ([o["name"]] if o else []) + [r["name"] for r in rows]
         hit, best = None, (0, 1e9)
-        for k in egrid.near(pos):
+        fix_same = FIX["same"].get(pid)
+        if fix_same and not ex_by.get(fix_same):
+            print("直しの表の場所が見つかりません（same）", pid, fix_same)
+        for k in [] if fix_same else egrid.near(pos):
             e = ex[k]
             d = meters(pos, (e["y"], e["x"]))
             s = max([close_enough(n, e["n"], d) for n in names] + [close_enough(n, e["on"], d) for n in names if e.get("on")])
             if s and (s, -d) > (best[0], -best[1]):
                 hit, best = e, (s, d)
+        if fix_same:
+            hit = ex_by.get(fix_same)
         if not hit:
             ward0 = o["ward"] if o else rows[0]["ward"]
             for n in names:
@@ -730,7 +781,11 @@ def main():
     out_places.sort(key=order)
     same_list.sort()
 
-    # ---- 駅（Wikidata の項目のうち、駅・停留場の種類のもの） ----
+    # ---- 駅（国土数値情報の鉄道データ。ないときだけ、Wikidata の項目のうち、駅・停留場の種類のもの） ----
+    net_p, area_p = os.path.join(root, "tr", "net.json"), os.path.join(root, "area.json")
+    TRS = None
+    if os.path.exists(net_p) and os.path.exists(area_p):
+        TRS = tr_near.Stations(net_p, area_p, [t.split(":", 1)[1] for t in meta.get("tags", []) if t.startswith("最寄り駅:")])
     st_cls = {c for c, v in classes.items() if STATION.search(v.get("en", "") + "|" + v.get("ja", "")) and not NOT_STATION.search(v.get("en", "") + "|" + v.get("ja", ""))}
     sts = []
     for s in items:
@@ -747,6 +802,9 @@ def main():
     sgrid = Grid([p for _, p in sts], cell=0.02)
 
     def nearest_station(pos):
+        if TRS:
+            q = TRS.near(pos)
+            return (q[0][1], q[0][0]) if q else None
         best = None
         for k in sgrid.near(pos, 2):
             d = meters(pos, sts[k][1])
@@ -786,6 +844,8 @@ def main():
         official = next((clean(x) for x in d.get("official", []) if clean(x) and clean(x) != name and nk(name) in nk(x)), "")
         addr = next((r["addr"] for r in rows if r["addr"]), "") or next((clean(x) for x in d.get("addrs", []) if clean(x)), "")
         addr = re.sub(r"^〒?\s*\d{3}-?\d{4}\s*", "", addr)
+        fx = FIX["set"].get(pid, {})
+        addr = fx.get("ad") or addr
         town = ward
         if ward == "板橋区":
             m = re.match(r"(東京都)?板橋区(.+?)(\d|[一二三四五六七八九十]+丁目|$)", unicodedata.normalize("NFKC", addr))
@@ -843,6 +903,9 @@ def main():
              "tg": tg, "ck": TODAY, "ks": ks}
         a0 = re.sub(r"^東京都", "", unicodedata.normalize("NFKC", addr))
         x["gq"] = (name + " 東京都" + (a0 if a0.startswith(ward) else ward + " " + a0)).strip()
+        if fx.get("ps"):
+            x["pq"] = fx["ps"]  # 直した位置のもと
+            x["f"] = {1: 1, 2: 1 | 128}.get(fx.get("ap"), 0)
         if official:
             x["on"] = official
         if aka:
@@ -863,8 +926,8 @@ def main():
             x["wd"] = o["id"]
             if o.get("article"):
                 x["wp"] = urllib.parse.unquote(o["article"].split("/wiki/", 1)[-1]).replace("_", " ")
-        if st and 30 <= st[1] <= 3000:
-            x["sd"] = [st[0], round_m(st[1])]
+        if st and st[1] <= 3000 and not re.match(re.escape(st[0]) + r"駅", name):  # 駅そのものには付けない
+            x["sd"] = [st[0], max(10, round_m(st[1]))]
         if rel:
             x["re"] = [[q, round_m(dd)] for dd, q in rel[:3]]
         out_items.append(x)
