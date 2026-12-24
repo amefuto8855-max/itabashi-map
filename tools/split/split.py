@@ -131,6 +131,95 @@ def osu_lib(why):
     return re.sub(r"です$", "", w)[:15], ""
 
 
+def themes(TH, rows, osu_c, get, items, areas, tags, pos5, osu_st, km):
+    """目的のカードのデータ：pl＝場所（おすすめの一覧にある場所は、違うところだけ）、it＝目的。書きまちがいと、閉まった場所をここで見つける"""
+    at = {r[0]: r for r in rows}
+    pl, out, bad = {}, [], 0
+
+    def wide(t):
+        return sum(0.5 if ord(ch) < 0x2000 else 1 for ch in t)
+
+    def shut(o):
+        return bool(o.get("st") and o["st"] != "一部休止")
+    for t in TH["th"]:
+        if wide(t["n"]) > 14.5 or wide(t["s"]) > 75:
+            print("目的のカード：長すぎる文", t["k"], wide(t["n"]), wide(t["s"]))
+            bad += 1
+        q = {k: t[k] for k in ("k", "n", "m", "q", "s", "p", "pl", "h", "ck", "ct", "nt", "of", "kd", "al", "ol", "ic", "tk") if t.get(k)}
+        if t.get("it"):
+            lst = []
+            for e in t["it"]:
+                o = get(e[0])
+                if not o or not isinstance(o.get("y"), (int, float)) or shut(o):
+                    print("目的のカード：出せない場所", t["k"], e[0], e[1] or (o or {}).get("n"), (o or {}).get("st") or "データか位置がない")
+                    bad += 1
+                    continue
+                iid = o["i"]
+                if wide(e[2]) > 30:
+                    print("目的のカード：長すぎるひとこと", t["k"], iid, e[2])
+                    bad += 1
+                c = e[3] if len(e) > 3 else osu_c.get(iid)
+                x = [[int(r[0].replace("-", "")), int(r[1].replace("-", ""))] for r in o.get("wh", []) if r[2] and r[2] != "一部休止"]
+                if x:
+                    c = dict(c or {})
+                    c["x"] = [r for r in c.get("x", []) if r not in x] + x
+                r = at.get(iid)
+                name = e[1] or (r[1] if r else re.sub(r"（[^）]*）", "", o["n"]).strip() or o["n"])
+                w = [name, areas[o["a"]], o["c"], pos5(o["y"]), pos5(o["x"]), 0 if c is None else c, osu_st(o)]
+                if iid in pl and (pl[iid][5] != w[5] or (e[1] and pl[iid][0] != w[0])):
+                    if c is None:
+                        w[5] = pl[iid][5]
+                    elif pl[iid][5] != 0 and pl[iid][5] != w[5]:
+                        print("目的のカード：休みの書き方が目的で違う場所", t["k"], iid, o["n"], pl[iid][5], w[5])
+                        bad += 1
+                    if not e[1]:
+                        w[0] = pl[iid][0]
+                pl[iid] = w
+                lst.append([iid, e[2]])
+            q["i"] = lst
+            n = len(lst)
+        else:
+            r, ids = t.get("r"), t.get("ids")
+            if ids:
+                for i in ids:
+                    if not get(i) or not isinstance(get(i).get("y"), (int, float)):
+                        print("目的のカード：場所が見つかりません", t["k"], i)
+                        bad += 1
+                hit = [get(i) for i in ids if get(i) and isinstance(get(i).get("y"), (int, float))]
+                q["ids"] = [o["i"] for o in hit]
+            else:
+                want = [tags.index(g) if g in tags else -1 for g in r.get("tg", [])]
+                hit = [o for o in items if isinstance(o.get("y"), (int, float)) and not o.get("sa") and (t["m"] != "food" or int(o["c"]) >= 100) and all(g in o["tg"] for g in want)
+                       and (not r.get("c") or o["c"] in r["c"]) and (not r.get("ar") or areas[o["a"]] in r["ar"])
+                       and (not r.get("nm") or re.search(r["nm"], o["n"])) and (not r.get("xn") or not re.search(r["xn"], o["n"]))]
+                q["r"] = r
+            q["a"] = sorted({areas[o["a"]] for o in hit})
+            q["c"] = n = len(hit)
+        if n < 3:
+            print("目的のカード：場所が3か所に足りないので出しません", t["k"], n)
+            bad += 1
+            continue
+        out.append(q)
+    # おすすめの一覧（rows）にある場所は、名前と休みが同じなら書かない。
+    # 写真は、おすすめの一覧に写真のある場所がない目的だけに2枚まで入れる（ほかの写真は、kanko_more.json を読み終えてから地図の側で足す）
+    keep, need = {}, set()
+    for q in out:
+        v = [i for i, _ in q.get("i", [])]
+        if not any(i in at and at[i][9] for i in v):
+            need |= set([i for i in v if (km.get(i) or {}).get("p")][:2])
+    for iid, w in pl.items():
+        r = at.get(iid)
+        p = (km.get(iid) or {}).get("p") if iid in need else None
+        if r:
+            d = [w[0] if w[0] != r[1] else 0, w[5] if w[5] != r[10] else -1]
+            if d != [0, -1]:
+                keep[iid] = d
+        else:
+            keep[iid] = w + ([p] if p else [])
+    print("目的のカード", len(out), "場所", len(pl), "（一覧にない場所", sum(1 for w in keep.values() if len(w) > 2), "）気になる点", bad)
+    return {"pl": keep, "it": out}
+
+
 def main():
     D, K = load(DATA), load(KANKO)
     M = D["meta"]
@@ -441,7 +530,9 @@ def main():
             print("豆知識を足す場所が見つかりません", iid)
             continue
         have = {r[0] for r in o.get("sp", [])}
-        new = [[idx(li, labels, lab), txt] for lab, txt in e.get("sp", [])]
+        # 直しの表で消した行（空の文字）は、足し直さない
+        off = {lab for lab, txt in FX.get("set", {}).get(iid, {}).get("sp", []) if not txt}
+        new = [[idx(li, labels, lab), txt] for lab, txt in e.get("sp", []) if lab not in off]
         new = [r for r in new if r[0] not in have]
         if new:
             o["sp"] = list(o.get("sp", [])) + new
@@ -1094,6 +1185,9 @@ def main():
                     lib.append(w)
             picks[ex.get("k") or "lib"] = {"t": ex["t"], "it": lib}
             print("おすすめの場所", ex["t"], len(lib))
+        # 目的のカード（theme.json）：1枚で、いくつかの場所を出すおすすめ
+        if os.path.exists(os.path.join(here, "theme.json")):
+            picks["th"] = themes(load(os.path.join(here, "theme.json")), rows, {r["id"]: r.get("c") for r in OSU["items"]}, get, items, areas, tags, pos5, osu_st, km)
 
     # ---- 書き出す（全部を作り終えてから。途中で失敗したときに、ファイルどうしが食い違わないように） ----
     def dump(path, obj):
