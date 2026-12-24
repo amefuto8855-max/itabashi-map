@@ -3,6 +3,7 @@
 使い方: python look.py <look_req.json> <出力フォルダ>
 look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768, "far": 100（省略可）}]}
   "p": [[緯度, 経度], ...] を書くと、その位置を緑の四角で描く（ほかの一覧の座標と見くらべる用）
+  "o": [緯度, 経度] を書くと、地図の中心をその位置にする（c と p の両方を写したいとき）
   "lyr": "photo" で、地図の代わりに空中写真（地理院タイル）にする
   far があるときは、住所検索の位置が c から far m より離れているものだけ、地図を描く
   地図の中心は c、なければ住所検索の1件目。住所検索の結果は赤の丸、c は青の十字で描く
@@ -131,8 +132,9 @@ def main():
                 continue
             marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else []) + [[x[0], x[1], "g"] for x in e.get("p") or []]
             try:
-                draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks, e.get("lyr", "std"))
-                r.update({"center": c, "z": z, "px": size})
+                o = e.get("o") or c
+                draw(os.path.join(out, e["i"] + ".png"), o[0], o[1], z, size, marks, e.get("lyr", "std"))
+                r.update({"center": o, "z": z, "px": size})
             except Exception as ex:  # noqa: BLE001
                 r["error"] = repr(ex)[:200]
         res[e["i"]] = r
