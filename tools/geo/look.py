@@ -1,7 +1,8 @@
 """場所を国土地理院の住所検索で引き、まわりの地図（標準地図）を、位置を読み取れる方眼つきで描く
 
 使い方: python look.py <look_req.json> <出力フォルダ>
-look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768}]}
+look_req.json: {"items": [{"i": "名前", "q": "住所（省略可）", "c": [緯度, 経度]（省略可）, "z": 17, "px": 768, "far": 100（省略可）}]}
+  far があるときは、住所検索の位置が c から far m より離れているものだけ、地図を描く
   地図の中心は c、なければ住所検索の1件目。住所検索の結果は赤の丸、c は青の十字で描く
 出力: look/<i>.png と look/look.json（住所検索の結果、地図の中心・ズーム・大きさ）
   画像の (x, y) の位置の緯度・経度は、中心・ズーム・大きさから計算できる（方眼は64ピクセルごと）
@@ -52,6 +53,10 @@ def search(q):
         except Exception:  # noqa: BLE001
             pass
     return out
+
+
+def dist(a, b):
+    return math.hypot((a[0] - b[0]) * 110940, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
 
 
 def tile_xy(lat, lon, z):
@@ -115,6 +120,11 @@ def main():
         r = {"q": e.get("q", ""), "hits": hits[:10]}
         if c:
             z, size = e.get("z", 17), e.get("px", 768)
+            r["m"] = round(dist(hits[0], c)) if hits and e.get("c") else None
+            if e.get("far") and r["m"] is not None and r["m"] <= e["far"]:
+                r["center"] = c
+                res[e["i"]] = r
+                continue
             marks = [[h[0], h[1], "r"] for h in hits[:1]] + ([[c[0], c[1], "b"]] if e.get("c") else [])
             try:
                 draw(os.path.join(out, e["i"] + ".png"), c[0], c[1], z, size, marks)
