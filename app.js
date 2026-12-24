@@ -8,8 +8,8 @@
   var BASE = root.getAttribute("data-base") || (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "");
   var ICONS = {"torii": "<path d=\"M3.5 6.2c3.2.9 13.8.9 17 0M5.2 9.6h13.6M7.4 6.9v13.6M16.6 6.9v13.6M12 9.6V7.2\"/>", "monument": "<path d=\"M8.6 20.5V8.2L12 4.6l3.4 3.6v12.3M6 20.5h12M10.6 11.2h2.8M10.6 14.4h2.8\"/>", "tower": "<path d=\"M12 3v2.6M12 5.6 8.2 20.5M12 5.6l3.8 14.9M9.6 15h4.8M10.6 10.2h2.8M6.5 20.5h11\"/>", "ferris": "<circle cx=\"12\" cy=\"9.5\" r=\"6\"/><path d=\"M12 3.5v12M6 9.5h12M7.8 5.3l8.4 8.4M16.2 5.3l-8.4 8.4M9.2 20.5 12 9.5l2.8 11M7.2 20.5h9.6\"/>", "tree": "<circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M12 14.5V21M8.5 21h7\"/>", "dumbbell": "<path d=\"M7 7v10M4 9.5v5M17 7v10M20 9.5v5M7 12h10\"/>", "book": "<path d=\"M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13\"/>", "balloon": "<path d=\"M12 3.5c2.9 0 5 2.2 5 5 0 3.3-2.7 6-5 6s-5-2.7-5-6c0-2.8 2.1-5 5-5z\"/><path d=\"M12 14.5l-.9 1.6h1.8zM12 16.1c0 1.6 1.4 2.4 0 4.4\"/>", "museum": "<path d=\"M3.5 9 12 4.5 20.5 9M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8M3.5 20h17\"/>", "paw": "<circle cx=\"8.3\" cy=\"7.6\" r=\"1.7\"/><circle cx=\"15.7\" cy=\"7.6\" r=\"1.7\"/><circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/><path d=\"M12 11.5c-2.8 0-4.8 3-4.8 5.1 0 1.5 1.3 2.2 2.6 1.7 1.5-.6 2.9-.6 4.4 0 1.3.5 2.6-.2 2.6-1.7 0-2.1-2-5.1-4.8-5.1z\"/>", "landmark": "<path d=\"M4 9.5c3-.5 5-2 8-5 3 3 5 4.5 8 5M6.5 9.5V19M17.5 9.5V19M4 19.5h16M9.5 14h5\"/>", "people": "<circle cx=\"9\" cy=\"8\" r=\"2.8\"/><circle cx=\"16.5\" cy=\"9\" r=\"2.2\"/><path d=\"M3.8 19c.6-3.4 2.6-5.3 5.2-5.3s4.6 1.9 5.2 5.3M14.6 14.1c2.4-.4 4.6 1.1 5.2 4.6\"/>", "bubble": "<path d=\"M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>", "pin": "<path d=\"M12 20.5s-6-5.3-6-10.5a6 6 0 0 1 12 0c0 5.2-6 10.5-6 10.5z\"/><circle cx=\"12\" cy=\"10\" r=\"2.2\"/>", "route": "<circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><path d=\"M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16\"/>", "share": "<circle cx=\"17.5\" cy=\"5.5\" r=\"2.2\"/><circle cx=\"6.5\" cy=\"12\" r=\"2.2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M8.5 10.9l7-4.2M8.5 13.1l7 4.2\"/>", "phone": "<path d=\"M6.5 4.5h2.7l1.4 3.6-1.8 1.2a10.5 10.5 0 0 0 5.9 5.9l1.2-1.8 3.6 1.4v2.7a1.5 1.5 0 0 1-1.6 1.5C10.4 18.4 5.6 13.6 5 6.1a1.5 1.5 0 0 1 1.5-1.6z\"/>", "copy": "<rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"1.6\"/><path d=\"M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/>", "locate": "<circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22\"/>", "close": "<path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/>", "star": "<path d=\"M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z\"/>", "expand": "<path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/>", "shrink": "<path d=\"M9 4.5V9H4.5M15 4.5V9h4.5M9 19.5V15H4.5M15 19.5V15h4.5\"/>", "print": "<path d=\"M7 9V4.5h10V9M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-5A1.5 1.5 0 0 1 5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17\"/><path d=\"M7 14h10v6H7z\"/>", "sliders": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "map": "<path d=\"M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z\"/><path d=\"M9 4.5v13M15 6.5v13\"/>", "walk": "<circle cx=\"13.5\" cy=\"4.5\" r=\"1.7\"/><path d=\"M10 20.5l1.8-5.5 2.7 2.6v2.9M9 12.2l1.6-3.6 3 .8 1.7 2.8 2.7 1M11.8 15l-1-4.6\"/>", "rings": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "chevron": "<path d=\"M9 6l6 6-6 6\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "list": "<path d=\"M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5\"/>", "dice": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01\" stroke-width=\"2.6\"/>", "layers": "<path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5\"/>", "train": "<circle class=\"c-gk-bg\" cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 14.2Q8.59 11.09 4.37 9.38Q2.47 8.7 3.7 6.98A11 11 0 0 1 10.37 3.32L12 7.6L13.63 3.32A11 11 0 0 1 20.3 6.98Q21.53 8.7 19.63 9.38Q15.41 11.09 12 14.2z\" fill=\"#2f9e44\" stroke=\"none\"/><path d=\"M12 13.8c.1 2.3-.2 4.4-.8 6.4\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"1.8\"/>", "bus": "<rect x=\"5\" y=\"3.5\" width=\"14\" height=\"14.5\" rx=\"2.5\"/><path d=\"M5 11.5h14M8 6.6h8M7.6 18v2.5M16.4 18v2.5\"/><path d=\"M8.4 14.8h.01M15.6 14.8h.01\" stroke-width=\"2.6\"/>", "up": "<path d=\"M12 18V6M6.5 11.5L12 6l5.5 5.5\"/>", "down": "<path d=\"M12 6v12M6.5 12.5L12 18l5.5-5.5\"/>", "flag": "<path d=\"M5.5 21V4.5M5.5 5c4-2 7 2 13 0v8c-6 2-9-2-13 0\"/>", "umbrella": "<path d=\"M3.5 12.5a8.5 8.5 0 0 1 17 0z\"/><path d=\"M12 12.5v6a2 2 0 0 1-4 0M12 3.5V4\"/>", "stroller": "<path d=\"M12.5 4.5v7h7.5a7.5 7.5 0 0 0-7.5-7.5z\"/><path d=\"M3.5 7.5H6l1.6 4h12.4a5 5 0 0 1-5 5h-4.5a5 5 0 0 1-3.3-1.3\"/><circle cx=\"9\" cy=\"19.2\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"19.2\" r=\"1.6\"/>", "yen": "<path d=\"M7 4.5l5 7 5-7M12 11.5V20M8 12.5h8M8 16h8\"/>", "laptop": "<rect x=\"5\" y=\"5.5\" width=\"14\" height=\"9.5\" rx=\"1.3\"/><path d=\"M3 18.5h18\"/>", "wifi": "<path d=\"M3.8 9.6a11.6 11.6 0 0 1 16.4 0M6.9 12.9a7.2 7.2 0 0 1 10.2 0M10 16.1a2.9 2.9 0 0 1 4 0\"/><path d=\"M12 19.2v.01\" stroke-width=\"2.8\"/>", "parking": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M10 16.5v-9h3.2a2.7 2.7 0 0 1 0 5.4H10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 7.5V12l3 2\"/>", "drink": "<path d=\"M6.5 8.5h11l-1.3 10.6a1.6 1.6 0 0 1-1.6 1.4H9.4a1.6 1.6 0 0 1-1.6-1.4z\"/><path d=\"M7 12.5h10M13 8.5l1.6-5h3\"/>", "smoke": "<rect x=\"3\" y=\"14\" width=\"15\" height=\"4\" rx=\"1\"/><path d=\"M14.5 14v4M20.5 14v4M17.5 11c0-1.6 2-1.6 2-3.2S17.5 6.2 17.5 4.6\"/>", "moon": "<path d=\"M19.5 14.6A7.6 7.6 0 1 1 9.4 4.5a6.1 6.1 0 0 0 10.1 10.1z\"/>", "flower": "<path d=\"M7.5 5l2.2 2.5L12 4.5l2.3 3 2.2-2.5v4.6a4.5 4.5 0 0 1-9 0z\"/><path d=\"M12 14.1V21M12 18.2c-1.6-1.8-3.6-2.1-5.1-1.7M12 17.2c1.6-1.8 3.6-2.1 5.1-1.7\"/>", "shop": "<path d=\"M4 9.5l1.6-5h12.8L20 9.5\"/><path d=\"M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0\"/><path d=\"M5.5 12v7.5h13V12M10 19.5v-4.5h4v4.5\"/>", "home": "<path d=\"M4 11.5L12 5l8 6.5M6.5 9.5v10h11v-10\"/>", "ext": "<path d=\"M13.5 4.5h6v6M19.5 4.5l-8 8M17 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V9a1.5 1.5 0 0 1 1.5-1.5H11\"/>", "tag": "<path d=\"M4.5 12.3V5.5a1 1 0 0 1 1-1h6.8l7.2 7.2a1 1 0 0 1 0 1.4l-5.9 5.9a1 1 0 0 1-1.4 0z\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5.5M12 7.8v.01\"/>", "play": "<path d=\"M8.5 5.8v12.4l9.8-6.2z\"/>", "mug": "<path d=\"M5.5 8h9.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19z\"/><path d=\"M15 10h2a2 2 0 0 1 2 2v2.5a2 2 0 0 1-2 2h-2M5.5 8a2.6 2.6 0 0 1 3.3-2.5 3 3 0 0 1 5.4.4A2.2 2.2 0 0 1 15 8M8.8 11.5v5.5M11.7 11.5v5.5\"/>", "fish": "<path d=\"M4.5 12c2.5-3.4 5.5-5 8.6-5 3.2 0 5.8 1.7 7.4 5-1.6 3.3-4.2 5-7.4 5-3.1 0-6.1-1.6-8.6-5z\"/><path d=\"M4.5 12 2.5 9M4.5 12l-2 3\"/><path d=\"M16.6 11h.01\" stroke-width=\"2.6\"/>", "udon": "<path d=\"M3.5 12h17a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8.5 20.5h7M13.5 3.5 9.5 12M18.5 4.5 13.5 12\"/>", "ramen": "<path d=\"M3.5 12h17a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8.5 20.5h7M8.5 9.5c-1-1.2 1-2.1 0-3.5M12 9.5c-1-1.2 1-2.1 0-3.5M15.5 9.5c-1-1.2 1-2.1 0-3.5\"/>", "dumpling": "<path d=\"M3.5 15c1.5-4.6 4.8-7.2 8.5-7.2s7 2.6 8.5 7.2c-2.6 1.6-5.4 2.4-8.5 2.4S6.1 16.6 3.5 15z\"/><path d=\"M7.6 10.8l.9 2M10.6 9l.4 2.2M13.4 9l-.4 2.2M16.4 10.8l-.9 2\"/>", "grill": "<circle cx=\"12\" cy=\"11\" r=\"7\"/><path d=\"M5.6 8.5h12.8M5 11h14M5.6 13.5h12.8M8.5 17.2 7 20.5M15.5 17.2l1.5 3.3\"/>", "cutlery": "<path d=\"M7 3.5v5.5a2 2 0 0 0 2 2v9.5M11 3.5V9a2 2 0 0 1-2 2M9 3.5v5\"/><path d=\"M17.5 20.5v-17c-2.2 1.6-3.2 4.2-3.2 7.2v3.3h3.2\"/>", "curry": "<path d=\"M3 14.5h18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 14.5z\"/><path d=\"M5.5 14.5c.6-3.2 2.4-5 5-5 2 0 3.3 1 4 2.6.9-.6 2.1-.8 3.3-.4M10.5 7.5c-.8-1.1.8-1.9 0-3.2\"/>", "teppan": "<path d=\"M3 17.5h14\"/><ellipse cx=\"9.5\" cy=\"14\" rx=\"6\" ry=\"2.5\"/><path d=\"M14.5 11.5l2.6-2.6 1.6 1.6-2.6 2.6zM17.9 9.7 21 6.6\"/>", "plate": "<circle cx=\"13.5\" cy=\"12\" r=\"7\"/><circle cx=\"13.5\" cy=\"12\" r=\"3.5\"/><path d=\"M3.5 3.5v5a1.5 1.5 0 0 0 1.5 1.5v10.5M3.5 3.5v5\"/>", "coffee": "<path d=\"M4.5 10h11.5v4.5a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5z\"/><path d=\"M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 7.5c-.8-1 .8-1.8 0-3M12.5 7.5c-.8-1 .8-1.8 0-3\"/>", "bento": "<rect x=\"3.5\" y=\"6\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M12 6v12M12 12h8.5\"/><circle cx=\"7.7\" cy=\"12\" r=\"1.7\"/>", "swap": "<path d=\"M8 4.5v15M4.5 8 8 4.5 11.5 8M16 19.5v-15M12.5 16l3.5 3.5 3.5-3.5\"/>", "menu": "<path d=\"M4 6.5h16M4 12h16M4 17.5h16\"/>", "camera": "<path d=\"M4.5 8h3.2l1.7-2.5h5.2L16.3 8h3.2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.2\" r=\"3.4\"/>", "plug": "<path d=\"M9 3.5v4.5M15 3.5v4.5M6.5 8h11v2.5a5.5 5.5 0 0 1-11 0zM12 16v4.5\"/>", "gacha": "<path d=\"M6.5 12.6A6 6 0 1 1 17.5 12.6\"/><path d=\"M5.8 12.6h12.4v6.9a1.6 1.6 0 0 1-1.6 1.6H7.4a1.6 1.6 0 0 1-1.6-1.6z\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"9.4\" r=\"1.4\"/><circle cx=\"13.9\" cy=\"8.1\" r=\"1.4\"/>", "scissors": "<circle cx=\"6.5\" cy=\"17.5\" r=\"2.8\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.8\"/><path d=\"M8.4 15.4 18.6 3.5M15.6 15.4 5.4 3.5\"/>", "bath": "<path d=\"M3.5 13.5c0 4.1 3.8 7 8.5 7s8.5-2.9 8.5-7\"/><path d=\"M8 11c-1.1-1.4 1.1-2.4 0-3.8s1.1-2.4 0-3.8M12 11c-1.1-1.4 1.1-2.4 0-3.8s1.1-2.4 0-3.8M16 11c-1.1-1.4 1.1-2.4 0-3.8s1.1-2.4 0-3.8\"/>", "target": "<circle cx=\"11\" cy=\"13\" r=\"7.5\"/><circle cx=\"11\" cy=\"13\" r=\"3.6\"/><path d=\"M11 13 19.5 4.5M16.2 4.5h3.3v3.3\"/>", "sofa": "<path d=\"M5.5 11V8a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 18.5 8v3\"/><path d=\"M3.5 12.5a1.8 1.8 0 0 1 3.6 0v2.5h9.8v-2.5a1.8 1.8 0 0 1 3.6 0V17a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z\"/><path d=\"M6 18.5v2M18 18.5v2\"/>", "rail": "<path d=\"M7 17h10a2 2 0 0 0 2-2V7a3.5 3.5 0 0 0-3.5-3.5h-7A3.5 3.5 0 0 0 5 7v8a2 2 0 0 0 2 2z\"/><path d=\"M5 10.8h14M10 6.4h4M8.6 17l-2.2 3.5M15.4 17l2.2 3.5M5.2 20.5h13.6\"/><path d=\"M8.6 13.9h.01M15.4 13.9h.01\" stroke-width=\"2.6\"/>", "zip": "<path d=\"M6 5h12M6 9.5h12M12 9.5V20\"/>", "bag": "<path d=\"M5.4 8.6h13.2l1.1 11.6H4.3zM8.5 11V7.2a3.5 3.5 0 0 1 7 0V11\"/>", "bed": "<path d=\"M3.6 5.8v13.4M3.6 16h16.8v3.2M20.4 16v-2.6a3 3 0 0 0-3-3h-7V16M5.4 12.4a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0\"/>", "bulb": "<path d=\"M9.2 17.6h5.6M10.2 20.6h3.6M12 3.4a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v1.6h5.4V16c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.4z\"/>", "lantern": "<path d=\"M9.2 4.2h5.6M12 2.4v1.8M9.2 19.8h5.6M12 19.8v1.8M9.6 4.4C6.7 6 5.6 9 5.6 12s1.1 6 4 7.6h4.8c2.9-1.6 4-4.6 4-7.6s-1.1-6-4-7.6zM6.1 9.2h11.8M6.1 14.8h11.8\"/>", "road": "<path d=\"M9.2 4.5 4.5 19.5M14.8 4.5l4.7 15M12 4.8v2.7M12 10.6v3.2M12 17v2.5\"/>", "history": "<path d=\"M4.7 13.2a7.6 7.6 0 1 0 1.9-6.3L4.4 9.2M4.4 4.9v4.3h4.3M12 8.1v4.2l2.9 1.7\"/>", "wheel": "<circle cx=\"10.4\" cy=\"4.4\" r=\"1.7\"/><path d=\"M10.4 8.2v5.9h5.3l2.5 4.9M10.4 10.8h4.5M7.7 11.7a4.9 4.9 0 1 0 6.7 5.9\"/>", "split": "<path d=\"M9 7.5 4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5\"/>", "plus": "<path d=\"M12 5.5v13M5.5 12h13\"/>", "minus": "<path d=\"M5.5 12h13\"/>"};
   var COURSES = [{"key": "akatsuka", "label": "赤塚で半日", "ids": ["6-01", "5-01", "5-02", "1-1-12", "7-3-02", "7-3-01"], "text": "赤塚植物園・板橋区立美術館・郷土資料館・都立赤塚公園の4施設が徒歩圏に集まっていて、無料〜低額で半日過ごせます。近くには東京大仏（乗蓮寺）や松月院もあります。"}];
-  var CFG = {"mapName": "板橋区民のためのシティホットスポットMAP", "wide": true, "groupZoom": true, "meZoomOut": 3, "kyokaUrl": "https://www.city.itabashi.tokyo.jp/kenko/eisei/shokuhin/1051220.html", "attr": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© OpenStreetMap contributors</a>", "syn": [["寿司", "寿司", "すし", "鮨"], ["すし", "すし", "寿司", "鮨"], ["鮨", "鮨", "すし", "寿司"], ["蕎麦", "蕎麦", "そば"], ["そば", "そば", "蕎麦"], ["饂飩", "饂飩", "うどん"], ["拉麺", "拉麺", "ラーメン"], ["焼き肉", "焼き肉", "焼肉"], ["焼肉", "焼肉", "焼き肉"], ["焼き鳥", "焼き鳥", "焼鳥", "やきとり"], ["焼鳥", "焼鳥", "焼き鳥", "やきとり"], ["やきとり", "やきとり", "焼き鳥", "焼鳥"], ["喫茶", "喫茶", "カフェ"], ["カフェ", "カフェ", "喫茶", "珈琲", "コーヒー"], ["コーヒー", "コーヒー", "珈琲", "カフェ", "喫茶"], ["珈琲", "珈琲", "コーヒー", "カフェ", "喫茶"], ["餃子", "餃子", "ぎょうざ", "ギョーザ", "ギョウザ"], ["飲み屋", "飲み屋", "居酒屋", "バー", "スナック"], ["惣菜", "惣菜", "総菜", "そうざい", "デリ"], ["総菜", "総菜", "惣菜", "そうざい"], ["出前", "出前", "配達", "宅配", "デリバリー"], ["宅配", "宅配", "配達", "出前", "デリバリー"], ["デリバリー", "デリバリー", "配達", "宅配", "出前"], ["パスタ", "パスタ", "イタリアン"], ["ピザ", "ピザ", "ピッツァ", "イタリアン"], ["定食", "定食", "食堂"], ["もんじゃ", "もんじゃ", "鉄板焼", "お好み焼"], ["たこ焼", "たこ焼", "タコ焼"], ["美容院", "美容院", "美容室", "美容"], ["ヘアサロン", "ヘアサロン", "美容室", "美容"], ["床屋", "床屋", "理容", "バーバー"], ["散髪", "散髪", "理容", "美容"], ["鍼灸", "鍼灸", "はり", "きゅう"], ["整体", "整体", "マッサージ", "指圧"], ["風呂", "風呂", "銭湯", "浴場", "サウナ"], ["温泉", "温泉", "銭湯", "スパ", "浴場"], ["百貨店", "百貨店", "デパート"], ["デパート", "デパート", "百貨店"], ["祭り", "祭り", "まつり", "祭"], ["まつり", "まつり", "祭り", "祭"]], "condKeys": ["ドリンクバー", "Wi-Fiあり", "電源あり", "喫煙できる", "駐車場あり"], "purposes": [{"key": "live", "label": "暮らす", "short": "暮らす", "name": "暮らしの施設", "desc": "公園・運動・区の施設・美容・銭湯", "pre": "23区と周辺・", "icon": "home", "color": "#37606f", "cats": ["1", "2", "3", "4", "8", "11", "12", "13", "14"], "kinds": [["g:park", "公園・遊び場", 0, "公園・緑地・庭園・遊び場"], ["g:kids", "児童館・ひろば", 0, "児童館・児童センター・区民ひろば"], ["g:sport", "運動", 0, "体育館・プール・グラウンド・ジム"], ["g:ku", "区の施設", 0, "図書館・集会室・ホール・区役所など"], ["l:shop", "商店街", 0, "商店街・商店通り"], ["g:beauty", "美容・マッサージ", 0, "美容室・理容室・ネイル・エステ・マッサージ・整体・接骨院（板橋区）"], ["g:bath", "銭湯・サウナ", 0, "銭湯・サウナ・スーパー銭湯など（板橋区。ほかの区は、知られた銭湯だけ）"]], "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}, "sub": {"g:park": [["l:park", "公園", 0, "公園"], ["l:green", "緑地・庭園・農園", 0, "緑地・庭園・霊園・区民農園"], ["l:play", "遊び場", 0, "ボール遊び広場・児童遊園・校庭開放など"]], "g:kids": [["l:jidokan", "児童館", 0, "児童館・児童センター"], ["l:hiroba", "区民ひろば", 0, "豊島区の区民ひろば（地域の交流施設）"]], "g:sport": [["l:pool", "体育館・プール", 0, "区や市の体育館・温水プール"], ["l:field", "グラウンド・コート", 0, "野球場・テニスコート・運動場・陸上競技場など"], ["l:gym", "ジム", 0, "民間ジム・24時間ジム・総合スポーツクラブ・女性専用ジム・ゴルフ練習場・クライミングジム"], ["l:studio", "パーソナル・ヨガ・格闘技", 0, "パーソナルジム・ヨガ・ピラティス・格闘技ジム"]], "g:ku": [["l:library", "図書館・学び", 0, "図書館・生涯学習センター"], ["l:meeting", "集会室・会議室", 0, "地域センター・公民館・区民館・区民センターなど"], ["l:hall", "ホール", 0, "ホール・文化会館"], ["l:gov", "手続き・相談", 0, "区役所・区民事務所・健康福祉センターなど"]], "g:beauty": [["l:biyo", "美容室", 0, "美容室・ヘアサロン・まつげエクステなど（区の一覧の美容所と、いたばしPayの加盟店）"], ["l:riyo", "理容室", 0, "床屋・バーバー（区の一覧の理容所と、いたばしPayの加盟店）"], ["l:nail", "ネイル・エステ", 0, "ネイル・エステ・脱毛・よもぎ蒸しなど（いたばしPayの加盟店）"], ["l:massage", "マッサージ・指圧", 0, "マッサージ・指圧・はり・きゅうの施術所（区の割引券を使える所と、いたばしPayの加盟店）"], ["l:seitai", "整体・接骨院", 0, "整体・もみほぐし・リラクゼーションと、接骨院・整骨院（いたばしPayの加盟店）"]], "g:bath": [["l:sento", "銭湯", 0, "銭湯（区の一覧の普通公衆浴場）"], ["l:sauna", "サウナ・スパ", 0, "サウナ・スーパー銭湯・スパなど（区の一覧のその他の公衆浴場）"]]}, "conds": [], "condMax": 7, "lkind": true, "xname": "^(公衆電話|観光案内標識)のWi-Fi"}, {"key": "food", "label": "食べる", "short": "食べる", "name": "飲食店", "desc": "居酒屋・和食・中華・カフェ", "pre": "板橋と周辺・", "icon": "cutlery", "color": "#d9480f", "cats": ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"], "kinds": [["g:nomu", "居酒屋・バー", 0, "居酒屋・焼き鳥・大衆酒場・バー"], ["g:wa", "和食・そば", 0, "和食・すし・そば・うどん"], ["g:chu", "中華・ラーメン", 0, "中華料理・餃子・ラーメン"], ["g:yo", "焼肉・洋食・アジア", 0, "焼肉・韓国・洋食・イタリアン・カレー・エスニック"], ["g:tei", "定食・ファストフード", 0, "ファミレス・食堂・牛丼・バーガー"], ["g:cafe", "カフェ・甘いもの", 0, "カフェ・パン・スイーツ"], ["g:motte", "持ち帰り・その他", 0, "弁当・惣菜・出前と、店名で料理がわからない店"]], "conds": ["deal", "togo", "wkend", "morning", "late", "kidsmenu"], "co": 1, "unit": "店", "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}, "sub": {"g:nomu": [["f:izakaya", "居酒屋", 0, "居酒屋・小料理"], ["f:yakitori", "焼き鳥・もつ", 0, "焼き鳥・もつ焼き・串焼き"], ["f:taishu", "大衆酒場・立ち飲み", 0, "大衆酒場・立ち飲み"], ["f:bar", "バー・スナック", 0, "バー・スナック・ラウンジ・ビールの店"]], "g:wa": [["f:washoku", "和食・すし", 0, "和食・すし・天ぷら・お好み焼き"], ["f:soba", "そば・うどん", 0, "そば・うどん"]], "g:chu": [["f:chuka", "中華", 0, "中華料理・餃子"], ["f:ramen", "ラーメン", 0, "ラーメン"]], "g:yo": [["f:yakiniku", "焼肉・韓国", 0, "焼肉・ホルモン・ステーキ・韓国料理"], ["f:yoshoku", "洋食・イタリアン", 0, "洋食・イタリアン・フレンチ"], ["f:asia", "アジア・カレー", 0, "カレー・インド・タイ・ベトナムなど"]], "g:tei": [["f:famires", "ファミレス・食堂", 0, "ファミリーレストラン・食堂・定食"], ["f:fast", "牛丼・バーガー", 0, "牛丼・ハンバーガー・フライドチキンなど"]], "g:cafe": [["f:cafe", "カフェ・喫茶", 0, "カフェ・喫茶店"], ["f:pan", "パン", 0, "パン屋・ベーカリー"], ["f:sweets", "スイーツ", 0, "ケーキ・和菓子・アイス・クレープなど"]], "g:motte": [["f:bento", "弁当・惣菜", 0, "弁当・惣菜・唐揚げなどの持ち帰りの店"], ["f:delivery", "配達・出前", 0, "出前・宅配・仕出し・高齢者向けの配食"], ["f:etc", "その他", 0, "店名で料理がわからない店など"]]}, "condMax": 7}, {"key": "out", "label": "出かける", "short": "出かける", "name": "お出かけ先", "desc": "寺社・史跡・博物館・庭園・買い物", "pre": "23区・", "icon": "camera", "color": "#7b1fa2", "cats": ["5", "6", "7", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"], "tags": ["観光:寺社", "観光:史跡・文化財", "観光:博物館・美術館", "観光:庭園・公園", "観光:名所", "観光:動物園・水族館・植物園", "観光:遊園地・テーマパーク", "観光:展望・タワー", "観光:買い物", "観光:ホテル"], "kinds": [["g:tera", "寺・教会など", 0, "寺・不動・観音・教会・モスクなど"], ["o:jinja", "神社", 0, "神社・稲荷・八幡など"], ["o:shiseki", "史跡・文化財", 0, "古い建物・遺跡・石碑・名木など"], ["g:museum", "博物館・記念館", 0, "博物館・科学館・記念館・資料館"], ["o:art", "美術館", 0, "美術館・ギャラリー"], ["g:nature", "庭園・公園・動物園", 0, "庭園・公園・霊園・動物園・水族館・植物園"], ["g:town", "街・劇場・遊園地", 0, "名所・市場・劇場・展望台・遊園地・ホテル"], ["g:shop", "買い物・商店街", 0, "商店街・横丁・商業施設・百貨店・老舗の店"]], "view": {"b": [[35.58, 139.64], [35.79, 139.88]], "zmax": 12}, "sub": {"g:tera": [["o:tera", "寺", 0, "寺・不動・観音など"], ["o:church", "教会・モスクなど", 0, "教会・モスク・廟など"]], "g:museum": [["o:museum", "博物館・科学館", 0, "博物館・科学館・展示館"], ["o:memo", "記念館・資料館", 0, "記念館・資料館・郷土資料館・展示コーナー"]], "g:nature": [["o:garden", "庭園・公園", 0, "庭園・公園・霊園"], ["o:zoo", "動物園・水族館・植物園", 0, "動物園・水族館・植物園"]], "g:town": [["o:town", "街・名所", 0, "名所・市場・観光案内所"], ["o:theater", "劇場・ホール", 0, "劇場・寄席・ホール・国技館"], ["o:tower", "展望・タワー", 0, "展望台・タワー"], ["o:amuse", "遊園地・テーマパーク", 0, "遊園地・テーマパーク"], ["o:hotel", "ホテル・旅館", 0, "歴史のあるホテル・旅館など"]], "g:shop": [["o:street", "商店街・横丁", 0, "商店街・横丁・問屋街・市場の通り"], ["o:mall", "商業施設・百貨店", 0, "商業施設・百貨店・複合施設"], ["o:shinise", "老舗の店", 0, "創業の古い店（そば・洋食・和菓子・道具など）"]]}, "condMax": 6, "conds": ["mame"]}, {"key": "stay", "label": "目的別", "short": "目的別", "name": "目的別の場所", "desc": "PC作業・雨の日・子ども・花・祭り", "pre": "23区と周辺・", "icon": "target", "color": "#0e7490", "cats": [], "cross": 1, "kinds": [["q:study", "PC作業・自習", 0, "学習席・PC席のある場所、無料Wi-Fiが使える施設、Wi-Fiや電源がある飲食店（飲食店は、わかる店だけ）"], ["q:rain", "雨の日に過ごす", 0, "屋内で過ごせる場所（区役所などの窓口、予約して借りる集会室は除く）"], ["q:kids", "子どもと遊ぶ", 0, "子連れ向けの場所と、児童館・子育てひろば・児童遊園"], ["q:season", "花・紅葉を見る", 0, "梅・桜・ツツジ・バラ・アジサイ・紅葉などの名所"], ["q:ev", "祭り・行事", 0, "祭り・縁日・市・花火・花の行事などがある場所（時期は例年の目安）"], ["q:walk", "散歩・体を動かす", 0, "公園・緑地・庭園と、体育館・プール・グラウンド・ジム"], ["q:night", "夜に過ごす", 0, "夜21時以降も開いている施設と、深夜営業の飲食店（わかる所だけ）"]], "sub": {"q:season": [["q:snow", "見頃が近い", 0, "今月か来月に見頃を迎える花や紅葉のある場所（時期は例年の目安）"], ["t:季節:梅", "梅", 0, "梅の名所"], ["t:季節:桜", "桜", 0, "桜の名所"], ["t:季節:ツツジ", "ツツジ", 0, "ツツジの名所"], ["t:季節:バラ", "バラ", 0, "バラの名所"], ["t:季節:アジサイ", "アジサイ", 0, "アジサイの名所"], ["t:季節:紅葉", "紅葉", 0, "紅葉の名所"]], "q:ev": [["q:evnow", "今月・来月の行事", 0, "今月か来月に行事がある場所（時期は例年の目安）"], ["q:evmon", "毎月ある市", 0, "骨董市・手作り市など、毎月ある市の場所"]]}, "conds": ["free", "pub", "wifi", "park", "drink", "smoke"], "condMax": 6, "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}}], "tutPurp": "food", "tutCond": "togo", "condMax": 5, "tutKind": "g:chu", "kgroups": {"g:park": {"any": ["l:park", "l:green", "l:play"]}, "g:kids": {"any": ["l:jidokan", "l:hiroba"]}, "g:sport": {"any": ["l:pool", "l:field", "l:gym", "l:studio"]}, "g:ku": {"any": ["l:library", "l:meeting", "l:hall", "l:gov"]}, "g:beauty": {"any": ["l:biyo", "l:riyo", "l:nail", "l:massage", "l:seitai"]}, "g:bath": {"any": ["l:sento", "l:sauna"]}, "g:nomu": {"any": ["f:izakaya", "f:yakitori", "f:taishu", "f:bar"]}, "g:wa": {"any": ["f:washoku", "f:soba"]}, "g:chu": {"any": ["f:chuka", "f:ramen"]}, "g:yo": {"any": ["f:yakiniku", "f:yoshoku", "f:asia"]}, "g:tei": {"any": ["f:famires", "f:fast"]}, "g:cafe": {"any": ["f:cafe", "f:pan", "f:sweets"]}, "g:motte": {"any": ["f:bento", "f:delivery", "f:etc"]}, "g:tera": {"any": ["o:tera", "o:church"]}, "g:museum": {"any": ["o:museum", "o:memo"]}, "g:nature": {"any": ["o:garden", "o:zoo"]}, "g:town": {"any": ["o:town", "o:theater", "o:tower", "o:amuse", "o:hotel"]}, "g:shop": {"any": ["o:street", "o:mall", "o:shinise"]}}, "cgroups": [{"name": "自然", "color": "#2f7d3b", "cats": ["1", "6", "24", "25"]}, {"name": "文化", "color": "#7b1fa2", "cats": ["5", "7", "21", "22", "23", "26", "27", "28", "29", "30"]}, {"name": "体を動かす", "color": "#1565c0", "cats": ["2"]}, {"name": "暮らし", "color": "#56707c", "cats": ["3", "8", "11", "12"]}, {"name": "子ども", "color": "#c2185b", "cats": ["4"]}], "caticon": {"21": "torii", "22": "monument", "26": "tower", "27": "ferris", "28": "camera"}, "subicon": {"7-1": "tower", "7-2": "ferris", "7-3": "torii", "7-4": "monument"}, "oldpurp": {"play": ["live", "g:park"], "sport": ["live", "g:sport"], "book": ["live", "l:library"], "kids": ["live", "g:kids"], "room": ["live", "g:ku"], "shop": ["live", "l:shop"], "wifi": ["live", ""], "see": ["out", ""], "kanko": ["out", ""]}, "oldkind": {"c:1": "g:park", "s:4-1": "g:kids", "c:3": "l:library", "s:8-2": "l:library", "c:2": "g:sport", "s:8-1": "g:ku", "s:8-3": "l:green", "s:4-2": "l:meeting", "c:11": "l:shop", "c:12": "l:gov", "t:観光:史跡・文化財": "o:shiseki", "t:観光:名所": "g:town", "s:7-4": "o:shiseki", "t:観光:博物館・美術館": "g:museum", "c:5": "g:museum", "t:観光:庭園・公園": "o:garden", "t:観光:動物園・水族館・植物園": "o:zoo", "c:6": "o:zoo", "t:観光:展望・タワー": "o:tower", "t:観光:遊園地・テーマパーク": "o:amuse", "s:7-1": "o:tower", "s:7-2": "o:amuse", "s:1-1": "g:park", "s:1-2": "l:play", "s:2-1": "l:pool", "s:2-2": "l:field", "s:2-3": "l:gym", "s:2-4": "l:gym", "s:2-5": "l:gym", "s:2-6": "l:studio", "s:2-7": "l:gym", "s:2-8": "l:studio", "s:2-9": "l:studio", "s:2-10": "l:field", "s:11-1": "l:shop", "s:11-2": "l:shop", "s:11-5": "l:shop", "g:izakaya": "g:nomu", "g:chuka": "f:chuka", "g:bento": "g:motte", "g:other": "f:etc", "c:101": "g:nomu", "s:101-1": "f:bar", "s:101-2": "f:izakaya", "c:102": "f:washoku", "s:102-1": "f:washoku", "c:103": "f:soba", "s:103-1": "f:soba", "c:104": "f:ramen", "s:104-1": "f:ramen", "c:105": "f:chuka", "s:105-1": "f:chuka", "c:106": "f:yakiniku", "s:106-1": "f:yakiniku", "c:107": "f:yoshoku", "s:107-1": "f:yoshoku", "s:107-2": "f:yoshoku", "c:108": "f:asia", "s:108-1": "f:asia", "s:108-2": "f:asia", "c:109": "f:washoku", "s:109-1": "f:washoku", "s:110-1": "f:fast", "s:110-2": "f:famires", "c:111": "f:cafe", "s:111-1": "f:cafe", "c:112": "g:motte", "s:112-7": "f:delivery", "s:112-8": "f:delivery", "s:112-9": "f:delivery", "c:113": "f:etc", "s:113-1": "f:etc", "s:112-1": "f:bento", "s:112-2": "f:bento", "s:112-3": "f:bento", "s:112-4": "f:bento", "s:112-5": "f:bento", "s:112-6": "f:bento", "g:learn": "l:library", "g:shop": "l:shop", "g:gov": "l:gov", "g:shiseki": "o:shiseki", "g:garden": "o:garden", "g:zoo": "o:zoo", "g:view": "g:town", "g:room": "g:ku", "g:fun": "g:town"}, "fscene": {"g:park": {"color": "#2e7d32", "shape": "park"}, "g:kids": {"color": "#d81b60", "shape": "jidokan"}, "g:sport": {"color": "#1e88e5", "shape": "gym"}, "g:ku": {"color": "#6a3fb5", "shape": "gov"}, "l:shop": {"color": "#ef6c00", "shape": "shop"}, "g:beauty": {"color": "#00897b", "shape": "biyo"}, "g:bath": {"color": "#c62828", "shape": "sento"}, "g:nomu": {"color": "#c62828", "shape": "izakaya"}, "g:wa": {"color": "#1565c0", "shape": "washoku"}, "g:chu": {"color": "#ef6c00", "shape": "ramen"}, "g:yo": {"color": "#ad1457", "shape": "yakiniku"}, "g:tei": {"color": "#6a1b9a", "shape": "famires"}, "g:cafe": {"color": "#6d4c41", "shape": "cafe"}, "g:motte": {"color": "#00897b", "shape": "bento"}, "f:etc": {"color": "#00897b", "shape": "etc"}, "g:tera": {"color": "#5d4037", "shape": "tera"}, "o:jinja": {"color": "#d84315", "shape": "jinja"}, "o:shiseki": {"color": "#827717", "shape": "shiseki"}, "g:museum": {"color": "#6a1b9a", "shape": "museum"}, "o:art": {"color": "#c2185b", "shape": "art"}, "g:nature": {"color": "#2e7d32", "shape": "garden"}, "g:town": {"color": "#1565c0", "shape": "town"}, "g:shop": {"color": "#00838f", "shape": "mall"}}, "fparent": {"l:park": "g:park", "l:green": "g:park", "l:play": "g:park", "l:jidokan": "g:kids", "l:hiroba": "g:kids", "l:pool": "g:sport", "l:field": "g:sport", "l:gym": "g:sport", "l:studio": "g:sport", "l:library": "g:ku", "l:meeting": "g:ku", "l:hall": "g:ku", "l:gov": "g:ku", "l:biyo": "g:beauty", "l:riyo": "g:beauty", "l:massage": "g:beauty", "l:sento": "g:bath", "l:sauna": "g:bath", "f:izakaya": "g:nomu", "f:yakitori": "g:nomu", "f:taishu": "g:nomu", "f:bar": "g:nomu", "f:washoku": "g:wa", "f:soba": "g:wa", "f:chuka": "g:chu", "f:ramen": "g:chu", "f:yakiniku": "g:yo", "f:yoshoku": "g:yo", "f:asia": "g:yo", "f:famires": "g:tei", "f:fast": "g:tei", "f:cafe": "g:cafe", "f:pan": "g:cafe", "f:sweets": "g:cafe", "f:bento": "g:motte", "f:delivery": "g:motte", "f:etc": "g:motte", "o:tera": "g:tera", "o:church": "g:tera", "o:museum": "g:museum", "o:memo": "g:museum", "o:garden": "g:nature", "o:zoo": "g:nature", "o:town": "g:town", "o:theater": "g:town", "o:tower": "g:town", "o:amuse": "g:town", "l:nail": "g:beauty", "l:seitai": "g:beauty", "o:hotel": "g:town", "o:street": "g:shop", "o:mall": "g:shop", "o:shinise": "g:shop"}, "fcatcol": {"101": "#c62828", "102": "#1565c0", "103": "#1565c0", "104": "#ef6c00", "105": "#ef6c00", "106": "#ad1457", "107": "#ad1457", "108": "#ad1457", "109": "#1565c0", "110": "#6a1b9a", "111": "#6d4c41", "112": "#00897b", "113": "#00897b"}, "lcatcol": {"1": "#2e7d32", "2": "#1e88e5", "3": "#6a3fb5", "4": "#d81b60", "8": "#6a3fb5", "11": "#ef6c00", "12": "#6a3fb5", "13": "#00897b", "14": "#c62828"}, "ocatcol": {"21": "#d84315", "7": "#d84315", "22": "#827717", "23": "#6a1b9a", "5": "#6a1b9a", "24": "#2e7d32", "25": "#2e7d32", "6": "#2e7d32", "28": "#1565c0", "26": "#1565c0", "27": "#1565c0", "29": "#00838f", "30": "#1565c0"}, "deals": {"checked": "2026-12-01", "items": [{"b": "丸亀製麺", "m": "丸亀製麺", "n": "釜揚げうどんの日", "r": "毎月1日（1月1日を除く）", "md": [1], "x": ["01-01"], "t": "釜揚げうどんが半額（店内飲食のみ）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2136655.html", "s": "グルメ Watch（2026年8月31日）"}, {"b": "ピザハット", "m": "ピザハット", "n": "ハットの日", "r": "毎月8日・9日・10日", "md": [8, 9, 10], "t": "持ち帰りで、対象のMサイズピザが810円から（一部の店を除く）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2154049.html", "s": "グルメ Watch（2026年11月6日）"}, {"b": "築地銀だこ", "m": "築地銀だこ", "n": "8のつく日", "r": "毎月8日・18日・28日", "md": [8, 18, 28], "t": "銀だこスタンプカードのスタンプが2倍", "u": "https://gourmet.watch.impress.co.jp/docs/news/2152492.html", "s": "グルメ Watch（2026年10月30日）"}, {"b": "ケンタッキーフライドチキン", "m": "ケンタッキー|KFC", "n": "とりの日", "r": "毎月28日", "md": [28], "t": "「とりの日パック」（オリジナルチキン4ピースとナゲット5ピース）を、単品で買うより安く販売（デリバリーは対象外）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2149422.html", "s": "グルメ Watch（2026年10月20日）"}, {"b": "いきなり！ステーキ", "m": "いきなり！?\\s*ステーキ", "n": "肉の日", "r": "毎月29日", "md": [29], "t": "食事1回で、2回分の肉マネークーポン（公式アプリの肉マイレージ会員、値引き後の会計500円以上）", "u": "https://www.hokkaido-np.co.jp/article/1362565/", "s": "ペッパーフードサービスの発表（2026年9月）"}, {"b": "ドミノ・ピザ", "m": "ドミノ", "n": "Black Fridayドミノ・スロット", "r": "2026年11月20日〜12月6日", "from": "2026-11-20", "to": "2026-12-06", "t": "ハズレなしのスロットで、その場でクーポンが当たる（1日3回まで、一部の店を除く）", "u": "https://resemom.jp/release/prtimes/20261119/231053.html", "s": "ドミノ・ピザ ジャパンの発表（2026年11月19日）"}]}, "qicon": {"q:study": "laptop", "q:rain": "umbrella", "q:kids": "stroller", "q:season": "flower", "q:walk": "walk", "q:night": "moon", "q:snow": "flower", "q:ev": "lantern", "q:evnow": "lantern", "q:evmon": "lantern"}};
-  var SKELETON = "<section class=\"c-guide needs-js\" aria-labelledby=\"itbM-guide-h\"><div class=\"c-guide-head\"><h3 class=\"c-guide-h\" id=\"itbM-guide-h\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5.5M12 7.8v.01\"/></svg>板橋区民のためのシティホットスポットMAPの使い方</h3><button type=\"button\" class=\"c-guide-tg\" data-act=\"guide\" aria-expanded=\"true\" aria-controls=\"itbM-guide-b\"><span>閉じる</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div><div class=\"c-guide-body\" id=\"itbM-guide-b\"><p class=\"c-guide-lead\">23区と周辺の暮らしの施設、板橋と周辺の飲食店、23区のお出かけ先を、1つの地図と一覧から探せます。</p><ol class=\"c-guide-steps\"><li><span class=\"c-guide-n\">1</span><b>探す</b><span class=\"c-guide-d\">暮らす・食べる・出かける・目的別を選び、種類や条件で絞る</span></li><li><span class=\"c-guide-n\">2</span><b>見る</b><span class=\"c-guide-d\">ピンか一覧で詳しい情報</span></li><li><span class=\"c-guide-n\">3</span><b>残す・送る</b><span class=\"c-guide-d\">コースにまとめて共有</span></li></ol><div class=\"c-guide-row\"><button type=\"button\" class=\"c-guide-try\" data-act=\"tutorial\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.5 5.8v12.4l9.8-6.2z\"/></svg><span class=\"c-guide-try-t\">30秒で試す</span></button><button type=\"button\" class=\"c-guide-more\" data-act=\"guidebtns\" aria-expanded=\"false\" aria-controls=\"itbM-guide-l\">地図のボタンの説明<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div><ul class=\"c-guide-list\" id=\"itbM-guide-l\" hidden><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 3.5v5.5a2 2 0 0 0 2 2v9.5M11 3.5V9a2 2 0 0 1-2 2M9 3.5v5\"/><path d=\"M17.5 20.5v-17c-2.2 1.6-3.2 4.2-3.2 7.2v3.3h3.2\"/></svg></span><b>地図</b><span>最初に出る「暮らす・食べる・出かける・目的別」か、検索欄の下の段で選ぶ。選んだ地図の場所だけが出る。別の地図を押すと入れ替わり、同じものをもう一度押すと最初の画面（おすすめの場所だけ）に戻る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5\"/></svg></span><b>種類</b><span>地図を選ぶと、地図の上（地図のボタンの下）に出る段。最初は全部の種類のピンが出ていて、押すたびにその種類のピンを隠す・出す。長押しすると、押した種類だけを出す。「すべて」で全部を隠す・全部を出す。1つだけ出しているときは、2段目に施設や料理（ジム・ラーメン・神社など）が出て、さらに絞れる</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg></span><b>条件</b><span>種類の下の段。無料・Wi-Fi・テイクアウトなどの条件とエリアで絞る。条件は1つずつ選ぶ。数字は当てはまる件数。PC作業・雨の日・子ども・花・祭り・夜などは、目的別の種類から選ぶ</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg></span><b>検索</b><span>いちばん上の検索欄に、名前・駅・やりたいことを入れて探す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></span><b>ピンの見分け方</b><span>金色の縁は「おすすめ」の場所で、写真があれば写真で出る。暮らすのピンは施設の形（公園は木、児童館は家、ジムはダンベル、図書館は本など）で、色は種類（公園・緑、子ども、運動、図書館・学び、集まる・借りる、手続き・相談、商店街）ごと。飲食店のピンは料理の形（提灯・串・ジョッキ・丼・カップなど）で、色は場面（飲む・ごはん・麺と軽食・カフェと甘いもの・持ち帰りと配達）ごと。出かけるのピンは名所の形（寺は本堂、神社は鳥居、美術館は額縁、庭園は松など）で、色は種類（寺社、史跡・文化財、博物館・美術館、自然、街・劇場・遊園地・ホテル、買い物・商店街）ごと。おすすめの写真のピンは、四角が区・都・国などの施設、丸がほかの場所。広く見ているときは、おすすめと主な場所（口コミが100件以上の場所、区の主な施設、写真のある観光地、飲食店）だけが出て、拡大するか絞り込むと小さな場所も出る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.7 13.2a7.6 7.6 0 1 0 1.9-6.3L4.4 9.2M4.4 4.9v4.3h4.3M12 8.1v4.2l2.9 1.7\"/></svg></span><b>場所のくわしい情報</b><span>ピンを押すと出る。「ストリートビュー」は、場所の前の道の景色をGoogleマップで開く。「空から今と昔」は、1936年ごろからの空中写真を、いまの写真と左右に並べて見くらべる。板橋区の施設・公園などには、バリアフリーと子連れの設備も出る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></span><b>メニュー</b><span>検索欄の左の三本線。自分のコース・行った場所・一覧・文字の大きさ・共有・使い方と、ブログの記事に戻るボタン</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22\"/></svg></span><b>現在地</b><span>いまいる場所と向きを地図に出す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle class=\"c-gk-bg\" cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 14.2Q8.59 11.09 4.37 9.38Q2.47 8.7 3.7 6.98A11 11 0 0 1 10.37 3.32L12 7.6L13.63 3.32A11 11 0 0 1 20.3 6.98Q21.53 8.7 19.63 9.38Q15.41 11.09 12 14.2z\" fill=\"#2f9e44\" stroke=\"none\"/><path d=\"M12 13.8c.1 2.3-.2 4.4-.8 6.4\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"1.8\"/></svg></span><b>電車・バスで行く</b><span>都営交通（都営地下鉄・都バス・東京さくらトラム・日暮里・舎人ライナー）だけで行く経路と時刻を時刻表から調べるか、JR・私鉄・地下鉄・バスのすべてで行く経路と所要時間の目安を調べる。画面の上で切り替える。場所の詳しい情報にある「都営で行く」「電車・バスで行く」からも使える</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"13.5\" cy=\"4.5\" r=\"1.7\"/><path d=\"M10 20.5l1.8-5.5 2.7 2.6v2.9M9 12.2l1.6-3.6 3 .8 1.7 2.8 2.7 1M11.8 15l-1-4.6\"/></svg></span><b>徒歩圏</b><span>選んだ場所や現在地から、徒歩5・10・20分の範囲を出す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01\" stroke-width=\"2.6\"/></svg></span><b>行き先おみくじ</b><span>地図に出ている場所から1か所を選ぶ。最初の画面では、全部の場所から選ぶ</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 12.6A6 6 0 1 1 17.5 12.6\"/><path d=\"M5.8 12.6h12.4v6.9a1.6 1.6 0 0 1-1.6 1.6H7.4a1.6 1.6 0 0 1-1.6-1.6z\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"9.4\" r=\"1.4\"/><circle cx=\"13.9\" cy=\"8.1\" r=\"1.4\"/></svg></span><b>おでかけガチャ</b><span>出発の日時・出かける時間・移動・終わり・好みを選ぶと、名所・博物館・公園・商店街・図書館と、ごはん・カフェを組み合わせた日帰りのコースを引く。一度出た場所は入れない。2回目からは、このボタンを押すとすぐに回る。場所ごとに1か所だけ引き直したり、もう出さないようにしたりできる。決めたコースは、1か所ずつ行き方と現在地からの距離を出して案内する</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5\"/></svg></span><b>地図の表示</b><span>背景の地図（航空写真・淡色地図・標準地図）を切り替える。鉄道の路線・駅・バス停・バスの路線（都営バスなど）と公衆トイレは初めから重ねて出していて、押すと消せる（駅・バスの路線・公衆トイレは拡大すると、バス停はさらに拡大すると出る）。バス停を押すと、そこに止まる路線を太い線で出す。バスの路線の線を押すと、その線を通る系統を、始発から終着まで入るように地図を引いて出す</span></li><li><span class=\"c-guide-ic c-cp-gi\"><span class=\"c-cp-p\" aria-hidden=\"true\">P</span></span><b>地域通貨・ポイント還元・商品券</b><span>板橋区民が使える地域通貨・ポイント還元・プレミアム付き商品券のキャンペーンを、実施中→開催予定→利用期間中の順に出す。押すと、使える区・市へ地図を動かして境目を囲み、対象者・申請の流れ・もらえる金額などを全部出す。締切を過ぎたものは自動で隠れる</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.2 17.6h5.6M10.2 20.6h3.6M12 3.4a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v1.6h5.4V16c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.4z\"/></svg></span><b>東京23区の豆知識</b><span>メニューの「東京23区の豆知識」か、地図の区の名前を押すと開く。区ごとの話・23区くらべ・行事・年表・電車ときっぷ・連絡先を見られる。豆知識のある場所は、ピンを押すと、豆知識・行事・近くの老舗・歩いて行ける場所が出る</span></li></ul><p class=\"c-guide-note\">営業時間や料金は、公式ページで確かめてください。</p></div></section><div class=\"c-bar needs-js\"><button type=\"button\" class=\"c-stat\" data-act=\"course\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 21V4.5M5.5 5c4-2 7 2 13 0v8c-6 2-9-2-13 0\"/></svg><span>自分のコース</span><b class=\"c-stat-course\">0</b><span>か所</span></button><button type=\"button\" class=\"c-stat\" data-act=\"gotoindex\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg><span>行った場所</span><b class=\"c-stat-went\">0</b><span>/2675か所</span></button><div class=\"c-textsize\" role=\"group\" aria-label=\"文字の大きさ\"><span class=\"c-textsize-lb\">文字</span><button type=\"button\" data-act=\"text\" data-size=\"1\" aria-pressed=\"true\">標準</button><button type=\"button\" data-act=\"text\" data-size=\"2\" aria-pressed=\"false\">大きく</button></div><button type=\"button\" class=\"c-sharebtn\" data-act=\"sharemap\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"17.5\" cy=\"5.5\" r=\"2.2\"/><circle cx=\"6.5\" cy=\"12\" r=\"2.2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M8.5 10.9l7-4.2M8.5 13.1l7 4.2\"/></svg><span>共有</span></button></div><div class=\"c-sharemenu\" role=\"dialog\" aria-label=\"共有する\" hidden><div class=\"c-sharemenu-head\"><p class=\"c-sharemenu-h\">共有する<span class=\"c-sharemenu-t\"></span></p><button type=\"button\" class=\"c-sharemenu-x\" data-act=\"shareclose\" aria-label=\"閉じる\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg></button></div><div class=\"c-snsgrid\"><a class=\"c-sns c-sns-line\" data-sns=\"line\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>LINE</a><a class=\"c-sns c-sns-x\" data-sns=\"x\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>X</a><a class=\"c-sns c-sns-fb\" data-sns=\"facebook\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Facebook</a><a class=\"c-sns c-sns-th\" data-sns=\"threads\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Threads</a><a class=\"c-sns c-sns-bs\" data-sns=\"bluesky\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Bluesky</a><a class=\"c-sns c-sns-hb\" data-sns=\"hatena\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>はてな<wbr>ブックマーク</a></div><div class=\"c-sharemore\"><button type=\"button\" data-act=\"sharecopy\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"1.6\"/><path d=\"M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5\"/></svg>リンクをコピー</button><button type=\"button\" data-act=\"sharenative\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"17.5\" cy=\"5.5\" r=\"2.2\"/><circle cx=\"6.5\" cy=\"12\" r=\"2.2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M8.5 10.9l7-4.2M8.5 13.1l7 4.2\"/></svg>ほかのアプリ</button></div></div><div class=\"c-stage needs-js\"><div class=\"c-map\" role=\"region\" aria-label=\"スポットと飲食店の地図\"></div><div class=\"c-cross\" aria-hidden=\"true\" hidden></div><div class=\"c-top\"><div class=\"c-purposes\" role=\"group\" aria-label=\"地図を選ぶ\"></div><div class=\"c-searchbox\" hidden><label class=\"c-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg><input type=\"search\" class=\"c-q\" placeholder=\"名前・駅・やりたいことで探す\" aria-label=\"スポットを探す\" autocomplete=\"off\" enterkeyhint=\"search\"></label></div><button type=\"button\" class=\"c-round c-searchbtn\" data-act=\"search\" aria-expanded=\"false\" aria-label=\"名前・駅・やりたいことで探す\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"full\" aria-pressed=\"false\" aria-label=\"地図を大きく表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></button></div><div class=\"c-conds\" role=\"group\" aria-label=\"種類と条件で絞る\"></div><div class=\"c-legend\" role=\"group\" aria-label=\"絞り込みの条件\" hidden></div><div class=\"c-side\"><button type=\"button\" class=\"c-round c-full2\" data-act=\"full\" aria-pressed=\"false\" aria-label=\"地図を大きく表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"locate\" aria-label=\"現在地を表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22\"/></svg></button><button type=\"button\" class=\"c-round c-cpbtn\" data-act=\"camp\" aria-pressed=\"false\" aria-label=\"地域通貨・ポイント還元・商品券のキャンペーン\" title=\"地域通貨・ポイント還元・商品券\"><span class=\"c-cp-p\" aria-hidden=\"true\">P</span></button><button type=\"button\" class=\"c-round c-rtbtn\" data-act=\"rt\" aria-pressed=\"false\" aria-label=\"電車・バスで行く経路を調べる\" title=\"電車・バスで行く\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle class=\"c-gk-bg\" cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 14.2Q8.59 11.09 4.37 9.38Q2.47 8.7 3.7 6.98A11 11 0 0 1 10.37 3.32L12 7.6L13.63 3.32A11 11 0 0 1 20.3 6.98Q21.53 8.7 19.63 9.38Q15.41 11.09 12 14.2z\" fill=\"#2f9e44\" stroke=\"none\"/><path d=\"M12 13.8c.1 2.3-.2 4.4-.8 6.4\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"1.8\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"rings\" aria-pressed=\"false\" aria-label=\"徒歩圏を表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"13.5\" cy=\"4.5\" r=\"1.7\"/><path d=\"M10 20.5l1.8-5.5 2.7 2.6v2.9M9 12.2l1.6-3.6 3 .8 1.7 2.8 2.7 1M11.8 15l-1-4.6\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"omikuji\" aria-label=\"今日の行き先おみくじ\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01\" stroke-width=\"2.6\"/></svg></button><button type=\"button\" class=\"c-round c-gcbtn\" data-act=\"gc\" aria-pressed=\"false\" aria-label=\"おでかけガチャ（時間を入れて日帰りコースを引く）\" title=\"おでかけガチャ\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 12.6A6 6 0 1 1 17.5 12.6\"/><path d=\"M5.8 12.6h12.4v6.9a1.6 1.6 0 0 1-1.6 1.6H7.4a1.6 1.6 0 0 1-1.6-1.6z\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"9.4\" r=\"1.4\"/><circle cx=\"13.9\" cy=\"8.1\" r=\"1.4\"/></svg></button><button type=\"button\" class=\"c-round c-trbtn\" data-act=\"trmenu\" aria-expanded=\"false\" aria-label=\"地図の表示を切り替える（背景の地図・鉄道とバス停・バスの路線・公衆トイレ）\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5\"/></svg></button><button type=\"button\" class=\"c-round c-zoom\" data-act=\"zin\" aria-label=\"拡大\">＋</button><button type=\"button\" class=\"c-round c-zoom\" data-act=\"zout\" aria-label=\"縮小\">−</button></div><div class=\"c-trmenu\" role=\"group\" aria-label=\"地図の表示\" hidden><p class=\"c-trmenu-h\">背景の地図</p><div class=\"c-basemenu\" role=\"group\" aria-label=\"背景の地図\"><button type=\"button\" data-act=\"base\" data-base=\"photo\" aria-pressed=\"true\"><span class=\"c-sw c-sw-photo\"></span>航空写真</button><button type=\"button\" data-act=\"base\" data-base=\"pale\" aria-pressed=\"false\"><span class=\"c-sw c-sw-pale\"></span>淡色地図</button><button type=\"button\" data-act=\"base\" data-base=\"std\" aria-pressed=\"false\"><span class=\"c-sw c-sw-std\"></span>標準地図</button></div><p class=\"c-trmenu-h\">地図に重ねて表示</p><button type=\"button\" data-act=\"tr\" data-k=\"l\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-l\"></span><span class=\"c-trtx\">鉄道の路線</span></button><button type=\"button\" data-act=\"tr\" data-k=\"s\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-s\"></span><span class=\"c-trtx\">駅<small>拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"b\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-b\"></span><span class=\"c-trtx\">バス停<small>さらに拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"bl\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-bl\"></span><span class=\"c-trtx\">バスの路線<small>都営バスなど・拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"w\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-w\"><i class=\"c-wc\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"7.3\" cy=\"4.6\" r=\"2.3\"/><rect x=\"5\" y=\"8\" width=\"4.6\" height=\"12.6\" rx=\"1.6\"/><circle cx=\"16.7\" cy=\"4.6\" r=\"2.3\"/><path d=\"M16.7 7.8L20.6 16h-2.2v4.6H15V16h-2.2z\"/></svg></i></span><span class=\"c-trtx\">公衆トイレ<small>拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"wf\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-wf\"><i class=\"c-wf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.2 9.7A11 11 0 0 1 19.8 9.7\"/><path d=\"M7.05 12.55A7 7 0 0 1 16.95 12.55\"/><path d=\"M9.9 15.4A3 3 0 0 1 14.1 15.4\"/><circle class=\"d\" cx=\"12\" cy=\"17.6\" r=\"1.7\"/></svg></i></span><span class=\"c-trtx\">無料Wi-Fi<small>23区・拡大すると表示</small></span></button><p class=\"c-trmenu-src\">出典：「国土数値情報（<a href=\"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\" target=\"_blank\" rel=\"noopener\">鉄道データ</a>・<a href=\"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-2022.html\" target=\"_blank\" rel=\"noopener\">バス停留所データ</a>）」（国土交通省）を加工して作成。鉄道は2025年度、バス停は2022年度のデータです。</p><p class=\"c-trmenu-src c-bl-src\" hidden></p><p class=\"c-trmenu-src c-wc-src\" hidden></p><p class=\"c-trmenu-src c-wf-src\" hidden></p></div><div class=\"c-ringinfo\" aria-live=\"polite\" hidden></div><div class=\"c-rail\" aria-label=\"地図に出ている場所\"></div><button type=\"button\" class=\"c-round c-scrolldown\" data-act=\"gotoindex\" aria-label=\"地図の下の一覧へ進む\" title=\"下へ進む\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 6v12M6.5 12.5L12 18l5.5-5.5\"/></svg></button><div class=\"c-sheet\" role=\"region\" aria-label=\"選んだ場所の情報\" hidden></div><div class=\"c-taghint\" role=\"status\" hidden><span>暮らす・食べる・出かける・目的別を押すと、その地図の場所が出ます</span><button type=\"button\" data-act=\"taghintx\" aria-label=\"閉じる\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg></button></div><div class=\"c-tut\" hidden><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-block\" hidden></div><div class=\"c-tut-ring\"></div><div class=\"c-tut-pop\" role=\"dialog\" aria-labelledby=\"itbM-tut-t\"><p class=\"c-tut-step\"></p><p class=\"c-tut-text\" id=\"itbM-tut-t\" aria-live=\"polite\"></p><div class=\"c-tut-acts\"><button type=\"button\" class=\"c-tut-skip\" data-act=\"tutskip\">スキップ</button><button type=\"button\" class=\"c-tut-done\" data-act=\"tutdone\" hidden>終わる</button></div></div></div></div><div class=\"c-index needs-js\"><div class=\"c-index-head\"><h3 class=\"c-index-h\">一覧から探す</h3><p class=\"c-index-count\"></p></div><p class=\"c-index-note\">地図と同じ条件で絞り込まれます。町名やエリアを開くと、分類の順に並んでいます。行を押すと、詳しい情報が開きます。</p><p class=\"c-index-empty\" hidden>条件に合う場所が見つかりませんでした。言葉を短くするか、条件を外してください。</p><div class=\"c-groups\"></div></div>";
+  var CFG = {"mapName": "板橋区民のためのシティホットスポットMAP", "wide": true, "groupZoom": true, "meZoomOut": 3, "kyokaUrl": "https://www.city.itabashi.tokyo.jp/kenko/eisei/shokuhin/1051220.html", "attr": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© OpenStreetMap contributors</a>", "syn": [["寿司", "寿司", "すし", "鮨"], ["すし", "すし", "寿司", "鮨"], ["鮨", "鮨", "すし", "寿司"], ["蕎麦", "蕎麦", "そば"], ["そば", "そば", "蕎麦"], ["饂飩", "饂飩", "うどん"], ["拉麺", "拉麺", "ラーメン"], ["焼き肉", "焼き肉", "焼肉"], ["焼肉", "焼肉", "焼き肉"], ["焼き鳥", "焼き鳥", "焼鳥", "やきとり"], ["焼鳥", "焼鳥", "焼き鳥", "やきとり"], ["やきとり", "やきとり", "焼き鳥", "焼鳥"], ["喫茶", "喫茶", "カフェ"], ["カフェ", "カフェ", "喫茶", "珈琲", "コーヒー"], ["コーヒー", "コーヒー", "珈琲", "カフェ", "喫茶"], ["珈琲", "珈琲", "コーヒー", "カフェ", "喫茶"], ["餃子", "餃子", "ぎょうざ", "ギョーザ", "ギョウザ"], ["飲み屋", "飲み屋", "居酒屋", "バー", "スナック"], ["惣菜", "惣菜", "総菜", "そうざい", "デリ"], ["総菜", "総菜", "惣菜", "そうざい"], ["出前", "出前", "配達", "宅配", "デリバリー"], ["宅配", "宅配", "配達", "出前", "デリバリー"], ["デリバリー", "デリバリー", "配達", "宅配", "出前"], ["パスタ", "パスタ", "イタリアン"], ["ピザ", "ピザ", "ピッツァ", "イタリアン"], ["定食", "定食", "食堂"], ["もんじゃ", "もんじゃ", "鉄板焼", "お好み焼"], ["たこ焼", "たこ焼", "タコ焼"], ["美容院", "美容院", "美容室", "美容"], ["ヘアサロン", "ヘアサロン", "美容室", "美容"], ["床屋", "床屋", "理容"], ["散髪", "散髪", "理容", "美容"], ["鍼灸", "鍼灸", "はり", "きゅう"], ["整体", "整体", "マッサージ", "指圧"], ["風呂", "風呂", "銭湯", "浴場", "サウナ"], ["温泉", "温泉", "銭湯", "スパ", "浴場"], ["百貨店", "百貨店", "デパート"], ["デパート", "デパート", "百貨店"], ["祭り", "祭り", "まつり", "祭"], ["まつり", "まつり", "祭り", "祭"], ["コンセント", "コンセント", "電源"], ["電源", "電源", "コンセント"], ["スタバ", "スターバックス"], ["マック", "マクドナルド"], ["マクド", "マクドナルド"], ["ミスド", "ミスタードーナツ"], ["ケンタ", "ケンタッキー"], ["サイゼ", "サイゼリヤ"], ["雨の日", "屋内"], ["夜景", "夜景", "展望"], ["展望台", "展望台", "展望"], ["ペット", "ペット", "犬"], ["お参り", "寺", "神社"], ["初詣", "初詣", "寺", "神社"], ["中華そば", "中華そば", "ラーメン"], ["ラーメン", "ラーメン", "拉麺", "中華そば"], ["公衆浴場", "銭湯", "浴場"], ["お風呂", "銭湯", "浴場", "サウナ"], ["コワーキング", "コワーキング", "学習席", "pc席"], ["ハンバーガー", "ハンバーガー", "バーガー", "マクドナルド", "ゼッテリア", "ロッテリア"], ["バーガー", "バーガー", "マクドナルド", "ゼッテリア", "ロッテリア"], ["バー", "バー"]], "condKeys": ["ドリンクバー", "Wi-Fiあり", "電源あり", "喫煙できる", "駐車場あり"], "purposes": [{"key": "live", "label": "暮らす", "short": "暮らす", "name": "暮らしの施設", "desc": "公園・運動・区の施設・美容・銭湯", "pre": "23区と周辺・", "icon": "home", "color": "#37606f", "cats": ["1", "2", "3", "4", "8", "11", "12", "13", "14"], "kinds": [["g:park", "公園・遊び場", 0, "公園・緑地・庭園・遊び場"], ["g:kids", "児童館・ひろば", 0, "児童館・児童センター・区民ひろば"], ["g:sport", "運動", 0, "体育館・プール・グラウンド・ジム"], ["g:ku", "区の施設", 0, "図書館・集会室・ホール・区役所など"], ["l:shop", "商店街", 0, "商店街・商店通り"], ["g:beauty", "美容・マッサージ", 0, "美容室・理容室・ネイル・エステ・マッサージ・整体・接骨院（板橋区）"], ["g:bath", "銭湯・サウナ", 0, "銭湯・サウナ・スーパー銭湯など（板橋区。ほかの区は、知られた銭湯だけ）"]], "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}, "sub": {"g:park": [["l:park", "公園", 0, "公園"], ["l:green", "緑地・庭園・農園", 0, "緑地・庭園・霊園・区民農園"], ["l:play", "遊び場", 0, "ボール遊び広場・児童遊園・校庭開放など"]], "g:kids": [["l:jidokan", "児童館", 0, "児童館・児童センター"], ["l:hiroba", "区民ひろば", 0, "豊島区の区民ひろば（地域の交流施設）"]], "g:sport": [["l:pool", "体育館・プール", 0, "区や市の体育館・温水プール"], ["l:field", "グラウンド・コート", 0, "野球場・テニスコート・運動場・陸上競技場など"], ["l:gym", "ジム", 0, "民間ジム・24時間ジム・総合スポーツクラブ・女性専用ジム・ゴルフ練習場・クライミングジム"], ["l:studio", "パーソナル・ヨガ・格闘技", 0, "パーソナルジム・ヨガ・ピラティス・格闘技ジム"]], "g:ku": [["l:library", "図書館・学び", 0, "図書館・生涯学習センター"], ["l:meeting", "集会室・会議室", 0, "地域センター・公民館・区民館・区民センターなど"], ["l:hall", "ホール", 0, "ホール・文化会館"], ["l:gov", "手続き・相談", 0, "区役所・区民事務所・健康福祉センターなど"]], "g:beauty": [["l:biyo", "美容室", 0, "美容室・ヘアサロン・まつげエクステなど（区の一覧の美容所と、いたばしPayの加盟店）"], ["l:riyo", "理容室", 0, "床屋・バーバー（区の一覧の理容所と、いたばしPayの加盟店）"], ["l:nail", "ネイル・エステ", 0, "ネイル・エステ・脱毛・よもぎ蒸しなど（いたばしPayの加盟店）"], ["l:massage", "マッサージ・指圧", 0, "マッサージ・指圧・はり・きゅうの施術所（区の割引券を使える所と、いたばしPayの加盟店）"], ["l:seitai", "整体・接骨院", 0, "整体・もみほぐし・リラクゼーションと、接骨院・整骨院（いたばしPayの加盟店）"]], "g:bath": [["l:sento", "銭湯", 0, "銭湯（区の一覧の普通公衆浴場）"], ["l:sauna", "サウナ・スパ", 0, "サウナ・スーパー銭湯・スパなど（区の一覧のその他の公衆浴場）"]]}, "conds": [], "condMax": 7, "lkind": true, "xname": "^(公衆電話|観光案内標識)のWi-Fi"}, {"key": "food", "label": "食べる", "short": "食べる", "name": "飲食店", "desc": "居酒屋・和食・中華・カフェ", "pre": "板橋と周辺・", "icon": "cutlery", "color": "#d9480f", "cats": ["101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"], "kinds": [["g:nomu", "居酒屋・バー", 0, "居酒屋・焼き鳥・大衆酒場・バー"], ["g:wa", "和食・そば", 0, "和食・すし・そば・うどん"], ["g:chu", "中華・ラーメン", 0, "中華料理・餃子・ラーメン"], ["g:yo", "焼肉・洋食・アジア", 0, "焼肉・韓国・洋食・イタリアン・カレー・エスニック"], ["g:tei", "定食・ファストフード", 0, "ファミレス・食堂・牛丼・バーガー"], ["g:cafe", "カフェ・甘いもの", 0, "カフェ・パン・スイーツ"], ["g:motte", "持ち帰り・その他", 0, "弁当・惣菜・出前と、店名で料理がわからない店"]], "conds": ["deal", "togo", "wkend", "morning", "late", "kidsmenu"], "co": 1, "unit": "店", "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}, "sub": {"g:nomu": [["f:izakaya", "居酒屋", 0, "居酒屋・小料理"], ["f:yakitori", "焼き鳥・もつ", 0, "焼き鳥・もつ焼き・串焼き"], ["f:taishu", "大衆酒場・立ち飲み", 0, "大衆酒場・立ち飲み"], ["f:bar", "バー・スナック", 0, "バー・スナック・ラウンジ・ビールの店"]], "g:wa": [["f:washoku", "和食・すし", 0, "和食・すし・天ぷら・お好み焼き"], ["f:soba", "そば・うどん", 0, "そば・うどん"]], "g:chu": [["f:chuka", "中華", 0, "中華料理・餃子"], ["f:ramen", "ラーメン", 0, "ラーメン"]], "g:yo": [["f:yakiniku", "焼肉・韓国", 0, "焼肉・ホルモン・ステーキ・韓国料理"], ["f:yoshoku", "洋食・イタリアン", 0, "洋食・イタリアン・フレンチ"], ["f:asia", "アジア・カレー", 0, "カレー・インド・タイ・ベトナムなど"]], "g:tei": [["f:famires", "ファミレス・食堂", 0, "ファミリーレストラン・食堂・定食"], ["f:fast", "牛丼・バーガー", 0, "牛丼・ハンバーガー・フライドチキンなど"]], "g:cafe": [["f:cafe", "カフェ・喫茶", 0, "カフェ・喫茶店"], ["f:pan", "パン", 0, "パン屋・ベーカリー"], ["f:sweets", "スイーツ", 0, "ケーキ・和菓子・アイス・クレープなど"]], "g:motte": [["f:bento", "弁当・惣菜", 0, "弁当・惣菜・唐揚げなどの持ち帰りの店"], ["f:delivery", "配達・出前", 0, "出前・宅配・仕出し・高齢者向けの配食"], ["f:etc", "その他", 0, "店名で料理がわからない店など"]]}, "condMax": 7}, {"key": "out", "label": "出かける", "short": "出かける", "name": "お出かけ先", "desc": "寺社・史跡・博物館・庭園・買い物", "pre": "23区・", "icon": "camera", "color": "#7b1fa2", "cats": ["5", "6", "7", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"], "tags": ["観光:寺社", "観光:史跡・文化財", "観光:博物館・美術館", "観光:庭園・公園", "観光:名所", "観光:動物園・水族館・植物園", "観光:遊園地・テーマパーク", "観光:展望・タワー", "観光:買い物", "観光:ホテル"], "kinds": [["g:tera", "寺・教会など", 0, "寺・不動・観音・教会・モスクなど"], ["o:jinja", "神社", 0, "神社・稲荷・八幡など"], ["o:shiseki", "史跡・文化財", 0, "古い建物・遺跡・石碑・名木など"], ["g:museum", "博物館・記念館", 0, "博物館・科学館・記念館・資料館"], ["o:art", "美術館", 0, "美術館・ギャラリー"], ["g:nature", "庭園・公園・動物園", 0, "庭園・公園・霊園・動物園・水族館・植物園"], ["g:town", "街・劇場・遊園地", 0, "名所・市場・劇場・展望台・遊園地・ホテル"], ["g:shop", "買い物・商店街", 0, "商店街・横丁・商業施設・百貨店・老舗の店"]], "view": {"b": [[35.58, 139.64], [35.79, 139.88]], "zmax": 12}, "sub": {"g:tera": [["o:tera", "寺", 0, "寺・不動・観音など"], ["o:church", "教会・モスクなど", 0, "教会・モスク・廟など"]], "g:museum": [["o:museum", "博物館・科学館", 0, "博物館・科学館・展示館"], ["o:memo", "記念館・資料館", 0, "記念館・資料館・郷土資料館・展示コーナー"]], "g:nature": [["o:garden", "庭園・公園", 0, "庭園・公園・霊園"], ["o:zoo", "動物園・水族館・植物園", 0, "動物園・水族館・植物園"]], "g:town": [["o:town", "街・名所", 0, "名所・市場・観光案内所"], ["o:theater", "劇場・ホール", 0, "劇場・寄席・ホール・国技館"], ["o:tower", "展望・タワー", 0, "展望台・タワー"], ["o:amuse", "遊園地・テーマパーク", 0, "遊園地・テーマパーク"], ["o:hotel", "ホテル・旅館", 0, "歴史のあるホテル・旅館など"]], "g:shop": [["o:street", "商店街・横丁", 0, "商店街・横丁・問屋街・市場の通り"], ["o:mall", "商業施設・百貨店", 0, "商業施設・百貨店・複合施設"], ["o:shinise", "老舗の店", 0, "創業の古い店（そば・洋食・和菓子・道具など）"]]}, "condMax": 6, "conds": ["mame"]}, {"key": "stay", "label": "目的別", "short": "目的別", "name": "目的別の場所", "desc": "PC作業・雨の日・子ども・花・祭り", "pre": "23区と周辺・", "icon": "target", "color": "#0e7490", "cats": [], "cross": 1, "kinds": [["q:study", "PC作業・自習", 0, "学習席・PC席のある場所、無料Wi-Fiが使える施設、Wi-Fiや電源がある飲食店（飲食店は、わかる店だけ）"], ["q:rain", "雨の日に過ごす", 0, "屋内で過ごせる場所（区役所などの窓口、予約して借りる集会室は除く）"], ["q:kids", "子どもと遊ぶ", 0, "子連れ向けの場所と、児童館・子育てひろば・児童遊園"], ["q:season", "花・紅葉を見る", 0, "梅・桜・ツツジ・バラ・アジサイ・紅葉などの名所"], ["q:ev", "祭り・行事", 0, "祭り・縁日・市・花火・花の行事などがある場所（時期は例年の目安）"], ["q:walk", "散歩・体を動かす", 0, "公園・緑地・庭園と、体育館・プール・グラウンド・ジム"], ["q:night", "夜に過ごす", 0, "夜21時以降も開いている施設と、深夜営業の飲食店（わかる所だけ）"]], "sub": {"q:season": [["q:snow", "見頃が近い", 0, "今月か来月に見頃を迎える花や紅葉のある場所（時期は例年の目安）"], ["t:季節:梅", "梅", 0, "梅の名所"], ["t:季節:桜", "桜", 0, "桜の名所"], ["t:季節:ツツジ", "ツツジ", 0, "ツツジの名所"], ["t:季節:バラ", "バラ", 0, "バラの名所"], ["t:季節:アジサイ", "アジサイ", 0, "アジサイの名所"], ["t:季節:紅葉", "紅葉", 0, "紅葉の名所"]], "q:ev": [["q:evnow", "今月・来月の行事", 0, "今月か来月に行事がある場所（時期は例年の目安）"], ["q:evmon", "毎月ある市", 0, "骨董市・手作り市など、毎月ある市の場所"]]}, "conds": ["free", "pub", "wifi", "park", "drink", "smoke"], "condMax": 6, "view": {"b": [[35.737, 139.615], [35.795, 139.745]], "zmin": 12}}], "tutPurp": "food", "tutCond": "togo", "condMax": 5, "tutKind": "g:chu", "kgroups": {"g:park": {"any": ["l:park", "l:green", "l:play"]}, "g:kids": {"any": ["l:jidokan", "l:hiroba"]}, "g:sport": {"any": ["l:pool", "l:field", "l:gym", "l:studio"]}, "g:ku": {"any": ["l:library", "l:meeting", "l:hall", "l:gov"]}, "g:beauty": {"any": ["l:biyo", "l:riyo", "l:nail", "l:massage", "l:seitai"]}, "g:bath": {"any": ["l:sento", "l:sauna"]}, "g:nomu": {"any": ["f:izakaya", "f:yakitori", "f:taishu", "f:bar"]}, "g:wa": {"any": ["f:washoku", "f:soba"]}, "g:chu": {"any": ["f:chuka", "f:ramen"]}, "g:yo": {"any": ["f:yakiniku", "f:yoshoku", "f:asia"]}, "g:tei": {"any": ["f:famires", "f:fast"]}, "g:cafe": {"any": ["f:cafe", "f:pan", "f:sweets"]}, "g:motte": {"any": ["f:bento", "f:delivery", "f:etc"]}, "g:tera": {"any": ["o:tera", "o:church"]}, "g:museum": {"any": ["o:museum", "o:memo"]}, "g:nature": {"any": ["o:garden", "o:zoo"]}, "g:town": {"any": ["o:town", "o:theater", "o:tower", "o:amuse", "o:hotel"]}, "g:shop": {"any": ["o:street", "o:mall", "o:shinise"]}}, "cgroups": [{"name": "自然", "color": "#2f7d3b", "cats": ["1", "6", "24", "25"]}, {"name": "文化", "color": "#7b1fa2", "cats": ["5", "7", "21", "22", "23", "26", "27", "28", "29", "30"]}, {"name": "体を動かす", "color": "#1565c0", "cats": ["2"]}, {"name": "暮らし", "color": "#56707c", "cats": ["3", "8", "11", "12"]}, {"name": "子ども", "color": "#c2185b", "cats": ["4"]}], "caticon": {"21": "torii", "22": "monument", "26": "tower", "27": "ferris", "28": "camera"}, "subicon": {"7-1": "tower", "7-2": "ferris", "7-3": "torii", "7-4": "monument"}, "oldpurp": {"play": ["live", "g:park"], "sport": ["live", "g:sport"], "book": ["live", "l:library"], "kids": ["live", "g:kids"], "room": ["live", "g:ku"], "shop": ["live", "l:shop"], "wifi": ["live", ""], "see": ["out", ""], "kanko": ["out", ""]}, "oldkind": {"c:1": "g:park", "s:4-1": "g:kids", "c:3": "l:library", "s:8-2": "l:library", "c:2": "g:sport", "s:8-1": "g:ku", "s:8-3": "l:green", "s:4-2": "l:meeting", "c:11": "l:shop", "c:12": "l:gov", "t:観光:史跡・文化財": "o:shiseki", "t:観光:名所": "g:town", "s:7-4": "o:shiseki", "t:観光:博物館・美術館": "g:museum", "c:5": "g:museum", "t:観光:庭園・公園": "o:garden", "t:観光:動物園・水族館・植物園": "o:zoo", "c:6": "o:zoo", "t:観光:展望・タワー": "o:tower", "t:観光:遊園地・テーマパーク": "o:amuse", "s:7-1": "o:tower", "s:7-2": "o:amuse", "s:1-1": "g:park", "s:1-2": "l:play", "s:2-1": "l:pool", "s:2-2": "l:field", "s:2-3": "l:gym", "s:2-4": "l:gym", "s:2-5": "l:gym", "s:2-6": "l:studio", "s:2-7": "l:gym", "s:2-8": "l:studio", "s:2-9": "l:studio", "s:2-10": "l:field", "s:11-1": "l:shop", "s:11-2": "l:shop", "s:11-5": "l:shop", "g:izakaya": "g:nomu", "g:chuka": "f:chuka", "g:bento": "g:motte", "g:other": "f:etc", "c:101": "g:nomu", "s:101-1": "f:bar", "s:101-2": "f:izakaya", "c:102": "f:washoku", "s:102-1": "f:washoku", "c:103": "f:soba", "s:103-1": "f:soba", "c:104": "f:ramen", "s:104-1": "f:ramen", "c:105": "f:chuka", "s:105-1": "f:chuka", "c:106": "f:yakiniku", "s:106-1": "f:yakiniku", "c:107": "f:yoshoku", "s:107-1": "f:yoshoku", "s:107-2": "f:yoshoku", "c:108": "f:asia", "s:108-1": "f:asia", "s:108-2": "f:asia", "c:109": "f:washoku", "s:109-1": "f:washoku", "s:110-1": "f:fast", "s:110-2": "f:famires", "c:111": "f:cafe", "s:111-1": "f:cafe", "c:112": "g:motte", "s:112-7": "f:delivery", "s:112-8": "f:delivery", "s:112-9": "f:delivery", "c:113": "f:etc", "s:113-1": "f:etc", "s:112-1": "f:bento", "s:112-2": "f:bento", "s:112-3": "f:bento", "s:112-4": "f:bento", "s:112-5": "f:bento", "s:112-6": "f:bento", "g:learn": "l:library", "g:shop": "l:shop", "g:gov": "l:gov", "g:shiseki": "o:shiseki", "g:garden": "o:garden", "g:zoo": "o:zoo", "g:view": "g:town", "g:room": "g:ku", "g:fun": "g:town"}, "fscene": {"g:park": {"color": "#2e7d32", "shape": "park"}, "g:kids": {"color": "#d81b60", "shape": "jidokan"}, "g:sport": {"color": "#1e88e5", "shape": "gym"}, "g:ku": {"color": "#6a3fb5", "shape": "gov"}, "l:shop": {"color": "#ef6c00", "shape": "shop"}, "g:beauty": {"color": "#00897b", "shape": "biyo"}, "g:bath": {"color": "#c62828", "shape": "sento"}, "g:nomu": {"color": "#c62828", "shape": "izakaya"}, "g:wa": {"color": "#1565c0", "shape": "washoku"}, "g:chu": {"color": "#ef6c00", "shape": "ramen"}, "g:yo": {"color": "#ad1457", "shape": "yakiniku"}, "g:tei": {"color": "#6a1b9a", "shape": "famires"}, "g:cafe": {"color": "#6d4c41", "shape": "cafe"}, "g:motte": {"color": "#00897b", "shape": "bento"}, "f:etc": {"color": "#00897b", "shape": "etc"}, "g:tera": {"color": "#5d4037", "shape": "tera"}, "o:jinja": {"color": "#d84315", "shape": "jinja"}, "o:shiseki": {"color": "#827717", "shape": "shiseki"}, "g:museum": {"color": "#6a1b9a", "shape": "museum"}, "o:art": {"color": "#c2185b", "shape": "art"}, "g:nature": {"color": "#2e7d32", "shape": "garden"}, "g:town": {"color": "#1565c0", "shape": "town"}, "g:shop": {"color": "#00838f", "shape": "mall"}}, "fparent": {"l:park": "g:park", "l:green": "g:park", "l:play": "g:park", "l:jidokan": "g:kids", "l:hiroba": "g:kids", "l:pool": "g:sport", "l:field": "g:sport", "l:gym": "g:sport", "l:studio": "g:sport", "l:library": "g:ku", "l:meeting": "g:ku", "l:hall": "g:ku", "l:gov": "g:ku", "l:biyo": "g:beauty", "l:riyo": "g:beauty", "l:massage": "g:beauty", "l:sento": "g:bath", "l:sauna": "g:bath", "f:izakaya": "g:nomu", "f:yakitori": "g:nomu", "f:taishu": "g:nomu", "f:bar": "g:nomu", "f:washoku": "g:wa", "f:soba": "g:wa", "f:chuka": "g:chu", "f:ramen": "g:chu", "f:yakiniku": "g:yo", "f:yoshoku": "g:yo", "f:asia": "g:yo", "f:famires": "g:tei", "f:fast": "g:tei", "f:cafe": "g:cafe", "f:pan": "g:cafe", "f:sweets": "g:cafe", "f:bento": "g:motte", "f:delivery": "g:motte", "f:etc": "g:motte", "o:tera": "g:tera", "o:church": "g:tera", "o:museum": "g:museum", "o:memo": "g:museum", "o:garden": "g:nature", "o:zoo": "g:nature", "o:town": "g:town", "o:theater": "g:town", "o:tower": "g:town", "o:amuse": "g:town", "l:nail": "g:beauty", "l:seitai": "g:beauty", "o:hotel": "g:town", "o:street": "g:shop", "o:mall": "g:shop", "o:shinise": "g:shop"}, "fcatcol": {"101": "#c62828", "102": "#1565c0", "103": "#1565c0", "104": "#ef6c00", "105": "#ef6c00", "106": "#ad1457", "107": "#ad1457", "108": "#ad1457", "109": "#1565c0", "110": "#6a1b9a", "111": "#6d4c41", "112": "#00897b", "113": "#00897b"}, "lcatcol": {"1": "#2e7d32", "2": "#1e88e5", "3": "#6a3fb5", "4": "#d81b60", "8": "#6a3fb5", "11": "#ef6c00", "12": "#6a3fb5", "13": "#00897b", "14": "#c62828"}, "ocatcol": {"21": "#d84315", "7": "#d84315", "22": "#827717", "23": "#6a1b9a", "5": "#6a1b9a", "24": "#2e7d32", "25": "#2e7d32", "6": "#2e7d32", "28": "#1565c0", "26": "#1565c0", "27": "#1565c0", "29": "#00838f", "30": "#1565c0"}, "deals": {"checked": "2026-12-01", "items": [{"b": "丸亀製麺", "m": "丸亀製麺", "n": "釜揚げうどんの日", "r": "毎月1日（1月1日を除く）", "md": [1], "x": ["01-01"], "t": "釜揚げうどんが半額（店内飲食のみ）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2136655.html", "s": "グルメ Watch（2026年8月31日）"}, {"b": "ピザハット", "m": "ピザハット", "n": "ハットの日", "r": "毎月8日・9日・10日", "md": [8, 9, 10], "t": "持ち帰りで、対象のMサイズピザが810円から（一部の店を除く）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2154049.html", "s": "グルメ Watch（2026年11月6日）"}, {"b": "築地銀だこ", "m": "築地銀だこ", "n": "8のつく日", "r": "毎月8日・18日・28日", "md": [8, 18, 28], "t": "銀だこスタンプカードのスタンプが2倍", "u": "https://gourmet.watch.impress.co.jp/docs/news/2152492.html", "s": "グルメ Watch（2026年10月30日）"}, {"b": "ケンタッキーフライドチキン", "m": "ケンタッキー|KFC", "n": "とりの日", "r": "毎月28日", "md": [28], "t": "「とりの日パック」（オリジナルチキン4ピースとナゲット5ピース）を、単品で買うより安く販売（デリバリーは対象外）", "u": "https://gourmet.watch.impress.co.jp/docs/news/2149422.html", "s": "グルメ Watch（2026年10月20日）"}, {"b": "いきなり！ステーキ", "m": "いきなり！?\\s*ステーキ", "n": "肉の日", "r": "毎月29日", "md": [29], "t": "食事1回で、2回分の肉マネークーポン（公式アプリの肉マイレージ会員、値引き後の会計500円以上）", "u": "https://www.hokkaido-np.co.jp/article/1362565/", "s": "ペッパーフードサービスの発表（2026年9月）"}, {"b": "ドミノ・ピザ", "m": "ドミノ", "n": "Black Fridayドミノ・スロット", "r": "2026年11月20日〜12月6日", "from": "2026-11-20", "to": "2026-12-06", "t": "ハズレなしのスロットで、その場でクーポンが当たる（1日3回まで、一部の店を除く）", "u": "https://resemom.jp/release/prtimes/20261119/231053.html", "s": "ドミノ・ピザ ジャパンの発表（2026年11月19日）"}]}, "qicon": {"q:study": "laptop", "q:rain": "umbrella", "q:kids": "stroller", "q:season": "flower", "q:walk": "walk", "q:night": "moon", "q:snow": "flower", "q:ev": "lantern", "q:evnow": "lantern", "q:evmon": "lantern"}};
+  var SKELETON = "<section class=\"c-guide needs-js\" aria-labelledby=\"itbM-guide-h\"><div class=\"c-guide-head\"><h3 class=\"c-guide-h\" id=\"itbM-guide-h\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5.5M12 7.8v.01\"/></svg>板橋区民のためのシティホットスポットMAPの使い方</h3><button type=\"button\" class=\"c-guide-tg\" data-act=\"guide\" aria-expanded=\"true\" aria-controls=\"itbM-guide-b\"><span>閉じる</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div><div class=\"c-guide-body\" id=\"itbM-guide-b\"><p class=\"c-guide-lead\">23区と周辺の暮らしの施設、板橋と周辺の飲食店、23区のお出かけ先を、1つの地図と一覧から探せます。</p><ol class=\"c-guide-steps\"><li><span class=\"c-guide-n\">1</span><b>探す</b><span class=\"c-guide-d\">暮らす・食べる・出かける・目的別を選び、種類や条件で絞る</span></li><li><span class=\"c-guide-n\">2</span><b>見る</b><span class=\"c-guide-d\">ピンか一覧で詳しい情報</span></li><li><span class=\"c-guide-n\">3</span><b>残す・送る</b><span class=\"c-guide-d\">コースにまとめて共有</span></li></ol><div class=\"c-guide-row\"><button type=\"button\" class=\"c-guide-try\" data-act=\"tutorial\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.5 5.8v12.4l9.8-6.2z\"/></svg><span class=\"c-guide-try-t\">30秒で試す</span></button><button type=\"button\" class=\"c-guide-more\" data-act=\"guidebtns\" aria-expanded=\"false\" aria-controls=\"itbM-guide-l\">地図のボタンの説明<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div><ul class=\"c-guide-list\" id=\"itbM-guide-l\" hidden><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 3.5v5.5a2 2 0 0 0 2 2v9.5M11 3.5V9a2 2 0 0 1-2 2M9 3.5v5\"/><path d=\"M17.5 20.5v-17c-2.2 1.6-3.2 4.2-3.2 7.2v3.3h3.2\"/></svg></span><b>地図</b><span>検索欄の下の段の「暮らす・食べる・出かける・目的別」から選ぶ（開いたときは「食べる」）。選んだ地図の場所だけが出る。別の地図を押すと入れ替わり、同じものをもう一度押すと最初の画面（おすすめの場所だけ）に戻る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5\"/></svg></span><b>種類</b><span>地図を選ぶと、地図の上（地図のボタンの下）に出る段。最初は全部の種類のピンが出ていて、押すたびにその種類のピンを隠す・出す。長押しすると、押した種類だけを出す。「すべて」で全部を隠す・全部を出す。1つだけ出しているときは、2段目に施設や料理（ジム・ラーメン・神社など）が出て、さらに絞れる</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg></span><b>条件</b><span>種類の下の段。無料・Wi-Fi・テイクアウトなどの条件とエリアで絞る。条件は1つずつ選ぶ。数字は当てはまる件数。PC作業・雨の日・子ども・花・祭り・夜などは、目的別の種類から選ぶ</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg></span><b>検索</b><span>いちばん上の検索欄に、名前・駅・やりたいことを入れて探す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></span><b>ピンの見分け方</b><span>金色の縁は「おすすめ」の場所で、写真があれば写真で出る。暮らすのピンは施設の形（公園は木、児童館は家、ジムはダンベル、図書館は本など）で、色は種類（公園・緑、子ども、運動、図書館や区の施設、商店街、美容・マッサージ、銭湯・サウナなど）ごと。飲食店のピンは料理の形（提灯・串・ジョッキ・丼・カップなど）で、色は場面（飲む・ごはん・麺と軽食・カフェと甘いもの・持ち帰りと配達）ごと。出かけるのピンは名所の形（寺は本堂、神社は鳥居、美術館は額縁、庭園は松など）で、色は種類（寺社、史跡・文化財、博物館・美術館、自然、街・劇場・遊園地・ホテル、買い物・商店街）ごと。おすすめの写真のピンは、四角が区・都・国などの施設、丸がほかの場所。広く見ているときは、おすすめと主な場所（区の主な施設、写真のある観光地、飲食店など）だけが出て、拡大するか絞り込むと小さな場所も出る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.7 13.2a7.6 7.6 0 1 0 1.9-6.3L4.4 9.2M4.4 4.9v4.3h4.3M12 8.1v4.2l2.9 1.7\"/></svg></span><b>場所のくわしい情報</b><span>ピンを押すと出る。「ストリートビュー」は、場所の前の道の景色をGoogleマップで開く。「空から今と昔」は、1936年ごろからの空中写真を、いまの写真と左右に並べて見くらべる。板橋区の施設・公園などには、バリアフリーと子連れの設備も出る</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></span><b>メニュー</b><span>検索欄の左の三本線。自分のコース・行った場所・一覧・文字の大きさ・共有・使い方と、ブログの記事に戻るボタン</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22\"/></svg></span><b>現在地</b><span>いまいる場所と向きを地図に出す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle class=\"c-gk-bg\" cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 14.2Q8.59 11.09 4.37 9.38Q2.47 8.7 3.7 6.98A11 11 0 0 1 10.37 3.32L12 7.6L13.63 3.32A11 11 0 0 1 20.3 6.98Q21.53 8.7 19.63 9.38Q15.41 11.09 12 14.2z\" fill=\"#2f9e44\" stroke=\"none\"/><path d=\"M12 13.8c.1 2.3-.2 4.4-.8 6.4\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"1.8\"/></svg></span><b>電車・バスで行く</b><span>都営交通（都営地下鉄・都バス・東京さくらトラム・日暮里・舎人ライナー）だけで行く経路と時刻を時刻表から調べるか、JR・私鉄・地下鉄・バスのすべてで行く経路と所要時間の目安を調べる。画面の上で切り替える。場所の詳しい情報にある「都営で行く」「電車・バスで行く」からも使える</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"13.5\" cy=\"4.5\" r=\"1.7\"/><path d=\"M10 20.5l1.8-5.5 2.7 2.6v2.9M9 12.2l1.6-3.6 3 .8 1.7 2.8 2.7 1M11.8 15l-1-4.6\"/></svg></span><b>徒歩圏</b><span>選んだ場所や現在地から、徒歩5・10・20分の範囲を出す</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01\" stroke-width=\"2.6\"/></svg></span><b>行き先おみくじ</b><span>地図に出ている場所から1か所を選ぶ。おすすめの場所だけの画面では、おすすめから選ぶ</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 12.6A6 6 0 1 1 17.5 12.6\"/><path d=\"M5.8 12.6h12.4v6.9a1.6 1.6 0 0 1-1.6 1.6H7.4a1.6 1.6 0 0 1-1.6-1.6z\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"9.4\" r=\"1.4\"/><circle cx=\"13.9\" cy=\"8.1\" r=\"1.4\"/></svg></span><b>おでかけガチャ</b><span>出発の日時・出かける時間・移動・終わり・好みを選ぶと、名所・博物館・公園・商店街・図書館と、ごはん・カフェを組み合わせた日帰りのコースを引く。一度出た場所は入れない。2回目からは、このボタンを押すとすぐに回る。場所ごとに1か所だけ引き直したり、もう出さないようにしたりできる。決めたコースは、1か所ずつ行き方と現在地からの距離を出して案内する</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5\"/></svg></span><b>地図の表示</b><span>背景の地図（航空写真・淡色地図・標準地図）を切り替える。鉄道の路線・駅・バス停・バスの路線（都営バスなど）・公衆トイレ・無料Wi-Fiは初めから重ねて出していて、押すと消せる（駅・バスの路線・公衆トイレ・無料Wi-Fiは拡大すると、バス停はさらに拡大すると出る）。バス停を押すと、そこに止まる路線を太い線で出す。バスの路線の線を押すと、その線を通る系統を、始発から終着まで入るように地図を引いて出す</span></li><li><span class=\"c-guide-ic c-cp-gi\"><span class=\"c-cp-p\" aria-hidden=\"true\">P</span></span><b>地域通貨・ポイント還元・商品券</b><span>板橋区民が使える地域通貨・ポイント還元・プレミアム付き商品券のキャンペーンを、実施中→開催予定→利用期間中の順に出す。押すと、使える区・市へ地図を動かして境目を囲み、対象者・申請の流れ・もらえる金額などを全部出す。締切を過ぎたものは自動で隠れる</span></li><li><span class=\"c-guide-ic\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.2 17.6h5.6M10.2 20.6h3.6M12 3.4a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v1.6h5.4V16c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.4z\"/></svg></span><b>東京23区の豆知識</b><span>メニューの「東京23区の豆知識」か、地図の区の名前を押すと開く。区ごとの話・23区くらべ・行事・年表・電車ときっぷ・連絡先を見られる。豆知識のある場所は、ピンを押すと、豆知識・行事・近くの老舗・歩いて行ける場所が出る</span></li></ul><p class=\"c-guide-note\">営業時間や料金は、公式ページで確かめてください。</p></div></section><div class=\"c-bar needs-js\"><button type=\"button\" class=\"c-stat\" data-act=\"course\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 21V4.5M5.5 5c4-2 7 2 13 0v8c-6 2-9-2-13 0\"/></svg><span>自分のコース</span><b class=\"c-stat-course\">0</b><span>か所</span></button><button type=\"button\" class=\"c-stat\" data-act=\"gotoindex\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg><span>行った場所</span><b class=\"c-stat-went\">0</b><span>/2675か所</span></button><div class=\"c-textsize\" role=\"group\" aria-label=\"文字の大きさ\"><span class=\"c-textsize-lb\">文字</span><button type=\"button\" data-act=\"text\" data-size=\"1\" aria-pressed=\"true\">標準</button><button type=\"button\" data-act=\"text\" data-size=\"2\" aria-pressed=\"false\">大きく</button></div><button type=\"button\" class=\"c-sharebtn\" data-act=\"sharemap\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"17.5\" cy=\"5.5\" r=\"2.2\"/><circle cx=\"6.5\" cy=\"12\" r=\"2.2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M8.5 10.9l7-4.2M8.5 13.1l7 4.2\"/></svg><span>共有</span></button></div><div class=\"c-sharemenu\" role=\"dialog\" aria-label=\"共有する\" hidden><div class=\"c-sharemenu-head\"><p class=\"c-sharemenu-h\">共有する<span class=\"c-sharemenu-t\"></span></p><button type=\"button\" class=\"c-sharemenu-x\" data-act=\"shareclose\" aria-label=\"閉じる\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg></button></div><div class=\"c-snsgrid\"><a class=\"c-sns c-sns-line\" data-sns=\"line\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>LINE</a><a class=\"c-sns c-sns-x\" data-sns=\"x\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>X</a><a class=\"c-sns c-sns-fb\" data-sns=\"facebook\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Facebook</a><a class=\"c-sns c-sns-th\" data-sns=\"threads\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Threads</a><a class=\"c-sns c-sns-bs\" data-sns=\"bluesky\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>Bluesky</a><a class=\"c-sns c-sns-hb\" data-sns=\"hatena\" href=\"#\" target=\"_blank\" rel=\"noopener\"><span class=\"c-sns-dot\"></span>はてな<wbr>ブックマーク</a></div><div class=\"c-sharemore\"><button type=\"button\" data-act=\"sharecopy\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"1.6\"/><path d=\"M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5\"/></svg>リンクをコピー</button><button type=\"button\" data-act=\"sharenative\" hidden><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"17.5\" cy=\"5.5\" r=\"2.2\"/><circle cx=\"6.5\" cy=\"12\" r=\"2.2\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"2.2\"/><path d=\"M8.5 10.9l7-4.2M8.5 13.1l7 4.2\"/></svg>ほかのアプリ</button></div></div><div class=\"c-stage needs-js\"><div class=\"c-map\" role=\"region\" aria-label=\"スポットと飲食店の地図\"></div><div class=\"c-cross\" aria-hidden=\"true\" hidden></div><div class=\"c-top\"><div class=\"c-purposes\" role=\"group\" aria-label=\"地図を選ぶ\"></div><div class=\"c-searchbox\" hidden><label class=\"c-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg><input type=\"search\" class=\"c-q\" placeholder=\"名前・駅・やりたいことで探す\" aria-label=\"スポットを探す\" autocomplete=\"off\" enterkeyhint=\"search\"></label></div><button type=\"button\" class=\"c-round c-searchbtn\" data-act=\"search\" aria-expanded=\"false\" aria-label=\"名前・駅・やりたいことで探す\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"full\" aria-pressed=\"false\" aria-label=\"地図を大きく表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></button></div><div class=\"c-conds\" role=\"group\" aria-label=\"種類と条件で絞る\"></div><div class=\"c-legend\" role=\"group\" aria-label=\"絞り込みの条件\" hidden></div><div class=\"c-side\"><button type=\"button\" class=\"c-round c-full2\" data-act=\"full\" aria-pressed=\"false\" aria-label=\"地図を大きく表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"locate\" aria-label=\"現在地を表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"12\" cy=\"12\" r=\"7.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22\"/></svg></button><button type=\"button\" class=\"c-round c-cpbtn\" data-act=\"camp\" aria-pressed=\"false\" aria-label=\"地域通貨・ポイント還元・商品券のキャンペーン\" title=\"地域通貨・ポイント還元・商品券\"><span class=\"c-cp-p\" aria-hidden=\"true\">P</span></button><button type=\"button\" class=\"c-round c-rtbtn\" data-act=\"rt\" aria-pressed=\"false\" aria-label=\"電車・バスで行く経路を調べる\" title=\"電車・バスで行く\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle class=\"c-gk-bg\" cx=\"12\" cy=\"12\" r=\"11.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 14.2Q8.59 11.09 4.37 9.38Q2.47 8.7 3.7 6.98A11 11 0 0 1 10.37 3.32L12 7.6L13.63 3.32A11 11 0 0 1 20.3 6.98Q21.53 8.7 19.63 9.38Q15.41 11.09 12 14.2z\" fill=\"#2f9e44\" stroke=\"none\"/><path d=\"M12 13.8c.1 2.3-.2 4.4-.8 6.4\" fill=\"none\" stroke=\"#2f9e44\" stroke-width=\"1.8\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"rings\" aria-pressed=\"false\" aria-label=\"徒歩圏を表示\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"13.5\" cy=\"4.5\" r=\"1.7\"/><path d=\"M10 20.5l1.8-5.5 2.7 2.6v2.9M9 12.2l1.6-3.6 3 .8 1.7 2.8 2.7 1M11.8 15l-1-4.6\"/></svg></button><button type=\"button\" class=\"c-round\" data-act=\"omikuji\" aria-label=\"今日の行き先おみくじ\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><path d=\"M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01\" stroke-width=\"2.6\"/></svg></button><button type=\"button\" class=\"c-round c-gcbtn\" data-act=\"gc\" aria-pressed=\"false\" aria-label=\"おでかけガチャ（時間を入れて日帰りコースを引く）\" title=\"おでかけガチャ\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 12.6A6 6 0 1 1 17.5 12.6\"/><path d=\"M5.8 12.6h12.4v6.9a1.6 1.6 0 0 1-1.6 1.6H7.4a1.6 1.6 0 0 1-1.6-1.6z\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.9\"/><circle cx=\"9.9\" cy=\"9.4\" r=\"1.4\"/><circle cx=\"13.9\" cy=\"8.1\" r=\"1.4\"/></svg></button><button type=\"button\" class=\"c-round c-trbtn\" data-act=\"trmenu\" aria-expanded=\"false\" aria-label=\"地図の表示を切り替える（背景の地図・鉄道とバス停・バスの路線・公衆トイレ）\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 4l8.5 4.5L12 13 3.5 8.5z\"/><path d=\"M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5\"/></svg></button><button type=\"button\" class=\"c-round c-zoom\" data-act=\"zin\" aria-label=\"拡大\">＋</button><button type=\"button\" class=\"c-round c-zoom\" data-act=\"zout\" aria-label=\"縮小\">−</button></div><div class=\"c-trmenu\" role=\"group\" aria-label=\"地図の表示\" hidden><p class=\"c-trmenu-h\">背景の地図</p><div class=\"c-basemenu\" role=\"group\" aria-label=\"背景の地図\"><button type=\"button\" data-act=\"base\" data-base=\"photo\" aria-pressed=\"true\"><span class=\"c-sw c-sw-photo\"></span>航空写真</button><button type=\"button\" data-act=\"base\" data-base=\"pale\" aria-pressed=\"false\"><span class=\"c-sw c-sw-pale\"></span>淡色地図</button><button type=\"button\" data-act=\"base\" data-base=\"std\" aria-pressed=\"false\"><span class=\"c-sw c-sw-std\"></span>標準地図</button></div><p class=\"c-trmenu-h\">地図に重ねて表示</p><button type=\"button\" data-act=\"tr\" data-k=\"l\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-l\"></span><span class=\"c-trtx\">鉄道の路線</span></button><button type=\"button\" data-act=\"tr\" data-k=\"s\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-s\"></span><span class=\"c-trtx\">駅<small>拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"b\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-b\"></span><span class=\"c-trtx\">バス停<small>さらに拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"bl\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-bl\"></span><span class=\"c-trtx\">バスの路線<small>都営バスなど・拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"w\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-w\"><i class=\"c-wc\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"7.3\" cy=\"4.6\" r=\"2.3\"/><rect x=\"5\" y=\"8\" width=\"4.6\" height=\"12.6\" rx=\"1.6\"/><circle cx=\"16.7\" cy=\"4.6\" r=\"2.3\"/><path d=\"M16.7 7.8L20.6 16h-2.2v4.6H15V16h-2.2z\"/></svg></i></span><span class=\"c-trtx\">公衆トイレ<small>拡大すると表示</small></span></button><button type=\"button\" data-act=\"tr\" data-k=\"wf\" aria-pressed=\"false\"><span class=\"c-trsw c-trsw-wf\"><i class=\"c-wf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.2 9.7A11 11 0 0 1 19.8 9.7\"/><path d=\"M7.05 12.55A7 7 0 0 1 16.95 12.55\"/><path d=\"M9.9 15.4A3 3 0 0 1 14.1 15.4\"/><circle class=\"d\" cx=\"12\" cy=\"17.6\" r=\"1.7\"/></svg></i></span><span class=\"c-trtx\">無料Wi-Fi<small>23区・拡大すると表示</small></span></button><p class=\"c-trmenu-src\">出典：「国土数値情報（<a href=\"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\" target=\"_blank\" rel=\"noopener\">鉄道データ</a>・<a href=\"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P11-2022.html\" target=\"_blank\" rel=\"noopener\">バス停留所データ</a>）」（国土交通省）を加工して作成。鉄道は2025年度、バス停は2022年度のデータです。</p><p class=\"c-trmenu-src c-bl-src\" hidden></p><p class=\"c-trmenu-src c-wc-src\" hidden></p><p class=\"c-trmenu-src c-wf-src\" hidden></p></div><div class=\"c-ringinfo\" aria-live=\"polite\" hidden></div><div class=\"c-rail\" aria-label=\"地図に出ている場所\"></div><button type=\"button\" class=\"c-round c-scrolldown\" data-act=\"gotoindex\" aria-label=\"地図の下の一覧へ進む\" title=\"下へ進む\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 6v12M6.5 12.5L12 18l5.5-5.5\"/></svg></button><div class=\"c-sheet\" role=\"region\" aria-label=\"選んだ場所の情報\" hidden></div><div class=\"c-taghint\" role=\"status\" hidden><span>暮らす・食べる・出かける・目的別を押すと、その地図の場所が出ます</span><button type=\"button\" data-act=\"taghintx\" aria-label=\"閉じる\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg></button></div><div class=\"c-tut\" hidden><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-dim\"></div><div class=\"c-tut-block\" hidden></div><div class=\"c-tut-ring\"></div><div class=\"c-tut-pop\" role=\"dialog\" aria-labelledby=\"itbM-tut-t\"><p class=\"c-tut-step\"></p><p class=\"c-tut-text\" id=\"itbM-tut-t\" aria-live=\"polite\"></p><div class=\"c-tut-acts\"><button type=\"button\" class=\"c-tut-skip\" data-act=\"tutskip\">スキップ</button><button type=\"button\" class=\"c-tut-done\" data-act=\"tutdone\" hidden>終わる</button></div></div></div></div><div class=\"c-index needs-js\"><div class=\"c-index-head\"><h3 class=\"c-index-h\">一覧から探す</h3><p class=\"c-index-count\"></p></div><p class=\"c-index-note\">地図と同じ条件で絞り込まれます。町名やエリアを開くと、分類の順に並んでいます。行を押すと、詳しい情報が開きます。</p><p class=\"c-index-empty\" hidden>条件に合う場所が見つかりませんでした。言葉を短くするか、条件を外してください。</p><div class=\"c-groups\"></div></div>";
 
   function $(s, b) { return (b || root).querySelector(s); }
   function $$(s, b) { return Array.prototype.slice.call((b || root).querySelectorAll(s)); }
@@ -28,7 +28,9 @@
       .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
       .replace(/[\s\u3000]+/g, "");
   }
-  function words(q) { return String(q || "").replace(/[\u3000]/g, " ").split(/\s+/).map(norm).filter(Boolean); }
+  // 検索の言葉に分ける（「(」や「・」のような記号だけのものは使わない）
+  var ONLY_SIGN = /^[!-\/:-@\[-`{-\u00bf\u2010-\u206f\u2190-\u27bf\u3001-\u3004\u3008-\u3020\u30fb]*$/;
+  function words(q) { return String(q || "").replace(/[\u3000]/g, " ").split(/\s+/).map(norm).filter(function (w) { return !ONLY_SIGN.test(w); }); }
   function facet(t) { return t.slice(0, t.indexOf(":")); }
   function label(t) { return t.slice(t.indexOf(":") + 1); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -184,7 +186,8 @@
   var QIDX_P = null;
   function qIndex() {
     // 検索と共有リンクに使う目次（場所ごとの id・区・名前）。使うときに1回だけ読む
-    if (!QIDX_P) { QIDX_P = getJSON("q.json").then(function (j) { return j && j.q ? j : { q: [] }; }, function () { return { q: [] }; }); }
+    // 読めなかったときは、次に使うときに読み直す
+    if (!QIDX_P) { QIDX_P = getJSON("q.json").then(function (j) { return j && j.q ? j : { q: [] }; }, function () { QIDX_P = null; return { q: [] }; }); }
     return QIDX_P;
   }
   function hashState() {
@@ -193,10 +196,10 @@
   }
   function boxHit(bb, s, w, n, e) { return !!bb && bb[0] <= n && bb[2] >= s && bb[1] <= e && bb[3] >= w; }
   function firstCodes(X) {
-    // 最初の表示（板橋区の中心・ズーム13）に映る範囲を、画面の大きさから出す
-    var lat = 35.766, lng = 139.684, dpp = 360 / (256 * Math.pow(2, 13));
-    var w = (window.innerWidth || 1024) * dpp * 0.55, h = (window.innerHeight || 768) * dpp * 0.55 * Math.cos(lat * Math.PI / 180);
-    return X.files.filter(function (f) { return boxHit(f[3], lat - h, lng - w, lat + h, lng + w); }).map(function (f) { return f[0]; });
+    // 最初の画面は、まん中にある区（板橋区）だけで出す。画面に映るほかの区は、出したあとに ensureView で読む
+    var one = X.files.filter(function (f) { return f[0] === "13119"; });
+    if (one.length) { return ["13119"]; }
+    return X.files.filter(function (f) { return boxHit(f[3], 35.74, 139.64, 35.79, 139.73); }).map(function (f) { return f[0]; });
   }
   function codesOfIds(X, ids) {
     return qIndex().then(function (Q) {
@@ -212,9 +215,11 @@
   function bootData() {
     return getJSON("idx.json").then(function (X) {
       if (!X || X.v !== 2 || !X.files) { throw new Error("idx"); }
-      var st = hashState(), codes = firstCodes(X), ids = [];
+      var st = hashState(), codes = firstCodes(X), ids = [], al = X.al || {};
       if (typeof st.s === "string") { ids.push(st.s); }
       if (Array.isArray(st.k)) { ids = ids.concat(st.k.filter(function (x) { return typeof x === "string"; })); }
+      if (location.hash.indexOf("#" + P + "-") === 0) { ids.push(location.hash.slice(P.length + 2)); }
+      ids = ids.map(function (id) { return al[id] || id; });
       if (typeof st.a === "string") { X.files.forEach(function (f) { if (f[1] === st.a) { codes.push(f[0]); } }); }
       return (ids.length ? codesOfIds(X, ids) : Promise.resolve([])).then(function (more) {
         var want = codes.concat(more).filter(function (c, i, a) { return a.indexOf(c) === i; });
@@ -298,6 +303,9 @@
     KK.made = kk.made || "";
   }
   function start(D, K, X) {
+    // まとめた場所・番号の変わった場所：前の番号 → 今の番号（保存したコース・行った記録・共有リンクを、今の場所につなぐ）
+    var ALIAS = (X && X.al) || {};
+    function idNow(id) { return typeof id === "string" && Object.prototype.hasOwnProperty.call(ALIAS, id) ? ALIAS[id] : id; }
     if (K) { kkMerge(D, K); }
     if (X) { kkSetup(X.kk); }
     var M = D.meta, TAGS = M.tags, LABELS = M.labels, CATS = M.cats, AREAS = M.areas, KANA = M.kana;
@@ -314,22 +322,34 @@
     function kana(t) { return KANA[t] || t; }
 
     var NO_INDEX = { "情報源": 1, "状態": 1, "Wi-Fiの場所": 1 };
+    // 期間のあるお知らせ（wh：[始まる日, 終わる日, 状態, 文]）。文は終わる日まで出し、状態（休館中など）は期間の間だけ付ける
+    var TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    function whNow(list) {
+      var r = { s: "", t: [] };
+      (list || []).forEach(function (w) {
+        if (w[1] && TODAY > w[1]) { return; }
+        if (w[3]) { r.t.push(w[3]); }
+        if (!r.s && w[2] && (!w[0] || TODAY >= w[0])) { r.s = w[2]; }
+      });
+      return r;
+    }
     function mkItem(o, i) {
       var tags = o.tg.map(function (k) { return TAGS[k]; });
-      var set = {};
+      var set = {}, wh = whNow(o.wh);
       tags.forEach(function (t) { set[t] = 1; });
       var it = {
         id: o.i, i: i, cat: o.c, sub: o.s || "", name: o.n, official: o.on || "", aka: o.k || "", town: o.t, area: AREAS[o.a], addr: o.ad || "",
         lat: typeof o.y === "number" ? o.y : null, lng: typeof o.x === "number" ? o.x : null,
         approx: !!(o.f & 1), thin: !!(o.f & 2), listOnly: !!(o.f & 4), coarse: !!(o.f & 8), filled: !!(o.f & 16), mappos: !!(o.f & 32), nosrc: !!(o.f & 64), block: !!(o.f & 128), study: !!(o.f & 256), posSrc: o.pq || null, lead: o.ld || "",
         specs: (o.sp || []).map(function (s) { return [LABELS[s[0]], s[1]]; }), tags: tags, set: set,
-        url: o.u || "", sources: o.so || [], phones: o.ph || [], telNote: o.tn || "", status: o.st || "", sameAs: o.sa || "",
-        notices: o.no || [], related: o.re || [], unknown: (o.un || []).map(function (k) { return LABELS[k]; }), checked: o.ck || M.date,
+        url: o.u || "", sources: o.so || [], phones: o.ph || [], telNote: o.tn || "", status: wh.s || o.st || "", sameAs: o.sa || "",
+        notices: wh.t.concat(o.no || []), related: o.re || [], unknown: (o.un || []).map(function (k) { return LABELS[k]; }), checked: o.ck || M.date,
         twin: o.dk || "",
       };
       it.has = function (t) { return set[t] === 1; };
       it.pin = it.lat !== null && !it.sameAs;
       it.oh = o.oh || null;
+      it.shut = (o.wh || []).filter(function (w) { return /^(休館中|工事中|休止中)$/.test(w[2] || ""); }); // 閉まる期間（おでかけガチャで、先の日を選んだときに見る）
       it.st = o.sd || null;
       it.rk = o.rk || null;
       it.ofc = o.of || 0;
@@ -379,11 +399,12 @@
       return it.tags.filter(function (t) { return !NO_INDEX[facet(t)] && !/:なし$/.test(t); }).map(function (t) {
         var f = facet(t), v = label(t);
         return f === "駐車場" || f === "駐輪場" ? f + v : f === "最寄り駅" ? v + "駅" : v;
-      }).join(" ");
+      }).join("\u0001");
     }
     function addText(it) {
       it.text = norm([it.name, it.official, it.aka, it.addr, it.area, it.town, it.lead, spec(it, ["できること", "補足"]), spec(it, ["文化財"]), tagWords(it),
-        CATS[it.cat].name, M.subs[it.sub] || "", it.sk].join(" ").replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1"));
+        CATS[it.cat].name, M.subs[it.sub] || ""].join("\u0001").replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1"));
+      it.near = it.sk ? norm(it.sk) : ""; // 近くの老舗などの名前。店の名前を入れたときだけ当てる（「ラーメン」で神社が出ないように）
     }
     items.forEach(addText);
 
@@ -415,14 +436,32 @@
       if (it._stn.indexOf(stem) !== -1) { return true; }
       return [it.name, it.official, it.aka, it.lead].some(function (x) { return !!x && wordAt(norm(x), a); });
     }
+    function isSyn(w) { return Object.prototype.hasOwnProperty.call(SYN, w); }
+    function altsOf(w) { return isSyn(w) ? SYN[w] : [w]; }
+    // 「すし」「そば」「バー」のような短いかなの言葉は、「サイエンスショー」「ハンバーガー」の途中に当たらないように、前がかなでない所だけを見る
+    var KANA3 = /^[ぁ-ゖー]{1,3}$/, KANA1 = /[ぁ-ゖー]/, BAR = /(^|[^かる])ばー(?![ぁ-ゖー])/;
+    function kanaAt(tx, a) {
+      for (var q = tx.indexOf(a); q !== -1; q = tx.indexOf(a, q + 1)) { if (q === 0 || !KANA1.test(tx.charAt(q - 1))) { return true; } }
+      return false;
+    }
     function match(it, w) {
-      var alts = SYN[w] || [w];
+      var gen = isSyn(w), alts = altsOf(w);
       for (var k = 0; k < alts.length; k++) {
         var a = alts[k];
+        if (a === "ばー") { if (BAR.test(it.text.replace(/どりんくばー/g, ""))) { return true; } continue; }
+        if (gen && KANA3.test(a)) { if (kanaAt(it.text, a)) { return true; } continue; }
         if (a.length >= 2 && a.charAt(a.length - 1) === "駅") { if (stationHit(it, a)) { return true; } continue; }
-        if (it.text.indexOf(a) !== -1) { return true; }
+        if (it.text.indexOf(a) !== -1 || (!gen && it.near && it.near.indexOf(a) !== -1)) { return true; }
       }
-      return false;
+      var cm = CHOME.exec(w);
+      return !!cm && chomeHit(it, cm);
+    }
+    // 「成増3丁目」「西新宿二丁目」：住所は「成増3-13-1」の形なので、町名と丁目の数字で見る
+    var CHOME = /^(.+?)([0-9]{1,2}|[一二三四五六七八九十]{1,2})丁目$/, KNUM = { "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10 };
+    function chomeHit(it, m) {
+      if (it._ad === undefined) { it._ad = norm(it.addr).replace(/([0-9]+)丁目/g, "$1-"); }
+      var n = /[0-9]/.test(m[2]) ? m[2] : m[2].length === 2 ? 10 + KNUM[m[2].charAt(1)] : KNUM[m[2]], t = m[1] + n, i = it._ad.indexOf(t), c = it._ad.charAt(i + t.length);
+      return i !== -1 && (i === 0 || /[区市町、]/.test(it._ad.charAt(i - 1))) && !/[0-9]/.test(c);
     }
 
     var STUDY = ["学習・PC:学習席・自習スペース", "学習・PC:PC席", "学習・PC:持ち込みPC席"];
@@ -612,8 +651,11 @@
       }
       return cur || [];
     }
+    // 年末年始（12月29日〜1月3日）は、ふだんの営業時間と違う店が多い
+    function newYear() { var m = TODAY.slice(5); return m >= "12-29" || m <= "01-03"; }
     function openNow(it) {
-      if (!it.oh) { return false; }
+      var cs = it.oh ? statusOf(it) : null;
+      if (!it.oh || (cs && cs[1] === "is-closed")) { return false; }
       var j = NOW || nowInfo(), s = spansOn(it.oh, j.wd, j.hol, j.week), k;
       for (k = 0; k < s.length; k += 2) { if (s[k] <= j.min && j.min < s[k + 1]) { return true; } }
       s = spansOn(it.oh, (j.wd + 6) % 7, j.phol, j.pweek);
@@ -674,7 +716,15 @@
     var went = store.get(KEY.went, {});
     if (!Array.isArray(favs)) { favs = []; }
     if (!went || typeof went !== "object" || Array.isArray(went)) { went = {}; }
-    favs = favs.filter(function (id, i) { return (X || byId[id]) && favs.indexOf(id) === i; });
+    (function () {
+      var f0 = JSON.stringify(favs), w0 = JSON.stringify(went), w = {};
+      favs = favs.map(idNow);
+      favs = favs.filter(function (id, i) { return (X || byId[id]) && favs.indexOf(id) === i; });
+      Object.keys(went).forEach(function (id) { var n = idNow(id); if (!w[n] || w[n] < went[id]) { w[n] = went[id]; } });
+      went = w;
+      if (JSON.stringify(favs) !== f0) { store.set(KEY.fav, favs); }
+      if (JSON.stringify(went) !== w0) { store.set(KEY.went, went); }
+    })();
     var st0 = readHash() || {};
     var S = {
       q: "", ws: [], area: "", town: "", tag: "", presets: [], hint: null, hidden: [], purp: "", kind: "", off: [], cond: "", rings: false, panel: null, back: null,
@@ -1618,7 +1668,7 @@
       if (!key) { S.area = ""; S.town = ""; }
     }
     var FK_BREAD = /パン|ベーカリー|ブーランジェリー|Bakery|bakery|ベーグル|Bagel|GOPAN|サンメリー|アンテンドゥ|コパン/,
-      FK_SWEET = /菓子|パティスリー|Pâtisserie|ケーキ|スイーツ|Sweets|クレープ|たい焼|アイス|ドーナツ|甘味|餅|団子|シフォン|CHIFFON|ガトー|サーティワン|おやつ|cookee|クッキー|マカロン/,
+      FK_SWEET = /菓子|製菓|パティスリー|Pâtisserie|ケーキ|スイーツ|Sweets|クレープ|たい焼|アイス|ドーナツ|甘味|餅|団子|シフォン|CHIFFON|ガトー|サーティワン|おやつ|cookee|クッキー|マカロン/,
       FK_YAKI = /焼鳥|焼き鳥|やきとり|鳥貴族|串焼|もつ|ホルモン/, FK_TACHI = /立ち?飲|酒場|大衆/, FK_KOREA = /韓国|ポチャ|ソウル|K-FOOD|コリア|Korean|サムギョプサル|チョンサ|ぱにぱに/;
     // 「その他」の分類の店：店名でわかるものだけ振り分ける
     var FK_ETC = [[/ビール|BEER|Beer|\bALE|Tap ?Room|Taproom|ビアパブ/, "bar"], [/中華|餃子|珍来/, "chuka"], [/ホルモン|焼肉/, "yakiniku"], [/焼鳥|鳥市/, "yakitori"], [/酒処/, "izakaya"],
@@ -1904,7 +1954,9 @@
           b.classList.toggle("is-zero", k === 0 && !on);
         });
       }
+      var had2 = stage.classList.contains("has-kinds2");
       stage.classList.toggle("has-kinds2", !kinds2El.hidden);
+      if (had2 === kinds2El.hidden) { requestAnimationFrame(sideFit); }
       root.classList.toggle("has-mk", !kindsEl.hidden && !home);
       root.classList.toggle("has-mk2", !kinds2El.hidden && !kindsEl.hidden && !home);
       condsEl.hidden = home || !!S.ws.length;
@@ -2076,7 +2128,7 @@
             .concat(Object.keys(M.subs).map(function (k) { return M.subs[k]; }), TAGS.map(function (t) { return label(t); })).join(" "));
           QTX = Q.q.map(function (e) { return norm(e[2] + " " + e[3] + " " + AREAS[e[1]]); });
         }
-        var alts = ws.map(function (w) { return SYN[w] || [w]; }), codes = {};
+        var alts = ws.map(function (w) { var cm = CHOME.exec(w); return cm ? [cm[1].replace(/^.*[区市]/, "") || cm[1]] : altsOf(w); }), codes = {};
         if (alts.some(function (al) { return al.some(function (a) { return VOCAB.indexOf(a) !== -1; }); })) {
           X.files.forEach(function (f) { codes[f[0]] = 1; });
         } else {
@@ -2375,6 +2427,30 @@
       if (S.kind === "q:evnow") { ev = ev.filter(function (e) { return !!mmNear(e[0]); }); }
       return ev.slice(0, 2).map(function (e) { return '<span class="c-sb-tag">' + icon("lantern") + esc(mmMonth(e[0]) + " " + e[1]) + "</span>"; }).join("");
     }
+    // 地図の位置を、何から出したか。posSrc：gsi＝国土地理院の住所検索、isj＝位置参照情報、gsimap＝国土地理院の地図、bf＝いたばしバリアフリーマップ、
+    // ku＝同じ建物の区の施設、st＝最寄駅、[番号, 名前, 区]＝区のオープンデータ。書いていないときは none（決めていなければ、おおよそかどうかだけ）を出す
+    var CCBY = '<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>';
+    function posText(it, none) {
+      if (!it.pin) { return ""; }
+      var q = it.posSrc, gmap = '<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院の地図</a>';
+      var ap = it.coarse ? "町の中心で、実際の場所とはずれます。" : it.block ? "住所の街区（番地）の代表点で、おおよその位置です。" : "町丁目の代表点で、おおよその位置です。";
+      if (q === "st") { return "地図の位置は、最寄駅の近くに置いた、おおよその位置です。"; }
+      if (q === "ku") { return "地図の位置は、同じ建物にある区の施設の位置です。"; }
+      if (q === "isj") { return "地図の位置は、" + ap + '「<a href="https://nlftp.mlit.go.jp/isj/" target="_blank" rel="noopener">位置参照情報</a>」（国土交通省）を加工して作成しました。'; }
+      if (q === "gsi") { return it.approx || it.coarse ? "地図の位置は、国土地理院の住所検索で出した、" + ap : "地図の位置は、国土地理院の住所検索で住所から出した位置です。"; }
+      if (q === "gsimap") { return it.approx ? "地図の位置は、資料の説明をもとに" + gmap + "で決めた、おおよその位置です。" : "地図の位置は、" + gmap + "で場所を確かめた位置です。"; }
+      if (q === "bf") {
+        return '地図の位置は、板橋区「<a href="' + esc((M.bf || {}).u || "") + '" target="_blank" rel="noopener">いたばしバリアフリーマップ</a>」のデータ（' + CCBY + "）の緯度・経度です。";
+      }
+      if (q && typeof q === "object") {
+        return "地図の位置は、" + esc(q[2] || "板橋区") + 'のオープンデータ「<a href="https://catalog.data.metro.tokyo.lg.jp/dataset/' + esc(q[0]) + '" target="_blank" rel="noopener">' + esc(q[1]) +
+          "</a>」（東京都オープンデータカタログ、" + CCBY + "）の緯度・経度です。";
+      }
+      if (it.mappos) { return "地図の位置は、区の文化財マップから読み取った、おおよその位置です。"; }
+      return none !== undefined ? none : it.approx ? "地図の位置は、" + ap : "";
+    }
+    function posAddr(it) { return posText(it, it.approx ? "地図の位置は、住所から出したおおよその位置です。" : ""); }
+    function posGsi(it) { return posText(it, it.coarse || it.approx ? undefined : "地図の位置は、住所から国土地理院の住所検索で出した位置です。"); }
     function kkSrcHTML(it) {
       var a = [];
       it.ks.forEach(function (k) {
@@ -2389,7 +2465,7 @@
         }
       });
       var h = "東京23区の観光スポットとして、" + jdate(KK.made || M.date) + "に集めた情報です。" + (a.length ? "出典：" + a.join("、") + "。" : "");
-      if (it.approx && it.pin) { h += it.posSrc === "st" ? "地図の位置は、最寄駅の近くに置いた、おおよその位置です。" : "地図の位置は、住所から出した位置です。"; }
+      h += posAddr(it);
       return '<div class="c-src">' + icon("info") + "<p>" + h + "</p></div>";
     }
     function firstTel(it) {
@@ -2440,21 +2516,21 @@
         return '<div class="c-src">' + icon("info") + "<p>" + (it.mk ? "説明・最寄駅・2023年5月の案内も、豆知識と同じ本に載っている事実などをもとにしています。" :
           "説明・最寄駅・2023年5月の案内は、『地球の歩き方 東京23区 2024-2025』（2023年）に載っている事実などをもとに、このブログで文章を書きました。") +
           "時間・休み・料金は変わっていることがあるので、行く前に公式ページなどで確かめてください。" +
-          (it.approx ? "地図の位置は、おおよその位置です。" : it.wd ? '地図の位置は、<a href="https://www.wikidata.org/wiki/' + esc(it.wd) + '" target="_blank" rel="noopener">Wikidata</a>（CC0）によります。' : "地図の位置は、公開されている住所や区の資料から出した位置です。") +
+          posText(it, it.approx ? "地図の位置は、おおよその位置です。" : it.wd ? '地図の位置は、<a href="https://www.wikidata.org/wiki/' + esc(it.wd) + '" target="_blank" rel="noopener">Wikidata</a>（CC0）によります。' : "地図の位置は、公開されている住所や区の資料から出した位置です。") +
           "</p></div>";
       }
       if (it.lq >= 0 && LF && LF.src && LF.src[it.lq] && it.sub === "3-9") {
         var lb2 = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>区・市・町・村を代表する図書館として載せています。名前と所在地は、国立国会図書館の「" + esc(lb2[0]) + "」（" + jdate(lb2[2]) + "版）によります。" +
           "開館時間・休館日は載っていないので、公式ページで確かめてください。" +
-          (it.pin ? (it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" : "地図の位置は、住所から国土地理院の住所検索で出した位置です。") : "") +
+          posGsi(it) +
           '出典：<a href="' + esc(lb2[1]) + '" target="_blank" rel="noopener">国立国会図書館</a>。</p></div>';
       }
       if (it.lq >= 0 && LF && LF.src && LF.src[it.lq] && LF.src[it.lq][5] === "ku") {
         var lk = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>" + esc(lk[3]) + "が公開している「" + esc(lk[0]) + "」（" + jdate(lk[2]) + "更新）に載っている施設です。" +
           "開いている時間・休み・料金は、行く前に区のホームページで確かめてください。" +
-          (it.pin && it.approx ? "地図の位置は、住所から国土地理院の住所検索で出したおおよその位置です。" : "") +
+          posAddr(it) +
           '出典：<a href="' + esc(lk[1]) + '" target="_blank" rel="noopener">' + esc(lk[3]) + "（東京都オープンデータカタログ）</a>" +
           (lk[4] ? "（" + esc(lk[4]) + "）" : "") + "を加工して作成。</p></div>";
       }
@@ -2462,37 +2538,35 @@
         var lz = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>板橋区の「" + esc(lz[0]) + "」（" + jdate(lz[2]) + "現在）に載っている" + esc(LF_KIND[it.sub] || "施設") + "です。" +
           "営業時間・休み・料金は載っていないので、行く前に確かめてください。" +
-          (it.pin ? (it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" : "地図の位置は、住所から国土地理院の住所検索で出した位置です。") : "") +
+          posGsi(it) +
           '出典：<a href="' + esc(lz[1]) + '" target="_blank" rel="noopener">板橋区公式ホームページ</a>。</p></div>';
       }
       if (it.nosrc) {
         if (it.ofc) {
           // ofc 4：Wi-Fi・電源が使えるチェーン店として足した店（店名・住所・設備はチェーンの店舗検索、位置は国土地理院の住所検索）
-          var ofGsi = it.ofc === 4 && it.posSrc === "gsi";
           return '<div class="c-src">' + icon("info") + "<p>" + (it.ofc === 4 ? "店名・住所と、Wi-Fi・電源があるかどうか" : it.ofc === 3 ? "店名と住所" : it.ofc === 2 ? "設備" : "営業時間と設備") + "は、" + jdate(it.checked) + "にチェーンの公式の店舗ページで確かめた情報です。" +
             (it.ofc === 4 ? "営業時間は載せていないので、行く前に公式ページで確かめてください。" : "") +
-            (!it.pin ? "" : ofGsi ? (it.block ? "地図の位置は、国土地理院の住所検索で出した、住所の街区（番地）の代表点で、おおよその位置です。" : it.approx ? "地図の位置は、国土地理院の住所検索で出した、町丁目の代表点で、おおよその位置です。" : "地図の位置は、国土地理院の住所検索で住所から出した位置です。") :
-              it.approx ? "地図の位置は、住所の近くの番地や駅から出したおおよその位置です。" : "") +
+            posText(it, it.approx ? "地図の位置は、住所の近くの番地や駅から出したおおよその位置です。" : "") +
             (it.url ? '出典：<a href="' + esc(it.url) + '" target="_blank" rel="noopener">公式ページ</a>。' : "") + "</p></div>";
         }
         if (it.os) {
           return '<div class="c-src">' + icon("info") + "<p>OpenStreetMapに登録されている店です（" + jdate(it.checked) + "時点）。ジャンルは店名と登録内容から分けました。" +
-            (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") +
+            posAddr(it) +
             '出典：<a href="https://www.openstreetmap.org/' + esc(it.os) + '" target="_blank" rel="noopener">OpenStreetMap</a>' +
             '（© OpenStreetMap contributors、<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>）。</p></div>';
         }
         if (it.md) {
           return '<div class="c-src">' + icon("info") + "<p>厚生労働省の食品衛生申請等システムで、" + jdate(it.md) +
-            "に営業許可を受けた店です。ジャンルは店名から分けました。" + (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") +
+            "に営業許可を受けた店です。ジャンルは店名から分けました。" + posAddr(it) +
             '出典：<a href="https://ifas.mhlw.go.jp/faspub/_link.do" target="_blank" rel="noopener">食品衛生申請等システム</a>（厚生労働省）のオープンデータ。</p></div>';
         }
         if (it.tags.indexOf("支払い:いたばしPay") !== -1 && !it.ofc && !it.os && !it.md && !it.kd) {
           return '<div class="c-src">' + icon("info") + "<p>いたばしPayの加盟店の一覧に載っている店です。いたばしPayが使えるかどうかや営業時間は、行く前にお店で確かめてください。" +
-            (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") + "</p></div>";
+            posAddr(it) + "</p></div>";
         }
         if (it.kd && CFG.kyokaUrl) {
           return '<div class="c-src">' + icon("info") + "<p>板橋区の食品営業許可施設一覧で、" + jdate(it.kd) +
-            "に営業許可を受けた店です。ジャンルは店名" + (it.kn ? "" : "や店の紹介ページ") + "から分けました。" + (it.approx && it.pin ? "地図の位置は、住所から出したおおよその位置です。" : "") +
+            "に営業許可を受けた店です。ジャンルは店名" + (it.kn ? "" : "や店の紹介ページ") + "から分けました。" + posAddr(it) +
             '出典：<a href="' + esc(CFG.kyokaUrl) + '" target="_blank" rel="noopener">板橋区公式ホームページ</a>。</p></div>';
         }
         return "";
@@ -2509,15 +2583,7 @@
         h += srcLinks(it);
       }
       if (it.unknown.length) { h += "確かめられなかった項目：" + it.unknown.map(esc).join("、") + "。"; }
-      if (it.approx && it.pin) { h += it.coarse ? "地図の位置は町の中心で、実際の場所とはずれます。" : it.mappos ? "地図の位置は区の文化財マップから読み取った、おおよその位置です。" : it.block ? "地図の位置は住所の街区（番地）の代表点で、おおよその位置です。" :
-        it.posSrc === "gsimap" ? '地図の位置は、資料の説明をもとに<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院の地図</a>で決めた、おおよその位置です。' : "地図の位置は町丁目の代表点で、おおよその位置です。"; }
-      else if (it.posSrc && it.pin) {
-        h += it.posSrc === "gsi" ? "地図の位置は、国土地理院の住所検索で住所から出した位置です。" :
-          it.posSrc === "bf" ? '地図の位置は、板橋区「<a href="' + esc((M.bf || {}).u || "") + '" target="_blank" rel="noopener">いたばしバリアフリーマップ</a>」のデータ（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）の緯度・経度です。' :
-          it.posSrc === "gsimap" ? '地図の位置は、<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院の地図</a>で場所を確かめた位置です。' :
-          '地図の位置は、板橋区のオープンデータ「<a href="https://catalog.data.metro.tokyo.lg.jp/dataset/' + esc(it.posSrc[0]) + '" target="_blank" rel="noopener">' + esc(it.posSrc[1]) +
-          '</a>」（東京都オープンデータカタログ、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）の緯度・経度です。';
-      }
+      h += posText(it);
       return '<div class="c-src">' + icon("info") + "<p>" + h + "</p></div>";
     }
     // ---- バリアフリー・子連れの設備：板橋区「いたばしバリアフリーマップ」のオープンデータ ----
@@ -2779,7 +2845,10 @@
       if (it.specs.length) {
         h += '<dl class="c-dl">' + it.specs.map(function (s) {
           var x = "";
-          if (s[0] === "営業時間" && it.oh) { x = openNow(it) ? '<span class="c-open is-on">いま営業中</span>' : '<span class="c-open">いまは営業時間外</span>'; }
+          if (s[0] === "営業時間" && it.oh) {
+            x = openNow(it) ? '<span class="c-open is-on">' + (newYear() ? "ふだんなら営業中" : "いま営業中") + "</span>" : '<span class="c-open">いまは営業時間外</span>';
+            if (newYear()) { x += '<span class="c-open">年末年始は変わることがあります</span>'; }
+          }
           return "<div><dt>" + esc(s[0]) + "</dt><dd>" + rich(s[1]) + x + "</dd></div>";
         }).join("") + "</dl>";
       }
@@ -3056,6 +3125,7 @@
       if (p.type !== "gacha") { gcLeave(); }
       if (p.type !== "camp" && p.type !== "campitem") { cpLeave(); }
       if (p.type !== "item") { S.back = null; }
+      if (hintEl && !hintEl.hidden) { hintHide(); }
       S.panel = p;
       sheet.innerHTML = html;
       sheet.hidden = false;
@@ -3133,6 +3203,7 @@
       map.setView(map.unproject(p, z), z);
     }
     function select(id, opt) {
+      id = idNow(id);
       var it = byId[id];
       if (!it) {
         if (X && !(opt && opt.retry)) {
@@ -3237,10 +3308,27 @@
       }
       return links;
     }
+    // 閉店・閉館などで地図から外した場所は、コースからも外す（場所の目次が読めているときだけ）
+    function favTidy(cb) {
+      qIndex().then(function (Q) {
+        var have = {}, n = favs.length;
+        Q.q.forEach(function (e) { have[e[0]] = 1; });
+        if (Q.q.length > 1000) { favs = favs.filter(function (id) { return byId[id] || have[id]; }); }
+        if (favs.length !== n) {
+          store.set(KEY.fav, favs);
+          paintFavs();
+          toast("閉店・閉館などで地図から外した" + (n - favs.length) + "か所を、コースから外しました");
+        }
+        cb();
+      });
+    }
     function openCourse(shared, refit, again) {
       var own = !shared;
       var ids = own ? favs : shared;
-      if (X && !again && ids.some(function (id) { return !byId[id]; })) { ensureIds(ids, function () { openCourse(shared, refit, true); }); return; }
+      if (X && !again && ids.some(function (id) { return !byId[id]; })) {
+        ensureIds(ids, function () { if (own) { favTidy(function () { openCourse(shared, refit, true); }); } else { openCourse(shared, refit, true); } });
+        return;
+      }
       var keep = S.panel && S.panel.type === (own ? "course" : "shared") ? sheet.scrollTop : 0;
       var stops = stopsOf(ids);
       var nomap = ids.map(function (id) { return byId[id]; }).filter(function (it) { return it && !it.pin; });
@@ -3249,6 +3337,8 @@
         h += '<p class="c-shared">共有されたコースを表示しています。自分のコースに入れると、並べ替えや印刷ができます。</p>' +
           '<button type="button" class="c-btn" data-act="adopt" data-ids="' + ids.join(",") + '">' + icon("flag") + "自分のコースに入れる</button>";
       }
+      var lost = ids.filter(function (id) { return !byId[id]; }).length;
+      if (lost) { h += '<p class="c-note">' + lost + "か所は、いま読み込めませんでした。通信の状態を確かめて、もう一度開いてください。</p>"; }
       if (!ids.length) {
         h += '<p class="c-empty">まだ場所が入っていません。各スポットの「コースに入れる」を押すと、押した順に並び、地図に番号と道順の線が出ます。</p>';
         if (own && COURSES.length) {
@@ -3563,6 +3653,18 @@
         trAttr = any;
         trAttrH();
       }
+    }
+    // バスの路線・公衆トイレ・無料Wi-Fiの出典。2つ以上出しているときは1つの文にまとめて、地図をふさぐ行数を減らす（全部の出典は「地図の表示」の中に書いてある）
+    var credNow = "";
+    function credSet() {
+      var a = [[blAttrOn, "バスの路線（東京都交通局ほか）", blAttr], [wcAttrOn, "公衆トイレ", wcAttr], [wfAttrOn, "無料Wi-Fi", wfAttr]].filter(function (x) { return x[0]; }),
+        t = !a.length ? "" : a.length === 1 ? a[0][2] : a.map(function (x) { return x[1]; }).join("・") + "：出典は「地図の表示」の中";
+      if (t !== credNow) {
+        if (credNow) { map.attributionControl.removeAttribution(credNow); }
+        if (t) { map.attributionControl.addAttribution(t); }
+        credNow = t;
+      }
+      trAttrH();
     }
     function trAttrH() {
       var ac = map.attributionControl && map.attributionControl.getContainer(), h = ac ? ac.offsetHeight : 0;
@@ -3886,8 +3988,7 @@
       map.getPane("itbxBlP").style.pointerEvents = ex ? "" : "none";
       if ((on || sel) !== blAttrOn) {
         blAttrOn = on || sel;
-        if (blAttrOn) { map.attributionControl.addAttribution(blAttr); } else { map.attributionControl.removeAttribution(blAttr); }
-        trAttrH();
+        credSet();
       }
     }
     if (map) {
@@ -3971,9 +4072,8 @@
       trPut(wcList, "m", on, map.getBounds().pad(0.3), wcG);
       if (!on) { wcTipOff(); }
       if (on !== wcAttrOn) {
-        if (on) { map.attributionControl.addAttribution(wcAttr); } else { map.attributionControl.removeAttribution(wcAttr); }
         wcAttrOn = on;
-        trAttrH();
+        credSet();
       }
     }
     if (map) {
@@ -4062,9 +4162,8 @@
       trPut(wfList2, "m", on && z >= WF_ZOOM2, b, wfG);
       if (!on) { wfTipOff(); }
       if (on !== wfAttrOn) {
-        if (on) { map.attributionControl.addAttribution(wfAttr); } else { map.attributionControl.removeAttribution(wfAttr); }
         wfAttrOn = on;
-        trAttrH();
+        credSet();
       }
     }
     if (map) {
@@ -4446,6 +4545,9 @@
       RT.res = { D: D, list: list, note: ss.note, ds: sd, mode: mode, t: t, walkM: meters(RT.from, RT.to) };
       RT.sel = 0;
     }
+    // 調べている間に、行き先や「都営交通」「電車・バスすべて」を変えたら、前の結果は使わない
+    var goTok = 0;
+    function rtDrop() { goTok++; RT.res = null; RT.busy = ""; }
     function rtGo(mode, ds, t) {
       if (RT.from && RT.from.locating) { return; }
       if (!RT.from || !RT.to) {
@@ -4458,6 +4560,7 @@
       ds = ds || RT.date;
       t = t == null ? rtMin(RT.time) : t;
       if (RT.sys === "all") { rtLower(); netGo(); return; }
+      var gk = ++goTok;
       RT.busy = TO ? "経路を調べています" : "時刻表を読み込んでいます";
       RT.msg = "";
       RT.edit = "";
@@ -4466,6 +4569,7 @@
       rtPaintRes();
       toLoad().then(function () {
         setTimeout(function () {
+          if (gk !== goTok) { return; }
           try { rtRun(mode, ds, t); } catch (e) { if (window.console) { window.console.error(e); } RT.res = null; RT.msg = "経路を調べられませんでした。"; }
           RT.busy = "";
           RT.compact = !!(RT.res && RT.res.list && RT.res.list.length);
@@ -4474,6 +4578,7 @@
           rtDraw(true);
         }, 20);
       }, function () {
+        if (gk !== goTok) { return; }
         RT.busy = "";
         RT.msg = "時刻表のデータを読み込めませんでした。通信の状態を確かめて、もう一度押してください。";
         rtPaintRes();
@@ -4632,10 +4737,9 @@
     function rtSys(s) {
       RT.sys = s === "all" ? "all" : "toei";
       store.set(KEY.rtsys, RT.sys);
-      RT.res = null;
+      rtDrop();
       RT.sel = 0;
       RT.compact = false;
-      RT.busy = "";
       RT.msg = "";
     }
     // 電車・バスすべてのときは、駅に置きかえる前の場所で調べる
@@ -4922,6 +5026,7 @@
       RT.sel = 0;
     }
     function netGo() {
+      var gk = ++goTok;
       RT.busy = NET ? "経路を調べています" : "駅とバス停のデータを読み込んでいます";
       RT.msg = "";
       RT.edit = "";
@@ -4929,6 +5034,7 @@
       rtPaintRes();
       netLoad().then(function () {
         setTimeout(function () {
+          if (gk !== goTok) { return; }
           try { netRun(); } catch (e) { if (window.console) { window.console.error(e); } RT.res = null; RT.msg = "経路を調べられませんでした。"; }
           RT.busy = "";
           RT.compact = !!(RT.res && RT.res.list && RT.res.list.length);
@@ -4937,6 +5043,7 @@
           rtDraw(true);
         }, 20);
       }, function () {
+        if (gk !== goTok) { return; }
         RT.busy = "";
         RT.msg = "駅とバス停のデータを読み込めませんでした。通信の状態を確かめて、もう一度押してください。";
         rtPaintRes();
@@ -5198,7 +5305,7 @@
       RT.compact = false;
       RT.edit = "";
       RT.q = "";
-      RT.res = null;
+      rtDrop();
       rtResolveGo();
     }
     // 現在地を有効にしていれば、出発に現在地の最寄りの駅を入れる
@@ -5206,7 +5313,7 @@
       if (RT.from && !RT.from.me) { return; }
       if (geoSt === "granted" && navigator.geolocation) {
         RT.from = { wait: "from", locating: 1, me: 1, name: "現在地", sub: "現在地を調べています" };
-        RT.res = null;
+        rtDrop();
         navigator.geolocation.getCurrentPosition(function (q) {
           pos = { lat: q.coords.latitude, lng: q.coords.longitude };
           locateMe(true);
@@ -5221,12 +5328,12 @@
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
       } else if (pos) {
         RT.from = rtWait({ lat: pos.lat, lng: pos.lng, name: "現在地", me: 1 }, "from");
-        RT.res = null;
+        rtDrop();
       }
     }
     function rtOpen(dest) {
       if (RT.pick) { rtPickStop(); }
-      if (dest) { RT.to = dest.id ? rtWait(dest, "to") : dest; RT.res = null; RT.compact = false; }
+      if (dest) { RT.to = dest.id ? rtWait(dest, "to") : dest; rtDrop(); RT.compact = false; }
       if (dest || !RT.from) { rtMeFrom(); }
       if (!RT.date) { rtNowSet(); }
       var wait = !!((RT.from && RT.from.wait) || (RT.to && RT.to.wait));
@@ -5335,13 +5442,22 @@
         if (i1 < 0) { return; }
         out.push({ it: it, sc: (i1 === 0 ? 1.5 : 4.5) + key.length / 100 });
       });
+      // まだ読んでいない区の場所は、目次（q.json）の名前で探す。選んだときに、位置を読む
+      (RT_IX || []).forEach(function (e) {
+        if (byId[e[0]]) { return; }
+        var key = norm(e[2]), i1 = key.indexOf(w);
+        if (i1 < 0) { return; }
+        out.push({ ix: e, sc: (i1 === 0 ? 1.5 : 4.5) + key.length / 100 });
+      });
       out.sort(function (a, b) { return a.sc - b.sc; });
       return out.slice(0, 12);
     }
+    var RT_IX = null;
     function rtSug() {
       var ul = $(".c-rt-sug", sheet);
       if (!ul) { return; }
       if (!RT.q) { RT.sug = []; ul.innerHTML = ""; return; }
+      if (X && !RT_IX) { qIndex().then(function (Q) { if (Q.q.length && !RT_IX) { RT_IX = Q.q; if (rtIn() && RT.q) { rtSug(); } } }); }
       var zq = zipQ(RT.q);
       if (zq) {
         if (!ZIP) {
@@ -5368,7 +5484,7 @@
       if (!(RT.sys === "all" ? NET : TO)) { ul.innerHTML = '<li class="c-rt-sugmsg">駅と停留所の一覧を読み込んでいます</li>'; return; }
       RT.sug = rtFind(RT.q);
       ul.innerHTML = RT.sug.length ? RT.sug.map(function (x, i) {
-        var t = x.e ? x.e.title : x.it.name, s = x.e ? x.e.sub : CATS[x.it.cat].short + "（地図の場所）";
+        var t = x.e ? x.e.title : x.it ? x.it.name : x.ix[2], s = x.e ? x.e.sub : x.it ? CATS[x.it.cat].short + "（地図の場所）" : AREAS[x.ix[1]] + "（地図の場所）";
         return '<li><button type="button" data-act="rtset" data-i="' + i + '">' + icon(x.e ? (x.e.rail ? (RT.sys === "all" && !x.e.toei ? "rail" : "train") : "bus") : "pin") +
           '<span class="c-rt-sugt"><b>' + esc(t) + "</b><small>" + esc(s) + "</small></span></button></li>";
       }).join("") : '<li class="c-rt-sugmsg">見つかりませんでした。駅名・停留所名は一部だけでも探せます。郵便番号でも探せます。</li>';
@@ -5378,7 +5494,7 @@
       RT.compact = false;
       RT.edit = "";
       RT.q = "";
-      RT.res = null;
+      rtDrop();
       if (!rtIn()) { return; }
       if (RT.from && RT.to) { rtGo(); return; }
       RT.edit = !RT.from ? "from" : "to";
@@ -5390,6 +5506,14 @@
       if (!k || !x) { return; }
       if (x.e) { rtSetPt(k, { lat: x.e.lat, lng: x.e.lng, name: x.e.title, sub: x.e.sub, nst: x.e.nst }); }
       else if (x.z) { rtSetNear(k, { lat: x.z.lat, lng: x.z.lng, name: "〒" + x.z.code + " " + x.z.name, sub: "郵便番号の地域" }); }
+      else if (x.ix) {
+        ensureIds([x.ix[0]], function () {
+          var it = byId[x.ix[0]];
+          if (!rtIn()) { return; }
+          if (it && it.lat !== null) { rtSetNear(k, { lat: it.lat, lng: it.lng, name: it.name, sub: CATS[it.cat].short, id: it.id }); }
+          else { toast("「" + x.ix[2] + "」の位置を読み込めませんでした"); }
+        });
+      }
       else { rtSetNear(k, { lat: x.it.lat, lng: x.it.lng, name: x.it.name, sub: CATS[x.it.cat].short, id: x.it.id }); }
     }
     function rtMe(k) {
@@ -5430,8 +5554,8 @@
       if (it && k) {
         // 場所のピン：場所の名前で、最寄りの駅を調べてから
         RT[k] = rtWait({ lat: it.lat, lng: it.lng, name: it.name, sub: CATS[it.cat].short, id: it.id }, k);
-        RT.res = null;
-      } else if (ll && k) { RT[k] = { lat: ll.lat, lng: ll.lng, name: name || "地図で選んだ地点" }; RT.res = null; }
+        rtDrop();
+      } else if (ll && k) { RT[k] = { lat: ll.lat, lng: ll.lng, name: name || "地図で選んだ地点" }; rtDrop(); }
       rtOpen();
     }
     function rtDraw(fit) {
@@ -5508,7 +5632,7 @@
       else if (act === "rtset") { rtChoose(RT.sug[Number(b.getAttribute("data-i"))]); }
       else if (act === "rtswap") {
         var f = RT.from;
-        RT.from = RT.to; RT.to = f; RT.res = null;
+        RT.from = RT.to; RT.to = f; rtDrop();
         if (RT.from && RT.to) { rtGo(); } else { rtPaintForm(); rtPaintRes(); rtDraw(false); }
       } else if (act === "rtmode") {
         RT.mode = b.getAttribute("data-m") === "arr" ? "arr" : "dep";
@@ -5591,6 +5715,8 @@
     // ページを開いた日の状態：隠す（null）・実施中・開催予定・利用期間中
     function cpState(it, td) {
       if (it.end && td > it.end) { return null; }
+      // 終わりの日がわからないものは、調べた年度が終わったら出さない（いつまでも「実施中」「開催予定」にしない）
+      if (!it.end && CP && CP.date && td > (+CP.date.slice(0, 4) + (+CP.date.slice(5, 7) >= 4 ? 1 : 0)) + "-03-31") { return null; }
       if (it.g === "soon") { return it.start && td >= it.start ? "now" : "soon"; }
       if (it.g === "now") { return it.sale && td > it.sale ? "use" : "now"; }
       return "use";
@@ -5599,7 +5725,12 @@
     // 次の締切：実施中は、今日より後の締切のうちいちばん近いもの（販売・申込の締切があるものは、利用の締切を除く）
     function cpNext(it, st, td) {
       if (st === "soon") { return it.start ? { d: it.start, t: cpMD(it.start, td) + "から" } : { d: "9999", t: "時期は未定" }; }
-      if (st === "use") { return it.end ? { d: it.end, t: "利用は" + cpMD(it.end, td) + "まで" } : { d: "9999", t: "利用の期限は未掲載" }; }
+      if (st === "use") {
+        // 申込が終わったあとに残っている締切（当選した人のチャージなど）は、利用の期限より先に出す
+        var y = null, u = it.end ? "利用は" + cpMD(it.end, td) + "まで" : "利用の期限は未掲載";
+        (it.dl || []).forEach(function (e) { if (!y && e[0] >= td && e[1] && !/利用|申込|販売/.test(e[1])) { y = e; } });
+        return y ? { d: y[0], n: cpDays(td, y[0]), t: y[1] + "は" + cpMD(y[0], td) + "まで、" + u } : { d: it.end || "9999", t: u };
+      }
       var x = null;
       (it.dl || []).forEach(function (e) { if (!x && e[0] >= td && !(it.sale && /利用/.test(e[1] || ""))) { x = e; } });
       if (!x) { return { d: "9999", t: "終了日は未掲載" }; }
@@ -5639,7 +5770,7 @@
         var a = rows.filter(function (r) { return r.st === g; });
         if (!a.length) { return; }
         h += '<h5 class="c-cp-g"><span class="c-cp-stb is-' + g + '">' + CP_ST[g] + "</span><small>" + a.length + "件</small></h5>" +
-          (g === "use" ? '<p class="c-cp-gn">販売・申込は終わっています。買った人が使える期間です。</p>' : "") +
+          (g === "use" ? '<p class="c-cp-gn">販売・申込の締切を過ぎたものです。買った人・当選した人は、期限まで使えます。</p>' : "") +
           '<ul class="c-cp-rows">' + a.map(function (r) {
             var it = r.it;
             return '<li><button type="button" class="c-cp-row" data-act="campitem" data-n="' + it.n + '">' +
@@ -5669,7 +5800,7 @@
       var h = cpHead(it.area + "・" + (it.kind || ""), it.name) +
         '<button type="button" class="c-back" data-act="campls">' + icon("list") + "キャンペーンの一覧に戻る</button>" +
         '<p class="c-cp-state"><span class="c-cp-stb is-' + st + '">' + CP_ST[st] + '</span><span class="c-cp-due' + (nx.n != null && nx.n <= 7 ? " is-near" : "") + '">' + esc(nx.t) + "</span></p>";
-      var rows = [["実施", it.org], ["種類", it.kind], ["状態（" + (CP.date ? jdate(CP.date) : "") + "時点）", it.st], ["期間", it.per], ["締切", it.close],
+      var rows = [["実施", it.org], ["種類", it.kind], ["状態（" + (CP.date ? jdate(CP.date) : "") + "時点）", !CP.date || st === (cpState(it, CP.date) || "use") ? it.st : ""], ["期間", it.per], ["締切", it.close],
         ["対象者", it.who], ["申請の流れ", it.how], ["もらえる金額", it.amt], ["窓口・詳細", it.info], ["補足", it.note], ["確認元", it.src]];
       h += '<dl class="c-cp-dl">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
         return "<div><dt>" + esc(r[0]) + "</dt><dd>" + cpText(r[1]) + "</dd></div>";
@@ -5760,8 +5891,10 @@
     function gcNowMin() { var t = Date.now() + 9 * 3600e3; return Math.floor(t / 60000) % 1440; }
     // 日時（ミリ秒）の、日本の時刻での曜日・祝日・第何週・分・月日
     function gcInfoAt(ms) {
-      var t = ms + 9 * 3600e3, d = new Date(t), day0 = t - (t % 864e5);
+      var t = ms + 9 * 3600e3, d = new Date(t), day0 = t - (t % 864e5), p = new Date(day0 - 864e5);
+      function lastDay(x) { return new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); }
       return { wd: (d.getUTCDay() + 6) % 7, min: d.getUTCHours() * 60 + d.getUTCMinutes(), hol: holAt(day0), week: Math.ceil(d.getUTCDate() / 7),
+        phol: holAt(day0 - 864e5), pweek: Math.ceil(p.getUTCDate() / 7), lw: d.getUTCDate() + 7 > lastDay(d), plw: p.getUTCDate() + 7 > lastDay(p), last: d.getUTCDate() === lastDay(d),
         mo: d.getUTCMonth() + 1, dd: d.getUTCDate(), day: d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) };
     }
     // その日の0時（日本の時刻）
@@ -5827,6 +5960,8 @@
       return (di === 0 ? "" : di === 1 ? "明日 " : J.mo + "/" + J.dd + "（" + GC_WD.charAt(J.wd) + "） ") + gcHM(J.min);
     }
     // 場所の種類・滞在の目安。コースに入れないものは null。inside：屋内で過ごす場所
+    // 名所や史跡でも、受付のある建物（観光センター・図書館など）は、時間がわからなければ10時から17時の間だけ
+    var BLD = /センター|会館|図書館|文庫|館$|館（|役所|資料室|記念室/;
     function gcInfo(it) {
       if (it._gc !== undefined) { return it._gc; }
       var r = null, k, s = statusOf(it), t;
@@ -5841,7 +5976,7 @@
           k = outKind(it);
           if (GC_G[k]) {
             r = { g: GC_G[k][0], stay: GC_G[k][1], lab: GC_G[k][2], dark: GC_G[k][0] === "green" || (GC_G[k][0] === "see" && k !== "town" && k !== "mall"),
-              win: k === "street" ? [600, 1170] : null, inside: GC_G[k][0] === "learn" || k === "tower" || k === "mall" || (k === "zoo" && /水族館/.test(it.name || "")) ? 1 : 0 };
+              win: k === "street" ? [600, 1170] : BLD.test(it.name || "") ? [600, 1020] : null, rec: BLD.test(it.name || "") ? 1 : 0, inside: GC_G[k][0] === "learn" || k === "tower" || k === "mall" || (k === "zoo" && /水族館/.test(it.name || "")) ? 1 : 0 };
             if (r.inside && k === "zoo") { r.dark = false; }
             t = tierOf(it);
             r.w = (t === 1 ? 6 : t === 2 ? 3 : 1) * (inSeason(it) ? 1.6 : 1) * (it.approx ? 0.7 : 1);
@@ -5869,30 +6004,148 @@
       return out;
     }
     function gcNewYear(J) { return (J.mo === 12 && J.dd >= 29) || (J.mo === 1 && J.dd <= 3); }
-    var GC_HRS = /(\d{1,2})(?:[:：](\d{2})|時(\d{1,2})?分?)\s*[〜～~\-－]\s*(\d{1,2})(?:[:：](\d{2})|時(\d{1,2})?分?)/;
-    function gcHours(it) {
-      var m = gcSpec(it, /^時間/).match(GC_HRS);
-      if (!m) { return null; }
-      var o = +m[1] * 60 + (+(m[2] || m[3]) || 0), c = +m[4] * 60 + (+(m[5] || m[6]) || 0);
-      return c > o ? [o, c] : null;
+    // 「月〜金曜」「第1・第3土曜」→ [[曜日（月0〜日6）, 第何週の並び（""は毎週、"L"は最終）, 祝日のとき, 月], …]
+    function wdList(x, n, mo) {
+      var o = [], D = GC_WD;
+      x.replace(/(第[\d第・]+|最終|月末の)?([月火水木金土日])曜?(?:〜([月火水木金土日]))?/g, function (a, k, b, c) {
+        var i = D.indexOf(b), j = c ? D.indexOf(c) : i, w = k || n || "";
+        w = !w ? "" : /\d/.test(w) ? w.replace(/\D/g, "") : "L";
+        for (; ; i = (i + 1) % 7) { o.push([i, w, "", mo || 0]); if (i === j) { break; } }
+      });
+      return o;
+    }
+    // 「休み」「時間・休み」の文を1度だけ読んで、休みの決まりの形にする。w：休みの曜日（祝日のとき "s" は翌日に振り替え、"o" は開く）、
+    // only：開く曜日、ex：「第3月曜は開館」、hol：祝日も休み、after：祝日の翌日が休み、rg：日付の範囲、ny：年末年始、end：月末日
+    function offRule(text) {
+      var R = { w: [], only: null, ex: [], hol: false, after: false, rg: [], ny: /年末・?年始(?!（?\d)/.test(text), nyx: false, end: false, mo: "" }, s, bare, m;
+      var DAY = "(?:第[\\d第・]+)?[月火水木金土日](?:曜)?", LIST = DAY + "(?:[・〜]" + DAY + ")*", DAYS = "((?:" + LIST + "|祝日)(?:・(?:" + LIST + "|祝日))*)";
+      // 日付の範囲・日付（「3/15〜4/30は9:00〜17:30」のような、時刻の説明の範囲は読まない）
+      s = text.replace(/(\d{1,2})[\/月](\d{1,2})日?(?:〜|から)(?:翌年?)?(?:(\d{1,2})[\/月])?(\d{1,2})日?(は[^。]{0,8}休|は|まで)?/g, function (a, m1, d1, m2, d2, ha) {
+        if (ha !== "は" && !/夏季のみ/.test(text)) { R.rg.push([+m1 * 100 + +d1, (+(m2 || m1)) * 100 + +d2]); }
+        return "";
+      });
+      R.nyx = R.rg.some(function (r) { return r[0] >= 1220 && r[1] <= 115; });
+      s = s.replace(/\d{1,2}[\/月]\d{1,2}日?と\d{1,2}[\/月]\d{1,2}日?は開[館園室]/g, "").replace(/(^|[・、。 ])(\d{1,2})[\/月](\d{1,2})日?(?=$|[・、。 ])/g, function (a, b, m0, d) { R.rg.push([+m0 * 100 + +d, +m0 * 100 + +d]); return b; })
+        .replace(/(^|[・、。 ])(\d{1,2})月(?=休)/g, function (a, b, m0) { R.rg.push([+m0 * 100 + 1, +m0 * 100 + 31]); return b; });
+      s = s.replace(/曜日/g, "曜").replace(/毎週|毎月|原則|日曜に当たらない/g, "").replace(/(^|[^月火水木金土日曜祝])([月火水木金土日]{3,6})(?=$|[ （。])/g, function (a, b, c) { return b + c.split("").join("曜・") + "曜"; })
+        .replace(/土日祝日?/g, "土曜・日曜・祝日").replace(/日月祝/g, "日曜・月曜・祝日").replace(/日祝日?|日・祝日?(?!も)/g, "日曜・祝日").replace(/土日(?!祝)/g, "土曜・日曜").replace(/祝・?休日|国民の祝日|祝祭日/g, "祝日")
+        .replace(/(第\d+[月火水木金土日])曜から([月火水木金土日])曜(?:まで)?/g, "$1〜$2曜");
+      // 「8月は休みなし」「7・8月は毎日開館」
+      s.replace(/((?:\d{1,2}[・〜])*\d{1,2}月)は(?:休みなし|無休|毎日)/g, function (a, l) { R.mo += l; return a; });
+      s.replace(/(?:(\d{1,2})月の?)?第([\d第・]+)([月火水木金土日])曜は開[館園室]/g, function (a, mo, n, d) { R.ex = R.ex.concat(wdList(d, "第" + n, +mo)); return a; });
+      bare = s.replace(/（[^（）]*）/g, "").replace(/（[^（）]*）/g, "");
+      if (!/[月火水木金土日]曜|祝日|月末/.test(bare)) { bare = s.replace(/[（）]/g, "・"); }
+      bare.split("。").forEach(function (q) {
+        // 建物の一部だけの休み・時刻だけの説明は読まない
+        if (/^[^曜（]*(事務所|センター|炊事棟|図書室|スタジオ|プール|ルーム|射場|広場|トイレ|窓口|旧宅|特別展|体育館|売店)[^曜]{0,24}は/.test(q) || /終了|時刻|午前中|貸し?出し/.test(q)) { return; }
+        // 「月曜が祝日のときは開館し、翌日が休館」「月曜と祝日が重なったときは」
+        m = q.match(/([月火水木金土日])曜(?:が[^。]*?(?:祝|休)|は祝日|と祝日が)/);
+        if (m) { R.w.forEach(function (w) { if (w[0] === GC_WD.indexOf(m[1])) { w[2] = /翌|直後|次の|[月火水木金土日]曜(?:が|は)?休/.test(q) ? "s" : "o"; } }); return; }
+        // 初めに「月〜金曜 10:00〜」「火・木・第1第3土 10:00〜」とあれば、その曜日だけ開く。「第4土曜のみ」も同じ
+        if (!R.only && !/曜以外|平日/.test(q) && (new RegExp("^" + DAYS + " \\d{1,2}:\\d{2}").test(q) || new RegExp(DAYS + "のみ").test(q))) {
+          R.only = [];
+          q.replace(new RegExp(DAYS + "(?: \\d{1,2}:\\d{2}|のみ)", "g"), function (a, l) { R.only = R.only.concat(wdList(l.replace(/祝日/g, ""))); if (/祝日/.test(l)) { R.oh = true; } return a; });
+        }
+        if (/も開[館園室]/.test(q)) { if (R.only) { R.only = R.only.concat(wdList(q)); } return; }
+        if (/^第[\d第・]+[月火水木金土日]曜は開[館園室]/.test(q)) { return; }
+        // 「土曜・日曜・祝日 9:00〜18:00」のような、開いている時刻の並びを外してから、休みの曜日を読む
+        q = q.replace(/(?:(?:平日|祝日|(?:第[\d第・]+)?[月火水木金土日](?:曜)?)[・〜、]?)+(?: ?|は|の)\d{1,2}:\d{2}(?:〜(?:翌)?\d{1,2}:\d{2})?(?:・\d{1,2}:\d{2}〜\d{1,2}:\d{2})*(?:まで|から)?/g, "").replace(new RegExp(LIST + "のみ(?:開館)?", "g"), "");
+        q.replace(/(?:(\d{1,2})月の?)?((?:第[\d第・]+|最終週?の?|月末の)?)((?:[月火水木金土日](?:曜)?[・〜])*[月火水木金土日])曜/g, function (a, mo, n, d) { R.w = R.w.concat(wdList(d.replace(/曜/g, ""), n, +mo)); return a; });
+        if (/(^|[・、：とや ])祝日(?=$|[・、と]|休|は休|など|他|を除く)/.test(q.replace(/祝日の翌平?日/g, ""))) { R.hol = true; }
+        if (/祝日の翌/.test(q)) { R.after = true; }
+        if (/月末日|月末(?=$|[・、と])/.test(q)) { R.end = true; }
+      });
+      // 休みの曜日のすぐ後ろのかっこの「祝日の場合は翌日」「祝日は開館」
+      s.replace(/((?:(?:第[\d第・]+|最終週?の?|月末の)?[月火水木金土日]曜?(?:[・と、〜]|(?=曜?(?:以外)?[^（。]{0,2}（)))+)曜?(?:以外)?[^（。]{0,2}（([^（）]*)）/g, function (a, l, p) {
+        var h = !/祝|休日|振替/.test(p) ? "" : /祝日も休/.test(p) ? "c" : /前週|翌週/.test(p) ? "o" : /翌|直後|次の|振替$|も$|前|(?:なら|は)[月火水木金土日][曜・]/.test(p) ? "s" : /開|営業|除く|変更/.test(p) ? "o" : "";
+        if (h) { wdList(l.replace(/曜/g, "")).forEach(function (d) { R.w.forEach(function (w) { if (w[0] === d[0] && !w[2]) { w[2] = h; } }); }); }
+        return a;
+      });
+      // 同じ曜日が2度出てくるとき（「月曜以外 〜。休館日：月曜（祝日の場合は翌日）」）は、祝日の決まりをそろえる
+      R.w.forEach(function (w) { if (!w[2]) { R.w.forEach(function (v) { if (v[0] === w[0] && v[1] === w[1] && v[2]) { w[2] = v[2]; } }); } });
+      return R;
+    }
+    // 決まりから、その日が休みか。J：曜日・祝日・第何週・月日（前の日の分は p のつくもの）、lw：月の最後の7日、last：月末日
+    function offOn(R, J) {
+      function hit(w, wd, wk, l) { return w[0] === wd && (!w[1] || (w[1] === "L" ? l : w[1].indexOf(String(wk)) !== -1)) && (!w[3] || w[3] === J.mo); }
+      function today(w) { return hit(w, J.wd, J.week, J.lw); }
+      var md = J.mo * 100 + J.dd, pw = (J.wd + 6) % 7;
+      if (R.rg.some(function (r) { return r[0] <= r[1] ? md >= r[0] && md <= r[1] : md >= r[0] || md <= r[1]; })) { return true; }
+      if (R.ny && ((J.mo === 12 && J.dd >= 29) || (J.mo === 1 && J.dd <= 3))) { return true; }
+      if (R.ex.some(today) || (R.mo && monHit(R.mo, J))) { return false; }
+      if (R.only && !(R.oh && J.hol) && !R.only.some(today)) { return true; }
+      if (R.w.some(function (w) { return today(w) && !(J.hol && (w[2] === "s" || w[2] === "o")); })) { return true; }
+      if (!J.hol && J.phol && (R.after || R.w.some(function (w) { return w[2] === "s" && hit(w, pw, J.pweek, J.plw); }))) { return true; }
+      if (R.hol && J.hol) { return true; }
+      return R.end && !!J.last && J.wd < 5 && !J.hol;
+    }
+    // 「平日」「土日祝」「月〜土」「金曜」などが、その日に当たるか（曜日の言葉がなければ null）
+    function dayHit(p, J) {
+      p = p.replace(/曜日/g, "曜").replace(/祝休日|休日/g, "祝日").replace(/[\d・〜]+月(?!曜)|毎日|月額/g, "").replace(/平日/g, "平#").replace(/([^月火水木金土・〜、 祝日曜]|\d)日(?!曜|祝)/g, "$1").replace(/平#/g, "平日");
+      if (/以外|除く/.test(p)) { return null; }
+      if (/平日/.test(p)) { return (J.wd < 5 && !J.hol) || (/土曜/.test(p) && J.wd === 5) || (/日曜|日祝/.test(p) && J.wd === 6); }
+      var o = wdList(p.replace(/祝日?/g, "").replace(/曜/g, "")), h = /祝/.test(p);
+      if (!o.length && !h) { return null; }
+      return (h && J.hol) || o.some(function (w) { return w[0] === J.wd && (!w[1] || w[1].indexOf(String(J.week)) !== -1); });
+    }
+    // 「4〜10月」「3・11月」「12〜2月」が、その月に当たるか（月の言葉がなければ null）
+    function monHit(p, J) {
+      var r = null;
+      p.replace(/((?:\d{1,2}[・〜])*\d{1,2})月(?!曜|〜土|〜金|・)/g, function (a, l) {
+        r = r || l.split("・").some(function (x) { var q = x.split("〜"), a0 = +q[0], b0 = +(q[1] || q[0]); return a0 <= b0 ? J.mo >= a0 && J.mo <= b0 : J.mo >= a0 || J.mo <= b0; });
+        return a;
+      });
+      return r;
+    }
+    // その日の開いている時刻（分）。「平日 9:00〜20:00、土日祝 9:00〜18:00」「3〜11月 10:00〜16:30」「（11〜2月は16:00まで）」を読み分ける
+    function hrsOn(text, J) {
+      if (/^(いつでも入れる|常時開[園放]|24時間)/.test(text)) { return null; }
+      var best = null, bs = -1, m, last = -1, re = /([^、。（）]*?)(\d{1,2}):(\d{2})〜(?:翌)?(\d{1,2}):(\d{2})(頃?)/g;
+      while ((m = re.exec(text))) {
+        var p = m[1].replace(/^・/, ""), d = dayHit(p, J), k = monHit(p, J), sc = (d ? 2 : 0) + (k ? 1 : 0), a = +m[2] * 60 + +m[3], b = +m[4] * 60 + +m[5];
+        if (/^(頃?は(休|閉|昼)|を除く|の間)/.test(text.slice(re.lastIndex))) { continue; }
+        if (b <= a) { b += 1440; }
+        // 「11:30〜14:00・17:00〜22:00」のような、昼休みをはさむ2つ目の時間
+        if (best && last === m.index && /^・$/.test(m[1])) { best.push(a, b); last = re.lastIndex; continue; }
+        if (d === false || k === false || (best && /入館|入場|受付|窓口|スタッフ|プール|事務所|朱印|ショップ|カフェ/.test(p))) { continue; }
+        if (sc > bs) { best = [a, b]; bs = sc; last = re.lastIndex; }
+      }
+      if (!best) { return null; }
+      text.replace(/([^、。（）]{1,16})は(\d{1,2}):(\d{2})まで/g, function (x, p, h, mi) {
+        if (/入[館園場室]|受付|中学生|小学生|中高生|展示室|宅/.test(p)) { return x; }
+        var d = dayHit(p, J), k = monHit(p, J);
+        if ((d === true && k !== false) || (k === true && d !== false)) { best[best.length - 1] = +h * 60 + +mi; }
+        return x;
+      });
+      return best;
     }
     // 着く時刻に開いていて、滞在のあいだ閉まらないか（分かる範囲で）。J：その日の曜日・祝日・月日
     function gcOpenOK(it, g, arr, J) {
       var k, sp;
+      if (it.shut.some(function (w) { return (!w[0] || J.day >= w[0]) && (!w[1] || J.day <= w[1]); })) { return false; }
       if (it.oh) {
         sp = spansOn(it.oh, J.wd, J.hol, J.week);
         for (k = 0; k < sp.length; k += 2) { if (sp[k] <= arr && arr + g.stay <= sp[k + 1]) { return true; } }
         return false;
       }
-      var off = gcSpec(it, /休み/);
-      if (off) {
-        if (/年末年始/.test(off) && gcNewYear(J)) { return false; }
-        if (off.indexOf(GC_WD.charAt(J.wd) + "曜") !== -1 && !(J.hol && /祝/.test(off))) { return false; }
+      // 「月曜（祝日の場合は翌日）・年末年始」「火〜土曜 10:00〜16:30」などの文から、その日が休みかを読む
+      var c = it._day;
+      if (!c || c.d !== J.day) {
+        var off = gcSpec(it, /休み/).trim(), R = off ? it._off || (it._off = offRule(off)) : null;
+        // 博物館・図書館と、公開時間のある建物は、年末年始に開いていると書いてあるときか、休みの日付が書いてあるときだけ入れる
+        c = it._day = { d: J.day, off: (R && offOn(R, J)) || (gcNewYear(J) && (g.g === "learn" || g.g === "lib" || g.rec) && !(R && R.nyx) && !/無休|年末年始も|元日も/.test(off)),
+          h: hrsOn(gcSpec(it, /^時間/).trim(), J) };
+        // 休みの日がわからない博物館・美術館は、休みの多い月曜（祝日の月曜なら、次の火曜）には入れない
+        if (!off && g.g === "learn" && ((J.wd === 0 && !J.hol) || (J.wd === 1 && J.phol))) { c.off = true; }
       }
+      if (c.off) { return false; }
       // 寺社・史跡・公園などは、暗くなってからは入れない
       if (g.dark && (arr + g.stay > GC_DARK[J.mo] + 15 || arr < 360)) { return false; }
-      var h = gcHours(it);
-      if (h) { return arr >= h[0] && arr <= h[1] - 30 && arr + g.stay <= h[1] + 10; }
+      var h = c.h;
+      if (h) {
+        for (k = 0; k < h.length; k += 2) { if (arr >= h[k] && arr <= h[k + 1] - 30 && arr + g.stay <= h[k + 1] + 10) { return true; } }
+        return false;
+      }
       if (g.win) { return arr >= g.win[0] && arr + g.stay <= g.win[1]; }
       return g.dark || (arr >= 540 && arr + g.stay <= 1200);
     }
@@ -6424,7 +6677,9 @@
       return gcSetupHTML();
     }
     function gcSrcHTML() {
-      return '<p class="c-rt-src">コースの時刻は、歩く速さと、電車・バスの経路（時刻表を使わない目安）から出したものです。営業時間・開館時間・休みの日は、場所の公式ページで確かめてください。</p>';
+      var pn = GC.plan || GC.plans[GC.pi];
+      return '<p class="c-rt-src">コースの時刻は、歩く速さと、電車・バスの経路（時刻表を使わない目安）から出したものです。営業時間・開館時間・休みの日は、場所の公式ページで確かめてください。' +
+        (pn && gcNewYear(gcInfoAt(gcAt0(pn))) ? "年末年始は、休みの所や、時間の短い所が多い時期です。" : "") + '</p>';
     }
     function gcShareText(P) {
       var L1 = ["おでかけガチャのコース：" + P.title, gcWhen(gcAt0(P)) + " " + P.S.name + "を出発"], n = P.stops.length;
@@ -6441,6 +6696,7 @@
       var box = $(".c-gc-box", sheet);
       if (!box || !gcIn()) { return; }
       box.innerHTML = gcBodyHTML();
+      if (box.nextElementSibling) { box.nextElementSibling.outerHTML = gcSrcHTML(); }
       var hs = $(".c-gc-hsub", sheet), hi = $(".c-gc-hic", sheet);
       if (hs) { hs.innerHTML = gcHeadSub(); }
       if (hi) { hi.innerHTML = gcHeadIcon(); }
@@ -6452,6 +6708,9 @@
       if (GC.pick) { gcPickStop(); }
       GC.rtBack = false;
       if (!GC.start && !GC.plan) { gcMe(true); }
+      // 夜の9時から朝の6時までは「いまから」ではほとんど組めないので、次の10:00発を選んでおく（「いまから」を自分で選んだときは、そのまま）
+      var nm = gcNowMin();
+      if (!GC.plan && !GC.dep && !GC.nowPick && (nm >= 1260 || nm < 360)) { GC.dep = gcDay0(Date.now()) + (nm >= 1260 ? 864e5 : 0) + 600 * 60000; }
       var h = gcHeadHTML() + '<div class="c-gc"><div class="c-gc-box">' + gcBodyHTML() + "</div>" + gcSrcHTML() + "</div>";
       showPanel({ type: "gacha" }, h);
       GC.pop = false;
@@ -6887,6 +7146,7 @@
       if (k === "day") { di = +t.value || 0; if (di > 0 && mi < 0) { mi = 600; } }
       if (k === "time") { mi = +t.value; }
       GC.dep = mi < 0 ? null : d0 + di * 864e5 + mi * 60000;
+      GC.nowPick = mi < 0;
       if (GC.dep && GC.dep < now + 10 * 60000) { GC.dep = null; }
       gcSave();
       gcPaint();
@@ -6903,7 +7163,7 @@
       if (every) { list = pins.filter(function (it) { return !statusOf(it); }); }
       if (!list.length) { toast(S.rings ? "徒歩20分圏の中に、選べる場所がありません" : "地図に出ている場所がありません"); return; }
       var pick = list[Math.floor(Math.random() * list.length)];
-      var lab = S.rings ? "おみくじで選んだ行き先（徒歩20分圏から）" : every ? "おみくじで選んだ行き先（全部の場所から）" : "おみくじで選んだ行き先（地図に出ている場所から）";
+      var lab = S.rings ? "おみくじで選んだ行き先（徒歩20分圏から）" : every ? "おみくじで選んだ行き先（地図で見た区の場所から）" : "おみくじで選んだ行き先（地図に出ている場所から）";
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (calm || every || list.length < 2) { select(pick.id, { label: lab }); return; }
       drawing = true;
@@ -6952,7 +7212,10 @@
       if (location.hash.indexOf("#c=") !== 0) { return null; }
       try {
         var o = JSON.parse(decodeURIComponent(location.hash.slice(3)));
-        return o && typeof o === "object" ? o : null;
+        if (!o || typeof o !== "object") { return null; }
+        if (typeof o.s === "string") { o.s = idNow(o.s); }
+        if (Array.isArray(o.k)) { o.k = o.k.map(idNow); }
+        return o;
       } catch (e) { return null; }
     }
     function shareUrl(st) { return location.href.split("#")[0] + hashOf(st); }
@@ -6985,6 +7248,9 @@
         if (off) { lines.push("休み：" + off); }
         if (tel) { lines.push(tel[0] + "：" + tel[1]); }
         if (went[it.id]) { lines.push("行った日：" + went[it.id].replace(/-/g, "/")); }
+        var stt = statusOf(it), tx = document.createElement("div");
+        it.notices.forEach(function (n) { tx.innerHTML = rich(n); lines.unshift("お知らせ：" + tx.textContent); });
+        if (stt) { lines.unshift(stt[0]); }
         var next = k < stops.length - 1 ? stops[k + 1] : null;
         if (next) { lines.push("次の場所まで " + legText(meters(it, next))); }
         html += '<div class="p-row"><div class="p-no">' + (it.pin ? k + 1 : "") + '</div><div class="p-box"></div><div><p class="p-name">' + esc(it.name) + "</p>" +
@@ -6993,10 +7259,15 @@
       box.innerHTML = html;
       var doc = document.documentElement;
       doc.classList.add("itbM-printing");
-      var done = function () { doc.classList.remove("itbM-printing"); window.removeEventListener("afterprint", done); };
-      window.addEventListener("afterprint", done);
+      // 印刷用の見た目（印刷のときだけ効く）は、次に画面を触るまで残す。スマホは、印刷の画面で紙の大きさを変えると作り直すので、すぐに外すと地図のほうが印刷される
+      var evs = ["pointerdown", "keydown"], done = function () {
+        doc.classList.remove("itbM-printing");
+        window.removeEventListener("afterprint", done);
+        evs.forEach(function (n) { window.removeEventListener(n, done, true); });
+      };
+      if (window.matchMedia && window.matchMedia("(hover: hover)").matches) { window.addEventListener("afterprint", done); }
+      setTimeout(function () { evs.forEach(function (n) { window.addEventListener(n, done, true); }); }, 0);
       window.print();
-      setTimeout(done, 1500);
     }
 
     function full(on) {
@@ -7728,10 +7999,21 @@
       if (!Array.isArray(st.o)) { S.off = ids.filter(function (k) { return k !== (top || par); }); }
       if (par && kindSolo(p0) === par) { S.kind = y0; }
     }
+    // リンクの指定なしで開いたとき：選んだ地図の範囲（飲食店は板橋区）に合わせる。
+    // 全部の店が入る大きさだと、スマホでは引きすぎて店のピンが1つも出ないので、ピンが出る大きさより引かない
+    function startView() {
+      var v = curPurp() && curPurp().view;
+      if (!v || !v.b) { return false; }
+      var pd = mapPad(), b = L.latLngBounds(v.b), z = map.getBoundsZoom(b, false, L.point(pd.l + pd.r, pd.t + pd.b));
+      z = Math.max(z, 12.5);
+      map.setView(map.unproject(map.project(b.getCenter(), z).add([(pd.r - pd.l) / 2, (pd.b - pd.t) / 2]), z), z, { animate: false });
+      return true;
+    }
     function openFromState(st) {
       if (!map) { return; }
       var vp = visible().filter(function (it) { return it.pin; });
-      if (filtering() && vp.length) { fitTo(vp); }
+      if (st === st0 && startFood) { if (!startView()) { fitTo(vp); } }
+      else if (filtering() && vp.length) { fitTo(vp); }
       if (Array.isArray(st.k) && st.k.length) {
         openCourse(st.k.filter(function (x, i) { return byId[x] && st.k.indexOf(x) === i; }), true);
       } else if (S.hint) {
@@ -8025,7 +8307,7 @@
     // 営業時間がわかる店だけ：営業中・準備中（今日このあと開く）・営業時間外
     function sbOpen(it) {
       if (!it.oh) { return ""; }
-      if (openNow(it)) { return '<span class="c-sb-open is-on">営業中</span>'; }
+      if (openNow(it)) { return '<span class="c-sb-open is-on">' + (newYear() ? "ふだんなら営業中" : "営業中") + "</span>"; }
       var j = NOW || nowInfo(), s = spansOn(it.oh, j.wd, j.hol, j.week);
       for (var k = 0; k < s.length; k += 2) { if (s[k] > j.min) { return '<span class="c-sb-open">準備中</span>'; } }
       return '<span class="c-sb-open">営業時間外</span>';
@@ -8829,19 +9111,49 @@
         var hh = Math.round(H * 0.5), pn = $(".c-panel"), gr = $(".c-home-grid", homeEl);
         if (S.panel && S.panel.type === "gacha" && !sheet.hidden && GC.phase !== "go" && GC.phase !== "done") { hh = Math.round(H * (GC.phase === "plan" && !GC.edit ? 0.6 : 0.72)); }
         if (PS.home && sheet.hidden && pn && gr && gr.offsetHeight) { hh = Math.max(hh, Math.min(Math.round(H * 0.68), Math.round(gr.getBoundingClientRect().bottom - pn.getBoundingClientRect().top + 14))); }
-        return Math.max(260, Math.min(Math.round(H - top), hh));
+        return Math.min(Math.round(H - top), Math.max(260, hh));
       }
       var el = !sheet.hidden ? $(".c-sh-head", sheet) : PS.home ? $(".c-home-h", homeEl) : lhead;
       return Math.max(84, Math.min(24 + (el ? el.offsetHeight : 60) + 4, Math.round(H * 0.45)));
     }
+    // 地図の右のボタン（上の列と下の列）の並べ方。高さが足りないときは、
+    // 横にずらす（tight）→ 上の列を2列にする（grid）→ 横一列にする（row）→ 上の列を隠す（fab・fabrow）→ 両方隠す（none）の順に変える
+    var FLOATS = ["tight", "grid", "row", "fab", "fabrow", "none"];
     function sideFit() {
       if (!side || typeof fab === "undefined" || !fab) { return; }
-      var on = false;
-      if (narrow() && root.classList.contains("is-app") && side.offsetHeight && fab.offsetHeight) {
-        var fabTop = stage.clientHeight - ((PS.px || 0) + 12) - fab.offsetHeight;
-        on = side.offsetTop + side.offsetHeight + 6 > fabTop;
+      var nar = narrow(), mode = "", H = stage.clientHeight, W = stage.clientWidth, y0 = stage.getBoundingClientRect().top, gt = 0;
+      function btm(e) { return e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect().bottom - y0 : 0; }
+      function cnt(e) { return [].filter.call(e.children, function (x) { return getComputedStyle(x).display !== "none"; }).length; }
+      function len(n, z, g) { return n * z + Math.max(0, n - 1) * g; }
+      if (root.classList.contains("is-app") && H > 0) {
+        var z = nar ? 44 : 46, ns = cnt(side), nf = cnt(fab), head = Math.max(nar ? btm(topBar) : 0, btm(chips)), rows = Math.max(head, btm(kindsEl), btm(kinds2El)),
+          base = H - (nar ? (PS.px || 0) + 12 : 28), at = nar ? head + 12 : 12, up = nar ? head + 4 : 12, colF = up + len(nf, z, 8) <= base, line = base - z >= rows + 4;
+        if (at + len(ns, z, 8) + 6 <= base - len(nf, 50, 10)) { mode = ""; }
+        else if (nar && colF && at + len(ns, z, 8) <= base) { mode = "tight"; }
+        else if (colF && rows + 6 + len(Math.ceil(ns / 2), z, 8) <= base) { mode = "grid"; gt = rows + 6; }
+        else if (nar && line && W >= 480) { mode = "row"; }
+        else if (colF) { mode = "fab"; }
+        else if (nar && line) { mode = "fabrow"; }
+        else { mode = "none"; }
       }
-      stage.classList.toggle("is-tight", on);
+      FLOATS.forEach(function (k) { stage.classList.toggle("is-" + k, k === mode); });
+      stage.style.setProperty("--gt", Math.round(gt) + "px");
+      balOver();
+      // ボタンの列が動き終わってから、もう一度確かめる
+      clearTimeout(balTimer);
+      balTimer = setTimeout(balOver, 320);
+    }
+    // 「現在地を有効にしてください」の吹き出しと「iPhoneで全画面表示」のボタンは、ほかのボタンや種類の段に重なるとき・スマホで詳しい情報を開いているときは隠す
+    var balTimer = 0;
+    function balOver() {
+      var app = root.classList.contains("is-app"), s = stage.getBoundingClientRect(), sh = narrow() && !sheet.hidden;
+      [["is-locover", ".c-locask"], ["is-iaover", ".c-iapp"]].forEach(function (x) {
+        var t = app ? $(x[1], stage) : null, r = t ? t.getBoundingClientRect() : null;
+        stage.classList.toggle(x[0], !!r && r.width > 0 && (sh || r.left < s.left || r.top < s.top + 2 || $$(".c-side .c-round, .c-fab > .c-round, .c-purposes, .c-kinds, .c-top, .c-panel", stage).some(function (e) {
+          var q = e.getBoundingClientRect();
+          return !e.contains(t) && !e.closest(".c-lhead") && q.width > 0 && getComputedStyle(e).visibility !== "hidden" && q.left < r.right - 2 && q.right > r.left + 2 && q.top < r.bottom - 2 && q.bottom > r.top + 2;
+        })));
+      });
     }
     window.addEventListener("resize", function () { requestAnimationFrame(sideFit); });
     function setSnap(s) {
@@ -9015,13 +9327,16 @@
       $(".c-hintpop-t", hintEl).textContent = text;
       hintEl.className = "c-hintpop";
       hintEl.hidden = false;
-      var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), W = sr.width, H = sr.height;
+      hintEl.style.maxWidth = "";
+      var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), W = sr.width, H = sr.height, lim = W - 8, sb = !side.contains(el) && !fab.contains(el) ? osuBox(side) : null;
+      // 右のボタンの列にかからない幅と場所にする
+      if (sb && sb.l >= 224) { lim = sb.l - 8; hintEl.style.maxWidth = Math.min(300, lim - 8) + "px"; }
       var cx = r.left + r.width / 2 - sr.left, cy = r.top + r.height / 2 - sr.top, bw = hintEl.offsetWidth, bh = hintEl.offsetHeight, g = 12, x, y, sd;
-      if (cx > W * 0.6 && r.left - sr.left - bw - g >= 8) { sd = "left"; x = r.left - sr.left - bw - g; y = cy - bh / 2; }
+      if (cx > W * 0.6 && r.width < W * 0.3 && r.left - sr.left - bw - g >= 8) { sd = "left"; x = r.left - sr.left - bw - g; y = cy - bh / 2; }
       else if (!narrow() && r.right - sr.left < W * 0.45 && W - (r.right - sr.left) - g - bw >= 8) { sd = "right"; x = r.right - sr.left + g; y = cy - bh / 2; }
       else if (cy < H * 0.45) { sd = "below"; x = cx - bw / 2; y = r.bottom - sr.top + g; }
       else { sd = "above"; x = cx - bw / 2; y = r.top - sr.top - bh - g; }
-      x = Math.max(8, Math.min(W - bw - 8, x));
+      x = Math.max(8, Math.min(lim - bw, x));
       y = Math.max(8, Math.min(H - bh - 8, y));
       hintEl.style.left = Math.round(x) + "px";
       hintEl.style.top = Math.round(y) + "px";
@@ -9075,9 +9390,10 @@
       return false;
     }
 
+    var startFood = false;
     takeState(st0);
     // 開いた直後は「食べる」を選んだ状態にする。URLに地図の状態（#c=…）やスポットへのリンクがあるときは、そちらに従う
-    if (location.hash.indexOf("#c=") !== 0 && location.hash.indexOf("#" + P + "-") !== 0 && atHome() && PURP.food) { setPurp("food"); }
+    if (location.hash.indexOf("#c=") !== 0 && location.hash.indexOf("#" + P + "-") !== 0 && atHome() && PURP.food) { setPurp("food"); startFood = true; }
     guideOpen(!store.get(KEY.guide, 0));
     paintTry();
     if (tagHint && CFG.tagHint && !store.get(KEY.taghint, 0) && !store.get(KEY.tut, 0) && "IntersectionObserver" in window) {
@@ -9119,15 +9435,23 @@
       apply(false);
       ready = true;
       stage.scrollIntoView({ block: "start" });
-      openFromState(st);
+      // リンクの場所が、まだ読んでいない区にあるときは、読んでから開く
+      ensureIds((Array.isArray(st.k) ? st.k : []).concat(st.s || []).filter(function (id) { return typeof id === "string"; }), function () { openFromState(st); });
     });
     function fromAnchor() {
-      var id = location.hash.slice(P.length + 2);
-      var it = byId[id];
-      if (!it) { return; }
-      setTimeout(function () {
-        if (it.pin) { stage.scrollIntoView({ block: "start" }); select(it.id); } else { openRow(it, true); }
-      }, 300);
+      var id = idNow(location.hash.slice(P.length + 2));
+      ensureIds([id], function () {
+        var it = byId[id];
+        if (!it) {
+          qIndex().then(function (Q) {
+            toast(Q.q.length && !Q.q.some(function (e) { return e[0] === id; }) ? "リンクの場所は、今の地図にはありません" : "リンクの場所を読み込めませんでした。通信の状態を確かめてください");
+          });
+          return;
+        }
+        setTimeout(function () {
+          if (it.pin) { stage.scrollIntoView({ block: "start" }); select(it.id); } else { openRow(it, true); }
+        }, 300);
+      });
     }
     if (location.hash.indexOf("#" + P + "-") === 0) { fromAnchor(); }
   }
