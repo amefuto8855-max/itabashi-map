@@ -974,10 +974,15 @@ def main():
             if not o:
                 print("おすすめの場所が見つかりません", iid)
                 return None
-            shut_now = next((r[2] for r in o.get("wh", []) if r[0] <= today <= r[1] and r[2] and r[2] != "一部休止"), "")
-            if shut_now or o.get("st") and o["st"] != "一部休止":
-                print("休館などのため、おすすめから外します", o["n"], shut_now or o["st"])
+            if o.get("st") and o["st"] != "一部休止":
+                print("休館などのため、おすすめから外します", o["n"], o["st"])
                 return None
+            # 期間のある休み（wh）は、その期間だけ出さないように、日付をカードに渡す（地図の側で、その日に合わせて外す）
+            shut = [[int(r[0].replace("-", "")), int(r[1].replace("-", ""))] for r in o.get("wh", []) if r[2] and r[2] != "一部休止"]
+            if shut:
+                c = dict(c or {})
+                c["x"] = [r for r in c.get("x", []) if r not in shut] + shut
+                print("休みの期間は、おすすめに出しません", o["n"], shut)
             if not isinstance(o.get("y"), (int, float)) and not lib_ok:
                 return None
             name = nm or re.sub(r"（[^）]*）", "", o["n"]).strip() or o["n"]

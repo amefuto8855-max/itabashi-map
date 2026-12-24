@@ -6061,6 +6061,8 @@
         if (h) { wdList(l.replace(/曜/g, "")).forEach(function (d) { R.w.forEach(function (w) { if (w[0] === d[0] && !w[2]) { w[2] = h; } }); }); }
         return a;
       });
+      // 「第2月曜と翌日」
+      s.replace(/(第[\d第・]+)([月火水木金土日])曜と(?:その)?翌日/g, function (a, n, d) { R.nx = (R.nx || []).concat(wdList(d, n)); return a; });
       // 同じ曜日が2度出てくるとき（「月曜以外 〜。休館日：月曜（祝日の場合は翌日）」）は、祝日の決まりをそろえる
       R.w.forEach(function (w) { if (!w[2]) { R.w.forEach(function (v) { if (v[0] === w[0] && v[1] === w[1] && v[2]) { w[2] = v[2]; } }); } });
       return R;
@@ -6076,6 +6078,7 @@
       if (R.only && !(R.oh && J.hol) && !R.only.some(today)) { return true; }
       if (R.w.some(function (w) { return today(w) && !(J.hol && (w[2] === "s" || w[2] === "o")); })) { return true; }
       if (!J.hol && J.phol && (R.after || R.w.some(function (w) { return w[2] === "s" && hit(w, pw, J.pweek, J.plw); }))) { return true; }
+      if (R.nx && R.nx.some(function (w) { return hit(w, pw, J.pweek, J.plw); })) { return true; }
       if (R.hol && J.hol) { return true; }
       return R.end && !!J.last && J.wd < 5 && !J.hol;
     }
@@ -8605,8 +8608,8 @@
         for (i = 0; i < a.length && n > 0; i++) { if (put(a[i])) { n--; } }
       }
       if (lb) {
-        // 区・市・町・村を代表する図書館を、現在地（なければ地図の真ん中）から近い順に
-        return (OS.lib ? OS.lib.it.slice() : []).sort(function (x, y) { return dist(x) - dist(y); }).slice(0, OS_N).map(function (o) { var c = osuCard(o, j); c.t = 1; return c; });
+        // 区・市・町・村を代表する図書館を、現在地（なければ地図の真ん中）から近い順に。工事などで長く休んでいる図書館は出さない
+        return (OS.lib ? OS.lib.it.filter(function (o) { return !(o.cl && o.cl.x && osuClosed({ x: o.cl.x }, j)); }) : []).sort(function (x, y) { return dist(x) - dist(y); }).slice(0, OS_N).map(function (o) { var c = osuCard(o, j); c.t = 1; return c; });
       }
       if (osuNar()) {
         // 目的別・絞り込み中：条件に合う場所だけ
