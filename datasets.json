@@ -1,0 +1,2593 @@
+[
+ {
+  "muni": "千代田区",
+  "title": "スポーツ施設一覧",
+  "name": "t131016d3100000004",
+  "id": "89bca8eb-6e94-4140-ae59-baf3950dc82a",
+  "org": "千代田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131016d3100000004",
+  "modified": "2026-03-30T11:42:35.619539",
+  "files": [
+   {
+    "file": "tokyo/t131016d3100000004/74220d8d-9ca8-446f-8d54-6cf874557839.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_chiyodaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 8376,
+    "modified": "2026-01-27T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "千代田区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131016d2025000003",
+  "id": "af52f319-dfb9-4b67-a9a0-4e5a8717aeaf",
+  "org": "千代田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131016d2025000003",
+  "modified": "2026-03-30T11:42:10.222038",
+  "files": [
+   {
+    "file": "tokyo/t131016d2025000003/a2071a05-6940-4a1a-924e-3ff30734d11a.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_chiyodaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 2654,
+    "modified": "2026-01-29T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "千代田区",
+  "title": "公立図書館情報",
+  "name": "t131016d3100000005",
+  "id": "0a462b3c-86c1-4636-a6ae-95f69963dcf1",
+  "org": "千代田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131016d3100000005",
+  "modified": "2026-03-18T09:56:25.665817",
+  "files": [
+   {
+    "file": "tokyo/t131016d3100000005/1ab4a8ef-6bf8-461f-9b55-e83e1d89c7f7.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_chiyodaku_library.csv",
+    "format": "csv",
+    "bytes": 6348,
+    "modified": "2026-03-17T07:08:00"
+   }
+  ]
+ },
+ {
+  "muni": "千代田区",
+  "title": "公共施設一覧",
+  "name": "t131016d0000000001",
+  "id": "5c7b5a25-fd68-47cf-b5de-db619498be31",
+  "org": "千代田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131016d0000000001",
+  "modified": "2025-12-12T07:54:40.720574",
+  "files": [
+   {
+    "file": "tokyo/t131016d0000000001/be3c338a-b96d-452c-90a0-789a73c0955c.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_01public_facility.csv",
+    "format": "csv",
+    "bytes": 34098,
+    "modified": "2024-12-12T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "公立図書館情報",
+  "name": "t131024d3100000005",
+  "id": "8abeb30b-3404-4b7d-8713-21bc8db2d1a1",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d3100000005",
+  "modified": "2026-03-30T12:13:03.837308",
+  "files": [
+   {
+    "file": "tokyo/t131024d3100000005/5f08839d-2340-41d0-be08-330b6901423a.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chuo/131024_chuoku_library.csv",
+    "format": "csv",
+    "bytes": 2893,
+    "modified": "2026-01-21T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "スポーツ施設一覧",
+  "name": "t131024d3100000004",
+  "id": "bbf7f0b5-df73-40a6-968c-784105c62200",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d3100000004",
+  "modified": "2026-03-30T12:12:56.097845",
+  "files": [
+   {
+    "file": "tokyo/t131024d3100000004/475ded7e-5dc9-4cba-8430-4a82e4878c67.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chuo/131024_chuoku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 8309,
+    "modified": "2026-02-25T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131024d2025000003",
+  "id": "e7c1ea7e-2948-4038-850c-2c62165a9091",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d2025000003",
+  "modified": "2026-03-30T12:12:40.213581",
+  "files": [
+   {
+    "file": "tokyo/t131024d2025000003/38049dfc-7b2f-459d-bedd-bbbefd279df9.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/chuo/131024_chuoku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 7967,
+    "modified": "2026-02-03T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "子育て施設一覧",
+  "name": "t131024d0000000028",
+  "id": "0c6cfcea-6815-408c-921c-6d7658b7b3d9",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000028",
+  "modified": "2025-12-12T07:55:41.931963",
+  "files": [
+   {
+    "file": "tokyo/t131024d0000000028/fc9f2021-a22c-4c9c-833c-27e1f8e21686.csv",
+    "name": "子育て施設一覧",
+    "url": "https://www.city.chuo.lg.jp/documents/984/kosodateshisetu.csv",
+    "format": "csv",
+    "bytes": 35478,
+    "modified": "2024-03-05T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "公共施設一覧",
+  "name": "t131024d0000000027",
+  "id": "24c6c5a7-21dd-486b-8273-828a9b1ebcf9",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000027",
+  "modified": "2025-12-12T07:55:39.033478",
+  "files": [
+   {
+    "file": "tokyo/t131024d0000000027/0f005dff-658a-4d01-81c0-4e3208a4db71.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.city.chuo.lg.jp/documents/984/koukyoushisetu.csv",
+    "format": "csv",
+    "bytes": 73672,
+    "modified": "2024-03-05T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "区内の児童遊園一覧",
+  "name": "t131024d0000000012",
+  "id": "d6152751-f034-48aa-a24c-a014853cf1a3",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000012",
+  "modified": "2025-12-12T07:55:21.658817",
+  "files": [
+   {
+    "file": "tokyo/t131024d0000000012/ff2c3a47-2738-4663-b921-0d5e8c1e8ee1.csv",
+    "name": "区内の児童遊園一覧",
+    "url": "https://www.city.chuo.lg.jp/documents/984/jidoyuenichiran.csv",
+    "format": "csv",
+    "bytes": 1857,
+    "modified": "2024-05-23T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "区内の公園一覧",
+  "name": "t131024d0000000011",
+  "id": "39c125ac-62f0-4386-a269-3956898a3bff",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000011",
+  "modified": "2025-12-12T07:55:20.581722",
+  "files": [
+   {
+    "file": "tokyo/t131024d0000000011/3ccf3c44-a026-44cd-a62b-b43df944d557.csv",
+    "name": "区内の公園一覧",
+    "url": "https://www.city.chuo.lg.jp/documents/984/koenichiran.csv",
+    "format": "csv",
+    "bytes": 3179,
+    "modified": "2024-05-23T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中央区",
+  "title": "資源回収箱設置公共施設一覧",
+  "name": "t131024d0000000004",
+  "id": "f8f429e5-8215-40dd-959a-85c8d5f387b5",
+  "org": "中央区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000004",
+  "modified": "2025-12-12T07:55:19.374888",
+  "files": [
+   {
+    "file": "tokyo/t131024d0000000004/7ed0178a-bb16-44a1-a68c-5f901ce48694.csv",
+    "name": "資源回収箱設置公共施設一覧",
+    "url": "https://www.city.chuo.lg.jp/documents/984/shigenkaishubox.csv",
+    "format": "csv",
+    "bytes": 5827,
+    "modified": "2024-05-23T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "港区",
+  "title": "港区の公共施設情報",
+  "name": "t131032d0000000014",
+  "id": "4f7cf71b-eef6-4ccd-a7fc-65af22df6d9d",
+  "org": "港区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131032d0000000014",
+  "modified": "2026-11-06T07:53:54.240669",
+  "files": [
+   {
+    "file": "tokyo/t131032d0000000014/06d037e3-bb78-44a7-ac40-b3e89b767a90.csv",
+    "name": "区役所・総合支所",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/74c06ebb-47dd-4fe1-8ba7-a5be60d2a448/resource/fbd63677-3f3c-4a85-9595-7ecaab739afd/download/minatokushisetsujoho_kuyakusyo.csv",
+    "format": "csv",
+    "bytes": 16038,
+    "modified": "2026-08-06T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/03aef631-ff07-4705-a19d-7fe84384e520.csv",
+    "name": "健康・福祉施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/31d7a1f7-94c6-4b87-8810-501444c16419/resource/84c105b0-5b61-406b-9faa-292f957820ed/download/minatokushisetsujoho_hukusisisetsu.csv",
+    "format": "csv",
+    "bytes": 79395,
+    "modified": "2026-01-21T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/ed612ac7-e37a-48cc-ad07-e4ef4bd1f83e.csv",
+    "name": "防災施設・避難場所",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/5ead16f9-7a78-4f9a-a08c-afb66ad06b07/resource/46bd922e-ae9c-49b9-991a-609df5cc726b/download/minatokushisetsujoho_hinanjyo.csv",
+    "format": "csv",
+    "bytes": 60362,
+    "modified": "2026-07-15T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/54001b70-7fc7-4794-9a90-715262c668cb.csv",
+    "name": "環境・清掃・リサイクル施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/93db62f3-8126-42ba-a787-656e95c9f14d/resource/150fb238-d90f-42aa-b4cb-4711b23dc105/download/minatokushisetsujoho_kankyou.csv",
+    "format": "csv",
+    "bytes": 8603,
+    "modified": "2025-11-12T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/70f7a59d-c36e-472f-9f07-0e2e98439092.csv",
+    "name": "学校教育・子どもの施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/e41efae9-b652-405c-8ce1-3bbdd423cf6b/resource/ec1b27b3-775a-4419-99c1-0f525d9043fe/download/minatokushisetsujoho_gakkou.csv",
+    "format": "csv",
+    "bytes": 122848,
+    "modified": "2026-07-15T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/89f8f6fa-d253-4040-993f-32be804be1e7.csv",
+    "name": "公園・児童遊園・緑地",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/dc609dcf-892a-4a20-8f74-f62ce9fc806d/resource/f636e5b8-088f-42e2-b95c-d0978d4e339c/download/minatokushisetsujoho_kouen.csv",
+    "format": "csv",
+    "bytes": 131478,
+    "modified": "2026-01-21T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/4f4e24ae-a98b-4802-a3e6-c1d5759610d9.csv",
+    "name": "産業・ビジネス支援",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/09afee4d-357d-491e-bb33-bcfd0a6bb028/resource/375b968b-b0f1-4afe-b7ae-607415ab805c/download/minatokushisetsujoho_syoukoukaikan.csv",
+    "format": "csv",
+    "bytes": 6523,
+    "modified": "2025-05-22T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/584802be-bb19-42dd-b72f-2c785fa4554d.csv",
+    "name": "区民保養施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/5f59c8d5-d5e1-4e5f-a722-d74bae42059d/resource/0cd41500-5b8b-43df-9f58-b5f4420534ab/download/minatokushisetsujoho_hoyoujyo.csv",
+    "format": "csv",
+    "bytes": 1334,
+    "modified": "2025-07-07T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/f32b5b80-a30c-4604-a232-3522124cad11.csv",
+    "name": "図書館・文化・スポーツ施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/52105970-c407-423c-8827-2cfc229bf864/resource/dc824430-1645-45f6-8dc1-229b2d2c97a2/download/minatokushisetsujoho_tosyokan.csv",
+    "format": "csv",
+    "bytes": 28922,
+    "modified": "2026-08-06T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/b4a0f419-3e71-4c0c-9e22-cbe6cff12c13.csv",
+    "name": "区民センター・区民協働施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/3502c088-e6a2-4eee-9a3a-b4ea40459d4e/resource/41a97db9-f48a-40f1-b1f1-0dbd203e5ac1/download/minatokushisetsujoho_kumincenter.csv",
+    "format": "csv",
+    "bytes": 18126,
+    "modified": "2026-05-10T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/191ac35b-feac-4211-95e6-4517c82890b8.csv",
+    "name": "駐輪場・駐車場等",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/14400aa6-4ce3-4ac1-8807-43c04ec7b43b/resource/0664ed7a-a3cf-4c50-8b6b-ffb256855ee0/download/minatokushisetsujoho_chuusyazyou.csv",
+    "format": "csv",
+    "bytes": 44566,
+    "modified": "2026-09-01T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/adf251de-01e9-4923-a4b1-5678f86afb1d.csv",
+    "name": "複合施設・男女平等参画施設・その他の施設",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/c02688a0-2e85-4637-aa36-edb37b3d010b/resource/02705cbf-d01a-4f32-98c1-05329a11d316/download/minatokushisetsujoho_fukugo.csv",
+    "format": "csv",
+    "bytes": 97500,
+    "modified": "2026-07-15T15:00:00"
+   },
+   {
+    "file": "tokyo/t131032d0000000014/23c25782-8cf7-4d78-98a1-3b9f932b5284.csv",
+    "name": "公衆便所一覧",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/40418c19-d531-4c1e-bebd-46784f9092dc/resource/13187d80-4be8-4597-b338-c79d13f2a924/download/koshubenjoichiran.csv",
+    "format": "csv",
+    "bytes": 3301,
+    "modified": "2026-08-27T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "港区",
+  "title": "スポーツ施設一覧",
+  "name": "t131032d0000000251",
+  "id": "2e4ff1ea-320c-48a0-852b-c6b7110ace6a",
+  "org": "港区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131032d0000000251",
+  "modified": "2025-12-29T05:53:44.984509",
+  "files": [
+   {
+    "file": "tokyo/t131032d0000000251/a8c61f6a-8e27-4e8e-8b30-dae4660479af.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://opendata.city.minato.tokyo.jp/dataset/26e96810-c3b0-4494-9dd4-fa6669ace56d/resource/24f4bb57-bc75-4a7e-a9d1-016a177b4092/download/sports_shisetsu_ichiran.csv",
+    "format": "csv",
+    "bytes": 31070,
+    "modified": "2024-06-11T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "公立図書館情報",
+  "name": "t131041d3100000005",
+  "id": "dfde850a-13f7-4c29-a9db-5d6c80955b21",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d3100000005",
+  "modified": "2026-03-30T12:13:31.951490",
+  "files": [
+   {
+    "file": "tokyo/t131041d3100000005/f0f5ca8d-47f3-47dd-8602-ac0dee9c46f7.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinjyuku/131041_shinjyukuku_library.csv",
+    "format": "csv",
+    "bytes": 11687,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "スポーツ施設一覧",
+  "name": "t131041d3100000004",
+  "id": "9a7a538a-2901-48c1-949d-0833e6f70e97",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d3100000004",
+  "modified": "2026-03-30T12:13:28.115632",
+  "files": [
+   {
+    "file": "tokyo/t131041d3100000004/5039df18-c61f-43fc-bde6-0032d009a2e7.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinjyuku/131041_shinjyukuku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 23854,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131041d2025000003",
+  "id": "ccc7196d-d494-462c-a64c-b9ae6b8ef759",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d2025000003",
+  "modified": "2026-03-30T12:13:11.872362",
+  "files": [
+   {
+    "file": "tokyo/t131041d2025000003/c8511e80-ddcc-4e07-b67d-7054a188f4a6.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinjyuku/131041_shinjukuku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 28172,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "新宿区の子育て施設一覧",
+  "name": "t131041d0000000117",
+  "id": "a6eca622-8c93-46e1-8fec-b59d04f7e359",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000117",
+  "modified": "2025-12-12T08:08:55.910394",
+  "files": [
+   {
+    "file": "tokyo/t131041d0000000117/29af39aa-e29b-481e-bc55-f209b1803ec7.csv",
+    "name": "子育て施設一覧（自治体標準データセット）",
+    "url": "https://www.city.shinjuku.lg.jp/content/000399969.csv",
+    "format": "csv",
+    "bytes": 73198,
+    "modified": "2023-04-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "新宿区の公共施設情報",
+  "name": "t131041d0000000113",
+  "id": "623eb544-4431-490b-a041-cafe4a014e56",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000113",
+  "modified": "2025-12-12T08:08:50.868021",
+  "files": [
+   {
+    "file": "tokyo/t131041d0000000113/bf8ea207-1e80-46f2-b562-c0241668f685.csv",
+    "name": "﻿公共施設一覧（自治体標準データセット）",
+    "url": "https://www.city.shinjuku.lg.jp/content/000399965.csv",
+    "format": "csv",
+    "bytes": 96932,
+    "modified": "2023-04-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "新宿区",
+  "title": "新宿区の公共施設情報",
+  "name": "t131041d0000000064",
+  "id": "da6727f3-c4b2-4f6d-bf35-83e70485468f",
+  "org": "新宿区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000064",
+  "modified": "2025-12-12T08:07:32.422127",
+  "files": [
+   {
+    "file": "tokyo/t131041d0000000064/3537c8dd-d289-46ed-8145-bb4e895b6fd2.csv",
+    "name": "公共施設情報(保健所等)",
+    "url": "https://data.odp.jig.jp/viewcsv/jp/tokyo/shinjuku/772.csv",
+    "format": "csv",
+    "bytes": 2613,
+    "modified": "2022-04-06T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "スポーツ施設一覧",
+  "name": "t131059d3100000004",
+  "id": "5feb554d-d936-43cb-b10e-9d6cfbcf3561",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d3100000004",
+  "modified": "2026-03-30T12:13:58.527117",
+  "files": [
+   {
+    "file": "tokyo/t131059d3100000004/d6d0e210-baae-4c92-bfd9-4ddc3521ae9f.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/bunkyo/131059_bunkyoku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 11425,
+    "modified": "2026-02-02T15:00:00"
+   },
+   {
+    "file": "tokyo/t131059d3100000004/b30696b7-1cb1-4f37-af14-86878558c11e.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/bunkyo/131059_bunkyo_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 6621,
+    "modified": "2023-12-19T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131059d2025000003",
+  "id": "e7b31e37-0934-4f3a-852f-5bc149607c62",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d2025000003",
+  "modified": "2026-03-30T12:13:41.364645",
+  "files": [
+   {
+    "file": "tokyo/t131059d2025000003/02aaf279-a781-46c3-a26e-c7ad395f32c6.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/bunkyo/131059_bunkyoku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 17675,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "公立図書館情報",
+  "name": "t131059d3100000005",
+  "id": "bddc5dc3-aecf-4c18-b931-1c4c3d93c86d",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d3100000005",
+  "modified": "2025-12-12T08:10:43.469128",
+  "files": [
+   {
+    "file": "tokyo/t131059d3100000005/78e6c968-3dca-4945-967a-0ccce25ae41a.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/bunkyo/131059_bunkyo_library.csv",
+    "format": "csv",
+    "bytes": 7981,
+    "modified": "2023-12-19T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "区立公園・児童遊園・遊び場一覧",
+  "name": "t131059d0509040001",
+  "id": "d26bda80-0b6f-4632-9ac8-caec11810280",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0509040001",
+  "modified": "2025-12-12T08:10:33.696847",
+  "files": [
+   {
+    "file": "tokyo/t131059d0509040001/1aa01d6d-b106-4d5e-bfa0-77f5353b9fe9.xlsx",
+    "name": "区立公園・児童遊園・遊び場一覧",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/kuritsukouen-jidouyuuen-asobiba.xlsx",
+    "format": "xlsx",
+    "bytes": 25689,
+    "modified": "2026-01-30T12:42:21.922974"
+   },
+   {
+    "file": "tokyo/t131059d0509040001/5ebdb23c-58a8-4e62-9917-fc1a24cdab07.csv",
+    "name": "区立公園・児童遊園・遊び場一覧",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/kuritsukouen-jidouyuuen-asobiba.csv",
+    "format": "csv",
+    "bytes": 17370,
+    "modified": "2026-01-30T12:42:21.925612"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "区立図書館",
+  "name": "t131059d0313060001",
+  "id": "0b3b7908-1c4e-474e-9a7f-496d9362f107",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0313060001",
+  "modified": "2025-12-12T08:10:24.496173",
+  "files": [
+   {
+    "file": "tokyo/t131059d0313060001/8f401f2a-c643-4e0f-a7fa-689d43c82666.xlsx",
+    "name": "区立図書館",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/tosyokan.xlsx",
+    "format": "xlsx",
+    "bytes": 12617,
+    "modified": "2026-01-30T12:42:11.245372"
+   },
+   {
+    "file": "tokyo/t131059d0313060001/09479bd7-a7f7-436e-907e-489ccebf8634.csv",
+    "name": "区立図書館",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/tosyokan.csv",
+    "format": "csv",
+    "bytes": 2598,
+    "modified": "2026-01-30T12:42:11.246428"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "文化・スポーツ施設",
+  "name": "t131059d0304010001",
+  "id": "dfee5796-7ef5-4c41-abf2-90e5b40ad6a1",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0304010001",
+  "modified": "2025-12-12T08:10:23.226616",
+  "files": [
+   {
+    "file": "tokyo/t131059d0304010001/9d6b5fe1-475f-439a-ad06-469b7efe54a9.xlsx",
+    "name": "文化・スポーツ施設",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/bunka-sports.xlsx",
+    "format": "xlsx",
+    "bytes": 14948,
+    "modified": "2026-01-30T12:42:10.001694"
+   },
+   {
+    "file": "tokyo/t131059d0304010001/4bbcd263-6cbc-48a2-89c3-e852ff177279.csv",
+    "name": "文化・スポーツ施設",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/bunka-sports.csv",
+    "format": "csv",
+    "bytes": 3286,
+    "modified": "2026-01-30T12:42:10.012076"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "児童館",
+  "name": "t131059d0213040002",
+  "id": "d8ca53a5-e416-4dd1-86f2-f524ce1d763e",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0213040002",
+  "modified": "2025-12-12T08:10:22.226543",
+  "files": [
+   {
+    "file": "tokyo/t131059d0213040002/1369d1bc-4a21-4f01-bd27-33e3df887b56.xlsx",
+    "name": "児童館",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/zidokan.xlsx",
+    "format": "xlsx",
+    "bytes": 13364,
+    "modified": "2026-01-30T12:42:08.926872"
+   },
+   {
+    "file": "tokyo/t131059d0213040002/9695707a-b2d5-434d-9595-76e5191193c7.csv",
+    "name": "児童館",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/zidokan.csv",
+    "format": "csv",
+    "bytes": 3598,
+    "modified": "2026-01-30T12:42:08.927778"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "地域子育て支援拠点（子育てひろば等）",
+  "name": "t131059d0206070001",
+  "id": "597b5a69-79a1-45e3-9387-b8e9dfe2be18",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0206070001",
+  "modified": "2025-12-12T08:10:11.752362",
+  "files": [
+   {
+    "file": "tokyo/t131059d0206070001/3f48a7bc-caf7-4ad2-9208-de96235915bd.xlsx",
+    "name": "地域子育て支援拠点（子育てひろば等）",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/chiikikosodatesienkyoten.xlsx",
+    "format": "xlsx",
+    "bytes": 12805,
+    "modified": "2026-01-30T12:41:56.937034"
+   },
+   {
+    "file": "tokyo/t131059d0206070001/36254f73-3b31-45b7-a690-e12f902fefd7.csv",
+    "name": "地域子育て支援拠点（子育てひろば等）",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/chiikikosodatesienkyoten.csv",
+    "format": "csv",
+    "bytes": 3554,
+    "modified": "2026-01-30T12:41:56.940610"
+   }
+  ]
+ },
+ {
+  "muni": "文京区",
+  "title": "集会施設",
+  "name": "t131059d0103010001",
+  "id": "4992c3ed-28a3-4f73-baea-575175196f3d",
+  "org": "文京区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131059d0103010001",
+  "modified": "2025-12-12T08:10:04.411573",
+  "files": [
+   {
+    "file": "tokyo/t131059d0103010001/c5886ef6-b31e-48e3-930d-8d994417a4fb.xlsx",
+    "name": "集会施設",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/syukaishisetsu.xlsx",
+    "format": "xlsx",
+    "bytes": 16279,
+    "modified": "2026-01-30T12:41:48.584833"
+   },
+   {
+    "file": "tokyo/t131059d0103010001/3fc7486f-97b7-4c03-bd07-aef3b91d5121.csv",
+    "name": "集会施設",
+    "url": "https://www.city.bunkyo.lg.jp/documents/6059/syukaishisetsu.csv",
+    "format": "csv",
+    "bytes": 5407,
+    "modified": "2026-01-30T12:41:48.585825"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "スポーツ施設一覧",
+  "name": "t131067d3100000004",
+  "id": "a52ee7fe-aacf-4e6f-864e-4d0d00b5bb9c",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d3100000004",
+  "modified": "2026-03-30T12:14:22.507155",
+  "files": [
+   {
+    "file": "tokyo/t131067d3100000004/36d4a1df-234a-4b87-a473-cfd8e0e20adf.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/taito/131067_taitoku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 13485,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131067d2025000003",
+  "id": "0b49f4d0-cf81-4450-9164-1e6dd535037b",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d2025000003",
+  "modified": "2026-03-30T12:14:06.564186",
+  "files": [
+   {
+    "file": "tokyo/t131067d2025000003/5ca1fc4e-a9ce-415e-bf73-d551ef194e3b.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/taito/131067_taitoku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 7998,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "公立図書館情報",
+  "name": "t131067d3100000005",
+  "id": "eada30cb-d2d0-4050-9133-1038f665e915",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d3100000005",
+  "modified": "2025-12-12T08:14:14.673500",
+  "files": [
+   {
+    "file": "tokyo/t131067d3100000005/d61b590c-06ef-4e47-bb83-bd0d7aa20c0a.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/taito/131067_taitoku_library.csv",
+    "format": "csv",
+    "bytes": 3929,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "児童遊園",
+  "name": "t131067d0000000238",
+  "id": "93fc9ce9-3561-4215-9a7d-205df7504f5f",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000238",
+  "modified": "2025-12-12T08:11:07.215454",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000238/a8cbb65b-8685-4e49-b1f8-152e059c7c35.csv",
+    "name": "児童遊園",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_16.csv",
+    "format": "csv",
+    "bytes": 1788,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "スポーツ施設",
+  "name": "t131067d0000000235",
+  "id": "0955cc4b-ede6-4781-81d4-2705579d8c88",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000235",
+  "modified": "2025-12-12T08:11:03.625529",
+  "files": []
+ },
+ {
+  "muni": "台東区",
+  "title": "図書館",
+  "name": "t131067d0000000234",
+  "id": "f19024ee-48ac-4fae-8233-0aafe6ab436a",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000234",
+  "modified": "2025-12-12T08:11:00.981640",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000234/0d9bcb28-59f7-4b77-9a7a-5510cd230b90.csv",
+    "name": "図書館",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_12.csv",
+    "format": "csv",
+    "bytes": 849,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "生涯学習施設",
+  "name": "t131067d0000000233",
+  "id": "37255c47-ee53-413b-9f3a-c8119c0f06ef",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000233",
+  "modified": "2025-12-12T08:10:59.680065",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000233/c38f6fda-41e2-480e-bf6c-b3b687e64bfa.csv",
+    "name": "生涯学習",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_11.csv",
+    "format": "csv",
+    "bytes": 1078,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "区民館・公会堂",
+  "name": "t131067d0000000232",
+  "id": "95d2b670-6a57-4771-bcb0-e57c328b00b5",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000232",
+  "modified": "2025-12-12T08:10:58.359754",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000232/037a8679-c278-43ac-b2ae-5bbf5900cd4a.csv",
+    "name": "区民館・公会堂",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_10.csv",
+    "format": "csv",
+    "bytes": 1527,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "子ども家庭支援センター",
+  "name": "t131067d0000000227",
+  "id": "07862ae4-3375-436e-b169-6bdb982dc7b7",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000227",
+  "modified": "2025-12-12T08:10:52.457592",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000227/f025cfd3-5930-44a1-a53a-d0e658736518.csv",
+    "name": "子ども家庭支援センター",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_05.csv",
+    "format": "csv",
+    "bytes": 499,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "児童館・こどもクラブ",
+  "name": "t131067d0000000224",
+  "id": "94479cf4-7416-4f7b-b36a-e8b18b854955",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000224",
+  "modified": "2025-12-12T08:10:49.091561",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000224/95634bb5-1146-404f-b691-507ba8ac4b27.csv",
+    "name": "児童館・こどもクラブ",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_02.csv",
+    "format": "csv",
+    "bytes": 6595,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "台東区",
+  "title": "区役所、分庁舎、区民事務所、地区センター",
+  "name": "t131067d0000000223",
+  "id": "ee6d80d8-0b90-48d5-8f7d-5d5f53db592b",
+  "org": "台東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000223",
+  "modified": "2025-12-12T08:10:47.967887",
+  "files": [
+   {
+    "file": "tokyo/t131067d0000000223/e2c2ba99-c5b4-4b30-b088-e9a8bafd8f04.csv",
+    "name": "区役所・区民事務所・地区センター",
+    "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_01.csv",
+    "format": "csv",
+    "bytes": 1251,
+    "modified": "2022-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "墨田区",
+  "title": "スポーツ施設一覧",
+  "name": "t131075d3100000004",
+  "id": "e0a0e5ea-723e-4be6-8f44-27b779c3f8d2",
+  "org": "墨田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131075d3100000004",
+  "modified": "2026-03-30T12:14:27.323160",
+  "files": [
+   {
+    "file": "tokyo/t131075d3100000004/0a2d8499-519d-42bc-8021-1d0170f2030a.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_sumidaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 34763,
+    "modified": "2026-03-11T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "墨田区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131075d2025000003",
+  "id": "4398568d-0a2d-4309-b1b0-9e38f46b03d8",
+  "org": "墨田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131075d2025000003",
+  "modified": "2026-03-30T12:14:25.035912",
+  "files": [
+   {
+    "file": "tokyo/t131075d2025000003/1ad0fae1-b0e8-432f-93ee-8d759139ba64.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_sumidaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 15598,
+    "modified": "2026-03-11T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "墨田区",
+  "title": "公立図書館情報",
+  "name": "t131075d3100000005",
+  "id": "669f7623-7177-490b-8734-2ac71e339fc3",
+  "org": "墨田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131075d3100000005",
+  "modified": "2025-12-12T08:20:28.617685",
+  "files": [
+   {
+    "file": "tokyo/t131075d3100000005/5f12c575-326b-4e3e-a4fa-33fcc1a02dea.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_sumidaku_library.csv",
+    "format": "csv",
+    "bytes": 6287,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "墨田区",
+  "title": "公共施設一覧",
+  "name": "t131075d0000000131",
+  "id": "b73e2c91-947e-4699-8a9e-cf589b31f71b",
+  "org": "墨田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131075d0000000131",
+  "modified": "2025-12-12T08:19:07.522356",
+  "files": [
+   {
+    "file": "tokyo/t131075d0000000131/2626b249-b81b-4d3b-8361-556e4f1916b4.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_facility.csv",
+    "format": "csv",
+    "bytes": 25060,
+    "modified": "2025-03-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江東区",
+  "title": "スポーツ施設一覧",
+  "name": "t131083d3100000004",
+  "id": "5d2abeba-04ae-4b63-9362-f6c69105ce1a",
+  "org": "江東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131083d3100000004",
+  "modified": "2026-03-31T01:00:18.542691",
+  "files": [
+   {
+    "file": "tokyo/t131083d3100000004/53fa38b1-af03-4bcc-8ad3-483fdf5e0ae1.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_kotoku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 58684,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江東区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131083d2025000003",
+  "id": "0836fdc2-cd2f-4bf2-a184-df0e2f0529b3",
+  "org": "江東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131083d2025000003",
+  "modified": "2026-03-30T12:14:40.416308",
+  "files": [
+   {
+    "file": "tokyo/t131083d2025000003/6d73ae52-c766-4415-ba2a-f392f2adcc72.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_kotoku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 29614,
+    "modified": "2026-02-03T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江東区",
+  "title": "公共施設一覧",
+  "name": "t131083d0000000024",
+  "id": "2ca75436-7f14-40ab-8c31-d37f31b0973e",
+  "org": "江東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131083d0000000024",
+  "modified": "2026-02-27T05:58:55.788939",
+  "files": [
+   {
+    "file": "tokyo/t131083d0000000024/24e63c41-5b4c-4908-8aac-22b501739577.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_001_public_facility.csv",
+    "format": "csv",
+    "bytes": 357328,
+    "modified": "2026-02-24T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江東区",
+  "title": "子育て施設一覧",
+  "name": "t131083d3100000014",
+  "id": "da7f3b37-6ce9-4adf-96cf-0b110d3a04ae",
+  "org": "江東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131083d3100000014",
+  "modified": "2025-12-12T08:22:40.039490",
+  "files": [
+   {
+    "file": "tokyo/t131083d3100000014/4a38a5aa-cff1-4ab3-8c22-1d289790becf.csv",
+    "name": "子育て施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_005_preschool.csv",
+    "format": "csv",
+    "bytes": 148808,
+    "modified": "2024-11-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江東区",
+  "title": "公立図書館情報",
+  "name": "t131083d3100000005",
+  "id": "71db9111-df46-4b58-8fac-629e91872307",
+  "org": "江東区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131083d3100000005",
+  "modified": "2025-12-12T08:22:26.416141",
+  "files": [
+   {
+    "file": "tokyo/t131083d3100000005/6bc816df-b2b4-4fb4-9c7e-46a525b6fdcf.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/koto/131083_101_kotoku_library.csv",
+    "format": "csv",
+    "bytes": 16293,
+    "modified": "2024-11-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "公共施設",
+  "name": "t131091d0000000003",
+  "id": "a11578ae-ed7e-4adf-9fd7-07320238ed7b",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000003",
+  "modified": "2026-03-31T02:25:23.945616",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000003/e8777e4e-e519-4013-b555-ebeab47a2334.csv",
+    "name": "公共施設csvデータ",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/kokyoshisetsu.csv",
+    "format": "csv",
+    "bytes": 63215,
+    "modified": "2017-03-24T03:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "スポーツ施設一覧",
+  "name": "t131091d3100000004",
+  "id": "640c8ae1-877a-43a7-ad2d-6e2daacd100f",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d3100000004",
+  "modified": "2026-03-30T14:13:49.521623",
+  "files": [
+   {
+    "file": "tokyo/t131091d3100000004/83fad170-3b62-47c3-b74b-0769c727530a.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/131091_shinagawaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 15564,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131091d2025000003",
+  "id": "15f23139-6ef1-4426-b799-5a75580e3cbe",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d2025000003",
+  "modified": "2026-03-30T14:13:38.515934",
+  "files": [
+   {
+    "file": "tokyo/t131091d2025000003/69131d00-e514-4e70-a0f0-fd9b7b9f4ab7.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/131091_shinagawaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 23075,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "公立図書館情報",
+  "name": "t131091d3100000005",
+  "id": "5c4d1a05-1308-4aba-a447-6306da85684c",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d3100000005",
+  "modified": "2025-12-12T08:25:57.475678",
+  "files": [
+   {
+    "file": "tokyo/t131091d3100000005/a10bfab6-9bc3-4f12-b1d0-01e62e85e098.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/131091_shinagawaku_library.csv",
+    "format": "csv",
+    "bytes": 1536,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "屋外プール",
+  "name": "t131091d0000000110",
+  "id": "43529106-13e4-451b-8feb-65e1dec90a0e",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000110",
+  "modified": "2025-12-12T08:24:22.243152",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000110/83f8cd6d-ec55-408f-8ab1-d7f8b2409ad9.csv",
+    "name": "屋外プール",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/pool_outside.csv",
+    "format": "csv",
+    "bytes": 444,
+    "modified": "2026-01-30T12:59:24.864946"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "多目的広場",
+  "name": "t131091d0000000109",
+  "id": "4643a876-41fb-4187-a6e2-55de6322dea0",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000109",
+  "modified": "2025-12-12T08:24:21.093690",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000109/472a7035-4e5f-4e3c-a03b-6a9492a7b108.csv",
+    "name": "多目的広場",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/multipurposeopenspace.csv",
+    "format": "csv",
+    "bytes": 390,
+    "modified": "2026-01-30T12:59:23.854545"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "その他のスポーツ施設",
+  "name": "t131091d0000000108",
+  "id": "2c7fb88d-bacf-400c-9fef-91db2fad0894",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000108",
+  "modified": "2025-12-12T08:24:19.943597",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000108/c6d80658-75b2-4cb9-a091-a7a8cdeaa7f7.csv",
+    "name": "その他のスポーツ施設",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 571,
+    "modified": "2026-01-30T12:59:22.836826"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "区立プール",
+  "name": "t131091d0000000101",
+  "id": "64b81d21-c1ed-4daa-b526-85f55729a37e",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000101",
+  "modified": "2025-12-12T08:24:11.188907",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000101/ac440718-140c-4fea-beb3-1c15162bad74.csv",
+    "name": "区立プール",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/pool.csv",
+    "format": "csv",
+    "bytes": 814,
+    "modified": "2026-01-30T12:59:16.056009"
+   }
+  ]
+ },
+ {
+  "muni": "品川区",
+  "title": "子育てネウボラ相談実施児童センター一覧",
+  "name": "t131091d0000000031",
+  "id": "55d26e23-0c52-4879-bbfb-16055ca7450c",
+  "org": "品川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131091d0000000031",
+  "modified": "2025-12-12T08:23:17.340495",
+  "files": [
+   {
+    "file": "tokyo/t131091d0000000031/900eb57b-b0a6-4bcb-a130-a3fb13d7af03.csv",
+    "name": "子育てネウボラ相談実施児童センター一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shinagawa/kosodateneubora.csv",
+    "format": "csv",
+    "bytes": 791,
+    "modified": "2026-01-30T12:58:29.840293"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "公立図書館情報",
+  "name": "t131105d3100000005",
+  "id": "df69110a-12ee-4219-a3a7-86880923b63e",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d3100000005",
+  "modified": "2025-12-12T08:30:12.967646",
+  "files": [
+   {
+    "file": "tokyo/t131105d3100000005/5f8504b1-ecf8-419a-9313-53577365cbb8.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/meguro/131105_meguroku_library.csv",
+    "format": "csv",
+    "bytes": 10368,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "スポーツ施設一覧",
+  "name": "t131105d3100000004",
+  "id": "41daa66a-248f-4b90-9778-6c96cd6a88ed",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d3100000004",
+  "modified": "2025-12-12T08:30:11.558456",
+  "files": [
+   {
+    "file": "tokyo/t131105d3100000004/edaf7e71-a345-48d2-bd09-3f5b4d22a79d.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/meguro/131105_meguroku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 6013,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "児童遊園",
+  "name": "t131105d0000000223",
+  "id": "e878b31e-0bae-4a32-bcaf-d4664e5105f5",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000223",
+  "modified": "2025-12-12T08:29:05.740251",
+  "files": [
+   {
+    "file": "tokyo/t131105d0000000223/7322e8d5-a7a2-4a97-9c1d-7196b8f03d2a.csv",
+    "name": "児童遊園",
+    "url": "https://data.bodik.jp/dataset/c02fe749-426d-408e-bed5-8486bf979120/resource/84278b0e-6dee-4f04-985d-d1469837d888/download/131105_chikdrenspark_20210401.csv",
+    "format": "csv",
+    "bytes": 4306,
+    "modified": "2021-08-13T13:30:57"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "都立公園",
+  "name": "t131105d0000000222",
+  "id": "e587cd40-ec5b-4438-ad9e-a9f69416e85e",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000222",
+  "modified": "2025-12-12T08:29:03.354486",
+  "files": [
+   {
+    "file": "tokyo/t131105d0000000222/d43886ef-8394-4653-99d6-3ccfee10a903.csv",
+    "name": "都立公園",
+    "url": "https://data.bodik.jp/dataset/bd204a35-87c9-4aaf-ab29-d05db4b3357c/resource/cc42b337-2afa-4dea-84f9-a8557deba751/download/131105_metropolitan_park_20210401.csv",
+    "format": "csv",
+    "bytes": 368,
+    "modified": "2021-08-13T13:45:20"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "区民農園",
+  "name": "t131105d0000000201",
+  "id": "883950cd-2890-487c-9cbc-eaa12759cc6d",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000201",
+  "modified": "2025-12-12T08:28:36.876973",
+  "files": [
+   {
+    "file": "tokyo/t131105d0000000201/7883c456-0634-4c07-a862-dca9a2d43fc8.csv",
+    "name": "区民農園",
+    "url": "https://data.bodik.jp/dataset/a0fa9b72-2089-4482-b997-a0b5091a3c97/resource/2b753c14-1550-454e-935d-8812040b6c89/download/131105_citizens_farm_20210401.csv",
+    "format": "csv",
+    "bytes": 236,
+    "modified": "2021-08-13T13:42:33"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "区立公園",
+  "name": "t131105d0000000200",
+  "id": "ec66939e-c2f6-473d-ab53-2e61914f2523",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000200",
+  "modified": "2025-12-12T08:28:35.856229",
+  "files": [
+   {
+    "file": "tokyo/t131105d0000000200/8a89834c-13df-4a96-81b6-82894af6bc55.csv",
+    "name": "区立公園",
+    "url": "https://data.bodik.jp/dataset/9f7d70e4-d41f-4199-a180-eb2e3de6e728/resource/28badfb6-f33f-4b12-8ecc-ada279950cee/download/13_35_28badfb6-f33f-4b12-8ecc-ada279950cee.csv",
+    "format": "csv",
+    "bytes": 9753,
+    "modified": "2025-04-14T00:40:48"
+   }
+  ]
+ },
+ {
+  "muni": "目黒区",
+  "title": "公共施設",
+  "name": "t131105d0000000191",
+  "id": "2c906be6-0fb5-4bf3-abc4-7294c40b0c13",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000191",
+  "modified": "2025-12-12T08:28:22.007656",
+  "files": []
+ },
+ {
+  "muni": "目黒区",
+  "title": "ふれあい広場",
+  "name": "t131105d0000000128",
+  "id": "81660ccd-b51f-486c-9f8a-ec8c41f0b770",
+  "org": "目黒区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131105d0000000128",
+  "modified": "2025-12-12T08:26:41.309263",
+  "files": [
+   {
+    "file": "tokyo/t131105d0000000128/f01b89e3-eec9-4a4d-b89e-c14f844cf960.csv",
+    "name": "ふれあい広場",
+    "url": "https://data.bodik.jp/dataset/2a9efdcf-e69d-4fb8-8aa4-c25d421ba680/resource/90c59e8a-b35e-4b15-b676-0e106c3eb3c2/download/14_35_90c59e8a-b35e-4b15-b676-0e106c3eb3c2.csv",
+    "format": "csv",
+    "bytes": 1345,
+    "modified": "2025-04-14T00:50:37"
+   }
+  ]
+ },
+ {
+  "muni": "大田区",
+  "title": "児童館等一覧",
+  "name": "t131113d0000000017",
+  "id": "189a2cc7-5871-4163-9dc2-2c82b80b3fb4",
+  "org": "大田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d0000000017",
+  "modified": "2026-07-24T05:40:24.012668",
+  "files": [
+   {
+    "file": "tokyo/t131113d0000000017/783dc3a0-3bdd-457b-ad20-ecccf96d013d.xlsx",
+    "name": "児童館等一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/ota/131113_jidoukan.xlsx",
+    "format": "xlsx",
+    "bytes": 21505,
+    "modified": "2026-06-09T01:21:09"
+   }
+  ]
+ },
+ {
+  "muni": "大田区",
+  "title": "スポーツ施設一覧",
+  "name": "t131113d3100000004",
+  "id": "08b365e7-5585-4189-837f-fafaf7b69edd",
+  "org": "大田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d3100000004",
+  "modified": "2026-03-30T14:14:15.595397",
+  "files": [
+   {
+    "file": "tokyo/t131113d3100000004/e3bcb654-7b1b-49cc-940d-2e673343f4ef.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/ota/131113_otaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 38329,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "大田区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131113d2025000003",
+  "id": "b7b98d1f-9a82-48d3-8d41-61590cc7680c",
+  "org": "大田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d2025000003",
+  "modified": "2026-03-30T14:14:01.871332",
+  "files": [
+   {
+    "file": "tokyo/t131113d2025000003/5c01700a-a658-4fff-bd35-d42981b35312.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/ota/131113_otaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 50912,
+    "modified": "2026-01-29T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "大田区",
+  "title": "公立図書館情報",
+  "name": "t131113d3100000005",
+  "id": "919b5fcd-e36c-438b-84d3-aa31cb1b31da",
+  "org": "大田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d3100000005",
+  "modified": "2025-12-12T08:35:10.955822",
+  "files": [
+   {
+    "file": "tokyo/t131113d3100000005/6f5d35b5-bca7-4e62-bdb4-a8a80cff8473.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/ota/131113_otaku_library.csv",
+    "format": "csv",
+    "bytes": 9650,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "大田区",
+  "title": "図書館一覧",
+  "name": "t131113d0000000021",
+  "id": "c1efcf46-360d-4344-9f43-a2f5a31a0d74",
+  "org": "大田区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131113d0000000021",
+  "modified": "2025-12-12T08:31:52.912571",
+  "files": [
+   {
+    "file": "tokyo/t131113d0000000021/b73e2be9-5f66-4539-9449-e2b2e3d06f31.csv",
+    "name": "図書館一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/ootaku/131113_tosyokan.csv",
+    "format": "csv",
+    "bytes": 1477,
+    "modified": "2026-01-30T13:06:30.204776"
+   }
+  ]
+ },
+ {
+  "muni": "世田谷区",
+  "title": "公立図書館情報",
+  "name": "t131121d3100000005",
+  "id": "2475d9d2-0d9b-480c-9e3d-4ac7f682cbb4",
+  "org": "世田谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d3100000005",
+  "modified": "2026-03-30T14:14:47.549887",
+  "files": [
+   {
+    "file": "tokyo/t131121d3100000005/f6715b97-4033-489a-94a2-117d40695472.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_library.csv",
+    "format": "csv",
+    "bytes": 14258,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "世田谷区",
+  "title": "スポーツ施設一覧",
+  "name": "t131121d3100000004",
+  "id": "df8e6734-5af1-40a0-957c-35b6b8edc913",
+  "org": "世田谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d3100000004",
+  "modified": "2026-03-30T14:14:44.680761",
+  "files": [
+   {
+    "file": "tokyo/t131121d3100000004/7f675f88-a8ee-421b-a5ba-036582965169.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 9190,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "世田谷区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131121d2025000003",
+  "id": "01608a29-306c-42e4-91e3-ad0c5a919d2c",
+  "org": "世田谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d2025000003",
+  "modified": "2026-03-30T14:14:24.114498",
+  "files": [
+   {
+    "file": "tokyo/t131121d2025000003/fda92ef2-7872-47c5-a8cb-7a0b1299ea29.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/setagaya/131121_setagayaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 46804,
+    "modified": "2026-01-29T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "世田谷区",
+  "title": "公共施設一覧",
+  "name": "t131121d0000000002",
+  "id": "4960b875-5563-471d-a8f3-67e960b82634",
+  "org": "世田谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d0000000002",
+  "modified": "2025-12-12T08:35:29.887777",
+  "files": [
+   {
+    "file": "tokyo/t131121d0000000002/6d2b1be7-b162-43c0-a1b3-e852e1197ab8.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.city.setagaya.lg.jp/documents/22308/01_131121_public_facility.csv",
+    "format": "csv",
+    "bytes": 201915,
+    "modified": "2024-11-30T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "渋谷区",
+  "title": "スポーツ施設一覧",
+  "name": "t131130d3100000004",
+  "id": "a30266d8-cfc6-46b2-9c82-1583c007b4a3",
+  "org": "渋谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131130d3100000004",
+  "modified": "2026-03-30T14:15:09.701828",
+  "files": [
+   {
+    "file": "tokyo/t131130d3100000004/baee8101-8600-4043-956c-9f24fe087ca2.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shibuya/131130_shibuyaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 11700,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "渋谷区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131130d2025000003",
+  "id": "4f09997f-4b94-497a-8e32-ca7f2190a9d7",
+  "org": "渋谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131130d2025000003",
+  "modified": "2026-03-30T14:14:52.179963",
+  "files": [
+   {
+    "file": "tokyo/t131130d2025000003/dde8517c-0846-4053-8dda-45059b9d5cd8.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shibuya/131130_shibuyaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 19462,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "渋谷区",
+  "title": "公立図書館情報",
+  "name": "t131130d3100000005",
+  "id": "dda2a16b-84e5-44e9-911d-fa37923ac4f7",
+  "org": "渋谷区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131130d3100000005",
+  "modified": "2025-12-12T08:37:59.445977",
+  "files": [
+   {
+    "file": "tokyo/t131130d3100000005/d5f16461-bc97-4ee1-8f4b-9b8ff6f5732a.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/shibuya/131130_shibuyaku_library.csv",
+    "format": "csv",
+    "bytes": 6107,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中野区",
+  "title": "スポーツ施設",
+  "name": "t131148d3100000004",
+  "id": "30074d6e-2915-42db-89a5-375301bc1131",
+  "org": "中野区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131148d3100000004",
+  "modified": "2026-03-30T14:15:14.781820",
+  "files": [
+   {
+    "file": "tokyo/t131148d3100000004/6cb4fcd7-50fb-4791-abb5-ac75de19385a.csv",
+    "name": "スポーツ施設",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/nakano/131148_nakanoku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 12481,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "中野区",
+  "title": "図書館",
+  "name": "t131148d3100000005",
+  "id": "4331b745-5d24-4e8e-a3a6-044a93c545ce",
+  "org": "中野区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131148d3100000005",
+  "modified": "2025-12-12T08:42:13.802219",
+  "files": []
+ },
+ {
+  "muni": "杉並区",
+  "title": "スポーツ施設一覧",
+  "name": "t131156d3100000004",
+  "id": "a231f961-14f2-4e38-af03-002117c52abd",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d3100000004",
+  "modified": "2026-03-30T14:15:26.450688",
+  "files": [
+   {
+    "file": "tokyo/t131156d3100000004/9495572c-cf06-4acb-a795-28bf6326cd51.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/suginami/131156_suginamiku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 28822,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "杉並区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131156d2025000003",
+  "id": "c7ed296b-3363-491b-a6c5-6f1b9e7bae57",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d2025000003",
+  "modified": "2026-03-30T14:15:24.463735",
+  "files": [
+   {
+    "file": "tokyo/t131156d2025000003/a7100cef-b3df-48c0-b64b-ed62b70894f8.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/suginami/131156_suginamiku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 46964,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "杉並区",
+  "title": "公立図書館情報",
+  "name": "t131156d3100000005",
+  "id": "895f0d27-59a9-4ca3-ab39-34bf39e4fb4f",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d3100000005",
+  "modified": "2025-12-12T08:44:11.887428",
+  "files": [
+   {
+    "file": "tokyo/t131156d3100000005/c75d4b1c-11cc-4708-8723-9be8672b3685.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/suginami/131156_suginamiku_library.csv",
+    "format": "csv",
+    "bytes": 8313,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "杉並区",
+  "title": "子育て施設一覧",
+  "name": "t131156d0000000202",
+  "id": "7ad23744-bf45-4752-aa2f-52401bbc0230",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000202",
+  "modified": "2025-12-12T08:43:41.558565",
+  "files": []
+ },
+ {
+  "muni": "杉並区",
+  "title": "公共施設一覧",
+  "name": "t131156d0000000198",
+  "id": "6ce38ed8-d236-4cb0-98e1-9e2dbf73c871",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000198",
+  "modified": "2025-12-12T08:43:37.107046",
+  "files": [
+   {
+    "file": "tokyo/t131156d0000000198/c9d07bc2-8d78-4287-847c-9ab18ca066c0.csv",
+    "name": "公共施設一覧_令和6年4月1日現在",
+    "url": "https://www.city.suginami.tokyo.jp/documents/1345/131156_public_facility_1.csv",
+    "format": "csv",
+    "bytes": 225759,
+    "modified": "2025-09-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "杉並区",
+  "title": "公共施設情報",
+  "name": "t131156d0000000011",
+  "id": "e49dd725-a602-4878-b6c3-366f3a39fba8",
+  "org": "杉並区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131156d0000000011",
+  "modified": "2025-12-12T08:42:16.712240",
+  "files": []
+ },
+ {
+  "muni": "豊島区",
+  "title": "公立図書館情報",
+  "name": "t131164d3100000005",
+  "id": "8a1d0c39-d500-47ae-8338-92c5ae322a12",
+  "org": "豊島区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d3100000005",
+  "modified": "2026-03-30T14:16:10.050599",
+  "files": [
+   {
+    "file": "tokyo/t131164d3100000005/d19cded8-e233-44a8-8caf-9683919f37cd.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/toshima/131164_toshimaku_library.csv",
+    "format": "csv",
+    "bytes": 7394,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "豊島区",
+  "title": "スポーツ施設一覧",
+  "name": "t131164d3100000004",
+  "id": "8d1cc109-bb44-45af-8a14-23476cffec2c",
+  "org": "豊島区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d3100000004",
+  "modified": "2026-03-30T14:16:06.339937",
+  "files": [
+   {
+    "file": "tokyo/t131164d3100000004/7bb69ee1-f271-489c-b4b7-7720f19bdf56.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/toshima/131164_toshimaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 12944,
+    "modified": "2026-01-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "豊島区",
+  "title": "公共施設一覧",
+  "name": "t131164d0000000010",
+  "id": "a653bf7a-c151-42c9-84ba-aab430d2a8cc",
+  "org": "豊島区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d0000000010",
+  "modified": "2025-12-12T08:44:25.411014",
+  "files": [
+   {
+    "file": "tokyo/t131164d0000000010/472e6a97-b350-4909-a939-76530a570324.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_facility.csv",
+    "format": "csv",
+    "bytes": 77834,
+    "modified": "2022-08-21T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "豊島区",
+  "title": "子育て施設一覧（幼稚園、保育園、認定こども園の一覧）",
+  "name": "t131164d0000000008",
+  "id": "8ef29b3f-411e-405e-af22-8a176a92e381",
+  "org": "豊島区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d0000000008",
+  "modified": "2025-12-12T08:44:23.258608",
+  "files": [
+   {
+    "file": "tokyo/t131164d0000000008/4cc21e5d-14c8-441e-b0d1-b321b7e7b9d5.csv",
+    "name": "子育て施設一覧（幼稚園、保育園、認定こども園の一覧）",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_preschool.csv",
+    "format": "csv",
+    "bytes": 36774,
+    "modified": "2022-08-21T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "荒川区",
+  "title": "スポーツ施設一覧",
+  "name": "t131181d3100000004",
+  "id": "fd796e00-284f-46b4-acec-fc0a329ccec7",
+  "org": "荒川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d3100000004",
+  "modified": "2026-03-30T14:16:46.602766",
+  "files": [
+   {
+    "file": "tokyo/t131181d3100000004/93aa4229-2cb5-4124-b6af-9fb55f6d3c45.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/arakawa/131181_arakawaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 15209,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "荒川区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131181d2025000003",
+  "id": "aeea92f5-bd85-4a5a-86d3-d2d1dfcbcdb2",
+  "org": "荒川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d2025000003",
+  "modified": "2026-03-30T14:16:33.564576",
+  "files": [
+   {
+    "file": "tokyo/t131181d2025000003/d3595dbb-c764-4212-90ae-96a306be36d1.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/arakawa/131181_arakawaku_toshitoritsukouen.csv",
+    "format": "csv",
+    "bytes": 14484,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "荒川区",
+  "title": "公立図書館情報",
+  "name": "t131181d3100000005",
+  "id": "325c92fe-7caa-43c3-8d28-318e442838b9",
+  "org": "荒川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d3100000005",
+  "modified": "2025-12-12T08:45:24.630376",
+  "files": [
+   {
+    "file": "tokyo/t131181d3100000005/0e0e5b7f-e8ea-4bcb-b135-a289937f3d76.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/arakawa/131181_arakawaku_library.csv",
+    "format": "csv",
+    "bytes": 8531,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "荒川区",
+  "title": "公共施設一覧",
+  "name": "t131181d0000000005",
+  "id": "ba9de6fe-a53b-4ab6-b2c7-d4471458238b",
+  "org": "荒川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d0000000005",
+  "modified": "2025-12-12T08:45:00.171090",
+  "files": [
+   {
+    "file": "tokyo/t131181d0000000005/91953280-af82-4e9b-b8a1-95d6929eb33f.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_facility.csv",
+    "format": "csv",
+    "bytes": 127655,
+    "modified": "2025-03-31T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "練馬区",
+  "title": "公共施設一覧",
+  "name": "t131202d0000000115",
+  "id": "6e5400cf-0792-4f53-8305-8006d0165701",
+  "org": "練馬区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000115",
+  "modified": "2026-08-31T05:09:34.785411",
+  "files": [
+   {
+    "file": "tokyo/t131202d0000000115/b0786a86-f6b7-409f-b315-9a170fc6dee0.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/sisetsujyouhou/index.files/131202_public_facility.csv",
+    "format": "csv",
+    "bytes": 223300,
+    "modified": "2026-06-25T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "練馬区",
+  "title": "スポーツ施設一覧",
+  "name": "t131202d3100000004",
+  "id": "c757fe5c-6e0c-4e39-8ec0-077125e99d8d",
+  "org": "練馬区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d3100000004",
+  "modified": "2026-03-30T14:17:18.946851",
+  "files": [
+   {
+    "file": "tokyo/t131202d3100000004/3b140a96-94d5-47e4-8353-937781582214.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/nerima/131202_nerimaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 17342,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "練馬区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131202d2025000003",
+  "id": "bb8d739e-988b-4b1f-80b9-ef8a912d5d4f",
+  "org": "練馬区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d2025000003",
+  "modified": "2026-03-30T14:17:03.233938",
+  "files": [
+   {
+    "file": "tokyo/t131202d2025000003/4498a80f-932b-43c9-ae06-0d3b81ced3d5.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/nerima/131202_nerimaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 70562,
+    "modified": "2026-02-03T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "練馬区",
+  "title": "公立図書館情報",
+  "name": "t131202d3100000005",
+  "id": "cec613ff-b5a2-4a73-948c-e019c5e8bf46",
+  "org": "練馬区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d3100000005",
+  "modified": "2025-12-12T08:52:11.537373",
+  "files": [
+   {
+    "file": "tokyo/t131202d3100000005/6dcde945-f5c6-41cd-999b-9f678f1bf6f3.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/nerima/131202_nerimaku_library.csv",
+    "format": "csv",
+    "bytes": 4300,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "足立区",
+  "title": "スポーツ施設一覧",
+  "name": "t131211d3100000004",
+  "id": "06c4adac-fe0f-48a1-b1b4-988aa92c6bb1",
+  "org": "足立区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131211d3100000004",
+  "modified": "2026-03-30T14:17:28.086685",
+  "files": [
+   {
+    "file": "tokyo/t131211d3100000004/98d14895-89dd-49f9-800b-b92edf74942f.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/adachi/131211_adachiku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 14204,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "足立区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131211d2025000003",
+  "id": "b1d8a4e7-bdbe-4b4e-95c6-741550893cc6",
+  "org": "足立区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131211d2025000003",
+  "modified": "2026-03-30T14:17:25.942698",
+  "files": [
+   {
+    "file": "tokyo/t131211d2025000003/0a48988c-9b11-418e-8ccb-972bef59a7be.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/adachi/131211_adachiku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 3592,
+    "modified": "2026-01-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "足立区",
+  "title": "公立図書館情報",
+  "name": "t131211d3100000005",
+  "id": "abf88e49-5307-4a30-b568-bb4f06b3b0d9",
+  "org": "足立区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131211d3100000005",
+  "modified": "2025-12-12T08:52:22.999280",
+  "files": [
+   {
+    "file": "tokyo/t131211d3100000005/411f2094-6e2b-4b06-87e2-dbea1f434af1.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/adachi/131211_adachiku_library.csv",
+    "format": "csv",
+    "bytes": 6881,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "葛飾区",
+  "title": "スポーツ施設一覧",
+  "name": "t131229d3100000004",
+  "id": "bb63bba9-7ee1-4b37-81ec-62756b81cb9d",
+  "org": "葛飾区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d3100000004",
+  "modified": "2026-03-30T14:17:57.041872",
+  "files": [
+   {
+    "file": "tokyo/t131229d3100000004/b79be08e-d810-4067-9e8d-11bce1b82693.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_katsushikaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 23464,
+    "modified": "2026-02-02T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "葛飾区",
+  "title": "都市公園・都立公園一覧",
+  "name": "t131229d2025000003",
+  "id": "6ae20bd3-a62c-4c7a-b125-d3f47a75df9d",
+  "org": "葛飾区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d2025000003",
+  "modified": "2026-03-30T14:17:36.172855",
+  "files": [
+   {
+    "file": "tokyo/t131229d2025000003/82372589-07b5-4bda-8f0f-507d2432630d.csv",
+    "name": "都市公園・都立公園一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_katsushikaku_toshitoritukouen.csv",
+    "format": "csv",
+    "bytes": 13057,
+    "modified": "2026-01-29T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "葛飾区",
+  "title": "公立図書館情報",
+  "name": "t131229d3100000005",
+  "id": "cc6c0f6b-f624-4a4d-8037-0fa84af15e04",
+  "org": "葛飾区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d3100000005",
+  "modified": "2025-12-12T08:52:53.537493",
+  "files": [
+   {
+    "file": "tokyo/t131229d3100000005/516282c1-27ea-4169-bc58-ec1b53cffa51.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_katsushikaku_library.csv",
+    "format": "csv",
+    "bytes": 4339,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "葛飾区",
+  "title": "公共施設一覧",
+  "name": "t131229d0000000005",
+  "id": "3ee1d4ce-942e-48f0-9056-b6f9763b7966",
+  "org": "葛飾区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131229d0000000005",
+  "modified": "2025-12-12T08:52:27.820713",
+  "files": [
+   {
+    "file": "tokyo/t131229d0000000005/21017671-a26d-4e3f-b664-5d68a4e921a1.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_public_facility.csv",
+    "format": "csv",
+    "bytes": 110931,
+    "modified": "2025-03-26T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江戸川区",
+  "title": "公共施設一覧",
+  "name": "t131237d3100000006",
+  "id": "183a4440-2204-4531-9951-5a753ca39ba0",
+  "org": "江戸川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131237d3100000006",
+  "modified": "2026-11-20T04:42:07.230424",
+  "files": [
+   {
+    "file": "tokyo/t131237d3100000006/1a7806a1-480c-4313-bf03-df29c148b954.csv",
+    "name": "公共施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_facility.csv",
+    "format": "csv",
+    "bytes": 96537,
+    "modified": "2026-11-06T04:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江戸川区",
+  "title": "公立図書館情報",
+  "name": "t131237d3100000005",
+  "id": "55fcb396-7825-4911-b0da-d4d720fd4ccc",
+  "org": "江戸川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131237d3100000005",
+  "modified": "2025-12-12T08:58:12.599251",
+  "files": [
+   {
+    "file": "tokyo/t131237d3100000005/1c5e34c8-3aa3-4869-a4a0-d141458d183c.csv",
+    "name": "公立図書館情報",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_edogawaku_library.csv",
+    "format": "csv",
+    "bytes": 10082,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ },
+ {
+  "muni": "江戸川区",
+  "title": "スポーツ施設一覧",
+  "name": "t131237d3100000004",
+  "id": "55b620dd-35d8-4a47-a606-3652768e74f6",
+  "org": "江戸川区",
+  "license": "クリエイティブ・コモンズ 表示（CC BY）",
+  "license_id": "CC-BY-4.0",
+  "license_all": "クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "page": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131237d3100000004",
+  "modified": "2025-12-12T08:58:11.548062",
+  "files": [
+   {
+    "file": "tokyo/t131237d3100000004/890a1ebd-6421-4f80-86e8-41c2146ca8fe.csv",
+    "name": "スポーツ施設一覧",
+    "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_edogawaku_sportsfacilities.csv",
+    "format": "csv",
+    "bytes": 21617,
+    "modified": "2024-03-28T15:00:00"
+   }
+  ]
+ }
+]

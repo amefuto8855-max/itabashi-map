@@ -1,0 +1,310 @@
+robots.txt https://catalog.data.metro.tokyo.lg.jp 取得が HTTP 403 で断られたため、RFC 9309 に従い制限なしとして扱う
+東京都のカタログ 千代田区 データセット 29
+  取る 千代田区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.opendata.metro.tokyo.lg.jp なし（制限なし）
+    取った tokyo/t131016d3100000004/74220d8d-9ca8-446f-8d54-6cf874557839.csv 8376 バイト
+  取る 千代田区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131016d2025000003/a2071a05-6940-4a1a-924e-3ff30734d11a.csv 2654 バイト
+  取る 千代田区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131016d3100000005/1ab4a8ef-6bf8-461f-9b55-e83e1d89c7f7.csv 6348 バイト
+  取る 千代田区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131016d0000000001/be3c338a-b96d-452c-90a0-789a73c0955c.csv 34098 バイト
+東京都のカタログ 中央区 データセット 47
+  取る 中央区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d3100000005/5f08839d-2340-41d0-be08-330b6901423a.csv 2893 バイト
+  取る 中央区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d3100000004/475ded7e-5dc9-4cba-8430-4a82e4878c67.csv 8309 バイト
+  取る 中央区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d2025000003/38049dfc-7b2f-459d-bedd-bbbefd279df9.csv 7967 バイト
+  取る 中央区 子育て施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.chuo.lg.jp なし（制限なし）
+    取った tokyo/t131024d0000000028/fc9f2021-a22c-4c9c-833c-27e1f8e21686.csv 35478 バイト
+  取る 中央区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d0000000027/0f005dff-658a-4d01-81c0-4e3208a4db71.csv 73672 バイト
+  取る 中央区 区内の児童遊園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d0000000012/ff2c3a47-2738-4663-b921-0d5e8c1e8ee1.csv 1857 バイト
+  取る 中央区 区内の公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d0000000011/3ccf3c44-a026-44cd-a62b-b43df944d557.csv 3179 バイト
+  取る 中央区 資源回収箱設置公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131024d0000000004/7ed0178a-bb16-44a1-a68c-5f901ce48694.csv 5827 バイト
+東京都のカタログ 港区 データセット 268
+  取る 港区 港区の公共施設情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://opendata.city.minato.tokyo.jp 取得が HTTP 403 で断られたため、RFC 9309 に従い制限なしとして扱う
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/74c06ebb-47dd-4fe1-8ba7-a5be60d2a448/resource/fbd63677-3f3c-4a85-9595-7ecaab739afd/download/minatokushisetsujoho_k Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/74c06ebb-47dd-4fe1-8ba7-a5be60d2a448/resource/fbd63677-3f3c-4a85-9595-7ecaab739afd/download/minatokushisetsujoho_k')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/31d7a1f7-94c6-4b87-8810-501444c16419/resource/84c105b0-5b61-406b-9faa-292f957820ed/download/minatokushisetsujoho_h Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/31d7a1f7-94c6-4b87-8810-501444c16419/resource/84c105b0-5b61-406b-9faa-292f957820ed/download/minatokushisetsujoho_h')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/5ead16f9-7a78-4f9a-a08c-afb66ad06b07/resource/46bd922e-ae9c-49b9-991a-609df5cc726b/download/minatokushisetsujoho_h Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/5ead16f9-7a78-4f9a-a08c-afb66ad06b07/resource/46bd922e-ae9c-49b9-991a-609df5cc726b/download/minatokushisetsujoho_h')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/93db62f3-8126-42ba-a787-656e95c9f14d/resource/150fb238-d90f-42aa-b4cb-4711b23dc105/download/minatokushisetsujoho_k Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/93db62f3-8126-42ba-a787-656e95c9f14d/resource/150fb238-d90f-42aa-b4cb-4711b23dc105/download/minatokushisetsujoho_k')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/e41efae9-b652-405c-8ce1-3bbdd423cf6b/resource/ec1b27b3-775a-4419-99c1-0f525d9043fe/download/minatokushisetsujoho_g Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/e41efae9-b652-405c-8ce1-3bbdd423cf6b/resource/ec1b27b3-775a-4419-99c1-0f525d9043fe/download/minatokushisetsujoho_g')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/dc609dcf-892a-4a20-8f74-f62ce9fc806d/resource/f636e5b8-088f-42e2-b95c-d0978d4e339c/download/minatokushisetsujoho_k Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/dc609dcf-892a-4a20-8f74-f62ce9fc806d/resource/f636e5b8-088f-42e2-b95c-d0978d4e339c/download/minatokushisetsujoho_k')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/09afee4d-357d-491e-bb33-bcfd0a6bb028/resource/375b968b-b0f1-4afe-b7ae-607415ab805c/download/minatokushisetsujoho_s Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/09afee4d-357d-491e-bb33-bcfd0a6bb028/resource/375b968b-b0f1-4afe-b7ae-607415ab805c/download/minatokushisetsujoho_s')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/5f59c8d5-d5e1-4e5f-a722-d74bae42059d/resource/0cd41500-5b8b-43df-9f58-b5f4420534ab/download/minatokushisetsujoho_h Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/5f59c8d5-d5e1-4e5f-a722-d74bae42059d/resource/0cd41500-5b8b-43df-9f58-b5f4420534ab/download/minatokushisetsujoho_h')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/52105970-c407-423c-8827-2cfc229bf864/resource/dc824430-1645-45f6-8dc1-229b2d2c97a2/download/minatokushisetsujoho_t Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/52105970-c407-423c-8827-2cfc229bf864/resource/dc824430-1645-45f6-8dc1-229b2d2c97a2/download/minatokushisetsujoho_t')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/3502c088-e6a2-4eee-9a3a-b4ea40459d4e/resource/41a97db9-f48a-40f1-b1f1-0dbd203e5ac1/download/minatokushisetsujoho_k Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/3502c088-e6a2-4eee-9a3a-b4ea40459d4e/resource/41a97db9-f48a-40f1-b1f1-0dbd203e5ac1/download/minatokushisetsujoho_k')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/14400aa6-4ce3-4ac1-8807-43c04ec7b43b/resource/0664ed7a-a3cf-4c50-8b6b-ffb256855ee0/download/minatokushisetsujoho_c Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/14400aa6-4ce3-4ac1-8807-43c04ec7b43b/resource/0664ed7a-a3cf-4c50-8b6b-ffb256855ee0/download/minatokushisetsujoho_c')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/c02688a0-2e85-4637-aa36-edb37b3d010b/resource/02705cbf-d01a-4f32-98c1-05329a11d316/download/minatokushisetsujoho_f Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/c02688a0-2e85-4637-aa36-edb37b3d010b/resource/02705cbf-d01a-4f32-98c1-05329a11d316/download/minatokushisetsujoho_f')
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/40418c19-d531-4c1e-bebd-46784f9092dc/resource/13187d80-4be8-4597-b338-c79d13f2a924/download/koshubenjoichiran.csv Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/40418c19-d531-4c1e-bebd-46784f9092dc/resource/13187d80-4be8-4597-b338-c79d13f2a924/download/koshubenjoichiran.csv')
+  取る 港区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    ファイルを取れませんでした 港区 https://opendata.city.minato.tokyo.jp/dataset/26e96810-c3b0-4494-9dd4-fa6669ace56d/resource/24f4bb57-bc75-4a7e-a9d1-016a177b4092/download/sports_shisetsu_ichira Refused('HTTP 403 https://opendata.city.minato.tokyo.jp/dataset/26e96810-c3b0-4494-9dd4-fa6669ace56d/resource/24f4bb57-bc75-4a7e-a9d1-016a177b4092/download/sports_shisetsu_ichira')
+東京都のカタログ 新宿区 データセット 137
+  取る 新宿区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131041d3100000005/f0f5ca8d-47f3-47dd-8602-ac0dee9c46f7.csv 11687 バイト
+  取る 新宿区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131041d3100000004/5039df18-c61f-43fc-bde6-0032d009a2e7.csv 23854 バイト
+  取る 新宿区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131041d2025000003/c8511e80-ddcc-4e07-b67d-7054a188f4a6.csv 28172 バイト
+  取る 新宿区 新宿区の子育て施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.shinjuku.lg.jp あり Crawl-delay: None
+    取った tokyo/t131041d0000000117/29af39aa-e29b-481e-bc55-f209b1803ec7.csv 73198 バイト
+  取る 新宿区 新宿区の公共施設情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131041d0000000113/bf8ea207-1e80-46f2-b562-c0241668f685.csv 96932 バイト
+  取る 新宿区 新宿区の公共施設情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://data.odp.jig.jp 取得が HTTP 403 で断られたため、RFC 9309 に従い制限なしとして扱う
+    取った tokyo/t131041d0000000064/3537c8dd-d289-46ed-8145-bb4e895b6fd2.csv 2613 バイト
+東京都のカタログ 文京区 データセット 57
+  取る 文京区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d3100000004/d6d0e210-baae-4c92-bfd9-4ddc3521ae9f.csv 11425 バイト
+    取った tokyo/t131059d3100000004/b30696b7-1cb1-4f37-af14-86878558c11e.csv 6621 バイト
+  取る 文京区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d2025000003/02aaf279-a781-46c3-a26e-c7ad395f32c6.csv 17675 バイト
+  取る 文京区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d3100000005/78e6c968-3dca-4945-967a-0ccce25ae41a.csv 7981 バイト
+  取る 文京区 区立公園・児童遊園・遊び場一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.bunkyo.lg.jp なし（制限なし）
+    取った tokyo/t131059d0509040001/1aa01d6d-b106-4d5e-bfa0-77f5353b9fe9.xlsx 25689 バイト
+    取った tokyo/t131059d0509040001/5ebdb23c-58a8-4e62-9917-fc1a24cdab07.csv 17370 バイト
+  取る 文京区 区立図書館 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d0313060001/8f401f2a-c643-4e0f-a7fa-689d43c82666.xlsx 12617 バイト
+    取った tokyo/t131059d0313060001/09479bd7-a7f7-436e-907e-489ccebf8634.csv 2598 バイト
+  取る 文京区 文化・スポーツ施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d0304010001/9d6b5fe1-475f-439a-ad06-469b7efe54a9.xlsx 14948 バイト
+    取った tokyo/t131059d0304010001/4bbcd263-6cbc-48a2-89c3-e852ff177279.csv 3286 バイト
+  取る 文京区 児童館 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d0213040002/1369d1bc-4a21-4f01-bd27-33e3df887b56.xlsx 13364 バイト
+    取った tokyo/t131059d0213040002/9695707a-b2d5-434d-9595-76e5191193c7.csv 3598 バイト
+  取る 文京区 地域子育て支援拠点（子育てひろば等） クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d0206070001/3f48a7bc-caf7-4ad2-9208-de96235915bd.xlsx 12805 バイト
+    取った tokyo/t131059d0206070001/36254f73-3b31-45b7-a690-e12f902fefd7.csv 3554 バイト
+  取る 文京区 集会施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131059d0103010001/c5886ef6-b31e-48e3-930d-8d994417a4fb.xlsx 16279 バイト
+    取った tokyo/t131059d0103010001/3fc7486f-97b7-4c03-bd07-aef3b91d5121.csv 5407 バイト
+東京都のカタログ 台東区 データセット 187
+  取る 台東区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d3100000004/36d4a1df-234a-4b87-a473-cfd8e0e20adf.csv 13485 バイト
+  取る 台東区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d2025000003/5ca1fc4e-a9ce-415e-bf73-d551ef194e3b.csv 7998 バイト
+  取る 台東区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d3100000005/d61b590c-06ef-4e47-bb83-bd0d7aa20c0a.csv 3929 バイト
+  取る 台東区 児童遊園 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.taito.lg.jp あり Crawl-delay: None
+    取った tokyo/t131067d0000000238/a8cbb65b-8685-4e49-b1f8-152e059c7c35.csv 1788 バイト
+  取る 台東区 スポーツ施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    ファイルを取れませんでした 台東区 https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_sports_shisetsu.csv NotFound('https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_sports_shisetsu.csv')
+  取る 台東区 図書館 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000234/0d9bcb28-59f7-4b77-9a7a-5510cd230b90.csv 849 バイト
+  取る 台東区 生涯学習施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000233/c38f6fda-41e2-480e-bf6c-b3b687e64bfa.csv 1078 バイト
+  取る 台東区 区民館・公会堂 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000232/037a8679-c278-43ac-b2ae-5bbf5900cd4a.csv 1527 バイト
+  取る 台東区 子ども家庭支援センター クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000227/f025cfd3-5930-44a1-a53a-d0e658736518.csv 499 バイト
+  取る 台東区 児童館・こどもクラブ クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000224/95634bb5-1146-404f-b691-507ba8ac4b27.csv 6595 バイト
+  取る 台東区 区役所、分庁舎、区民事務所、地区センター クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131067d0000000223/e2c2ba99-c5b4-4b30-b088-e9a8bafd8f04.csv 1251 バイト
+東京都のカタログ 墨田区 データセット 199
+  取る 墨田区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131075d3100000004/0a2d8499-519d-42bc-8021-1d0170f2030a.csv 34763 バイト
+  取る 墨田区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131075d2025000003/1ad0fae1-b0e8-432f-93ee-8d759139ba64.csv 15598 バイト
+  取る 墨田区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131075d3100000005/5f12c575-326b-4e3e-a4fa-33fcc1a02dea.csv 6287 バイト
+  取る 墨田区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131075d0000000131/2626b249-b81b-4d3b-8361-556e4f1916b4.csv 25060 バイト
+東京都のカタログ 江東区 データセット 97
+  取る 江東区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131083d3100000004/53fa38b1-af03-4bcc-8ad3-483fdf5e0ae1.csv 58684 バイト
+  取る 江東区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131083d2025000003/6d73ae52-c766-4415-ba2a-f392f2adcc72.csv 29614 バイト
+  取る 江東区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131083d0000000024/24e63c41-5b4c-4908-8aac-22b501739577.csv 357328 バイト
+  取る 江東区 子育て施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131083d3100000014/4a38a5aa-cff1-4ab3-8c22-1d289790becf.csv 148808 バイト
+  取る 江東区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131083d3100000005/6bc816df-b2b4-4fb4-9c7e-46a525b6fdcf.csv 16293 バイト
+東京都のカタログ 品川区 データセット 138
+  取る 品川区 公共施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000003/e8777e4e-e519-4013-b555-ebeab47a2334.csv 63215 バイト
+  取る 品川区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d3100000004/83fad170-3b62-47c3-b74b-0769c727530a.csv 15564 バイト
+  取る 品川区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d2025000003/69131d00-e514-4e70-a0f0-fd9b7b9f4ab7.csv 23075 バイト
+  取る 品川区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d3100000005/a10bfab6-9bc3-4f12-b1d0-01e62e85e098.csv 1536 バイト
+  取る 品川区 屋外プール クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000110/83f8cd6d-ec55-408f-8ab1-d7f8b2409ad9.csv 444 バイト
+  取る 品川区 多目的広場 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000109/472a7035-4e5f-4e3c-a03b-6a9492a7b108.csv 390 バイト
+  取る 品川区 その他のスポーツ施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000108/c6d80658-75b2-4cb9-a091-a7a8cdeaa7f7.csv 571 バイト
+  取る 品川区 区立プール クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000101/ac440718-140c-4fea-beb3-1c15162bad74.csv 814 バイト
+  取る 品川区 子育てネウボラ相談実施児童センター一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131091d0000000031/900eb57b-b0a6-4bcb-a130-a3fb13d7af03.csv 791 バイト
+東京都のカタログ 目黒区 データセット 192
+  取る 目黒区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d3100000005/5f8504b1-ecf8-419a-9313-53577365cbb8.csv 10368 バイト
+  取る 目黒区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d3100000004/edaf7e71-a345-48d2-bd09-3f5b4d22a79d.csv 6013 バイト
+  取る 目黒区 児童遊園 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://data.bodik.jp あり Crawl-delay: None
+    取った tokyo/t131105d0000000223/7322e8d5-a7a2-4a97-9c1d-7196b8f03d2a.csv 4306 バイト
+  取る 目黒区 都立公園 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d0000000222/d43886ef-8394-4653-99d6-3ccfee10a903.csv 368 バイト
+  取る 目黒区 区民農園 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d0000000201/7883c456-0634-4c07-a862-dca9a2d43fc8.csv 236 バイト
+  取る 目黒区 区立公園 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d0000000200/8a89834c-13df-4a96-81b6-82894af6bc55.csv 9753 バイト
+  取る 目黒区 公共施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    ファイルを取れませんでした 目黒区 https://data.bodik.jp/dataset/8fb2f443-a8fd-47c6-a527-6a961fca8928/resource/2ed96c3e-55d2-4eb0-891a-3db3637b3650/download/131105_public_facility_20210401.csv Refused('HTTP 403 https://data.bodik.jp/dataset/8fb2f443-a8fd-47c6-a527-6a961fca8928/resource/2ed96c3e-55d2-4eb0-891a-3db3637b3650/download/131105_public_facility_20210401.csv')
+    ファイルを取れませんでした 目黒区 https://data.bodik.jp/dataset/8fb2f443-a8fd-47c6-a527-6a961fca8928/resource/f119ff15-e5e1-44e7-836f-aa5e20c9a46c/download/131105_public_facility_20220616.csv Refused('HTTP 403 https://data.bodik.jp/dataset/8fb2f443-a8fd-47c6-a527-6a961fca8928/resource/f119ff15-e5e1-44e7-836f-aa5e20c9a46c/download/131105_public_facility_20220616.csv')
+  取る 目黒区 ふれあい広場 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131105d0000000128/f01b89e3-eec9-4a4d-b89e-c14f844cf960.csv 1345 バイト
+東京都のカタログ 大田区 データセット 285
+  取る 大田区 児童館等一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131113d0000000017/783dc3a0-3bdd-457b-ad20-ecccf96d013d.xlsx 21505 バイト
+  取る 大田区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131113d3100000004/e3bcb654-7b1b-49cc-940d-2e673343f4ef.csv 38329 バイト
+  取る 大田区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131113d2025000003/5c01700a-a658-4fff-bd35-d42981b35312.csv 50912 バイト
+  取る 大田区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131113d3100000005/6f5d35b5-bca7-4e62-bdb4-a8a80cff8473.csv 9650 バイト
+  取る 大田区 図書館一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131113d0000000021/b73e2be9-5f66-4539-9449-e2b2e3d06f31.csv 1477 バイト
+東京都のカタログ 世田谷区 データセット 25
+  取る 世田谷区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131121d3100000005/f6715b97-4033-489a-94a2-117d40695472.csv 14258 バイト
+  取る 世田谷区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131121d3100000004/7f675f88-a8ee-421b-a5ba-036582965169.csv 9190 バイト
+  取る 世田谷区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131121d2025000003/fda92ef2-7872-47c5-a8cb-7a0b1299ea29.csv 46804 バイト
+  取る 世田谷区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.setagaya.lg.jp なし（制限なし）
+    取った tokyo/t131121d0000000002/6d2b1be7-b162-43c0-a1b3-e852e1197ab8.csv 201915 バイト
+東京都のカタログ 渋谷区 データセット 17
+  取る 渋谷区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131130d3100000004/baee8101-8600-4043-956c-9f24fe087ca2.csv 11700 バイト
+  取る 渋谷区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131130d2025000003/dde8517c-0846-4053-8dda-45059b9d5cd8.csv 19462 バイト
+  取る 渋谷区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131130d3100000005/d5f16461-bc97-4ee1-8f4b-9b8ff6f5732a.csv 6107 バイト
+東京都のカタログ 中野区 データセット 167
+  取る 中野区 スポーツ施設 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131148d3100000004/6cb4fcd7-50fb-4791-abb5-ac75de19385a.csv 12481 バイト
+  再試行 URLError(TimeoutError('timed out')) https://www2.wagmap.jp/robots.txt
+  再試行 URLError(TimeoutError('timed out')) https://www2.wagmap.jp/robots.txt
+robots.txt https://www2.wagmap.jp 読めないため、このサイトからは取りません RuntimeError("取得できませんでした: https://www2.wagmap.jp/robots.txt URLError(TimeoutError('timed out'))")
+    ファイルを取れませんでした 中野区 https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_21/CSV/opendata_5001291.csv PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_21/CSV/opendata_5001291.csv')
+  取る 中野区 図書館 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    ファイルを取れませんでした 中野区 https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_21/CSV/opendata_5001287.csv PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_21/CSV/opendata_5001287.csv')
+東京都のカタログ 杉並区 データセット 103
+  取る 杉並区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131156d3100000004/9495572c-cf06-4acb-a795-28bf6326cd51.csv 28822 バイト
+  取る 杉並区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131156d2025000003/a7100cef-b3df-48c0-b64b-ed62b70894f8.csv 46964 バイト
+  取る 杉並区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131156d3100000005/c75d4b1c-11cc-4708-8723-9be8672b3685.csv 8313 バイト
+  取る 杉並区 子育て施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.suginami.tokyo.jp なし（制限なし）
+    ファイルを取れませんでした 杉並区 https://www.city.suginami.tokyo.jp/documents/9113/131156-preschool_3.csv NotFound('https://www.city.suginami.tokyo.jp/documents/9113/131156-preschool_3.csv')
+    ファイルを取れませんでした 杉並区 https://www.city.suginami.tokyo.jp/documents/9112/131156koukyoushisetuitiran.csv NotFound('https://www.city.suginami.tokyo.jp/documents/9112/131156koukyoushisetuitiran.csv')
+  取る 杉並区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131156d0000000198/c9d07bc2-8d78-4287-847c-9ab18ca066c0.csv 225759 バイト
+  取る 杉並区 公共施設情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=950&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=950&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=951&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=951&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=952&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=952&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=953&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=953&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=954&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=954&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=955&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=955&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=956&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=956&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=957&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=957&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=958&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=958&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=959&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=959&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=960&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=960&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=961&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=961&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=962&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=962&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=963&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=963&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=964&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=964&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=965&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=965&mids=1')
+    ファイルを取れませんでした 杉並区 https://www2.wagmap.jp/suginami/OpenDataDetail?lid=966&mids=1 PermissionError('robots.txt で止められているため取りません: https://www2.wagmap.jp/suginami/OpenDataDetail?lid=966&mids=1')
+東京都のカタログ 豊島区 データセット 32
+  取る 豊島区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131164d3100000005/d19cded8-e233-44a8-8caf-9683919f37cd.csv 7394 バイト
+  取る 豊島区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131164d3100000004/7bb69ee1-f271-489c-b4b7-7720f19bdf56.csv 12944 バイト
+  取る 豊島区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131164d0000000010/472e6a97-b350-4909-a939-76530a570324.csv 77834 バイト
+  取る 豊島区 子育て施設一覧（幼稚園、保育園、認定こども園の一覧） クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131164d0000000008/4cc21e5d-14c8-441e-b0d1-b321b7e7b9d5.csv 36774 バイト
+東京都のカタログ 北区 データセット 7
+東京都のカタログ 荒川区 データセット 35
+  取る 荒川区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131181d3100000004/93aa4229-2cb5-4124-b6af-9fb55f6d3c45.csv 15209 バイト
+  取る 荒川区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131181d2025000003/d3595dbb-c764-4212-90ae-96a306be36d1.csv 14484 バイト
+  取る 荒川区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131181d3100000005/0e0e5b7f-e8ea-4bcb-b135-a289937f3d76.csv 8531 バイト
+  取る 荒川区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.arakawa.tokyo.jp なし（制限なし）
+    取った tokyo/t131181d0000000005/91953280-af82-4e9b-b8a1-95d6929eb33f.csv 127655 バイト
+東京都のカタログ 練馬区 データセット 79
+  取る 練馬区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+robots.txt https://www.city.nerima.tokyo.jp あり Crawl-delay: None
+    取った tokyo/t131202d0000000115/b0786a86-f6b7-409f-b315-9a170fc6dee0.csv 223300 バイト
+  取る 練馬区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131202d3100000004/3b140a96-94d5-47e4-8353-937781582214.csv 17342 バイト
+  取る 練馬区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131202d2025000003/4498a80f-932b-43c9-ae06-0d3b81ced3d5.csv 70562 バイト
+  取る 練馬区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131202d3100000005/6dcde945-f5c6-41cd-999b-9f678f1bf6f3.csv 4300 バイト
+東京都のカタログ 足立区 データセット 10
+  取る 足立区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131211d3100000004/98d14895-89dd-49f9-800b-b92edf74942f.csv 14204 バイト
+  取る 足立区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131211d2025000003/0a48988c-9b11-418e-8ccb-972bef59a7be.csv 3592 バイト
+  取る 足立区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131211d3100000005/411f2094-6e2b-4b06-87e2-dbea1f434af1.csv 6881 バイト
+東京都のカタログ 葛飾区 データセット 32
+  取る 葛飾区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131229d3100000004/b79be08e-d810-4067-9e8d-11bce1b82693.csv 23464 バイト
+  取る 葛飾区 都市公園・都立公園一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131229d2025000003/82372589-07b5-4bda-8f0f-507d2432630d.csv 13057 バイト
+  取る 葛飾区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131229d3100000005/516282c1-27ea-4169-bc58-ec1b53cffa51.csv 4339 バイト
+  取る 葛飾区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131229d0000000005/21017671-a26d-4e3f-b664-5d68a4e921a1.csv 110931 バイト
+東京都のカタログ 江戸川区 データセット 274
+  取る 江戸川区 公共施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131237d3100000006/1a7806a1-480c-4313-bf03-df29c148b954.csv 96537 バイト
+  取る 江戸川区 公立図書館情報 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131237d3100000005/1c5e34c8-3aa3-4869-a4a0-d141458d183c.csv 10082 バイト
+  取る 江戸川区 スポーツ施設一覧 クリエイティブ・コモンズ 表示（CC BY） CC-BY-4.0
+    取った tokyo/t131237d3100000004/890a1ebd-6421-4f80-86e8-41c2146ca8fe.csv 21617 バイト
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/06d037e3-bb78-44a7-ac40-b3e89b767a90.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/03aef631-ff07-4705-a19d-7fe84384e520.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/ed612ac7-e37a-48cc-ad07-e4ef4bd1f83e.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/54001b70-7fc7-4794-9a90-715262c668cb.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/70f7a59d-c36e-472f-9f07-0e2e98439092.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/89f8f6fa-d253-4040-993f-32be804be1e7.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/4f4e24ae-a98b-4802-a3e6-c1d5759610d9.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/584802be-bb19-42dd-b72f-2c785fa4554d.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/f32b5b80-a30c-4604-a232-3522124cad11.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/b4a0f419-3e71-4c0c-9e22-cbe6cff12c13.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/191ac35b-feac-4211-95e6-4517c82890b8.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/adf251de-01e9-4923-a4b1-5678f86afb1d.csv
+つながらなかったので、前回のファイルを使う 港区 港区の公共施設情報 tokyo/t131032d0000000014/23c25782-8cf7-4d78-98a1-3b9f932b5284.csv
+つながらなかったので、前回のファイルを使う 港区 スポーツ施設一覧 tokyo/t131032d0000000251/a8c61f6a-8e27-4e8e-8b30-dae4660479af.csv
+取ったデータセット 108 ファイル 122 かかった時間 300 秒
+住所から位置を調べる 2944 件（前回の結果を使う 2934 件）
+robots.txt https://msearch.gsi.go.jp なし（制限なし）
+  位置が分かった住所 2944
