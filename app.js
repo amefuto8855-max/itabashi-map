@@ -1651,7 +1651,7 @@
     homeEl.setAttribute("role", "group");
     homeEl.setAttribute("aria-label", "地図を選ぶ");
     function keyHTML() {
-      return '<div class="c-key" aria-label="地図のピンの見方"><ul class="c-key-l">' +
+      return '<div class="c-key" role="group" aria-label="地図のピンの見方"><ul class="c-key-l">' +
         '<li><span class="c-key-pin is-star"></span>金色の縁：おすすめ</li>' +
         '<li><span class="c-key-pin is-small"></span>小さな場所：拡大すると出る</li></ul>' +
         '<p class="c-key-t">ほかのピンは、種類の形と色です（種類のボタンが見本）。おすすめのピンは、四角が区・都・国の施設です。</p></div>';
@@ -2296,9 +2296,11 @@
     }
     // 1日乗り放題のきっぷ（値段は、都と交通局・JRの発表で確かめたもの）
     function mmTix() {
-      return '<ul class="c-mm-t">' + MM.tix.map(function (t) {
+      // 期間のあるきっぷ（5つ目が最後の日）は、終わったら出さない
+      function cur(t, i) { return !t[i] || TODAY <= t[i]; }
+      return '<ul class="c-mm-t">' + MM.tix.filter(function (t) { return cur(t, 4); }).map(function (t) {
         return "<li><b>" + esc(t[0]) + '</b><span class="c-mm-yen">大人' + esc(t[1]) + (t[2] ? "・小児" + esc(t[2]) : "") + "</span><span>" + esc(t[3]) + "</span></li>";
-      }).join("") + '</ul><p class="c-mm-src">' + jdate(MM.made) + "に確かめた値段です。出典：" + MM.tixsrc.map(function (s) {
+      }).join("") + '</ul><p class="c-mm-src">' + jdate(MM.made) + "に確かめた値段です。出典：" + MM.tixsrc.filter(function (s) { return cur(s, 2); }).map(function (s) {
         return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>";
       }).join("、") + "</p>";
     }
