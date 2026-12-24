@@ -5950,8 +5950,9 @@
 
 
     // ---- 地域通貨・ポイント還元・プレミアム付き商品券（camp.json）。区・市の境目は area.json ----
-    var CP = null, cpBy = {}, cpBusy = false, cpFailAt = 0, cpWait = [], cpArea = null, cpAreaBusy = false, cpAreaWait = [], cpLine = null, cpAttr = "";
+    var CP = null, cpBy = {}, cpBusy = false, cpFailAt = 0, cpWait = [], cpArea = null, cpAreaBusy = false, cpAreaWait = [], cpLine = null, cpAttr = "", cpFrom = null;
     var CP_ST = { now: "実施中", soon: "開催予定", use: "利用期間中" };
+    var CP_ISLE = 35.2; // これより南は、東京の島
     function cpLoad(cb) {
       if (CP) { if (cb) { cb(); } return; }
       if (cb) { cpWait.push(cb); }
@@ -6042,6 +6043,7 @@
               '<span class="c-cp-name">' + esc(it.name) + "</span>" +
               '<span class="c-cp-meta"><span class="c-cp-area">' + esc(it.area) + "</span>" + esc(it.kind || "") + "</span>" +
               '<span class="c-cp-sum">' + esc(it.sum || "") + "</span>" +
+              (it.wr ? '<span class="c-cp-wr">' + esc(it.wr) + "</span>" : "") +
               '<span class="c-cp-due' + (r.nx.n != null && r.nx.n <= 7 ? " is-near" : "") + '">' + esc(r.nx.t) + "</span></button></li>";
           }).join("") + "</ul>";
       });
@@ -6064,7 +6066,8 @@
       var td = cpToday(), st = cpState(it, td) || "use", nx = cpNext(it, st, td);
       var h = cpHead(it.area + "・" + (it.kind || ""), it.name) +
         '<button type="button" class="c-back" data-act="campls">' + icon("list") + "キャンペーンの一覧に戻る</button>" +
-        '<p class="c-cp-state"><span class="c-cp-stb is-' + st + '">' + CP_ST[st] + '</span><span class="c-cp-due' + (nx.n != null && nx.n <= 7 ? " is-near" : "") + '">' + esc(nx.t) + "</span></p>";
+        '<p class="c-cp-state"><span class="c-cp-stb is-' + st + '">' + CP_ST[st] + '</span><span class="c-cp-due' + (nx.n != null && nx.n <= 7 ? " is-near" : "") + '">' + esc(nx.t) + "</span></p>" +
+        (it.wr ? '<p class="c-cp-wr">' + esc(it.wr) + "</p>" : "");
       var rows = [["実施", it.org], ["種類", it.kind], ["状態（" + (CP.date ? jdate(CP.date) : "") + "時点）", !CP.date || st === (cpState(it, CP.date) || "use") ? it.st : ""], ["期間", it.per], ["締切", it.close],
         ["対象者", it.who], ["申請の流れ", it.how], ["もらえる金額", it.amt], ["窓口・詳細", it.info], ["補足", it.note], ["確認元", it.src]];
       h += '<dl class="c-cp-dl">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
@@ -6118,11 +6121,19 @@
         ]).addTo(map);
         map.attributionControl.addAttribution(cpAttr);
         trAttrH();
+        // 東京の島へ動かすときは、いま見ている場所を覚えておき、閉じたときに戻す（遠くて、自分では戻りにくいため）
+        if (a.b[0] >= CP_ISLE) { cpFrom = null; }
+        else if (map.getCenter().lat >= CP_ISLE) { cpFrom = { c: map.getCenter(), z: map.getZoom(), t: Date.now() + 1200 }; }
         var pd = mapPad();
         map.flyToBounds([[a.b[0], a.b[1]], [a.b[2], a.b[3]]], { paddingTopLeft: [pd.l + 14, pd.t + 14], paddingBottomRight: [pd.r + 14, pd.b + 14], duration: 0.8 });
       });
     }
-    function cpLeave() { cpLineOff(); }
+    function cpLeave() {
+      var f = cpFrom;
+      cpLineOff();
+      cpFrom = null;
+      if (f && map && (Date.now() < f.t || map.getCenter().lat < CP_ISLE)) { map.setView(f.c, f.z, { animate: false }); }
+    }
     function cpClick(act, b) {
       if (act === "camp" && S.panel && (S.panel.type === "camp" || S.panel.type === "campitem")) { closePanel(); return; }
       if (act === "camp" || act === "campls") { menu(legend, false); cpLoad(cpList); return; }
