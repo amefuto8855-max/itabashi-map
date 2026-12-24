@@ -489,11 +489,15 @@ def main():
     pos_p = os.path.join(here, "pos.json")
     n_pos = 0
     fixed = set()
+    same = []
     for iid, e in (load(pos_p).get("items", {}) if os.path.exists(pos_p) else {}).items():
         o = by_id.get(iid)
         if not o:
             if iid not in AL and iid not in FX.get("del", []):
                 print("座標を直す場所が見つかりません", iid)
+            continue
+        if e.get("same"):  # 建物の中の施設や、同じ公園の2つの項目：もう片方の位置に合わせる（ほかの直しが済んでから）
+            same.append((iid, o, e))
             continue
         # 調べたときと住所が変わった場所は、直さない（移転したかもしれないので、もとの位置のまま）
         if e.get("ad") and clean.addr(e["ad"], areas[o["a"]], TOWNS) != clean.addr(o.get("ad"), areas[o["a"]], TOWNS):
@@ -504,6 +508,18 @@ def main():
         o["f"] = ((o.get("f") or 0) & ~(1 | 8 | 32 | 128)) | {1: 1, 2: 1 | 128}.get(e.get("approx"), 0)
         if e.get("ds"):
             o["pq"] = e["ds"]  # 位置のもと（地図の説明に出典を書く）
+        n_pos += 1
+    for iid, o, e in same:
+        s = by_id.get(e["same"])
+        if not s or not isinstance(s.get("y"), (int, float)):
+            print("位置を合わせる相手が見つかりません", iid, o["n"], e["same"])
+            continue
+        fixed.add(iid)
+        o["y"], o["x"] = s["y"], s["x"]
+        o["f"] = ((o.get("f") or 0) & ~(1 | 8 | 32 | 128)) | ((s.get("f") or 0) & (1 | 8 | 32 | 128))
+        o.pop("pq", None)
+        if s.get("pq"):
+            o["pq"] = s["pq"]
         n_pos += 1
     fixed |= {iid for iid, e in FX.get("set", {}).items() if "y" in e}
     print("座標を直した場所", n_pos)

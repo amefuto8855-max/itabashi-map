@@ -47,8 +47,10 @@ PIN_SNAP = 250
 PIN_NEAR = 40
 # 住所の街区の代表点からこれより離れていて、丁目も違う座標は、まちがいとみる（敷地の広い公園は、離れていてもおかしくない）
 FAR, FAR_PARK = 200, 350
-# 一覧の座標が200m以上ずれている公園。国土地理院の地図・空中写真で、地図のピンのほうが公園の位置と合うことを確かめたもの
-PIN_OK = {"落合公園", "高砂南公園", "東新小岩一丁目公園"}
+# 一覧の座標がずれている公園。国土地理院の空中写真で、地図のピンのほうが公園の位置と合うことを確かめたもの
+PIN_OK = {"落合公園", "南千住三丁目公園", "町屋六丁目北児童遊園", "荒川小菅緑地公園"}
+# 一覧の座標が、公園から50〜100mほどずれているものが多い区（空中写真で見くらべた）。100m単位の座標と同じように、公園のピンに合わせる
+ROUGH = {"練馬区", "千代田区"}
 STOP = re.compile(r"休止中|閉鎖中|使用中止|利用中止")
 
 
@@ -425,7 +427,7 @@ def main():
                         continue
                     if p0:
                         report.append("  住所と合わない座標を直した: %s %s %s %dm" % (d["muni"], name, ad, dist(p0, (lat, lng))))
-                elif coarse(cell(r, ci["lat"])) and coarse(cell(r, ci["lng"])):
+                elif coarse(cell(r, ci["lat"])) and coarse(cell(r, ci["lng"])) or d["muni"] in ROUGH:
                     stat["約100m単位"] += 1
                     ap = addr_point(geo, cell(r, ci["addr"]), bool(PARKY.search(key(name))))
                     ref = ap or (lat, lng)
@@ -444,12 +446,12 @@ def main():
                 else:
                     pn = pin_of(pins, d["muni"], name, lat, lng, PIN_NEAR)
                     if not pn:
-                        pa = pin_addr(pins, table, d["muni"], name, ad)
-                        far = dist((pa[1], pa[2]), (lat, lng)) if pa else 0
-                        if far > 150:
-                            ok = key(name) in PIN_OK
-                            pn = pa if ok else None
-                            report.append("  %s: %s %s %s %dm" % ("公園のピンに合わせた" if ok else "公園のピンから離れている（大きい公園など。一覧の座標のまま）", d["muni"], name, ad, far))
+                        pa = pin_of(pins, d["muni"], name, lat, lng, 450)
+                        if pa and base_name(name) in PIN_OK:
+                            pn = pa
+                            report.append("  公園のピンに合わせた: %s %s %s %dm" % (d["muni"], name, ad, pa[0]))
+                        elif pa and pa[0] > 150:
+                            report.append("  公園のピンから離れている（大きい公園など。一覧の座標のまま）: %s %s %s %dm" % (d["muni"], name, ad, pa[0]))
                     if pn:
                         lat, lng, onpin = pn[1], pn[2], 1
                         stat["公園のピン"] += 1

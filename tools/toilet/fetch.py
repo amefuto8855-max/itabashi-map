@@ -334,7 +334,7 @@ def geocode(keep):
                 a = build.cell(r, ci["addr"])
                 if i in bads:
                     geo.setdefault(build.fix_addr(d["muni"], a), None)
-                elif a and coarse(build.cell(r, ci["lat"])) and coarse(build.cell(r, ci["lng"])):
+                elif a and (d["muni"] in build.ROUGH or coarse(build.cell(r, ci["lat"])) and coarse(build.cell(r, ci["lng"]))):
                     geo.setdefault(a, None)
     old = {}
     if len(sys.argv) > 2:
