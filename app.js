@@ -46,7 +46,7 @@
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
     hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, pastSay: sget('pastsay', true) !== false,
-    blackAuto: sget('blackauto', true) !== false, blackSec: Math.max(5, Math.min(600, Math.round(+sget('blacksec', 30)) || 30)), walk: [], lastGesture: 0
+    blackAuto: sget('blackauto', true) !== false, blackSec: Math.max(5, Math.min(600, Math.round(+sget('blacksec', 30)) || 30)), tilt: sget('tilt', true) !== false, walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -242,6 +242,7 @@
     '#itabashi-map .izm-bk .izm-x{width:34px;height:34px;margin-left:auto;display:flex;align-items:center;justify-content:center;border-radius:9px}',
     '#itabashi-map .izm-bk .izm-btn{height:42px;min-width:46px;padding:0;font-size:20px}',
     '#itabashi-map .izm-bk .izm-btn[data-act=bkoff]{min-width:54px;margin:0 4px 0 6px;font-size:14px}',
+    '#itabashi-map .izm-bk .izm-btn[data-act=bktilt]{flex:1 1 auto;margin-top:8px;font-size:14px}',
     '#itabashi-map .izm-bk-v{min-width:78px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}',
     '#itabashi-map .izm-pick{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:5px;padding:5px;border-radius:12px;background:rgba(10,14,24,.96);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;white-space:nowrap}',
     '#itabashi-map .izm-pick-r{display:flex;align-items:center;gap:6px}',
@@ -368,7 +369,8 @@
     '<button type="button" class="izm-lay" data-act="bk" aria-label="自動で黒い画面にするまでの秒数">' + ICON.moon + '<span></span></button></div>' +
     '<div class="izm-bk" hidden><div class="izm-bk-r"><span>さわらないと黒い画面</span><button type="button" class="izm-x" data-act="bkclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
     '<div class="izm-bk-r"><button type="button" class="izm-btn" data-act="bkm" aria-label="短くする">−</button><b class="izm-bk-v"></b>' +
-    '<button type="button" class="izm-btn" data-act="bkp" aria-label="長くする">＋</button><button type="button" class="izm-btn" data-act="bkoff">なし</button></div></div>' +
+    '<button type="button" class="izm-btn" data-act="bkp" aria-label="長くする">＋</button><button type="button" class="izm-btn" data-act="bkoff">なし</button></div>' +
+    '<div class="izm-bk-r"><button type="button" class="izm-btn" data-act="bktilt"></button></div></div>' +
     '<div class="izm-banner" hidden></div>' +
     '<div class="izm-rt" hidden></div>' +
     '<div class="izm-bar">' +
@@ -1927,6 +1929,7 @@
   }
   function onOri(e) {
     var h;
+    tiltStep(e.beta);
     if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) {
       h = e.webkitCompassHeading + screenAngle();
     } else if ((e.absolute === true || e.type === 'deviceorientationabsolute') && e.alpha != null) {
@@ -1954,7 +1957,7 @@
       S.oriAsked = true;
       DOE.requestPermission().then(function (res) {
         if (res === 'granted') listenOri();
-        else toast('方位の利用が許可されていないため、向きは表示されません', 4500);
+        else toast('方位の利用が許可されていないため、向きは表示されません' + (S.tilt ? '。「縦のときだけ表示」も使えません' : ''), 4500);
       }).catch(function () { S.oriAsked = false; });
     } else listenOri();
   }
@@ -1975,7 +1978,7 @@
 
   /* ---------- 記録中の黒い画面: 記録中に地図の何もない所をタップすると、画面全体を黒で覆う（もう一度タップで戻す）。
      画面は点いたまま（記録と音声の案内は続く）で、地図は描かない ---------- */
-  var blackEl = null, blackT = 0;
+  var blackEl = null, blackT = 0, noteT = 0;
   /* 自動: 記録中、最後に画面をさわってから S.blackSec 秒たつと黒くする（S.blackAuto = false: しない） */
   var touchAt = Date.now(), autoT = 0, autoDue = 0;
   function touched() { touchAt = Date.now(); }
@@ -1989,13 +1992,40 @@
     autoDue = Date.now() + ms;
     autoT = setTimeout(blackDue, ms);
   }
+  /* the user is in the middle of something */
+  function blackBusy() {
+    var el = document.activeElement;
+    return nPtr > 0 || S.hand || S.memoMode || S.corrMode || !elDialog.hidden || !!(el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  }
   function blackDue() {
     autoT = 0;
     // the app was away, or the user is in the middle of something: counted anew from now
-    var now = Date.now(), el = document.activeElement;
-    var busy = nPtr > 0 || S.hand || S.memoMode || S.corrMode || !elDialog.hidden || (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-    if (busy || now - autoDue > 2000 || document.visibilityState !== 'visible') touchAt = now;
+    var now = Date.now();
+    if (blackBusy() || now - autoDue > 2000 || document.visibilityState !== 'visible') touchAt = now;
     if (S.rec && S.blackAuto && now - touchAt >= S.blackSec * 1000 - 60) blackOn(); else blackArm();
+  }
+  /* 縦のときだけ表示: 記録中、iPhoneを縦に起こすと地図を出し、寝かせる・横向き・逆さにすると黒くする（S.tilt = false: しない）。
+     傾きは向きと同じセンサーの beta（0 = 水平、90 = 縦に立てた状態）で、sin(beta) = 上の端がどれだけ上を向いているか。
+     秒数の設定やタップで黒くした後は、一度縦でなくしてから縦に起こすと地図が出る */
+  var TILT_UP = Math.sin(35 * DEG), TILT_DOWN = Math.sin(25 * DEG);   // 縦 from 35°, no longer 縦 at 25°
+  var TILT_ON = 250, TILT_OFF = 1000, TILT_TOUCH = 3000;   // ms: held up before the map comes / lowered, and untouched, before it goes black
+  var tiltUp = null, tiltAt = 0, tiltHi = 0, tiltSeen = 0, tiltBack = false;
+  /* not 縦 now, as far as the sensor tells (without its events a tap brings the map back as ever) */
+  function tiltFlat() { return S.tilt && tiltUp === false && Date.now() - tiltSeen < 1000; }
+  function tiltStep(beta) {
+    if (typeof beta !== 'number') return;
+    var up = Math.sin(beta * DEG), now = tiltSeen = Date.now(), v = up >= TILT_UP ? true : up <= TILT_DOWN || tiltUp === null ? false : tiltUp;
+    if (v !== tiltUp) { tiltUp = v; tiltAt = now; }
+    if (up < TILT_UP) tiltHi = 0; else if (!tiltHi) tiltHi = now;   // an arm swinging past 35° is not held up
+    if (!S.tilt || !S.rec) return;
+    if (S.black) {
+      if (!v) tiltBack = true;
+      // a finger on the black screen: when it is lifted, the tap brings the map back
+      else if (tiltBack && tiltHi && now - tiltHi >= TILT_ON && !blackEl._d && now - touchAt >= 400) { blackOff(); ghostUntil = 0; }
+    } else if (!v) {
+      if (blackBusy()) touched();
+      else if (now - tiltAt >= TILT_OFF && now - touchAt >= TILT_TOUCH) blackOn();
+    }
   }
   /* the seconds: 5 s apart up to 60, then 10, 30 and 60 s apart */
   function setBlackSec(d) {
@@ -2007,10 +2037,12 @@
     blackShow(); blackArm();
   }
   function blackShow() {
-    q('[data-act=bk] span').textContent = S.blackAuto ? '黒' + S.blackSec + '秒' : '黒なし';
-    q('[data-act=bk]').classList.toggle('izm-on', S.blackAuto);
+    q('[data-act=bk] span').textContent = S.blackAuto ? '黒' + S.blackSec + '秒' : S.tilt ? '縦だけ' : '黒なし';
+    q('[data-act=bk]').classList.toggle('izm-on', S.blackAuto || S.tilt);
     q('.izm-bk-v').textContent = S.blackAuto ? S.blackSec + '秒後' : 'なし';
     q('[data-act=bkoff]').classList.toggle('izm-sel', !S.blackAuto);
+    q('[data-act=bktilt]').textContent = '縦のときだけ表示：' + (S.tilt ? 'あり' : 'なし');
+    q('[data-act=bktilt]').classList.toggle('izm-sel', S.tilt);
   }
   function openBk() {
     var p = q('.izm-bk'), b = q('[data-act=bk]').getBoundingClientRect(), r = root.getBoundingClientRect();
@@ -2020,6 +2052,15 @@
   }
   function closeBk() { if (S.bk) { S.bk = false; q('.izm-bk').hidden = true; } }
   function blackCancel() { clearTimeout(blackT); blackT = 0; }
+  /* the words on the black screen; they fade away */
+  function blackNote() {
+    var sp = blackEl.firstChild, flat = tiltFlat();
+    sp.textContent = '記録中　' + (flat ? '縦にすると地図が出ます' : 'タップで戻ります');
+    sp.style.color = flat ? '#777' : '#444';
+    sp.style.transition = 'none'; sp.style.opacity = '1';
+    clearTimeout(noteT);
+    noteT = setTimeout(function () { sp.style.transition = 'opacity 1.2s'; sp.style.opacity = '0'; }, 1800);
+  }
   function blackOn() {
     blackT = 0;
     if (S.black || !S.rec) return;
@@ -2033,11 +2074,13 @@
     el.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;width:100vw;height:100vh;height:100lvh;margin:0;padding:0;' +
       'background:#000;z-index:2147483647;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;' +
       'user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center;cursor:pointer';
-    el.innerHTML = '<span style="color:#444;font:600 14px ' + FONT + ';transition:opacity 1.2s;pointer-events:none">記録中　タップで戻ります</span>';
-    el.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); blackOff(); });
+    el.innerHTML = '<span style="font:600 14px ' + FONT + ';pointer-events:none"></span>';
+    el.addEventListener('pointerdown', function (e) { e.stopPropagation(); el._d = true; });
+    ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { el._d = false; touched(); }); });
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (tiltFlat()) blackNote(); else blackOff(); });
     (document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(el);
-    setTimeout(function () { if (blackEl === el && el.firstChild) el.firstChild.style.opacity = '0'; }, 1800);
+    tiltBack = tiltUp === false;
+    blackNote();
   }
   function blackOff() {
     blackCancel();
@@ -6505,6 +6548,12 @@
         sset('blackauto', S.blackAuto);
         blackShow(); blackArm();
         break;
+      case 'bktilt':
+        S.tilt = !S.tilt;
+        sset('tilt', S.tilt);
+        if (S.tilt && !S.oriOn) { S.oriAsked = false; enableOrientation(); }
+        blackShow();
+        break;
       case 'bkclose': closeBk(); break;
       case 'corrcancel': closeCorr(); break;
       case 'corrreset': resetCorr(); break;
@@ -6689,6 +6738,7 @@
       if (S.gpsOn) watchGPS();
       if (S.rec || S.nav) requestWake();
       touched(); blackArm();
+      tiltUp = null; tiltHi = 0; tiltBack = true;   // back in the app: judged anew
       updateStatus(); draw();
     }
   });
