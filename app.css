@@ -1141,3 +1141,59 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-dk-t{display:inline-flex;align-items:center;gap:3px;margin:0 8px 0 0;font-size:calc(12px*var(--tz,1));white-space:nowrap}
 #itbM .c-dk-t svg{width:14px;height:14px;color:var(--forest)}
 #itbM .c-dk-fee{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ==== くらべる候補・比較表・二次元コード ==== */
+@container (min-width: 760px){
+  #itbM.is-app .c-stage.is-cmp,#itbM.is-desk.is-app .c-stage.is-cmp{--pw:min(940px,72%)}
+}
+#itbM .c-dk-r{flex:1 1 auto;min-width:0}
+#itbM .c-sb-rows>li:has(>.c-cmp){display:flex;align-items:center;gap:2px}
+#itbM .c-cmp{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--panel);color:var(--ink2);cursor:pointer}
+#itbM .c-cmp svg{width:16px;height:16px}
+#itbM .c-cmp svg:last-child,#itbM .c-cmp[aria-pressed="true"] svg:first-child{display:none}
+#itbM .c-cmp[aria-pressed="true"] svg:last-child{display:block}
+#itbM .c-cmp[aria-pressed="true"]{background:var(--forest);color:#fff}
+#itbM .c-cmp:hover{box-shadow:inset 0 0 0 2px var(--forest)}
+#itbM .c-dt .is-pl{width:44px;padding:0 4px}
+#itbM .c-dt th:first-child{width:44px}
+#itbM .c-act.c-cmp-a[aria-pressed="true"]{background:var(--forest);color:#fff}
+#itbM .c-cmbar{display:flex;align-items:center;gap:8px;flex:none;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--fwash)}
+#itbM .c-cmbar[hidden]{display:none}
+#itbM .c-cmbar p{flex:1 1 auto;min-width:0;margin:0;font-size:calc(13.5px*var(--tz,1));font-weight:700;line-height:1.4}
+#itbM .c-cmbar p b{font-size:calc(17px*var(--tz,1));font-weight:900;color:var(--forest2)}
+#itbM .c-cmbar small{display:block;font-size:calc(12px*var(--tz,1));font-weight:500;color:var(--ink2)}
+#itbM .c-cmbar .c-btn{min-height:38px;margin:0;padding:4px 18px}
+#itbM .c-cm-t{flex:none;min-height:34px;padding:0 6px;border:0;background:none;color:var(--ink2);font:inherit;font-size:calc(12.5px*var(--tz,1));text-decoration:underline;cursor:pointer}
+#itbM .c-cm-w{margin:8px -18px 0;padding:0 18px;overflow-x:auto}
+#itbM .c-cm{width:100%;border-collapse:separate;border-spacing:0;font-size:calc(13.5px*var(--tz,1));line-height:1.55}
+#itbM .c-cm th,#itbM .c-cm td{min-width:calc(132px*var(--tz,1));padding:9px 10px;border:0;border-bottom:1px solid var(--line);background:var(--bg);text-align:left;vertical-align:top;font-weight:500;overflow-wrap:anywhere}
+#itbM .c-cm tbody th,#itbM .c-cm thead td{position:sticky;left:-18px;z-index:1;width:calc(102px*var(--tz,1));min-width:calc(102px*var(--tz,1));padding-left:18px;font-size:calc(12.5px*var(--tz,1));font-weight:800;color:var(--ink2)}
+#itbM .c-cm tbody tr:nth-child(odd) th,#itbM .c-cm tbody tr:nth-child(odd) td{background:var(--panel)}
+#itbM .c-cm thead th{padding-top:0;vertical-align:top}
+#itbM .c-cm-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
+#itbM .c-cm-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:900}
+#itbM .c-cm-x{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 -6px 0 0;padding:0;border:0;border-radius:50%;background:none;color:var(--ink2);cursor:pointer}
+#itbM .c-cm-x:hover{background:var(--panel);color:var(--ink)}
+#itbM .c-cm-x svg{width:15px;height:15px}
+#itbM .c-cm-ph,#itbM .c-cm-ic{display:flex;align-items:center;justify-content:center;width:100%;height:78px;margin:0 0 6px;border-radius:10px;background:var(--panel);object-fit:cover}
+#itbM .c-cm-ic svg.c-fic{width:40px;height:40px}
+#itbM .c-cm-nm{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(14.5px*var(--tz,1));font-weight:900;line-height:1.45;text-align:left;cursor:pointer}
+#itbM .c-cm-nm:hover{text-decoration:underline;text-underline-offset:3px}
+#itbM .c-cm small{font-size:calc(11.5px*var(--tz,1));color:var(--ink2)}
+#itbM .c-cm .is-none{color:#6d7a73}
+#itbM .c-cm .is-good{color:var(--forest2);font-weight:800}
+#itbM .c-cm-b{font-weight:800}
+#itbM .c-cm a{display:inline-block;margin:0 12px 4px 0;color:var(--forest2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#itbM .c-cm .c-dk-t{display:flex;margin:0 0 2px}
+#itbM .c-qr{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:12px;border-radius:14px;background:var(--panel)}
+#itbM .c-qr[hidden]{display:none}
+#itbM .c-qr p{margin:0;font-size:calc(12.5px*var(--tz,1));line-height:1.6;color:var(--ink2)}
+#itbM .c-qr .c-qr-h{font-size:calc(14.5px*var(--tz,1));font-weight:900;color:var(--ink)}
+#itbM .c-qr-s{flex:none;width:148px;height:148px;border-radius:6px}
+#itbM .c-qr.is-menu{gap:10px;margin:0 0 8px;padding:8px}
+#itbM .c-qr.is-menu .c-qr-s{width:120px;height:120px}
+@media print{#itbM-print .p-qr{display:flex;align-items:center;gap:5mm;margin:6mm 0 0;break-inside:avoid;page-break-inside:avoid}#itbM-print .p-qr svg{width:28mm;height:28mm;flex:none}#itbM-print .p-qr p{font-size:10pt}#itbM-print .p-cm{width:100%;border-collapse:collapse;table-layout:fixed}#itbM-print .p-cm th,#itbM-print .p-cm td{padding:2mm;border:.3mm solid #999;font-size:9.5pt;line-height:1.5;text-align:left;vertical-align:top;overflow-wrap:anywhere}#itbM-print .p-cm th:first-child{width:22mm}}
+#itbM .c-stage.is-cmp .c-sheet .c-sh-head{z-index:3}
+/* 比較表を出しているあいだは、候補が見やすいように、トイレ・Wi-Fi・バスの路線とバス停を隠す */
+#itbM .c-stage.is-cmp .c-wc,#itbM .c-stage.is-cmp .c-wf,#itbM .c-stage.is-cmp .leaflet-itbxBlU-pane,#itbM .c-stage.is-cmp .leaflet-itbxBl-pane,#itbM .c-stage.is-cmp .leaflet-itbxBlP-pane{display:none}
+#itbM .c-stage.is-cmp .c-iapp{display:none}

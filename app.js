@@ -116,6 +116,141 @@
     root.style.width = ""; root.style.marginLeft = ""; root.style.maxWidth = "";
     try { root.scrollIntoView({ block: "center" }); } catch (e) {}
   }
+  // 二次元コードの短いリンク（#k=番号,番号…）は、コースの共有リンクの形に直してから読む
+  function kLink() {
+    var m = /^#k=([\w.,-]{1,600})$/.exec(location.hash);
+    if (m) { try { window.history.replaceState(null, "", location.pathname + location.search + "#c=" + encodeURIComponent(JSON.stringify({ k: m[1].split(",").filter(Boolean) }))); } catch (e) {} }
+  }
+  kLink();
+  // ---- 二次元コード（QRコード）を作る。文字は1バイトずつ、誤り訂正はM（15%まで欠けても読める）。長すぎるときは空を返す ----
+  // 規格（JIS X 0510／ISO/IEC 18004）の手順どおり：データ → 誤り訂正 → 並べる → 8通りの模様のうち、読みにくい形がいちばん少ないものを選ぶ
+  var QR_EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28],
+    QR_BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21];
+  function qrMake(text) {
+    var by = [], i, j, k, v, raw, cap, bits = [], EX = [], LG = [], size, M, F, n, len;
+    text = unescape(encodeURIComponent(text));
+    for (i = 0; i < text.length; i++) { by.push(text.charCodeAt(i)); }
+    function rawBits(x) {
+      var r = (16 * x + 128) * x + 64, a;
+      if (x >= 2) { a = Math.floor(x / 7) + 2; r -= (25 * a - 10) * a - 55; if (x >= 7) { r -= 36; } }
+      return r;
+    }
+    for (v = 1; v < QR_EC.length; v++) {
+      raw = Math.floor(rawBits(v) / 8);
+      cap = raw - QR_EC[v] * QR_BL[v];
+      if (4 + (v < 10 ? 8 : 16) + by.length * 8 <= cap * 8) { break; }
+    }
+    if (v >= QR_EC.length) { return null; }
+    function push(x, l) { for (var b = l - 1; b >= 0; b--) { bits.push((x >>> b) & 1); } }
+    push(4, 4);
+    push(by.length, v < 10 ? 8 : 16);
+    by.forEach(function (x) { push(x, 8); });
+    push(0, Math.min(4, cap * 8 - bits.length));
+    push(0, (8 - bits.length % 8) % 8);
+    for (i = 236; bits.length < cap * 8; i ^= 236 ^ 17) { push(i, 8); }
+    var data = [];
+    for (i = 0; i < bits.length; i += 8) { for (k = 0, j = 0; j < 8; j++) { k = k << 1 | bits[i + j]; } data.push(k); }
+    // 誤り訂正（リード・ソロモン符号）
+    for (i = 0, k = 1; i < 255; i++) { EX[i] = k; LG[k] = i; k <<= 1; if (k & 256) { k ^= 285; } }
+    function mul(a, b) { return a && b ? EX[(LG[a] + LG[b]) % 255] : 0; }
+    var ec = QR_EC[v], gen = [1];
+    for (i = 0; i < ec; i++) {
+      gen.push(0);
+      for (j = gen.length - 1; j > 0; j--) { gen[j] = gen[j - 1] ^ mul(gen[j], EX[i]); }
+      gen[0] = mul(gen[0], EX[i]);
+    }
+    gen.reverse(); // 高い次数から
+    var nb = QR_BL[v], shortN = nb - raw % nb, shortL = Math.floor(raw / nb) - ec, D = [], E = [], out = [], p = 0;
+    for (i = 0; i < nb; i++) {
+      var d = data.slice(p, p + shortL + (i < shortN ? 0 : 1)), r = [], f;
+      p += d.length;
+      for (j = 0; j < ec; j++) { r.push(0); }
+      for (j = 0; j < d.length; j++) {
+        f = d[j] ^ r.shift();
+        r.push(0);
+        for (k = 0; k < ec; k++) { r[k] ^= mul(gen[k + 1], f); }
+      }
+      D.push(d); E.push(r);
+    }
+    for (i = 0; i <= shortL; i++) { for (j = 0; j < nb; j++) { if (i < D[j].length) { out.push(D[j][i]); } } }
+    for (i = 0; i < ec; i++) { for (j = 0; j < nb; j++) { out.push(E[j][i]); } }
+    // 目印を置く（F＝模様をかけない所）
+    size = v * 4 + 17;
+    M = []; F = [];
+    for (i = 0; i < size; i++) { M.push([]); F.push([]); for (j = 0; j < size; j++) { M[i].push(0); F[i].push(0); } }
+    function set(y, x, on) { M[y][x] = on ? 1 : 0; F[y][x] = 1; }
+    for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [3, size - 4], [size - 4, 3]].forEach(function (c) {
+      for (var dy = -4; dy <= 4; dy++) { for (var dx = -4; dx <= 4; dx++) { var q = Math.max(Math.abs(dy), Math.abs(dx)), y = c[0] + dy, x = c[1] + dx; if (y >= 0 && y < size && x >= 0 && x < size) { set(y, x, q !== 2 && q !== 4); } } }
+    });
+    if (v > 1) {
+      var na = Math.floor(v / 7) + 2, st = Math.floor((v * 8 + na * 3 + 5) / (na * 4 - 4)) * 2, al = [6];
+      for (k = size - 7; al.length < na; k -= st) { al.splice(1, 0, k); }
+      al.forEach(function (y, a) {
+        al.forEach(function (x, b) {
+          if ((a === 0 && b === 0) || (a === 0 && b === na - 1) || (a === na - 1 && b === 0)) { return; }
+          for (var dy = -2; dy <= 2; dy++) { for (var dx = -2; dx <= 2; dx++) { set(y + dy, x + dx, Math.max(Math.abs(dy), Math.abs(dx)) !== 1); } }
+        });
+      });
+    }
+    function fmt(mask) {
+      var x = mask, c = x, b, z; // 誤り訂正 M の印は 00
+      for (b = 0; b < 10; b++) { c = c << 1 ^ (c >>> 9) * 1335; }
+      b = (x << 10 | c) ^ 21522;
+      function bit(q) { return (b >>> q) & 1; }
+      for (z = 0; z <= 5; z++) { set(z, 8, bit(z)); }
+      set(7, 8, bit(6)); set(8, 8, bit(7)); set(8, 7, bit(8));
+      for (z = 9; z < 15; z++) { set(8, 14 - z, bit(z)); }
+      for (z = 0; z < 8; z++) { set(8, size - 1 - z, bit(z)); }
+      for (z = 8; z < 15; z++) { set(size - 15 + z, 8, bit(z)); }
+      set(size - 8, 8, 1);
+    }
+    fmt(0);
+    if (v >= 7) {
+      for (i = 0, k = v; i < 12; i++) { k = k << 1 ^ (k >>> 11) * 7973; }
+      k = v << 12 | k;
+      for (i = 0; i < 18; i++) { set(size - 11 + i % 3, Math.floor(i / 3), (k >>> i) & 1); set(Math.floor(i / 3), size - 11 + i % 3, (k >>> i) & 1); }
+    }
+    // データを右下から、2列ずつ上下に折り返して置く
+    for (n = 0, len = out.length * 8, i = size - 1; i >= 1; i -= 2) {
+      if (i === 6) { i = 5; }
+      for (j = 0; j < size; j++) {
+        for (k = 0; k < 2; k++) {
+          var cx = i - k, cy = ((i + 1) & 2) === 0 ? size - 1 - j : j;
+          if (!F[cy][cx] && n < len) { M[cy][cx] = (out[n >>> 3] >>> (7 - (n & 7))) & 1; n++; }
+        }
+      }
+    }
+    var MK = [function (y, x) { return (x + y) % 2; }, function (y) { return y % 2; }, function (y, x) { return x % 3; }, function (y, x) { return (x + y) % 3; },
+      function (y, x) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2; }, function (y, x) { return x * y % 2 + x * y % 3; }, function (y, x) { return (x * y % 2 + x * y % 3) % 2; }, function (y, x) { return ((x + y) % 2 + x * y % 3) % 2; }];
+    function flip(m) { for (var y = 0; y < size; y++) { for (var x = 0; x < size; x++) { if (!F[y][x] && MK[m](y, x) === 0) { M[y][x] ^= 1; } } } }
+    function score() {
+      var s = 0, dark = 0, y, x, a, b;
+      function line(get) {
+        for (var u = 0; u < size; u++) {
+          var run = 0, c = -1, h = "";
+          for (var w = 0; w < size; w++) { var g = get(u, w); h += g; if (g === c) { run++; if (run === 5) { s += 3; } else if (run > 5) { s++; } } else { c = g; run = 1; } }
+          h = "0000" + h + "0000";
+          for (w = h.indexOf("1011101"); w !== -1; w = h.indexOf("1011101", w + 1)) { if (h.slice(w - 4, w) === "0000") { s += 40; } if (h.slice(w + 7, w + 11) === "0000") { s += 40; } }
+        }
+      }
+      line(function (u, w) { return M[u][w]; });
+      line(function (u, w) { return M[w][u]; });
+      for (y = 0; y < size; y++) { for (x = 0; x < size; x++) { a = M[y][x]; dark += a; if (y && x) { b = a + M[y - 1][x] + M[y][x - 1] + M[y - 1][x - 1]; if (b === 0 || b === 4) { s += 3; } } } }
+      return s + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    }
+    var best = 0, low = 1e9;
+    for (i = 0; i < 8; i++) { flip(i); fmt(i); k = score(); if (k < low) { low = k; best = i; } flip(i); }
+    flip(best); fmt(best);
+    return M;
+  }
+  function qrSvg(text) {
+    var m = qrMake(text), d = "", n, y, x, w;
+    if (!m) { return ""; }
+    n = m.length;
+    for (y = 0; y < n; y++) { for (x = 0; x < n; x++) { if (!m[y][x]) { continue; } for (w = 1; x + w < n && m[y][x + w]; w++) {} d += "M" + (x + 4) + " " + (y + 4) + "h" + w + "v1h-" + w + "z"; x += w; } }
+    return '<svg class="c-qr-s" viewBox="0 0 ' + (n + 8) + " " + (n + 8) + '" role="img" aria-label="リンクの二次元コード" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h' + (n + 8) + "v" + (n + 8) + 'H0z"/><path fill="#111" d="' + d + '"/></svg>';
+  }
   // 記事のページ（.html）や共有リンクで開いたときは、最初から画面いっぱいにする
   if (/\.html$/.test(location.pathname) || new RegExp("^#(c=|" + P + "-)").test(location.hash)) { appEnter(); }
   var WIDE_GUT = 16, WIDE_MAX = 1920, WIDE_MIN_GAIN = 24;
@@ -1435,11 +1570,12 @@
       lmHide();
       var lv = [[], [], [], [], []], z = map.getZoom(), nar = narrowed(), hd = !!(HD && HD.num), hdot = hd && !nar, sn = SN && snWant() ? snAt(z) : null, dk = !!SEEN && !isHand();
       if (SN && !!sn !== SN.on) { SN.on = !!sn; SN.sig = ""; setTimeout(function () { trSync(); wcSync(); wfSync(); if (LM.ku) { LM.ku(); } }, 0); }
-      units.forEach(function (u) {
+      var cp = CM && coursePanel(), only = cp && cp.type === "cmp";
+      (only ? CM.ids.map(function (id) { return byId[id]; }).filter(function (it) { return it && it.pin; }).map(function (it) { return { key: it.id, lat: it.lat, lng: it.lng, members: [it], vis: [it] }; }) : units).forEach(function (u) {
         if (!u.vis.length || u.lat > n || u.lat < s || u.lng < w || u.lng > e) { return; }
         var st = unitState(u), v = shown(u), multi = v.length > 1, t = unitTier(u), fu = v.every(isFd) || (!(v.length === 1 && v[0].pk) && (v.every(isLk) || v.every(isOk)));
         // 広く見ているときは、おすすめと主な場所だけ（選んだピン・強調したピンは、いつも出す）
-        if (!st.sel && !st.hot && (LM.hide[u.key] || !tierShow(t, z, nar) || (sn && !SN.one[u.key]))) { return; }
+        if (!st.sel && !st.hot && !only && (LM.hide[u.key] || !tierShow(t, z, nar) || (sn && !SN.one[u.key]))) { return; }
         // 描く順：小さな場所 → 主な場所 → おすすめ → 強調 → 選んだピン（あとに描くほど上）
         lv[st.sel ? 4 : st.hot || st.nb ? 3 : !multi && t === 1 ? 2 : !multi && t === 3 ? 0 : 1].push([u, st, multi ? 2 : t, fu]);
       });
@@ -1787,11 +1923,11 @@
     function coursePanel() {
       var p = S.panel;
       if (p && p.type === "item") { p = S.back; }
-      return p && (p.type === "course" || p.type === "shared") ? p : null;
+      return p && (p.type === "course" || p.type === "shared" || p.type === "cmp") ? p : null;
     }
     function courseIds() {
       var p = coursePanel();
-      return p ? (p.type === "course" ? favs : p.ids) : null;
+      return p ? (p.type === "course" ? favs : p.type === "cmp" ? CM.ids : p.ids) : null;
     }
     function paintPin(id) {
       var ids = courseIds();
@@ -3097,6 +3233,7 @@
         a.push('<button type="button" class="c-act" data-act="rttoall" data-id="' + it.id + '">' + icon("route") + "電車・バスで行く</button>");
       }
       a.push('<button type="button" class="c-act c-fav" data-act="fav" data-id="' + it.id + '" aria-pressed="false">' + icon("star") + "<span>コースに入れる</span></button>");
+      if (ctx === "sheet" && cmUse()) { a.push('<button type="button" class="c-act c-cmp-a" data-act="cmp" data-id="' + it.id + '" aria-pressed="' + (cmHas(it.id) ? "true" : "false") + '">' + icon("list") + "<span>くらべる候補に入れる</span></button>"); }
       a.push('<button type="button" class="c-act c-went" data-act="went" data-id="' + it.id + '" aria-pressed="false">' + icon("check") + "<span>行った</span></button>");
       a.push('<button type="button" class="c-act" data-act="share" data-id="' + it.id + '" aria-label="' + esc(it.name) + 'のリンクを共有">' + icon("share") + "</button>");
       return '<div class="c-item-acts">' + a.join("") + "</div>";
@@ -3416,6 +3553,8 @@
       var rb = $('[data-act="rt"]', stage);
       if (rb) { rb.setAttribute("aria-pressed", S.panel && S.panel.type === "route" ? "true" : "false"); }
       stage.classList.toggle("has-rt", !!S.panel && S.panel.type === "route");
+      stage.classList.toggle("is-cmp", !!S.panel && S.panel.type === "cmp");
+      cmPaint();
       paintHintBtns();
       $('.c-chip[data-act="course"]', legend).setAttribute("aria-pressed", own ? "true" : "false");
       var cpb = $('[data-act="camp"]', stage);
@@ -3463,7 +3602,7 @@
       drawCourse();
       if (S.rings) { drawRings(); }
       if (OS) { OS.ret = null; }
-      if (DK) { DK.ret = null; }
+      if (DK) { DK.ret = null; CM.ret = null; }
     }
     function nearList(it) {
       return pins.filter(function (x) { return x.id !== it.id && visSet[x.id]; }).map(function (x) {
@@ -3474,8 +3613,8 @@
       var c = CATS[it.cat];
       var h = headHTML(c.color, c.icon, esc(c.short + "・" + (it.area === "板橋区" && it.town !== "板橋区内" ? it.town : it.area)), it.name);
       if (S.back) {
-        h += '<button type="button" class="c-back" data-act="back">' + icon(S.back.type === "theme" ? "list" : S.back.type === "pick" ? "pin" : S.back.type === "mame" ? "bulb" : "flag") +
-          (S.back.type === "theme" ? "「" + esc(hint().label) + "」の一覧に戻る" : S.back.type === "mame" ? "豆知識のページに戻る" : S.back.type === "course" ? "自分のコースに戻る" : S.back.type === "pick" ? "重なっているピンの一覧に戻る" : "共有されたコースに戻る") + "</button>";
+        h += '<button type="button" class="c-back" data-act="back">' + icon(S.back.type === "theme" || S.back.type === "cmp" ? "list" : S.back.type === "pick" ? "pin" : S.back.type === "mame" ? "bulb" : "flag") +
+          (S.back.type === "theme" ? "「" + esc(hint().label) + "」の一覧に戻る" : S.back.type === "mame" ? "豆知識のページに戻る" : S.back.type === "course" ? "自分のコースに戻る" : S.back.type === "pick" ? "重なっているピンの一覧に戻る" : S.back.type === "cmp" ? "比較表に戻る" : "共有されたコースに戻る") + "</button>";
       }
       if (lab) { h += '<p class="c-sh-label">' + icon("star") + esc(lab) + "</p>"; }
       h += sssPart(it);
@@ -3704,7 +3843,7 @@
       }
       if (own && ids.length) {
         h += '<div class="c-route-acts"><button type="button" class="c-btn" data-act="print">' + icon("print") + "おでかけメモを印刷</button>" +
-          '<button type="button" class="c-btn" data-act="sharecourse">' + icon("share") + "コースを共有</button></div>";
+          '<button type="button" class="c-btn" data-act="sharecourse">' + icon("share") + "コースを共有</button></div>" + qrBlock(ids, "同じコース");
       }
       if (nomap.length) {
         h += '<div class="c-near"><p class="c-near-h">地図に位置がないため、道順に入れていない場所</p><ul>' + nomap.map(function (it) {
@@ -3726,7 +3865,7 @@
       if (!cp) { return; }
       var stops = stopsOf(courseIds());
       var line = routePoints(stops, cp.type === "course").map(function (p) { return [p.lat, p.lng]; });
-      if (line.length > 1) {
+      if (line.length > 1 && cp.type !== "cmp") {
         L.polyline(line, { color: "#fff", weight: 8, opacity: 0.85, lineCap: "round", lineJoin: "round", interactive: false }).addTo(courseLayer);
         L.polyline(line, { color: ink, weight: 4, opacity: 0.9, dashArray: "1 10", lineCap: "round", interactive: false }).addTo(courseLayer);
       }
@@ -6199,8 +6338,17 @@
     var IN_BLD = /センター|会館|図書館|文庫|館$|館（|役所|資料室|記念室/;
     // いまの様子：[印, 分]。"now" 開いている（分＝閉まる時刻）、"soon" このあと開く（分＝開く時刻）、"done" 今日はもう終わり、"shut" 今日は休み、
     // "maybe" 休みかもしれない日、"open" 開く日（時刻はわからない）、"any" いつでも行ける、"" わからない。cl＝おすすめの一覧などの、休みの日の決まり
+    // 3つ目が1のとき：2023年5月の案内だけをもとにした様子。選ぶ・外すのには使うが、「○時まで」のような言葉では出さない
+    function specOld(it, re) {
+      var now = false, old = false;
+      it.specs.forEach(function (s) {
+        if (s[0] === "2023年5月の案内") { if (s[1].split("／").some(function (q) { return re.test(q.slice(0, 2)); })) { old = true; } }
+        else if (re.test(s[0])) { now = true; }
+      });
+      return old && !now ? 1 : 0;
+    }
     function nowOf(it, J, cl, j) {
-      var off, R, h, k;
+      var off, R, h, k, od = 0;
       if (it.shut.some(function (w) { return (!w[0] || J.day >= w[0]) && (!w[1] || J.day <= w[1]); }) || osuClosed(cl, j, false)) { return ["shut", 0]; }
       if (cl && cl.q && cl.q.some(function (r) { return thIn(r, j.md); })) { return ["maybe", 0]; }
       if (it.oh) {
@@ -6214,17 +6362,18 @@
       } else {
         off = specTx(it, /休み/).trim();
         R = off ? it._off || (it._off = offRule(off)) : null;
-        if (!cl && R && offOn(R, J)) { return ["shut", 0]; }
+        if (!cl && R && offOn(R, J)) { return ["shut", 0, specOld(it, /休み/)]; }
         // 博物館・図書館などは、年末年始に開いていると書いてあるときだけ、開く日とする
         if (!cl && ((J.mo === 12 && J.dd >= 29) || (J.mo === 1 && J.dd <= 3)) && !(R && R.nyx) && !/無休|年末年始も|元日も/.test(off) && (IN_BLD.test(it.name || "") || /^(museum|art|memo|library|pool)$/.test(outKind(it) || liveKind(it)))) { return ["shut", 0]; }
         h = hrsOn(specTx(it, /^時間/).trim(), J);
+        od = specOld(it, /^時間/);
       }
       if (h && h.length) {
         for (k = 0; k < h.length; k += 2) {
-          if (J.min >= h[k] && J.min < h[k + 1] - 20) { return ["now", h[k + 1]]; }
-          if (J.min < h[k]) { return ["soon", h[k]]; }
+          if (J.min >= h[k] && J.min < h[k + 1] - 20) { return ["now", h[k + 1], od]; }
+          if (J.min < h[k]) { return ["soon", h[k], od]; }
         }
-        return ["done", 0];
+        return ["done", 0, od];
       }
       return [cl ? (cl.a ? "any" : "open") : "", 0];
     }
@@ -6423,12 +6572,9 @@
       var nomap = favs.map(function (id) { return byId[id]; }).filter(function (it) { return it && !it.pin; });
       var list = stops.concat(nomap);
       if (!list.length) { return; }
-      var box = document.getElementById(P + "-print");
-      if (!box) { box = document.createElement("div"); box.id = P + "-print"; document.body.appendChild(box); }
-      var d = new Date(), pts = routePoints(stops, true), total = 0;
+      var pts = routePoints(stops, true), total = 0;
       for (var i = 1; i < pts.length; i++) { total += meters(pts[i - 1], pts[i]); }
-      var html = "<h1>おでかけメモ</h1><p class=\"p-date\">" + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日に印刷" +
-        (pts.length > 1 ? "\u3000合計 " + fmtDist(total) + "・徒歩" + walkMin(total) + "分（直線距離から出した目安）" : "") + "</p>";
+      var html = "<h1>おでかけメモ</h1>" + printDay(pts.length > 1 ? "\u3000合計 " + fmtDist(total) + "・徒歩" + walkMin(total) + "分（直線距離から出した目安）" : "");
       list.forEach(function (it, k) {
         var lines = [];
         if (it.addr) { lines.push("所在地：" + it.addr); }
@@ -6446,6 +6592,16 @@
         html += '<div class="p-row"><div class="p-no">' + (it.pin ? k + 1 : "") + '</div><div class="p-box"></div><div><p class="p-name">' + esc(it.name) + "</p>" +
           lines.map(function (l) { return '<p class="p-line">' + esc(l) + "</p>"; }).join("") + "</div></div>";
       });
+      printBox(html + printQr(list.map(function (it) { return it.id; })));
+    }
+    function printDay(x) { var d = new Date(); return '<p class="p-date">' + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日に印刷" + x + "</p>"; }
+    function printQr(ids) {
+      var q = ids.length ? qrSvg(kUrl(ids)) : "";
+      return q ? '<div class="p-qr">' + q + "<p>スマホのカメラで読み取ると、同じ場所がスマホの地図で開きます</p></div>" : "";
+    }
+    function printBox(html) {
+      var box = document.getElementById(P + "-print");
+      if (!box) { box = document.createElement("div"); box.id = P + "-print"; document.body.appendChild(box); }
       box.innerHTML = html;
       var doc = document.documentElement;
       doc.classList.add("itbM-printing");
@@ -6550,6 +6706,11 @@
       $(".c-sharemenu-t", shareMenu).textContent = label;
       $$(".c-sns", shareMenu).forEach(function (a) { a.href = SNS[a.getAttribute("data-sns")](text, url); });
       $('[data-act="sharenative"]', shareMenu).hidden = !navigator.share;
+      // PC版とタブレット：スマホのカメラで読み取る二次元コードも出す
+      var qb = $(".c-qr", shareMenu), qs = cmUse() ? qrSvg(url) : "";
+      if (!qb) { qb = document.createElement("div"); qb.className = "c-qr is-menu"; $(".c-sharemenu-head", shareMenu).insertAdjacentElement("afterend", qb); }
+      qb.hidden = !qs;
+      qb.innerHTML = qs ? qs + "<p>スマホのカメラで読み取ると、スマホで開けます</p>" : "";
       var box = anchor.closest(".c-stage") || root;
       if (shareMenu.parentNode !== box) { box.appendChild(shareMenu); }
       shareMenu.hidden = false;
@@ -6945,6 +7106,7 @@
         if (bk && bk.type === "theme") { thBack(); }
         else if (bk && bk.type === "mame") { mmOpen(bk.tab, bk.k, bk.top); }
         else if (bk && bk.type === "pick") { openPick(bk.ids, bk.kind); }
+        else if (bk && bk.type === "cmp") { cmOpen(); }
         else if (bk) { openCourse(bk.type === "course" ? null : bk.ids, true); }
       }
       else if (act.slice(0, 2) === "th") { thClick(act, b, e); }
@@ -7079,6 +7241,11 @@
         openCourse(null, true);
       }
       else if (act === "fav") { toggleFav(id); }
+      else if (act === "cmp") { cmToggle(id); }
+      else if (act === "cmpgo") { cmOpen(); }
+      else if (act === "cmpclear") { CM.ids = []; cmSave(); if (S.panel && S.panel.type === "cmp") { panelX(); } toast("くらべる候補を全部外しました"); }
+      else if (act === "cmpcourse") { cmCourse(); }
+      else if (act === "cmpprint") { cmPrint(); }
       else if (act === "unfav") { if (favs.indexOf(id) !== -1) { toggleFav(id); } }
       else if (act === "up") { moveFav(id, -1); }
       else if (act === "down") { moveFav(id, 1); }
@@ -7122,7 +7289,7 @@
       else if (act === "sharecourse") {
         var sc = { k: favs.slice(0, 30) };
         if (S.base !== "photo") { sc.b = S.base; }
-        shareOpen(b, "自分のコース", "自分のコース｜" + MAP_NAME, shareUrl(sc), e.detail === 0);
+        shareOpen(b, "自分のコース", "自分のコース｜" + MAP_NAME, sc.b ? shareUrl(sc) : kUrl(sc.k), e.detail === 0);
       }
       else if (act === "shareclose") { shareClose(true); }
       else if (act === "sharecopy") {
@@ -8473,11 +8640,11 @@
     }
     // パネルの×とEscキー
     function panelX() {
-      var osk = osuKeep(), p = S.panel ? S.panel.type : "", hw = HD.on, dr = DK.ret;
+      var osk = osuKeep(), p = S.panel ? S.panel.type : "", hw = HD.on, dr = p === "cmp" || (S.back && S.back.type === "cmp") ? CM.ret : DK.ret;
       if (thNow() && p !== "theme" && p !== "themes") { thBack(); return; }
       closePanel();
       if (thOn()) { thClose(); } else { osuBack(osk); }
-      if (dr && !osk && !dr.mv && !isHand() && !thOn()) { map.setView(dr.c, dr.z); } // PC版：一覧や地図から開いた場所を閉じたら、開く前の地図に戻す（自分で動かしていたら、戻さない）
+      if (dr && !osk && !dr.mv && !HD.on && !thOn()) { map.setView(dr.c, dr.z); } // PC版：一覧や地図から開いた場所を閉じたら、開く前の地図に戻す（自分で動かしていたら、戻さない）
       if (HD.on && hw && map) {
         // 近い3件から開いた場所を閉じたら、3件が見えていた所へ戻す。開いている間に地図を動かしていたら、いま見えている所から選び直す
         var hr = HD.ret;
@@ -8903,6 +9070,7 @@
     function nrHM(m) { m = Math.round(m) % 1440; return Math.floor(m / 60) + ":" + pad(m % 60); }
     // いまの様子の印
     function nrMark(v) {
+      if (v[2]) { return ""; }
       var t = v[0] === "now" ? (newYear() ? "ふだんなら" : "") + "開いている" + (v[1] ? "・" + (v[1] >= 1440 ? "翌" : "") + nrHM(v[1]) + "まで" : "") : v[0] === "soon" ? nrHM(v[1]) + "から" : v[0] === "done" ? "今日はもう終わり" : v[0] === "shut" ? "今日は休み" :
         v[0] === "maybe" ? "今日は休みかもしれません" : v[0] === "open" ? "今日は開く日" : "";
       return t ? '<span class="c-sb-open' + (v[0] === "now" || v[0] === "open" ? " is-on" : "") + '">' + t + "</span>" : "";
@@ -9144,7 +9312,8 @@
         } else { a.push("営業時間は店に確認"); }
         return a.join("・");
       }
-      if (x.s[0] === "now") { a.push('<em class="is-on">' + (newYear() ? "ふだんなら" : "") + (t ? t + "まで" : "開いている") + "</em>"); }
+      if (x.s[2]) { }
+      else if (x.s[0] === "now") { a.push('<em class="is-on">' + (newYear() ? "ふだんなら" : "") + (t ? t + "まで" : "開いている") + "</em>"); }
       else if (x.s[0] === "soon") { a.push("<em>" + t + "から</em>"); }
       a.push(esc(p.key === "stay" && x.k[1] ? x.k[1] : sbKind(it)));
       if (x.w) { a.push(esc(x.w)); }
@@ -9551,6 +9720,7 @@
       var x, t;
       if (isFd(it) && !it.oh) { return [3, "", 0]; }
       x = nowOf(it, J, K[it.id] ? K[it.id].cl : null, j);
+      if (x[2]) { return [3, "", 0]; }
       t = x[1] ? (x[1] >= 1440 ? "翌" : "") + nrHM(x[1]) : "";
       if (x[0] === "now") { return [0, (newYear() ? "ふだんなら" : "") + (t ? t + "まで" : "開いている"), 1]; }
       if (x[0] === "soon") { return [1, t + "から", 0]; }
@@ -9579,19 +9749,19 @@
         '<span class="c-sb-tx"><span class="c-sb-name">' + (it.pk ? icon("star", "c-sb-star") : "") + esc(it.name) + "</span>" +
         '<span class="c-dk-m">' + (SEEN[it.id] ? '<span class="c-dk-seen">見た</span>' : "") + '<span class="c-dk-k">' + esc(sbKind(it)) + "</span>" + statusHTML(it) + (nw && nw[1] ? '<span class="c-dk-nw' + (nw[2] ? " is-on" : "") + '">' + esc(nw[1]) + "</span>" : "") +
         tg.map(function (k) { return '<span class="c-dk-i" title="' + esc(PRESET[k].label) + '">' + icon(PRESET[k].icon) + '<span class="c-vh">' + esc(PRESET[k].label) + "</span></span>"; }).join("") + "</span></span>" +
-        (st[0] ? '<span class="c-dk-st"><b>' + esc(st[0]) + "</b>" + esc(st[1]) + "</span>" : "") + sbPhoto(it) + "</button></li>";
+        (st[0] ? '<span class="c-dk-st"><b>' + esc(st[0]) + "</b>" + esc(st[1]) + "</span>" : "") + sbPhoto(it) + "</button>" + cmPlus(it) + "</li>";
     }
     var DK_COL = [["name", "名前"], ["kind", "種類"], ["stn", "最寄り駅"], ["st", "徒歩"], ["open", "いまの様子"]];
     function dkTable(list, ck) {
       var fd = ktFood();
-      return '<table class="c-dt"><thead><tr>' + DK_COL.map(function (c) {
+      return '<table class="c-dt"><thead><tr><th scope="col"><span class="c-vh">くらべる候補</span></th>' + DK_COL.map(function (c) {
         var on = SB.sort === c[0];
         return '<th scope="col" aria-sort="' + (on ? "ascending" : "none") + '"><button type="button" data-sb="sort" data-v="' + (on ? "rec" : c[0]) + '" title="' + (on ? "おすすめ順に戻す" : c[1] + "で並べ替える") + '">' + c[1] + icon("chevron") + "</button></th>";
       }).join("") + "<th scope=\"col\">" + (fd ? "条件" : "料金") + "</th></tr></thead><tbody>" + list.map(function (it) {
-        var nw = it._nw, fee = fd ? "" : specTx(it, /^料金/).trim();
-        return '<tr data-act="select" data-id="' + esc(it.id) + '"' + (SEEN[it.id] ? ' class="is-seen"' : "") + '><td class="is-nm"><button type="button" data-act="select" data-id="' + esc(it.id) + '"><span class="c-sb-ic">' + sbIcon(it) + "</span><span>" + esc(it.name) + "</span></button>" +
+        var nw = it._nw, fee = fd ? "" : cmTx(it, /^料金/);
+        return '<tr data-act="select" data-id="' + esc(it.id) + '"' + (SEEN[it.id] ? ' class="is-seen"' : "") + '><td class="is-pl">' + cmPlus(it) + '</td><td class="is-nm"><button type="button" data-act="select" data-id="' + esc(it.id) + '"><span class="c-sb-ic">' + sbIcon(it) + "</span><span>" + esc(it.name) + "</span></button>" +
           (SEEN[it.id] ? '<span class="c-dk-seen">見た</span>' : "") + "</td><td>" + esc(sbKind(it)) + "</td><td>" + esc(dkSt(it)[0]) + '</td><td class="is-num">' + esc(dkSt(it)[1].replace("徒歩", "")) + "</td><td" + (nw && nw[2] ? ' class="is-on"' : "") + ">" + (nw ? esc(nw[1]) : "") +
-          "</td><td>" + (fd ? dkTags(it, ck).map(function (k) { return '<span class="c-dk-t">' + icon(PRESET[k].icon) + esc(PRESET[k].label) + "</span>"; }).join("") : '<span class="c-dk-fee" title="' + esc(fee) + '">' + esc(fee) + "</span>") + "</td></tr>";
+          "</td><td>" + (fd ? dkTags(it, ck).map(function (k) { return '<span class="c-dk-t">' + icon(PRESET[k].icon) + esc(PRESET[k].label) + "</span>"; }).join("") : '<span class="c-dk-fee" title="' + fee.replace(/<[^>]*>/g, "") + '">' + fee + "</span>") + "</td></tr>";
       }).join("") + "</tbody></table>";
     }
     // PC版の一覧。t＝見出し、small＝拡大すると出る小さな場所の数
@@ -9624,6 +9794,148 @@
       sbBuild();
     }
 
+    // ==== くらべる候補（5か所まで）と比較表：PC版とタブレットで使う ====
+    // 候補は、この端末にだけ残す（KEY.cmp）。比較表は、載せてある料金・時間・休み・駅からの徒歩などを、場所ごとに縦に並べる。
+    // どの場所にも載せていない項目は、行ごと出さずに、表の下にまとめて書く
+    KEY.cmp = "itbx-m-cmp-v1";
+    var CM = { ids: [], ret: null }, CM_MAX = 5;
+    (function () { var a = store.get(KEY.cmp, []); if (Array.isArray(a)) { CM.ids = a.filter(function (id, i) { return typeof id === "string" && a.indexOf(id) === i; }).map(idNow).slice(0, CM_MAX); } })();
+    var cmBar = document.createElement("div");
+    cmBar.className = "c-cmbar";
+    cmBar.setAttribute("role", "region");
+    cmBar.setAttribute("aria-label", "くらべる候補");
+    cmBar.hidden = true;
+    panel.appendChild(cmBar);
+    function cmUse() { return !isHand() || isWide(); }
+    function cmHas(id) { return CM.ids.indexOf(id) !== -1; }
+    // 一覧の行の右に付ける「＋」（入れた場所は「✓」）
+    function cmPlus(it) {
+      var on = cmHas(it.id);
+      return '<button type="button" class="c-cmp" data-act="cmp" data-id="' + esc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(it.name) + 'をくらべる候補に入れる" title="くらべる候補に入れる（5か所まで）">' + icon("plus") + icon("check") + "</button>";
+    }
+    function cmToggle(id) {
+      var i = CM.ids.indexOf(id);
+      if (i !== -1) { CM.ids.splice(i, 1); toast("くらべる候補から外しました"); }
+      else if (CM.ids.length >= CM_MAX) { toast("くらべる候補は" + CM_MAX + "か所までです。「くらべる」を開いて、いらない場所を外してください"); return; }
+      else { CM.ids.push(id); toast("くらべる候補に入れました（" + CM.ids.length + "か所目）"); }
+      cmSave();
+      if (S.panel && S.panel.type === "cmp") { cmOpen(true); }
+    }
+    function cmSave() { store.set(KEY.cmp, CM.ids); cmPaint(); }
+    function cmPaint() {
+      if (!CM) { return; }
+      $$('[data-act="cmp"]', root).forEach(function (b) {
+        var on = cmHas(b.getAttribute("data-id"));
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (b.classList.contains("c-cmp-a")) { $("span", b).textContent = on ? "くらべる候補から外す" : "くらべる候補に入れる"; }
+      });
+      var n = CM.ids.length, was = cmBar.hidden;
+      cmBar.hidden = !n || !cmUse() || !!(S.panel && S.panel.type === "cmp");
+      cmBar.innerHTML = cmBar.hidden ? "" : "<p>くらべる候補 <b>" + n + "</b>か所" + (n < 2 ? "<small>もう1か所選ぶと、くらべられます</small>" : "") + "</p>" +
+        (n > 1 ? '<button type="button" class="c-btn is-main" data-act="cmpgo">くらべる</button>' : "") + '<button type="button" class="c-cm-t" data-act="cmpclear">' + (n > 1 ? "全部外す" : "外す") + "</button>";
+      if (was !== cmBar.hidden && narrow()) { setSnap(PS.snap); }
+    }
+    function cmOpen(again) {
+      if (!CM.ids.length) { if (S.panel && S.panel.type === "cmp") { panelX(); } return; }
+      ensureIds(CM.ids, function () {
+        var list = CM.ids.map(function (id) { return byId[id]; }).filter(Boolean), first = !(S.panel && S.panel.type === "cmp"), top = again ? sheet.scrollTop : 0, left = again && $(".c-cm-w", sheet) ? $(".c-cm-w", sheet).scrollLeft : 0;
+        if (!list.length) { toast("候補の場所を読み込めませんでした。通信の状態を確かめてください"); return; }
+        // 閉じたときに戻す地図：場所の画面から開いたときは、場所を開く前の地図
+        if (first && map) { CM.ret = S.panel && S.panel.type === "item" && DK.ret ? DK.ret : { c: map.getCenter(), z: map.getZoom(), mv: false }; }
+        var ret = CM.ret;
+        kkMore().then(function () {
+          if (first && S.panel && S.panel.type === "cmp") { return; }
+          showPanel({ type: "cmp" }, cmHTML(list));
+          CM.ret = ret;
+          if (narrow()) { setSnap("full"); }
+          fitTo(list.filter(function (it) { return it.pin; }));
+          sheet.scrollTop = top;
+          if (left) { $(".c-cm-w", sheet).scrollLeft = left; }
+        });
+      });
+    }
+    // 載せてある情報。2023年5月の案内しかないときは、時点を添える
+    var CM_OLD = "2023年5月の案内";
+    function cmTx(it, re, max) {
+      var t = "", old = specOld(it, re);
+      it.specs.forEach(function (s) { if (s[0] !== CM_OLD && re.test(s[0])) { t += (t ? " " : "") + s[1]; } });
+      if (!t && old) { t = specTx(it, re).replace(/。?今の案内は.*$/, "").trim(); }
+      t = t.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1");
+      if (max && t.length > max) { t = t.slice(0, max - 1) + "…"; }
+      return t ? esc(t) + (old ? "<small>（2023年5月）</small>" : "") : "";
+    }
+    // 営業時間がわかる店の、休みの曜日
+    function cmOff(it) {
+      var d = [], w, k, on;
+      for (w = 0; w < 7; w++) { on = false; for (k = 1; k <= 5; k++) { if (spansOn(it.oh, w, false, k).length) { on = true; } } if (!on) { d.push(WD7.charAt(w)); } }
+      return d.length === 7 ? "" : d.length ? d.join("・") + "曜" : "決まった休みの曜日なし";
+    }
+    function cmRows(list) {
+      var j = osuDate(), J = dayAt(Date.now()), K = OS.d === 2 ? nrKnow(j) : {}, fdAll = list.every(isFd), mn = 1e9, R = [], none = [];
+      list.forEach(function (it) { mn = Math.min(mn, dkSt(it)[2]); });
+      function row(lab, f, ask) {
+        var c = list.map(f);
+        if (!c.some(function (x) { return x; })) { none.push(lab); return; }
+        R.push([lab, c.map(function (x) { return x || '<span class="is-none">' + (ask || "載せていません") + "</span>"; })]);
+      }
+      row("種類", function (it) { return esc(sbKind(it)); });
+      row("いま", function (it) { var n = dkNow(it, J, K, j), s = statusOf(it); return s && s[1] !== "is-unk" ? statusHTML(it) : n[1] ? '<span' + (n[2] ? ' class="is-good"' : "") + ">" + esc(n[1]) + "</span>" : ""; }, "わかりません");
+      row("料金", function (it) { var t = cmTx(it, /^料金/, 90); return /^(入場|入園|入館|参拝は)?無料/.test(t) ? '<span class="is-good">' + t + "</span>" : t; });
+      row(fdAll ? "営業時間" : "時間", function (it) { return cmTx(it, /^(営業)?時間/, 120); }, fdAll ? "店に確認" : "");
+      row("休み", function (it) { return cmTx(it, /^休み/, 80) || (it.oh ? cmOff(it) : ""); }, fdAll ? "店に確認" : "");
+      row("最寄り駅", function (it) { var s = dkSt(it); return s[0] ? esc(s[0]) + '駅<br><b class="c-cm-b' + (list.length > 1 && s[2] === mn ? " is-good" : "") + '">' + esc(s[1]) + "</b>" : ""; });
+      if (pos) { row("現在地から", function (it) { var m = it.pin ? meters(pos, it) : 0; return m ? '<b class="c-cm-b">' + (m > 2400 ? fmtDist(m) : "徒歩" + walkMin(m) + "分") + "</b>" : ""; }); }
+      row("条件・設備", function (it) {
+        return PRESETS.filter(function (p) { return !p.all && p.key !== "deal" && p.key !== "mame" && p.key !== "season" && p.test(it); }).map(function (p) { return '<span class="c-dk-t">' + icon(p.icon) + esc(p.label) + "</span>"; }).join("") +
+          (it.has("支払い:いたばしPay") ? '<span class="c-dk-t">いたばしPay</span>' : "");
+      });
+      row("予約・利用条件", function (it) { return [cmTx(it, /^予約/, 60), cmTx(it, /^利用条件/, 60)].filter(Boolean).join("<br>"); });
+      row("住所", function (it) { return esc(it.addr || it.area + it.town); });
+      row("リンク", function (it) {
+        return (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + linkWord(it) + "</a>" : "") + '<a href="' + esc(routeHref(it)) + '" target="_blank" rel="noopener">経路</a>' + (isFd(it) ? '<a href="' + esc("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapsQuery(it))) + '" target="_blank" rel="noopener">Googleマップ</a>' : "");
+      });
+      return { r: R, none: none };
+    }
+    function cmHTML(list) {
+      var o = cmRows(list), n = list.length, u = list.every(isFd) ? "店" : "か所";
+      return headHTML(ink, "list", "候補を横にならべて見る", n + u + "をくらべる") +
+        '<div class="c-cm-w" tabindex="0" role="region" aria-label="比較表"><table class="c-cm"><thead><tr><td></td>' + list.map(function (it, i) {
+          var p = KKM && KKM[it.id] && KKM[it.id].p;
+          return '<th scope="col"><span class="c-cm-top"><b class="c-cm-no">' + (i + 1) + '</b><button type="button" class="c-cm-x" data-act="cmp" data-id="' + esc(it.id) + '" aria-pressed="true" aria-label="' + esc(it.name) + 'を候補から外す" title="候補から外す">' + icon("close") + "</button></span>" +
+            (p ? '<img class="c-cm-ph" src="' + esc(kkThumb(p, 250)) + '" alt="" loading="lazy" decoding="async" title="' + esc("写真：" + p[4] + "（" + p[5] + "）／Wikimedia Commons") + '">' : '<span class="c-cm-ic">' + sbIcon(it) + "</span>") +
+            '<button type="button" class="c-cm-nm" data-act="select" data-id="' + esc(it.id) + '">' + esc(it.name) + "</button></th>";
+        }).join("") + "</tr></thead><tbody>" + o.r.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + r[1].map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
+        (o.none.length ? '<p class="c-note">' + o.none.join("・") + "は、" + (n > 1 ? "どの" + (u === "店" ? "店" : "場所") + "も" : "") + "載せていません。</p>" : "") +
+        '<p class="c-note">時間・休み・料金は変わることがあります。行く前に、公式ページ' + (u === "店" ? "か店" : "") + "で確かめてください。" + cmCred(list) + "</p>" +
+        '<div class="c-route-acts"><button type="button" class="c-btn is-main" data-act="cmpcourse">' + icon("flag") + "この" + n + u + 'でコースを作る</button><button type="button" class="c-btn" data-act="cmpprint">' + icon("print") + '比較表を印刷</button><button type="button" class="c-btn" data-act="cmpclear">候補を全部外す</button></div>' +
+        qrBlock(CM.ids, "同じ" + n + u);
+    }
+    function cmCred(list) {
+      var a = list.map(function (it) { return KKM && KKM[it.id] && KKM[it.id].p; }).filter(Boolean).map(function (p) { return p[4] + "（" + p[5] + "）"; });
+      return a.length ? "写真：" + esc(a.join("、")) + "／Wikimedia Commons" : "";
+    }
+    // スマホへ送る二次元コード。場所の番号だけの短いリンク（#k=番号,番号…）にする
+    function kUrl(ids) { return location.href.split("#")[0] + "#k=" + ids.join(","); }
+    function qrBlock(ids, what) {
+      var q = cmUse() && ids.length ? qrSvg(kUrl(ids)) : "";
+      return q ? '<div class="c-qr">' + q + '<div><p class="c-qr-h">スマホに送る</p><p>スマホのカメラで読み取ると、' + esc(what) + "がスマホの地図で開きます。</p></div></div>" : "";
+    }
+    function cmCourse() {
+      var add = CM.ids.filter(function (id) { return byId[id] && favs.indexOf(id) === -1; });
+      favs = favs.concat(add);
+      store.set(KEY.fav, favs);
+      paintFavs();
+      openCourse(null);
+      toast(add.length ? "コースに" + add.length + "か所を入れました" : "候補は、もうコースに入っています");
+    }
+    function cmPrint() {
+      var list = CM.ids.map(function (id) { return byId[id]; }).filter(Boolean), o = cmRows(list);
+      if (!list.length) { return; }
+      printBox("<h1>くらべる表</h1>" + printDay("") + '<table class="p-cm"><thead><tr><th></th>' + list.map(function (it, i) { return "<th>" + (i + 1) + "　" + esc(it.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        o.r.filter(function (r) { return r[0] !== "リンク" && r[0] !== "いま"; }).map(function (r) { return "<tr><th>" + r[0] + "</th>" + r[1].map(function (c) { return "<td>" + c.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<\/span><span class="c-dk-t">/g, "、") + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table><p class=\"p-line\">時間・休み・料金は変わることがあります。行く前に確かめてください。</p>" + printQr(CM.ids));
+    }
+
     var hdX = document.createElement("div");
     hdX.className = "c-hd-x";
     hdX.hidden = true;
@@ -9632,6 +9944,7 @@
       var pd;
       if (HD.ret) { HD.ret.mv = true; }
       if (DK.ret) { DK.ret.mv = true; }
+      if (CM.ret) { CM.ret.mv = true; }
       if (!HD.on) { return; }
       HD.mv = true;
       if (!sheet.hidden || !hdX.hidden) { return; }
@@ -9715,6 +10028,7 @@
       root.classList.toggle("is-hand", h);
       root.classList.toggle("is-desk", !h);
       sbOrder();
+      cmPaint();
       if (h) { DK.wide = false; stage.classList.remove("is-pcwide"); }
       $$("button", dvBox).forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-v") === "hand") === h ? "true" : "false"); });
       // 右上のボタン：スマホ・タブレット版は「もっと」の中へ、PC版は元の列へ
@@ -9953,7 +10267,8 @@
 
 
     function narrow() { return !isWide(); }
-    function snapPx(s) {
+    function snapPx(s) { return snapPx0(s) + (s !== "full" && typeof cmBar !== "undefined" && cmBar && !cmBar.hidden ? cmBar.offsetHeight : 0); }
+    function snapPx0(s) {
       var H = stage.clientHeight, sr = stage.getBoundingClientRect(), top = topBar.getBoundingClientRect().bottom - sr.top + 8;
       if (s === "full") { return Math.max(160, Math.round(H - top)); }
       if (s === "half" && HD && HD.on && sheet.hidden) { return Math.min(Math.round(H - top), Math.round(H * 0.64), 24 + sbHd.offsetHeight + 8); }
@@ -10289,6 +10604,7 @@
       if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", debounce(lmFresh, 200)); }
     }
     window.addEventListener("hashchange", function () {
+      kLink();
       var st = readHash();
       if (!st) {
         if (location.hash.indexOf("#" + P + "-") === 0) { fromAnchor(); }
