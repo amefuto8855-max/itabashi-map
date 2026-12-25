@@ -1212,6 +1212,8 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-sum-l small{font-size:calc(12px*var(--tz,1));color:var(--ink2)}
 #itbM .c-sum-l .is-warn{padding:5px 9px;margin:0 0 3px;border-radius:10px;background:#fff1e0}
 #itbM .c-sum-l .is-warn>span{-webkit-line-clamp:3}
+#itbM .c-sum-l .is-sss{align-items:center;padding:6px 9px;margin:0 0 3px;border-radius:10px;background:#fff4cf}
+#itbM .c-sum-l .is-sss>.c-sss-t{flex:none;padding:4px 5px;border-radius:5px;background:#f3b80e;color:#33260a}
 #itbM .c-sum-ph{float:right;width:96px;height:72px;margin:3px 0 4px 12px;border-radius:10px;object-fit:cover}
 #itbM .c-sum.is-tight :is(.c-sum-ph,.c-sum-c){display:none}
 #itbM .c-sum-c{margin:2px 0 0;overflow:hidden;font-size:calc(11px*var(--tz,1));line-height:1.5;color:var(--ink2);text-align:right;text-overflow:ellipsis;white-space:nowrap}
