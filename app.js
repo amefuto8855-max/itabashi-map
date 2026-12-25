@@ -72,7 +72,10 @@
     toastEl.classList.add("is-on");
     root.classList.add("is-toast");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); root.classList.remove("is-toast"); }, 2600);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-on");
+      toastTimer = setTimeout(function () { root.classList.remove("is-toast"); }, 350); // 消え終わってから、隠していた吹き出しを出す
+    }, 2600);
   }
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
@@ -742,7 +745,7 @@
     })();
     var st0 = readHash() || {};
     var S = {
-      q: "", ws: [], area: "", town: "", tag: "", presets: [], hint: null, hidden: [], purp: "", kind: "", off: [], cond: "", rings: false, panel: null, back: null,
+      q: "", ws: [], area: "", town: "", sta: "", tag: "", presets: [], hint: null, hidden: [], purp: "", kind: "", off: [], cond: "", rings: false, panel: null, back: null,
       base: okBase(st0.b || store.get(KEY.base, "photo")),
       text: store.get(KEY.text, 1) === 2 ? 2 : 1,
       startHere: store.get(KEY.start, false) === true,
@@ -834,6 +837,7 @@
         u.members.push(it);
         unitOf[it.id] = u;
       });
+      snFresh();
       if (pinLayer) { pinLayer.redraw(); }
     }
     addUnits(pins);
@@ -888,7 +892,7 @@
       return (it._tier = t);
     }
     function unitTier(u) { var v = shown(u), t = 3; for (var k = 0; k < v.length; k++) { t = Math.min(t, tierOf(v[k])); } return t; }
-    function narrowed() { return !!(S.kind || kindNar() || S.cond || S.presets.length || S.ws.length || S.area || S.town || S.tag || S.hint); }
+    function narrowed() { return !!(S.kind || kindNar() || S.cond || S.presets.length || S.ws.length || S.area || S.town || S.sta || S.tag || S.hint); }
     // 小さな場所は、ズーム14以上で、しかも地図に写っている横幅が4km以下のときに出す（絞り込んでいるときは、いつも出す）。
     // スマホの縦の画面は、ズーム14で横3km前後なので今までどおり。PCの広い画面では、同じくらいの範囲まで拡大したときに出す
     var SMALL_W = 4000, VW = { w: -1 };
@@ -915,6 +919,7 @@
     function big(st) { return st.sel || st.hot; }
     function refreshUnits() {
       units.forEach(function (u) { u.vis = u.members.filter(function (it) { return visSet[it.id]; }); });
+      snFresh();
       if (pinLayer) { pinLayer.redraw(); }
     }
 
@@ -1237,7 +1242,7 @@
       ctx.strokeStyle = o.color;
       ctx.stroke();
     }
-    function putSprite(ctx, sp, p) { ctx.globalAlpha = 1; ctx.drawImage(sp.cv, p.x - sp.size / 2, p.y - sp.size / 2, sp.size, sp.size); }
+    function putSprite(ctx, sp, p, a) { ctx.globalAlpha = a || 1; ctx.drawImage(sp.cv, p.x - sp.size / 2, p.y - sp.size / 2, sp.size, sp.size); }
     // 目的の一覧と同じ番号を、ピンの左上に付ける
     function putNum(ctx, p, r, t) {
       var x = p.x - r * 0.8, y = p.y - r * 0.8, w;
@@ -1428,17 +1433,19 @@
       if (lz) { lmDraw(ctx, b, lz); }
       if (atMax()) { drawKids(ctx, n, w, s, e); return; }
       lmHide();
-      var lv = [[], [], [], [], []], z = map.getZoom(), nar = narrowed(), hd = !!(HD && HD.num), hdot = hd && !nar;
+      var lv = [[], [], [], [], []], z = map.getZoom(), nar = narrowed(), hd = !!(HD && HD.num), hdot = hd && !nar, sn = SN && snWant() ? snAt(z) : null, dk = !!SEEN && !isHand();
+      if (SN && !!sn !== SN.on) { SN.on = !!sn; SN.sig = ""; setTimeout(function () { trSync(); wcSync(); wfSync(); if (LM.ku) { LM.ku(); } }, 0); }
       units.forEach(function (u) {
         if (!u.vis.length || u.lat > n || u.lat < s || u.lng < w || u.lng > e) { return; }
         var st = unitState(u), v = shown(u), multi = v.length > 1, t = unitTier(u), fu = v.every(isFd) || (!(v.length === 1 && v[0].pk) && (v.every(isLk) || v.every(isOk)));
         // 広く見ているときは、おすすめと主な場所だけ（選んだピン・強調したピンは、いつも出す）
-        if (!st.sel && !st.hot && (LM.hide[u.key] || !tierShow(t, z, nar))) { return; }
+        if (!st.sel && !st.hot && (LM.hide[u.key] || !tierShow(t, z, nar) || (sn && !SN.one[u.key]))) { return; }
         // 描く順：小さな場所 → 主な場所 → おすすめ → 強調 → 選んだピン（あとに描くほど上）
         lv[st.sel ? 4 : st.hot || st.nb ? 3 : !multi && t === 1 ? 2 : !multi && t === 3 ? 0 : 1].push([u, st, multi ? 2 : t, fu]);
       });
       lv.forEach(function (list, i) {
         if (lm && !lz && i === 3) { lmDraw(ctx, b, 0); }
+        if (sn && i === 3) { snDraw(ctx, b, sn); }
         list.forEach(function (x) {
           var u = x[0], st = x[1], p = map.latLngToLayerPoint([u.lat, u.lng]);
           if (hd && (st.nb || st.sel)) {
@@ -1454,7 +1461,8 @@
             var lk0 = pinLook(u, st);
             if (hd && !st.nb && !st.sel && !st.hot) { lk0.sc *= 0.72; } // 番号を付けた場所が目立つように、ほかは小さくする
             var sp = pinSprite(lk0);
-            putSprite(ctx, sp, p);
+            // PC版：詳しい画面を開いて見た場所は、薄くする（まだ見ていない場所が目立つように）
+            putSprite(ctx, sp, p, dk && !st.sel && !st.hot && !st.nb && shown(u).every(function (it) { return SEEN[it.id]; }) ? 0.45 : 1);
             if (st.nb) { putNum(ctx, p, sp.r, String(st.nb)); }
             drawn.push([x[0], p.x, p.y, sp.r + 10, null]);  // 外側の輪と、指で押すときのゆとり
           } else {
@@ -1531,6 +1539,7 @@
         }
         // 経路の出発・到着を地図で選んでいるとき：1つの場所のピンならその場所を選ぶ。いくつかまとまったピンは、押した地点を選ぶ
         if (RT.pick) {
+          if (d[7]) { return; }
           var one = d[4] || (d[0] && d[0].vis && d[0].vis.length === 1 ? d[0].vis[0] : null) || (d[5] && byId[d[5].id]);
           if (!one && !d[5]) { return; }
           e.stopPropagation();
@@ -1542,7 +1551,7 @@
         e.stopPropagation();
         e.preventDefault();
         tipOff();
-        if (d[5]) { lmGo(d[5]); } else if (d[4]) { select(d[4].id, { fromMap: true }); } else { pickAt(d[0]); }
+        if (d[7]) { snGo(d[7]); } else if (d[5]) { lmGo(d[5]); } else if (d[4]) { select(d[4].id, { fromMap: true }); } else { pickAt(d[0]); }
       }, true);
       mapEl.addEventListener("mousemove", function (e) {
         last = e;
@@ -1550,14 +1559,14 @@
         raf = L.Util.requestAnimFrame(function () {
           raf = 0;
           var d = last && (last.target === mapEl || pane.contains(last.target)) && !(last.target.closest && last.target.closest(".c-wc")) && !map._animatingZoom && !(map.dragging && map.dragging.moving()) ? pinHit(last) : null;
-          var key = d ? (d[5] ? "m" + d[5].i : d[4] ? "s" + d[4].id : d[0].key) : null;
+          var key = d ? (d[7] ? "n" + d[7].m[0].k : d[5] ? "m" + d[5].i : d[4] ? "s" + d[4].id : d[0].key) : null;
           mapEl.style.cursor = d || (!touchy && last && kuHit(last)) ? "pointer" : "";
           if (key === hov) { return; }
           tipOff();
           hov = key;
           if (d && !touchy) {
             tip = L.tooltip({ direction: "top", offset: [0, -Math.round(d[3] - 3)], opacity: 0.95 })
-              .setLatLng(map.layerPointToLatLng(L.point(d[1], d[2]))).setContent(esc(d[5] ? d[5].n + "（" + d[5].a + "）" : d[4] ? d[4].name : unitTitle(d[0])));
+              .setLatLng(map.layerPointToLatLng(L.point(d[1], d[2]))).setContent(esc(d[7] ? snTitle(d[7]) : d[5] ? d[5].n + "（" + d[5].a + "）" : d[4] ? d[4].name : unitTitle(d[0])));
             map.openTooltip(tip);
           }
         });
@@ -1622,6 +1631,7 @@
           if (!map.hasLayer(kl)) { return; }
           var z = map.getZoom(), box = [], mpp = 156543 * Math.cos(35.7 * Math.PI / 180) / Math.pow(2, z);
           if (lmOn()) { lmLayout().forEach(function (o) { box.push(o.bx[0], o.bx[1]); }); }
+          if (SN && SN.on) { snAt(z).forEach(function (c) { box.push([c.x - c.r - 2, c.y - c.r - 2, c.x + c.r + 2, c.y + c.r + 2]); if (c.q) { box.push([c.x + c.q[0], c.y + c.q[1], c.x + c.q[2], c.y + c.q[3]]); } }); }
           km.forEach(function (m, n) {
             var el = m.getElement(), sp = el && el.firstChild, w, h, p, best = null, lim;
             if (!sp) { return; }
@@ -1922,8 +1932,10 @@
     function curPurp() { return S.purp ? PURP[S.purp] || null : null; }
     function atHome() { return !S.purp && !S.ws.length && !S.tag && !S.hint && !S.cond; }
     function setPurp(key) {
-      S.purp = key; S.kind = ""; S.off = []; S.presets = []; S.cond = ""; S.tag = ""; S.hint = null;
-      if (!key) { S.area = ""; S.town = ""; }
+      S.purp = key; S.sta = ""; S.kind = ""; S.off = []; S.presets = []; S.cond = ""; S.tag = ""; S.hint = null;
+      // 区を選んだまま別の地図に替えたとき：替えた地図の場所が1つもない区なら、区の絞り込みを外す
+      var fa = key && S.area && X ? fileOfArea(S.area) : null;
+      if (!key || (fa && fa[5] && !(fa[5][key] > 0))) { S.area = ""; S.town = ""; }
     }
     var FK_BREAD = /パン|ベーカリー|ブーランジェリー|Bakery|bakery|ベーグル|Bagel|GOPAN|サンメリー|アンテンドゥ|コパン/,
       FK_SWEET = /菓子|製菓|パティスリー|Pâtisserie|ケーキ|スイーツ|Sweets|クレープ|たい焼|アイス|ドーナツ|甘味|餅|団子|シフォン|CHIFFON|ガトー|サーティワン|おやつ|cookee|クッキー|マカロン/,
@@ -2064,6 +2076,7 @@
     condsEl.innerHTML =
       '<button type="button" class="c-chip c-count" data-act="clear" hidden><b class="c-count-n"></b><span class="c-count-u">か所</span>' + icon("close") + '<span class="c-vh">条件を外して、最初の画面に戻る</span></button>' +
       '<button type="button" class="c-chip is-tagf" data-act="untag" hidden>' + icon("tag") + '<span class="c-tagf-t"></span>' + icon("close") + "</button>" +
+      '<button type="button" class="c-chip is-staf" data-act="unsta" hidden>' + icon("rail") + '<span class="c-staf-t"></span>' + icon("close") + '<span class="c-vh">駅の絞り込みを外す</span></button>' +
       PRESETS.map(function (p) {
         return '<button type="button" class="c-chip c-cond" data-act="preset" data-key="' + p.key + '" aria-pressed="false"' + (p.title ? ' title="' + esc(p.title) + '"' : "") + ">" +
           icon(p.icon) + "<span>" + esc(p.label) + '</span><span class="c-chip-n"></span></button>';
@@ -2225,6 +2238,9 @@
       var tf = $(".is-tagf", condsEl);
       tf.hidden = !S.tag;
       if (S.tag) { $(".c-tagf-t", tf).textContent = tagText(S.tag); }
+      var sf = $(".is-staf", condsEl);
+      sf.hidden = !S.sta;
+      $(".c-staf-t", sf).textContent = S.sta ? S.sta + "駅" : "";
       // 条件の件数は、選んでいる条件を外したときの件数（条件は1つずつ選ぶので）
       var pool = p && plain ? items.filter(function (it) { return pass(it, false, false, false, true); }) : [], poolA = null;
       $$(".c-cond", condsEl).forEach(function (b) {
@@ -3155,6 +3171,7 @@
       if (h) { return h.k ? thHas(h, it) : h.ids.indexOf(it.id) !== -1; }
       if (S.area && it.area !== S.area) { return false; }
       if (S.town && it.town !== S.town) { return false; }
+      if (S.sta && stName(it) !== S.sta) { return false; }
       if (S.tag && !it.has(S.tag)) { return false; }
       if (!skipPreset) { for (k = 0; k < S.presets.length; k++) { if (!PRESET[S.presets[k]].test(it)) { return false; } } }
       if (!skipCats && S.purp && !inPurp(it, PURP[S.purp]) && !allOn()) { return false; }
@@ -3165,7 +3182,7 @@
       if (!skipCond && S.cond && !condFn(S.cond)(it)) { return false; }
       return true;
     }
-    function filtering() { return !!(S.purp || S.ws.length || S.area || S.town || S.tag || S.presets.length || S.kind || S.hint || S.cond); }
+    function filtering() { return !!(S.purp || S.ws.length || S.area || S.town || S.sta || S.tag || S.presets.length || S.kind || S.hint || S.cond); }
     function visible() { return items.filter(function (it) { return visSet[it.id]; }); }
     // 地図（暮らす・食べる・出かける・目的別）を開いたら、その地図の場所のある区のデータを、少しあとで全部読み込む。
     // 件数や種類ごとの数を、最初の画面の数とそろえるため（近くの区は、地図を動かしたときに先に読み込む）
@@ -3192,7 +3209,7 @@
       stage.classList.toggle("is-th", thOn()); // 目的の一覧を出しているときは、トイレとWi-Fiのピンを隠す
       if (!nrOn()) { nrOff(); }
       paintHintBtns();
-      if (atHome() && (S.area || S.town || S.presets.length || S.kind || S.off.length)) { S.area = ""; S.town = ""; S.presets = []; S.kind = ""; S.off = []; }
+      if (atHome() && (S.area || S.town || S.sta || S.presets.length || S.kind || S.off.length)) { S.area = ""; S.town = ""; S.sta = ""; S.presets = []; S.kind = ""; S.off = []; }
       purpAll();
       var am = allMiss();
       if (am.length) {
@@ -3256,12 +3273,12 @@
       // 地図に出ていない場所を選んだときは、その場所の目的に切り替える
       S.q = ""; S.ws = []; qIn.value = "";
       setPurp(purpOf(it));
-      S.area = ""; S.town = "";
+      S.area = ""; S.town = ""; S.sta = "";
       apply(false);
     }
     function clearFilters(keepQ) {
       if (!keepQ) { S.q = ""; S.ws = []; qIn.value = ""; }
-      S.area = ""; S.town = ""; S.tag = ""; S.presets = []; S.hint = null; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
+      S.area = ""; S.town = ""; S.sta = ""; S.tag = ""; S.presets = []; S.hint = null; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
       apply(false);
     }
 
@@ -3446,6 +3463,7 @@
       drawCourse();
       if (S.rings) { drawRings(); }
       if (OS) { OS.ret = null; }
+      if (DK) { DK.ret = null; }
     }
     function nearList(it) {
       return pins.filter(function (x) { return x.id !== it.id && visSet[x.id]; }).map(function (x) {
@@ -3477,6 +3495,7 @@
       }
       h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
       showPanel({ type: "item", id: it.id }, h);
+      seenAdd(it.id);
       apInit();
     }
     function viewAt(it) {
@@ -3508,7 +3527,7 @@
       var pk = S.panel && S.panel.type === "pick" ? S.panel : S.panel && S.panel.type === "item" && S.back && S.back.type === "pick" ? S.back : null;
       if (!back && pk && pk.ids.indexOf(id) !== -1) { back = pk; }
       if (!back && S.panel && S.panel.type === "mame") { back = { type: "mame", tab: S.panel.tab, k: S.panel.k, top: sheet.scrollTop }; }
-      var hw = HD.on;
+      var hw = HD.on, dr = isHand() || !ready || !map ? null : !S.panel ? (opt.fromMap || opt.list ? { c: map.getCenter(), z: map.getZoom(), mv: false } : null) : S.panel.type === "item" ? DK.ret : null;
       if (!visSet[id] || (isHand() && atHome())) { HD.keep = true; showFor(it); HD.keep = false; }
       // 目的の一覧を出しているとき：場所を閉じたら、一覧に戻る
       if (thNow()) {
@@ -3517,6 +3536,7 @@
       }
       S.back = back;
       openItem(it, opt.label);
+      DK.ret = dr;
       if (!hw) { HD.ret = null; } // リンクから開いたときなど、近い3件を出していなかったとき：閉じたら、場所のまわりの3件にする
       pinClass(id, "is-sel", true);
       if (pinLayer) { pinLayer.redraw(); }
@@ -3819,8 +3839,8 @@
     var trLineU = null, trLineO = null, trSt = [], trBus = [], trStG = null, trBusG = null, trLblG = null, trAttr = false;
     var trLR = null, trLR2 = null, trPtR = null, trGot = { r: {}, b: {} }, trTB = {}, trFailAt = 0, trSoon = 0;
     // スマホ・タブレット版は、駅・バス停・バスの路線・トイレとWi-Fiを、PC版より拡大してから出す
-    function wcZoom() { return isHand() ? 16 : ST_ZOOM; }
-    function stZoom() { return isHand() ? 15 : ST_ZOOM; }
+    function wcZoom() { return isHand() ? 16 : SN.on ? SN_Z : ST_ZOOM; }
+    function stZoom() { return isHand() ? 15 : SN.on ? SN_Z : ST_ZOOM; }
     function busZoom() { return isHand() ? 17 : BUS_ZOOM; }
     function blZoom() { return isHand() ? 17 : BL_ZOOM; }
     function trAny() { return TR_KEYS.some(function (k) { return !!trOn[k]; }); }
@@ -6356,6 +6376,7 @@
       if (S.q.trim()) { st.q = S.q.trim(); }
       if (S.area) { st.a = S.area; }
       if (S.town) { st.t = S.town; }
+      if (S.sta) { st.e = S.sta; }
       if (S.tag) { st.g = S.tag; }
       if (S.presets.length) { st.p = S.presets.slice(); }
       if (S.hint && !nrOn()) { st.h = S.hint; } // 近くのおすすめは、リンクに残さない（中心にした場所がわかってしまうため）
@@ -6916,7 +6937,7 @@
       if (act.slice(0, 2) === "hd") { hdClick(act); return; }
       if (act === "dev") { dvSet(b.getAttribute("data-v")); return; }
       if (appClick(act, b)) { return; }
-      if (act === "select") { if (b.tagName === "A") { e.preventDefault(); } select(id, { fromRail: b.classList.contains("c-card") }); }
+      if (act === "select") { if (b.tagName === "A") { e.preventDefault(); } select(id, { fromRail: b.classList.contains("c-card"), list: pbase.contains(b) }); }
       else if (act === "row") { toggleRow(byId[id]); }
       else if (act === "close") { panelX(); }
       else if (act === "back") {
@@ -6952,7 +6973,7 @@
       else if (act === "tag") {
         var t = b.getAttribute("data-tag"), ck = condOfTag(t);
         S.q = ""; S.ws = []; qIn.value = "";
-        S.area = ""; S.town = ""; S.presets = []; S.hint = null; S.hidden = []; S.kind = ""; S.off = []; S.cond = "";
+        S.area = ""; S.town = ""; S.sta = ""; S.presets = []; S.hint = null; S.hidden = []; S.kind = ""; S.off = []; S.cond = "";
         if (ck) { S.tag = ""; S.cond = ck; S.purp = CO_PURP; } else { S.tag = t; S.purp = ""; }
         closePanel();
         apply(true);
@@ -6970,12 +6991,13 @@
         if (T && T.step === 2 && CATS_TUT && CONDS && kk === CFG.tutCond && S.cond === kk) { setTimeout(function () { if (T && T.step === 2) { tutGo(3); } }, 700); }
       }
       else if (act === "untag") { S.tag = ""; apply(true); }
+      else if (act === "unsta") { S.sta = ""; apply(false); if (!startView()) { fitTo(visible().filter(function (it) { return it.pin; })); } }
       else if (act.indexOf("ap") === 0 && apClick(act, b)) { return; }
       else if (act === "hint") {
         menu(legend, false);
         var hk = b.getAttribute("data-key");
         S.hint = S.hint === hk ? null : hk;
-        S.area = ""; S.town = ""; S.purp = ""; S.kind = ""; S.off = []; S.presets = []; S.cond = ""; S.tag = "";
+        S.area = ""; S.town = ""; S.sta = ""; S.purp = ""; S.kind = ""; S.off = []; S.presets = []; S.cond = ""; S.tag = "";
         apply(true);
         if (S.hint) { openHint(hint()); fitTo(visible().filter(function (it) { return it.pin; })); } else { closePanel(); }
       }
@@ -6984,7 +7006,7 @@
         if (T && T.step === 1 && !CATS_TUT && !legend.hidden) { setTimeout(function () { if (T && T.step === 1) { tutGo(2); } }, 200); }
       }
       else if (act === "filtclear") {
-        S.presets = []; S.area = ""; S.town = ""; S.hint = null;
+        S.presets = []; S.area = ""; S.town = ""; S.sta = ""; S.hint = null;
         if (S.panel && S.panel.type === "hint") { closePanel(); }
         apply(true);
       }
@@ -7000,7 +7022,7 @@
           hdFit();
           return;
         }
-        toast(was ? "おすすめの場所だけを出しています" : pp.name + "を出しています" + (items.some(function (it) { return inPurp(it, pp) && tierOf(it) === 3; }) ? "。拡大すると、小さな場所も出ます" : ""));
+        toast(was ? "おすすめの場所だけを出しています" : (S.area ? S.area + "の" : "") + pp.name + "を出しています" + (items.some(function (it) { return inPurp(it, pp) && tierOf(it) === 3; }) ? "。拡大すると、小さな場所も出ます" : ""));
         if (!was && map && pp.view) {
           var vb = L.latLngBounds(pp.view.b), zz = map.getZoom();
           if (!vb.contains(map.getCenter()) || (pp.view.zmin && zz < pp.view.zmin) || (pp.view.zmax && zz > pp.view.zmax)) { map.flyToBounds(vb, { duration: 0.7 }); }
@@ -7122,8 +7144,7 @@
       else if (act === "rings" || act === "ringhere") { setRings(!S.rings); }
       else if (act === "locate") { locateMe(false); }
       else if (act === "full") { full(!stage.classList.contains("is-full")); }
-      else if (act === "zin") { if (map) { map.zoomIn(); } }
-      else if (act === "zout") { if (map) { map.zoomOut(); } }
+      else if (act === "zin" || act === "zout") { if (map) { hdMove(); if (act === "zin") { map.zoomIn(); } else { map.zoomOut(); } } }
       else if (act === "focus") { e.preventDefault(); toStage(); select(id); }
       else if (act === "rel") {
         e.preventDefault();
@@ -7167,6 +7188,7 @@
         u0 = o0[0];
       } else if (typeof st.y === "string" && CFG.oldkind && CFG.oldkind[st.y]) { st.y = CFG.oldkind[st.y]; }
       S.purp = typeof u0 === "string" && PURP[u0] ? u0 : "";
+      S.sta = S.purp === "food" && typeof st.e === "string" && /^[^<>"'&]{1,20}$/.test(st.e) ? st.e : "";
       if (S.presets.length > 1) { S.presets = S.presets.slice(0, 1); }
       takeKinds(st);
       S.cond = condOk(st.c) && curPurp() && curPurp().co ? st.c : "";
@@ -7450,7 +7472,7 @@
     // 最初の画面：目的のボタン・今日のおすすめ・近くの場所・よく使う条件・町から探す
     // 目的を選んだあと：種類と条件・今日のおすすめ（選んだ地図に合う場所）・地図に出ている場所・町から探す
     KEY.sort = "itbx-m-sort-v1";
-    var SB = { sort: store.get(KEY.sort, "rec") === "near" ? "near" : "rec", max: 50, often: "" };
+    var SB = { sort: /^(near|st|open|kind|name|stn)$/.test(store.get(KEY.sort, "rec")) ? store.get(KEY.sort, "rec") : "rec", max: 50, often: "" };
     function sbSec(cls, tag, lab) {
       var el = document.createElement(tag || "section");
       el.className = cls;
@@ -7459,8 +7481,9 @@
     }
     var sbPick = sbSec("c-sb-pick", "section", "今日のおすすめ"), sbNear = sbSec("c-sb-near", "section", "近くの場所"),
       sbMm = sbSec("c-sb-mm", "section", "東京23区の豆知識"), sbOften = sbSec("c-sb-often", "section", "よく使う条件"), sbList = sbSec("c-sb-list", "section", "地図に出ている場所"), sbTowns = sbSec("c-sb-towns", "details");
-    var sbTh = sbSec("c-sb-th", "section", "目的から探す"), sbHd = sbSec("c-sb-hd", "section", "近い3件");
+    var sbTh = sbSec("c-sb-th", "section", "目的から探す"), sbHd = sbSec("c-sb-hd", "section", "近い3件"), sbKt = sbSec("c-sb-kt", "section", "件数表");
     sbHd.hidden = true;
+    sbKt.hidden = true;
     pbase.insertBefore(sbHd, pbase.firstChild);
     sbTh.hidden = true;
     sbPick.hidden = true;
@@ -7470,9 +7493,12 @@
       icon("chevron", "c-sb-chev") + '</summary><div class="c-sb-towns-b"></div>';
     (function () {
       var ix = $(".c-index", pbase);
-      [sbPick, sbTh, sbMm, sbNear, sbOften, sbList, sbTowns].forEach(function (el) { pbase.insertBefore(el, ix); });
+      pbase.insertBefore(sbTowns, ix);
       $(".c-sb-towns-b", sbTowns).appendChild(ix);
     })();
+    // パネルの中身の順。スマホ・タブレット版は、おすすめを先に。PC版は、件数表と一覧を先に
+    function sbOrder() { (isHand() ? [sbKt, sbPick, sbTh, sbMm, sbNear, sbOften, sbList] : [sbKt, sbList, sbPick, sbTh, sbMm, sbNear, sbOften]).forEach(function (el) { pbase.insertBefore(el, sbTowns); }); }
+    sbOrder();
     function sbTownsOpen(on) { if (sbTowns && on && !sbTowns.open) { sbTowns.open = true; } }
     // ピンの見方は、メニューの「使い方」へ
     if (guide) {
@@ -7563,6 +7589,7 @@
       sbHotSet(null);
       nowInfo();
       hdSync();
+      ktPaint();
       var home = atHome();
       osuSync();
       sbThPaint();
@@ -7584,19 +7611,23 @@
       });
       var c = vb ? vb.getCenter() : map ? map.getCenter() : null, from = pos || (c ? { lat: c.lat, lng: c.lng } : null);
       list.forEach(function (it) { it._sd = from && it.pin ? meters(from, it) : 1e12; });
-      if (SB.sort === "near") { list.sort(function (x, y) { return x._sd - y._sd; }); }
-      else { list.sort(function (x, y) { return tierOf(x) - tierOf(y) || x._sd - y._sd; }); }
+      if (isHand() && SB.sort === "near") { list.sort(function (x, y) { return x._sd - y._sd; }); }
+      else if (isHand()) { list.sort(function (x, y) { return tierOf(x) - tierOf(y) || x._sd - y._sd; }); }
       var n = list.length, more = n - SB.max;
       var ck = $$('.c-cond[data-show="1"]', condsEl).map(function (e) { return e.getAttribute("data-key"); });
-      var h = '<div class="c-sb-lh"><p class="c-sb-h">' + (bound ? "地図に出ている場所" : "当てはまる場所") +
-        '<span class="c-sb-n"><b>' + n.toLocaleString("ja-JP") + "</b>" + esc(unitWord()) + "</span></p>" +
-        '<div class="c-sb-sort" role="group" aria-label="並び順">' +
-        '<button type="button" data-sb="sort" data-v="rec" aria-pressed="' + (SB.sort === "rec" ? "true" : "false") + '">おすすめ順</button>' +
-        '<button type="button" data-sb="sort" data-v="near" aria-pressed="' + (SB.sort === "near" ? "true" : "false") + '">近い順</button></div></div>';
-      if (SB.sort === "near" && n) { h += '<p class="c-sb-from">' + (pos ? "現在地" : "地図の中心") + "から近い順（直線距離）</p>"; }
-      h += '<ul class="c-sb-rows">' + list.slice(0, SB.max).map(function (it) { return sbRowHTML(it, pos && it.pin ? meters(pos, it) : null, ck); }).join("") + "</ul>";
-      if (more > 0) { h += '<p class="c-sb-more">ほかに' + more.toLocaleString("ja-JP") + "件あります。地図を拡大すると絞れます。</p>"; }
-      else if (bound && small) { h += '<p class="c-sb-more">拡大すると、小さな場所' + small + "件も出ます。</p>"; }
+      var h = "", lt = !bound ? "当てはまる場所" : isHand() ? "地図に出ている場所" : "地図の範囲";
+      if (!isHand()) { h = dkList(list, lt, bound ? small : 0, ck); }
+      else {
+        h = '<div class="c-sb-lh"><p class="c-sb-h">' + lt +
+          '<span class="c-sb-n"><b>' + n.toLocaleString("ja-JP") + "</b>" + esc(unitWord()) + "</span></p>" +
+          '<div class="c-sb-sort" role="group" aria-label="並び順">' +
+          '<button type="button" data-sb="sort" data-v="rec" aria-pressed="' + (SB.sort === "near" ? "false" : "true") + '">おすすめ順</button>' +
+          '<button type="button" data-sb="sort" data-v="near" aria-pressed="' + (SB.sort === "near" ? "true" : "false") + '">近い順</button></div></div>';
+        if (SB.sort === "near" && n) { h += '<p class="c-sb-from">' + (pos ? "現在地" : "地図の中心") + "から近い順（直線距離）</p>"; }
+        h += '<ul class="c-sb-rows">' + list.slice(0, SB.max).map(function (it) { return sbRowHTML(it, pos && it.pin ? meters(pos, it) : null, ck); }).join("") + "</ul>";
+        if (more > 0) { h += '<p class="c-sb-more">ほかに' + more.toLocaleString("ja-JP") + "件あります。地図を拡大すると絞れます。</p>"; }
+        else if (bound && small) { h += '<p class="c-sb-more">拡大すると、小さな場所' + small + "件も出ます。</p>"; }
+      }
       if (!n && !(bound && small)) {
         var dn = S.presets.indexOf("deal") !== -1 && !countVis() ? dealNext() : "";
         h += '<p class="c-sb-empty">' + (dn ? "今日は、クーポンやキャンペーンがある店がありません。次は" + esc(dn) + "です。" :
@@ -8374,7 +8405,7 @@
       TH.base = thBase();
       TH.pg = 0; TH.all = false; TH.v = null;
       S.q = ""; S.ws = []; qIn.value = "";
-      S.area = ""; S.town = ""; S.tag = ""; S.presets = []; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
+      S.area = ""; S.town = ""; S.sta = ""; S.tag = ""; S.presets = []; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
       S.hint = t.id;
       TH.row = thSort(t);
       thNums();
@@ -8442,10 +8473,11 @@
     }
     // パネルの×とEscキー
     function panelX() {
-      var osk = osuKeep(), p = S.panel ? S.panel.type : "", hw = HD.on;
+      var osk = osuKeep(), p = S.panel ? S.panel.type : "", hw = HD.on, dr = DK.ret;
       if (thNow() && p !== "theme" && p !== "themes") { thBack(); return; }
       closePanel();
       if (thOn()) { thClose(); } else { osuBack(osk); }
+      if (dr && !osk && !dr.mv && !isHand() && !thOn()) { map.setView(dr.c, dr.z); } // PC版：一覧や地図から開いた場所を閉じたら、開く前の地図に戻す（自分で動かしていたら、戻さない）
       if (HD.on && hw && map) {
         // 近い3件から開いた場所を閉じたら、3件が見えていた所へ戻す。開いている間に地図を動かしていたら、いま見えている所から選び直す
         var hr = HD.ret;
@@ -8693,7 +8725,7 @@
       if (!thOn()) { TH.ret = { s: JSON.stringify(stateObj(false)), c: map.getCenter(), z: map.getZoom() }; }
       if (S.rings) { setRings(false); }
       S.q = ""; S.ws = []; qIn.value = "";
-      S.area = ""; S.town = ""; S.tag = ""; S.presets = []; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
+      S.area = ""; S.town = ""; S.sta = ""; S.tag = ""; S.presets = []; S.hidden = []; S.purp = ""; S.kind = ""; S.off = []; S.cond = "";
       S.hint = "t-near";
       NR.b = b; NR.pg = 0; NR.busy = true; NR.list = []; NR.n = {}; NR.wide = false; NR.far = false;
       TH.row = []; TH.num = {}; TH.pg = 0; TH.all = true; TH.v = null; TH.by.near.has = {};
@@ -9037,7 +9069,7 @@
     var HD_PER = 3, HD_PAGES = 3, HD_10 = 800, HD_WAIT = 9000, HD_NG = { "112-7": 1, "112-8": 1, "112-9": 1 };
     var HD_T = { food: ["近くの店", "現在地から近い店"], live: ["近くの施設", "現在地から近い施設"], out: ["近くのお出かけ先", "現在地から近いお出かけ先"], stay: ["近くで過ごせる場所", "現在地の近くで過ごせる場所"] };
     // 種類や条件で絞っているときも、絞った中の近い3件を出す（検索・区や町・タグ・目的の一覧のときは出さない）
-    function hdOn() { return isHand() && !!map && !!S.purp && !allOn() && !T && !(S.ws.length || S.area || S.town || S.tag || S.hint); }
+    function hdOn() { return isHand() && !!map && !!S.purp && !allOn() && !T && !(S.ws.length || S.area || S.town || S.sta || S.tag || S.hint); }
     // 地図の見えている部分の真ん中
     function hdMid() {
       var pd = mapPad(), c = map.containerPointToLatLng([(pd.l + stage.clientWidth - pd.r) / 2, (pd.t + stage.clientHeight - pd.b) / 2]);
@@ -9244,6 +9276,354 @@
       else if (act === "hdside") { moreOpen(moreBox.hidden); }
     }
     // 指（かホイール）で地図を動かし始めたとき：選び直す合図を立て、動かしている間は、中心の印を画面の真ん中に出す
+    // ==== PC版：広く見比べて予定を作る地図 ====
+    // 1) 食べる：広く見ているときは、店のピンの代わりに、駅ごとの店の数を円で出す（SN）
+    // 2) 件数表：食べるは駅×種類、ほかは区×種類（KT）。数を押すと、押した所の場所だけを地図と一覧に出す
+    // 3) 一覧：並べ替え・広い表・見た場所の印（DK・SEEN）
+
+    // ---- 1) 駅ごとの数字 ----
+    // 店を「いちばん近い駅」でまとめる。円の大きさと数字が、店の数。近すぎる駅は1つにまとめて「大山 ほか2駅」と書く。押すと、1店ずつのピンが見える大きさまで近づく
+    var SN = { on: false, by: null, n: 0, z: -1, lay: null, one: {}, hot: "" }, SN_Z = 15, SN_MIN = 80, SN_COL = "#c2410c";
+    function stName(it) { return it.st && it.st[0] ? String(it.st[0]).replace(/駅$/, "") : ""; }
+    function snFresh() { if (SN) { SN.by = null; SN.lay = null; SN.z = -1; } }
+    function snBy() {
+      if (SN.by) { return SN.by; }
+      var o = {}, n = 0;
+      units.forEach(function (u) {
+        u.vis.forEach(function (it) {
+          var k = stName(it), g = o[k] || (o[k] = { k: k, n: 0, lat: 0, lng: 0, its: [], us: {} });
+          g.n++; g.lat += it.lat; g.lng += it.lng; g.its.push(it); g.us[u.key] = 1; n++;
+        });
+      });
+      SN.n = n;
+      SN.by = Object.keys(o).map(function (k) { var g = o[k]; g.lat /= g.n; g.lng /= g.n; return g; }).sort(function (a, b) { return b.n - a.n || (a.k < b.k ? -1 : 1); });
+      return SN.by;
+    }
+    function snWant() {
+      if (isHand() || S.purp !== "food" || allOn() || TH.num || S.hint || S.ws.length || S.sta || map.getZoom() >= SN_Z || courseIds()) { return false; }
+      snBy();
+      return SN.n >= SN_MIN;
+    }
+    function snR(n) { return Math.min(36, 9 + Math.sqrt(n)); }
+    // ズームごとの円の並び（地図の座標）。重なる円は、大きい方にまとめる。店が1〜2軒だけの駅は、数字にせずふつうのピンで出す
+    function snAt(z) {
+      if (SN.lay && SN.z === z) { return SN.lay; }
+      var cs = snBy().map(function (g) { var p = map.project([g.lat, g.lng], z); return { n: g.n, m: [g], x: p.x, y: p.y, r: snR(g.n) }; }), i, j, a, b, d, best, bi, bj;
+      for (;;) {
+        best = 0.8;
+        bi = -1;
+        for (i = 0; i < cs.length; i++) {
+          for (j = i + 1; j < cs.length; j++) {
+            a = cs[i]; b = cs[j];
+            d = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) / (a.r + b.r);
+            if (d < best) { best = d; bi = i; bj = j; }
+          }
+        }
+        if (bi === -1) { break; }
+        a = cs[bi]; b = cs[bj];
+        a.x = (a.x * a.n + b.x * b.n) / (a.n + b.n);
+        a.y = (a.y * a.n + b.y * b.n) / (a.n + b.n);
+        a.n += b.n;
+        a.m = a.m.concat(b.m).sort(function (p, q) { return q.n - p.n; });
+        a.r = snR(a.n);
+        cs.splice(bj, 1);
+      }
+      cs.sort(function (p, q) { return q.n - p.n; });
+      SN.one = {};
+      SN.lay = cs.filter(function (c) {
+        if (c.n > 2) { return true; }
+        c.m.forEach(function (g) { Object.keys(g.us).forEach(function (k) { SN.one[k] = 1; }); });
+        return false;
+      });
+      SN.z = z;
+      return SN.lay;
+    }
+    // 円の名前：店のいちばん多い駅。「成増」と「地下鉄成増」のように、同じ名前の駅は1つに数える
+    function snName(c) {
+      var a = [];
+      c.m.forEach(function (g) { var k = g.k.replace(/^地下鉄/, ""); if (a.indexOf(k) === -1) { a.push(k); } });
+      return (a.length === 1 && c.m.length > 1 ? a[0] : c.m[0].k) + (a.length > 1 ? " ほか" + (a.length - 1) + "駅" : "");
+    }
+    function snTitle(c) {
+      return (c.m.length > 1 ? c.m.slice(0, 4).map(function (g) { return g.k; }).join("・") + (c.m.length > 4 ? "など" + c.m.length + "駅" : "") : c.m[0].k + "駅") + "のまわり " + c.n.toLocaleString("ja-JP") + "店（押すと、" +
+        (c.m.length > 1 ? "駅ごとに分かれます" : "1店ずつ出ます") + "）";
+    }
+    function snDraw(ctx, b, cs) {
+      var o = map.getPixelOrigin(), put = [], i, lms = drawn.filter(function (d) { return d[6]; }).map(function (d) { return d[6]; }), CL = cs.map(function (c) { return [c.x - o.x, c.y - o.y, c.r]; });
+      function free(q) {
+        var m, x, y;
+        for (m = 0; m < CL.length; m++) {
+          x = Math.max(q[0], Math.min(CL[m][0], q[2])) - CL[m][0];
+          y = Math.max(q[1], Math.min(CL[m][1], q[3])) - CL[m][1];
+          if (x * x + y * y < (CL[m][2] + 1) * (CL[m][2] + 1)) { return false; }
+        }
+        return !put.concat(lms).some(function (p) { return q[0] < p[2] && q[2] > p[0] && q[1] < p[3] && q[3] > p[1]; });
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      cs.forEach(function (c, m) {
+        var x = CL[m][0], y = CL[m][1], r = c.r, hot = SN.hot && c.m.some(function (g) { return g.k === SN.hot; });
+        if (x < b.min.x - 60 || x > b.max.x + 60 || y < b.min.y - 60 || y > b.max.y + 60) { return; }
+        ctx.beginPath(); ctx.arc(x, y, r + (hot ? 4.5 : 2), 0, 7); ctx.fillStyle = hot ? ink : "#fff"; ctx.fill();
+        if (hot) { ctx.beginPath(); ctx.arc(x, y, r + 2, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); }
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = SN_COL; ctx.fill();
+        ctx.font = "900 " + (r < 12.5 ? 11.5 : r < 16 ? 12.5 : r < 22 ? 14.5 : 16.5) + "px " + PIN_FONT;
+        ctx.fillStyle = "#fff";
+        ctx.fillText(c.n.toLocaleString("ja-JP"), x, y + 0.5);
+        drawn.push([null, x, y, r + 3, null, null, null, c]);
+      });
+      // 駅の名前：円の下・上・右・左のうち、ほかの円や名前に重ならない所に出す。空いた所がなければ出さない（カーソルを合わせると出る）
+      ctx.font = "800 12.5px " + PIN_FONT;
+      cs.forEach(function (c, m) {
+        var x = CL[m][0], y = CL[m][1], r = c.r, t = snName(c), w = ctx.measureText(t).width / 2 + 3, k, q, at;
+        if (x < b.min.x - 60 || x > b.max.x + 60 || y < b.min.y - 60 || y > b.max.y + 60) { return; }
+        at = [[x, y + r + 11], [x, y - r - 11], [x + r + w + 3, y], [x - r - w - 3, y]];
+        for (k = 0; k < at.length; k++) {
+          q = [at[k][0] - w, at[k][1] - 8, at[k][0] + w, at[k][1] + 8];
+          if (!free(q)) { continue; }
+          put.push(q);
+          c.q = [q[0] - x, q[1] - y, q[2] - x, q[3] - y];
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 4;
+          ctx.strokeText(t, at[k][0], at[k][1]);
+          ctx.fillStyle = ink;
+          ctx.fillText(t, at[k][0], at[k][1]);
+          drawn.push([null, at[k][0], at[k][1], 9, null, null, q, c]);
+          return;
+        }
+        c.q = null;
+      });
+      // 円の並びが変わったら、区の名前を円に重ならない所へずらす
+      i = map.getZoom() + "|" + cs.map(function (c) { return c.m[0].k + c.n + (c.q ? Math.round(c.q[0]) + "," + Math.round(c.q[1]) : ""); }).join(" ");
+      if (SN.sig !== i) { SN.sig = i; if (LM.ku) { setTimeout(LM.ku, 0); } }
+    }
+    // 押した駅の店が入る大きさまで近づく（駅から遠い店に引っぱられないように、近い方から9割の店で決める）
+    function snGo(c) {
+      var pts = [], pd = mapPad(), b, z, p;
+      c.m.forEach(function (g) {
+        g.its.map(function (it) { return [meters(g, it), it]; }).sort(function (p1, p2) { return p1[0] - p2[0]; }).slice(0, Math.max(1, Math.ceil(g.n * 0.9))).forEach(function (x) { pts.push([x[1].lat, x[1].lng]); });
+      });
+      b = L.latLngBounds(pts);
+      z = map.getBoundsZoom(b, false, L.point(pd.l + pd.r, pd.t + pd.b));
+      z = c.m.length > 1 ? Math.max(map.getZoom() + 1, z) : Math.max(SN_Z, Math.min(16.5, z));
+      p = b.getCenter();
+      viewPoint(p.lat, p.lng, z);
+    }
+
+    // ---- 2) 件数表 ----
+    // 集めた範囲が、区によって違う種類。表の「–」を「ない」と読み違えないように、表の下に書く
+    var KT_NOTE = { food: "板橋区の外は、おもに電源やWi-Fiがある店だけを載せています。", live: "美容・マッサージは板橋区だけ、銭湯・サウナはほぼ板橋区だけを載せています。", stay: "PC作業・自習は、板橋区とまわりの区・市だけを調べています。" };
+    var KT = { key: "", t0: 0, R: {}, all: null, sort: "", open: false, wait: false }, KT_N = 8;
+    // 表をたたんでいるときの行の数。画面の高さが足りないときは、下の一覧も見えるように減らす
+    function ktN() { var h = stage.clientHeight; return narrow() ? KT_N : h < 820 ? 5 : h < 960 ? 6 : KT_N; }
+    function ktOn() { var p = curPurp(); return !isHand() && !!p && !allOn() && !(S.ws.length || S.tag || S.hint) && p.kinds.length > 1; }
+    function ktFood() { return S.purp === "food"; }
+    // 行ごと・種類ごとの数。種類・駅・区の絞り込みは外して数える（条件の絞り込みは残す）
+    function ktCalc() {
+      var p = curPurp(), fd = ktFood(), ks = p.kinds, key = [p.key, S.presets.join(","), S.cond, items.length, TODAY].join("|"), keep = [S.area, S.town, S.sta], R = {}, all;
+      if (KT.key === key) { return; }
+      if (KT.key.split("|")[0] !== p.key) { KT.t0 = Date.now(); }
+      KT.key = key;
+      function row(k) { return { k: k, n: 0, c: ks.map(function () { return 0; }) }; }
+      all = row("");
+      S.area = S.town = S.sta = "";
+      items.forEach(function (it) {
+        if (!pass(it, false, false, true)) { return; }
+        var k = fd ? stName(it) : it.area, r = R[k] || (R[k] = row(k)), i;
+        r.n++; all.n++;
+        for (i = 0; i < ks.length; i++) { if (kindMatch(it, ks[i][0])) { r.c[i]++; all.c[i]++; } }
+      });
+      S.area = keep[0]; S.town = keep[1]; S.sta = keep[2];
+      // まだ読み込んでいない区は、合計だけを目次から出す
+      KT.wait = false;
+      if (X) {
+        X.files.forEach(function (f) {
+          var n = f[5] && f[5][p.key];
+          if (!n || LOADED[f[0]]) { return; }
+          KT.wait = true;
+          if (!fd && !S.presets.length && !S.cond) { R[f[1]] = { k: f[1], n: n, c: null }; all.n += n; }
+        });
+      }
+      KT.R = R;
+      KT.all = all;
+    }
+    // いま選んでいる行と種類。種類をいくつか隠しているとき・町や種類の中まで絞っているときは、同じ数の欄がないので、行だけを選んだ形にする（c＝null）
+    function ktSel() {
+      var c = kindSolo(curPurp());
+      return { r: ktFood() ? S.sta : S.area, c: S.town || S.kind || (ktFood() && S.area) || (S.off.length && !c) ? null : c };
+    }
+    function ktHTML() {
+      ktCalc();
+      var p = curPurp(), fd = ktFood(), ks = p.kinds, u = p.unit || "か所", sel = ktSel(), si = -1, NR0 = ktN(), L0, rest, L1, mx, h, w = fd ? "駅" : "区", rgb = p.color.replace("#", "").match(/../g).map(function (x) { return parseInt(x, 16); }).join(",");
+      ks.forEach(function (k, i) { if (k[0] === KT.sort) { si = i; } });
+      L0 = Object.keys(KT.R).map(function (k) { return KT.R[k]; });
+      // 数の少ない駅や、23区の外の小さな市町は「ほか」にまとめる
+      function keep(r) { return (r.k && r.k === sel.r) || (fd ? r.k && r.n >= 5 : /区$/.test(r.k) || r.n >= 30); }
+      rest = L0.filter(function (r) { return !keep(r); });
+      L0 = L0.filter(keep).sort(function (a, b) {
+        if (si >= 0) { return (b.c ? b.c[si] : -1) - (a.c ? a.c[si] : -1) || b.n - a.n; }
+        return (fd ? 0 : (b.k === "板橋区") - (a.k === "板橋区")) || b.n - a.n;
+      });
+      L1 = KT.open ? L0 : L0.slice(0, NR0);
+      if (!KT.open && sel.r && !L1.some(function (r) { return r.k === sel.r; })) { L1 = L1.slice(0, NR0 - 1).concat(L0.filter(function (r) { return r.k === sel.r; })); }
+      mx = ks.map(function (k, i) { return L0.reduce(function (m, r) { return r.c ? Math.max(m, r.c[i]) : m; }, 1); });
+      function name(k) { return fd ? k + "駅" : k; }
+      function cell(r, i) {
+        var n = i < 0 ? r.n : r.c ? r.c[i] : -1, on = sel.r === r.k && sel.c === (i < 0 ? "" : ks[i][0]) && (r.k || i >= 0), lb;
+        if (n < 0) { return '<td class="is-wait">…</td>'; }
+        if (!n) { return '<td class="is-0">–</td>'; }
+        lb = (r.k ? name(r.k) : "全部の" + w) + "の" + (i < 0 ? p.name : ks[i][1]) + " " + n.toLocaleString("ja-JP") + u;
+        return "<td" + (i < 0 ? ' class="is-n"' : "") + '><button type="button" data-sb="kt" data-r="' + esc(r.k) + '" data-c="' + (i < 0 ? "" : ks[i][0]) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(lb) + '" title="' + esc(lb) + '"' +
+          (i >= 0 && r.k ? ' style="--a:' + (0.04 + 0.5 * n / mx[i]).toFixed(2) + '"' : "") + ">" + n.toLocaleString("ja-JP") + "</button></td>";
+      }
+      function tr(r, cls) { return "<tr" + (cls || (r.k && r.k === sel.r) ? ' class="' + (cls || "is-sel") + '"' : "") + ' data-k="' + esc(r.k) + '"><th scope="row">' + (r.k ? esc(r.k) : "すべて") + "</th>" + cell(r, -1) + ks.map(function (k, i) { return cell(r, i); }).join("") + "</tr>"; }
+      function hd(k, i) {
+        var on = i === si;
+        return '<th scope="col" aria-sort="' + (on ? "descending" : "none") + '"' + (i >= 0 && !kindSolo(p) && S.off.indexOf(k[0]) !== -1 ? ' class="is-off"' : "") + '><button type="button" data-sb="ktsort" data-v="' + (i < 0 ? "" : k[0]) + '" title="' + esc((i < 0 ? "合計" : k[1]) + "の多い順に並べる") + '">' +
+          (i < 0 ? "合計" : '<span class="c-kt-v">' + esc(k[1]).replace(/・/g, "・<wbr>") + "</span>" + kindIc(k[0])) + "</button></th>";
+      }
+      h = '<div class="c-kt-h"><p class="c-sb-h">' + w + "と種類で見る" + '</p><p class="c-kt-s">' + (KT.wait ? (Date.now() - KT.t0 < 15000 ? "読み込んでいます…" : "読み込めていない区があります。ページを開き直すと出ることがあります") : fd ? "数を押すと、押した店だけが出ます。地図の円も駅ごとの数です" : "数を押すと、押した場所だけが地図と一覧に出ます") + "</p></div>" +
+        '<table class="c-kt" style="--rgb:' + rgb + '"><caption class="c-vh">' + (fd ? "いちばん近い駅" : "区") + "と種類ごとの" + (u === "店" ? "店" : "場所") + "の数。色が濃いほど、同じ種類の中で多い" + w + '</caption><thead><tr><td></td>' +
+        hd(null, -1) + ks.map(hd).join("") + "</tr></thead><tbody>" + tr(KT.all, "is-all") + L1.map(function (r) { return tr(r); }).join("");
+      if (KT.open && rest.length) {
+        h += '<tr class="is-rest"><th scope="row">ほか' + rest.length + (fd ? "駅" : "か所") + "</th><td>" + rest.reduce(function (s, r) { return s + r.n; }, 0).toLocaleString("ja-JP") + "</td>" +
+          ks.map(function (k, i) { var n = rest.reduce(function (s, r) { return s + (r.c ? r.c[i] : 0); }, 0); return "<td>" + (n || "–") + "</td>"; }).join("") + "</tr>";
+      }
+      h += "</tbody></table>";
+      if (L0.length > NR0) { h += '<button type="button" class="c-kt-m" data-sb="ktmore" aria-expanded="' + (KT.open ? "true" : "false") + '">' + (KT.open ? "表をたたむ" : "残り" + (L0.length - NR0) + (fd ? "駅" : "区・市") + "も出す") + icon("chevron") + "</button>"; }
+      if (KT_NOTE[p.key]) { h += '<p class="c-kt-s is-note">' + KT_NOTE[p.key] + "</p>"; }
+      return h;
+    }
+    function ktPaint() {
+      var on = ktOn(), h, f, t;
+      sbKt.hidden = !on;
+      if (!on) { sbKt.innerHTML = ""; KT.html = ""; return; }
+      h = ktHTML();
+      if (h === KT.html && sbKt.firstChild) { return; }
+      KT.html = h;
+      f = document.activeElement && sbKt.contains(document.activeElement) ? document.activeElement : null;
+      t = f ? "[data-sb=\"" + f.getAttribute("data-sb") + "\"]" + ["data-r", "data-c", "data-v"].map(function (a) { return f.hasAttribute(a) ? "[" + a + '="' + f.getAttribute(a) + '"]' : ""; }).join("") : "";
+      sbKt.innerHTML = h;
+      if (t) { f = $(t, sbKt); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }
+    }
+    // 数を押したとき：押した駅（区）と種類だけにする。同じ数をもう一度押すと、全部に戻す
+    function ktGo(r, c) {
+      var p = curPurp(), fd = ktFood(), sel = ktSel(), n;
+      if (!p) { return; }
+      if (sel.r === r && sel.c === c) { r = ""; c = ""; }
+      S.kind = ""; S.hint = null; S.tag = ""; S.town = "";
+      S.off = c ? p.kinds.map(function (k) { return k[0]; }).filter(function (k) { return k !== c; }) : [];
+      if (fd) { S.sta = r; } else { S.area = r; }
+      if (S.panel && S.panel.type !== "item") { closePanel(); }
+      DK.lim = 0;
+      function go() {
+        if (r || c) { apply(true); } else { apply(false); if (!startView()) { fitTo(visible().filter(function (it) { return it.pin; })); } }
+        n = countVis();
+        toast(r || c ? (r ? (fd ? r + "駅" : r) + "の" : "") + (c ? "「" + kindName(c) + "」" : p.name) + n.toLocaleString("ja-JP") + unitWord() + "だけを出しています" : "全部の" + p.name + "を出しています");
+      }
+      if (!fd && r) { ensureArea(r, go); } else { go(); }
+    }
+
+    // ---- 3) 一覧 ----
+    // 見た場所：詳しい画面を開いた場所を、この端末にだけ残す（新しい順に300か所まで）。PC版の一覧とピンに印を付ける
+    KEY.seen = "itbx-m-seen-v1";
+    var SEEN = {}, DK = { lim: 0, wide: false, ret: null, sig: "" }, DK_N = 30;
+    (function () { var a = store.get(KEY.seen, []); if (Array.isArray(a)) { a.forEach(function (id) { if (typeof id === "string") { SEEN[idNow(id)] = 1; } }); } })();
+    function seenAdd(id) {
+      var a = store.get(KEY.seen, []);
+      SEEN[id] = 1;
+      a = (Array.isArray(a) ? a : []).filter(function (x) { return x !== id; });
+      a.unshift(id);
+      store.set(KEY.seen, a.slice(0, 300));
+    }
+    function seenClear() { SEEN = {}; store.set(KEY.seen, []); if (pinLayer) { pinLayer.redraw(); } sbBuild(); }
+    // 最寄り駅：[駅の名前, 徒歩○分, 並べ替えに使う距離]。公式の案内に最寄駅があれば、案内の方を出す
+    function dkSt(it) {
+      if (it._ds) { return it._ds; }
+      var t = sbStation(it), m = /^(.+)駅 (.+)$/.exec(t), n = m ? /^徒歩(\d+)分$/.exec(m[2]) : null;
+      return (it._ds = m ? [m[1], m[2], n ? +n[1] * 80 : it.st ? it.st[1] : 1e8] : ["", "", 1e9]);
+    }
+    var DK_SORT = [["rec", "おすすめ順"], ["near", "近い順"], ["st", "駅から近い順"], ["open", "開いている順"], ["kind", "種類の順"], ["name", "名前の順"]];
+    // いまの様子：[並べる順, 短い言葉, 開いているか]
+    function dkNow(it, J, K, j) {
+      var x, t;
+      if (isFd(it) && !it.oh) { return [3, "", 0]; }
+      x = nowOf(it, J, K[it.id] ? K[it.id].cl : null, j);
+      t = x[1] ? (x[1] >= 1440 ? "翌" : "") + nrHM(x[1]) : "";
+      if (x[0] === "now") { return [0, (newYear() ? "ふだんなら" : "") + (t ? t + "まで" : "開いている"), 1]; }
+      if (x[0] === "soon") { return [1, t + "から", 0]; }
+      if (x[0] === "any" || x[0] === "open") { return [2, x[0] === "any" ? "いつでも" : "今日は開く日", 0]; }
+      if (x[0] === "maybe") { return [4, "休みかも", 0]; }
+      if (x[0] === "done") { return [5, "今日は終わり", 0]; }
+      if (x[0] === "shut") { return [6, "今日は休み", 0]; }
+      return [3, "", 0];
+    }
+    function dkSort(list, by) {
+      var nk = function (it) { return it._nk || (it._nk = it.name.replace(/^[【】「」『』（）()＃#＆&★☆◯〇●・*\s-]+/, "")); }, nm = function (a, b) { return nk(a).localeCompare(nk(b), "ja"); }, sd = function (a, b) { return a._sd - b._sd; }, w = function (it) { return dkSt(it)[2]; };
+      if (by === "near") { list.sort(sd); }
+      else if (by === "st") { list.sort(function (a, b) { return w(a) - w(b) || sd(a, b); }); }
+      else if (by === "stn") { list.sort(function (a, b) { return dkSt(a)[0].localeCompare(dkSt(b)[0], "ja") || w(a) - w(b); }); }
+      else if (by === "name") { list.sort(nm); }
+      else if (by === "kind") { list.sort(function (a, b) { return sbKind(a).localeCompare(sbKind(b), "ja") || sd(a, b); }); }
+      else if (by === "open") { list.sort(function (a, b) { return a._nw[0] - b._nw[0] || tierOf(a) - tierOf(b) || sd(a, b); }); }
+      else { list.sort(function (a, b) { return tierOf(a) - tierOf(b) || sd(a, b); }); }
+    }
+    function dkTags(it, ck) {
+      return (ck || []).filter(function (k) { return PRESET[k] && S.presets.indexOf(k) === -1 && PRESET[k].test(it); });
+    }
+    function dkRow(it, ck) {
+      var st = dkSt(it), tg = dkTags(it, ck), nw = it._nw;
+      return '<li><button type="button" class="c-sb-row c-dk-r' + (SEEN[it.id] ? " is-seen" : "") + '" data-act="select" data-id="' + esc(it.id) + '"><span class="c-sb-ic">' + sbIcon(it) + "</span>" +
+        '<span class="c-sb-tx"><span class="c-sb-name">' + (it.pk ? icon("star", "c-sb-star") : "") + esc(it.name) + "</span>" +
+        '<span class="c-dk-m">' + (SEEN[it.id] ? '<span class="c-dk-seen">見た</span>' : "") + '<span class="c-dk-k">' + esc(sbKind(it)) + "</span>" + statusHTML(it) + (nw && nw[1] ? '<span class="c-dk-nw' + (nw[2] ? " is-on" : "") + '">' + esc(nw[1]) + "</span>" : "") +
+        tg.map(function (k) { return '<span class="c-dk-i" title="' + esc(PRESET[k].label) + '">' + icon(PRESET[k].icon) + '<span class="c-vh">' + esc(PRESET[k].label) + "</span></span>"; }).join("") + "</span></span>" +
+        (st[0] ? '<span class="c-dk-st"><b>' + esc(st[0]) + "</b>" + esc(st[1]) + "</span>" : "") + sbPhoto(it) + "</button></li>";
+    }
+    var DK_COL = [["name", "名前"], ["kind", "種類"], ["stn", "最寄り駅"], ["st", "徒歩"], ["open", "いまの様子"]];
+    function dkTable(list, ck) {
+      var fd = ktFood();
+      return '<table class="c-dt"><thead><tr>' + DK_COL.map(function (c) {
+        var on = SB.sort === c[0];
+        return '<th scope="col" aria-sort="' + (on ? "ascending" : "none") + '"><button type="button" data-sb="sort" data-v="' + (on ? "rec" : c[0]) + '" title="' + (on ? "おすすめ順に戻す" : c[1] + "で並べ替える") + '">' + c[1] + icon("chevron") + "</button></th>";
+      }).join("") + "<th scope=\"col\">" + (fd ? "条件" : "料金") + "</th></tr></thead><tbody>" + list.map(function (it) {
+        var nw = it._nw, fee = fd ? "" : specTx(it, /^料金/).trim();
+        return '<tr data-act="select" data-id="' + esc(it.id) + '"' + (SEEN[it.id] ? ' class="is-seen"' : "") + '><td class="is-nm"><button type="button" data-act="select" data-id="' + esc(it.id) + '"><span class="c-sb-ic">' + sbIcon(it) + "</span><span>" + esc(it.name) + "</span></button>" +
+          (SEEN[it.id] ? '<span class="c-dk-seen">見た</span>' : "") + "</td><td>" + esc(sbKind(it)) + "</td><td>" + esc(dkSt(it)[0]) + '</td><td class="is-num">' + esc(dkSt(it)[1].replace("徒歩", "")) + "</td><td" + (nw && nw[2] ? ' class="is-on"' : "") + ">" + (nw ? esc(nw[1]) : "") +
+          "</td><td>" + (fd ? dkTags(it, ck).map(function (k) { return '<span class="c-dk-t">' + icon(PRESET[k].icon) + esc(PRESET[k].label) + "</span>"; }).join("") : '<span class="c-dk-fee" title="' + esc(fee) + '">' + esc(fee) + "</span>") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    }
+    // PC版の一覧。t＝見出し、small＝拡大すると出る小さな場所の数
+    function dkList(list, t, small, ck) {
+      var n = list.length, j = osuDate(), J = dayAt(Date.now()), K = OS.d === 2 ? nrKnow(j) : {}, sig = [S.purp, S.off.join(","), S.kind, S.cond, S.presets.join(","), S.area, S.town, S.sta, S.q, S.hint, S.tag].join("|"), max, seen, h, by = SB.sort;
+      if (DK.sig !== sig) { DK.sig = sig; DK.lim = 0; }
+      max = DK_N + DK.lim;
+      if (by === "open") { list.forEach(function (it) { it._nw = dkNow(it, J, K, j); }); }
+      dkSort(list, by);
+      if (by !== "open") { list.slice(0, max).forEach(function (it) { it._nw = dkNow(it, J, K, j); }); }
+      seen = list.filter(function (it) { return SEEN[it.id]; }).length;
+      h = '<div class="c-sb-lh"><p class="c-sb-h">' + t + '<span class="c-sb-n"><b>' + n.toLocaleString("ja-JP") + "</b>" + esc(unitWord()) + "</span></p>" +
+        '<label class="c-dk-s"><span class="c-vh">並び順</span><select class="c-dk-sel">' + DK_SORT.concat(by === "stn" ? [["stn", "駅の名前の順"]] : []).map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === by ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" + icon("chevron") + "</label>" +
+        '<button type="button" class="c-dk-w" data-sb="wide" aria-pressed="' + (DK.wide ? "true" : "false") + '">' + (DK.wide ? "元の幅に戻す" : "表で見る") + "</button></div>";
+      if (seen) { h += '<p class="c-sb-from">見た' + (unitWord() === "店" ? "店" : "場所") + seen + "・まだ見ていない" + (unitWord() === "店" ? "店" : "場所") + (n - seen).toLocaleString("ja-JP") + '<button type="button" class="c-dk-x" data-sb="seenx">見た印を消す</button></p>'; }
+      if (by === "near" && n) { h += '<p class="c-sb-from">' + (pos ? "現在地" : "地図の中心") + "から近い順（直線距離）</p>"; }
+      if (by === "open" && n) { h += '<p class="c-sb-from">時間がわかる' + (unitWord() === "店" ? "店" : "場所") + "だけ、いまの様子を出しています。行く前に確かめてください</p>"; }
+      h += DK.wide && !narrow() ? dkTable(list.slice(0, max), ck) : '<ul class="c-sb-rows">' + list.slice(0, max).map(function (it) { return dkRow(it, ck); }).join("") + "</ul>";
+      if (n > max) { h += '<button type="button" class="c-btn c-hd-mr" data-sb="dkmore">あと' + (n - max).toLocaleString("ja-JP") + esc(unitWord()) + "のうち、次の" + Math.min(50, n - max) + esc(unitWord()) + "を出す</button>"; }
+      if (small) { h += '<p class="c-sb-more">拡大すると、小さな場所' + small + "件も出ます。</p>"; }
+      return h;
+    }
+    // パネルの幅を変えても、地図の見えている部分の真ん中が変わらないようにする
+    function dkWide(on) {
+      var c = map ? hdMid() : null, z = map ? map.getZoom() : 0;
+      DK.wide = !!on;
+      stage.classList.toggle("is-pcwide", DK.wide);
+      if (c) { map.setView(map.getCenter(), z, { animate: false }); viewPoint(c.lat, c.lng, z); }
+      sideFit();
+      sbBuild();
+    }
+
     var hdX = document.createElement("div");
     hdX.className = "c-hd-x";
     hdX.hidden = true;
@@ -9251,6 +9631,7 @@
     function hdMove() {
       var pd;
       if (HD.ret) { HD.ret.mv = true; }
+      if (DK.ret) { DK.ret.mv = true; }
       if (!HD.on) { return; }
       HD.mv = true;
       if (!sheet.hidden || !hdX.hidden) { return; }
@@ -9333,6 +9714,8 @@
       var h = isHand();
       root.classList.toggle("is-hand", h);
       root.classList.toggle("is-desk", !h);
+      sbOrder();
+      if (h) { DK.wide = false; stage.classList.remove("is-pcwide"); }
       $$("button", dvBox).forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-v") === "hand") === h ? "true" : "false"); });
       // 右上のボタン：スマホ・タブレット版は「もっと」の中へ、PC版は元の列へ
       if (moreBtn.parentNode !== side) { side.appendChild(moreBtn); side.appendChild(moreBox); }
@@ -9473,18 +9856,47 @@
       if (id) { pinClass(id, "is-hot", true); }
     }
     pbase.addEventListener("mouseover", function (e) {
-      var r = e.target.closest ? e.target.closest(".c-sb-row") : null;
+      var r = e.target.closest ? e.target.closest(".c-sb-row, .c-dt tr[data-id]") : null;
       sbHotSet(r ? r.getAttribute("data-id") : null);
     });
     pbase.addEventListener("mouseleave", function () { sbHotSet(null); });
+    // 件数表の駅にカーソルを合わせると、地図の同じ駅の円を目立たせる
+    sbKt.addEventListener("mouseover", function (e) {
+      var r = e.target.closest ? e.target.closest("tr[data-k]") : null, k = r && ktFood() ? r.getAttribute("data-k") : "";
+      if (SN.hot !== k) { SN.hot = k; if (pinLayer) { pinLayer.redraw(); } }
+    });
+    sbKt.addEventListener("mouseleave", function () { if (SN.hot) { SN.hot = ""; if (pinLayer) { pinLayer.redraw(); } } });
+    pbase.addEventListener("change", function (e) {
+      if (!e.target.classList || !e.target.classList.contains("c-dk-sel")) { return; }
+      SB.sort = e.target.value;
+      store.set(KEY.sort, SB.sort);
+      sbBuild();
+      var q = $(".c-dk-sel", sbList);
+      if (q) { try { q.focus({ preventScroll: true }); } catch (e2) {} }
+    });
     pbase.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-sb]") : null;
       if (!b || !pbase.contains(b)) { return; }
       var a = b.getAttribute("data-sb");
       if (a === "sort") {
-        SB.sort = b.getAttribute("data-v") === "near" ? "near" : "rec";
+        SB.sort = b.getAttribute("data-v") || "rec";
         store.set(KEY.sort, SB.sort);
         sbBuild();
+      } else if (a === "kt") {
+        ktGo(b.getAttribute("data-r"), b.getAttribute("data-c"));
+      } else if (a === "ktsort") {
+        KT.sort = b.getAttribute("data-v");
+        ktPaint();
+      } else if (a === "ktmore") {
+        KT.open = !KT.open;
+        ktPaint();
+      } else if (a === "wide") {
+        dkWide(!DK.wide);
+      } else if (a === "dkmore") {
+        DK.lim += 50;
+        sbBuild();
+      } else if (a === "seenx") {
+        seenClear();
       } else if (a === "osgo") {
         osuGo(b.getAttribute("data-id"));
       } else if (a === "osmore") {

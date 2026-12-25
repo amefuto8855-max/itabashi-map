@@ -1048,7 +1048,7 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 /* 案内の吹き出しは、1つずつ */
 #itbM.is-hand .c-stage:not(.is-tip-loc) .c-fab .c-locask{visibility:hidden}
 #itbM.is-hand .c-stage:not(.is-tip-ia) .c-iapp{visibility:hidden}
-#itbM.is-hand .c-stage.is-more .c-iapp,#itbM.is-hand .c-stage.is-more .c-fab .c-locask,#itbM.is-hand.is-toast .c-iapp,#itbM.is-hand.is-toast .c-fab .c-locask{visibility:hidden}
+#itbM.is-hand .c-stage.is-more .c-iapp,#itbM.is-hand .c-stage.is-more .c-fab .c-locask,#itbM.is-toast .c-hintpop,#itbM.is-hand.is-toast .c-iapp,#itbM.is-hand.is-toast .c-fab .c-locask{visibility:hidden}
 #itbM .c-drawer .c-devsw{margin-top:8px}
 @container (min-width: 760px){
   #itbM .c-sb-hd{padding-top:10px}
@@ -1057,3 +1057,87 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
   #itbM .c-morebox{right:62px}
 }
 @media print{#itbM .c-hd-x,#itbM .c-morebox{display:none}}
+
+/* ==== PC版（.is-desk）：件数表・並べ替えできる一覧 ==== */
+@container (min-width: 760px){
+  #itbM.is-desk.is-app .c-stage.is-pcwide{--pw:min(880px,66%)}
+}
+@container (min-width: 1200px){
+  #itbM.is-desk.is-app .c-stage{--pw:448px}
+  #itbM.is-desk.is-app .c-stage.is-pcwide{--pw:min(900px,64%)}
+}
+#itbM.is-desk .c-toast{--pw-px:448px}
+#itbM .c-sb-kt{margin:12px 0 0}
+#itbM .c-sb-kt[hidden]{display:none}
+#itbM .c-kt-h{margin:0 0 2px}
+#itbM .c-kt-h .c-sb-h{margin:0}
+#itbM .c-kt-s{margin:0;font-size:calc(12px*var(--tz,1));line-height:1.5;color:var(--ink2)}
+#itbM .c-kt-s.is-note{margin:6px 0 0}
+#itbM .c-kt{width:calc(100% + 4px);margin:0 -2px;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:calc(13px*var(--tz,1));line-height:1.2;font-variant-numeric:tabular-nums}
+#itbM .c-kt td,#itbM .c-kt th{padding:0;border:0;background:none;text-align:center;font-weight:500}
+#itbM .c-kt thead td{width:calc(88px*var(--tz,1))}
+#itbM .c-kt thead th:nth-child(2){width:calc(48px*var(--tz,1))}
+#itbM .c-kt thead th{vertical-align:bottom}
+#itbM .c-kt thead button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-height:calc(48px*var(--tz,1));padding:4px 0 11px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#itbM .c-kt thead button::after{content:"";position:absolute;bottom:3px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:transparent;border-bottom:0}
+#itbM .c-kt thead button:hover::after{border-top-color:#a9b6af}
+#itbM .c-kt thead th[aria-sort="descending"] button::after{border-top-color:var(--forest)}
+#itbM .c-kt thead th.is-off{opacity:.45}
+#itbM .c-kt thead button:hover{background:var(--panel)}
+#itbM .c-kt-v{max-height:calc(90px*var(--tz,1));writing-mode:vertical-rl;text-align:left;word-break:keep-all;overflow-wrap:normal;font-size:calc(12px*var(--tz,1));line-height:1.25}
+#itbM .c-kt thead svg{width:20px;height:20px;flex:none}
+#itbM .c-kt tbody th{overflow:hidden;vertical-align:middle;text-align:left;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+#itbM .c-kt td button{display:block;width:100%;height:calc(26px*var(--tz,1));padding:0;border:0;border-radius:5px;background:rgba(var(--rgb),var(--a,0));color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#itbM .c-kt td.is-n button,#itbM .c-kt .is-all td button{font-weight:900}
+#itbM .c-kt .is-all td button{background:var(--panel);font-size:calc(12.5px*var(--tz,1));letter-spacing:-.01em}
+#itbM .c-kt td button:hover{box-shadow:inset 0 0 0 2px rgb(var(--rgb))}
+#itbM .c-kt td button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#itbM .c-kt tbody tr:hover th{color:rgb(var(--rgb))}
+#itbM .c-kt tr.is-sel th{color:rgb(var(--rgb));text-decoration:underline;text-underline-offset:3px}
+#itbM .c-kt td.is-0,#itbM .c-kt td.is-wait{color:#6d7a73}
+#itbM .c-kt .is-rest th,#itbM .c-kt .is-rest td{height:calc(26px*var(--tz,1));color:var(--ink2)}
+#itbM .c-kt-m{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:36px;margin:4px 0 0;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:calc(13px*var(--tz,1));font-weight:800;cursor:pointer}
+#itbM .c-kt-m:hover{background:var(--fwash)}
+#itbM .c-kt-m svg{width:15px;height:15px;transform:rotate(90deg)}
+#itbM .c-kt-m[aria-expanded="true"] svg{transform:rotate(-90deg)}
+#itbM.is-desk .c-sb-list .c-sb-lh{flex-wrap:wrap;justify-content:flex-start}
+#itbM.is-desk .c-sb-list .c-sb-lh .c-sb-h{flex:1 1 auto}
+#itbM .c-dk-s{position:relative;display:inline-flex;align-items:center;flex:none;border-radius:999px;background:var(--panel)}
+#itbM .c-dk-s select{min-height:34px;padding:0 28px 0 13px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:calc(12.5px*var(--tz,1));font-weight:700;-webkit-appearance:none;appearance:none;cursor:pointer}
+#itbM .c-dk-s svg{position:absolute;right:9px;width:13px;height:13px;transform:rotate(90deg);pointer-events:none}
+#itbM .c-dk-w{min-height:34px;padding:0 13px;flex:none;border:0;border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:calc(12.5px*var(--tz,1));font-weight:700;cursor:pointer}
+#itbM .c-dk-w:hover,#itbM .c-dk-s:hover{background:var(--fwash)}
+#itbM .c-dk-x{margin:0 0 0 8px;padding:0 4px;border:0;background:none;color:var(--ink2);font:inherit;text-decoration:underline;cursor:pointer}
+#itbM .c-dk-r{min-height:50px;padding:5px 4px}
+#itbM .c-dk-r .c-sb-ic{flex-basis:30px;width:30px;height:30px}
+#itbM .c-dk-r .c-sb-ic svg.c-fic{width:28px;height:28px}
+#itbM .c-dk-m{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;font-size:calc(12.5px*var(--tz,1));line-height:1.45;color:var(--ink2)}
+#itbM .c-dk-nw{font-weight:700}
+#itbM .c-dk-nw.is-on,#itbM .c-dt td.is-on{color:var(--forest2);font-weight:800}
+#itbM .c-dk-i{display:inline-flex;color:var(--forest)}
+#itbM .c-dk-i svg{width:15px;height:15px}
+#itbM .c-dk-st{flex:none;max-width:112px;font-size:calc(12px*var(--tz,1));line-height:1.4;text-align:right;color:var(--ink2)}
+#itbM .c-dk-st b{display:block;overflow:hidden;font-weight:700;color:var(--ink);text-overflow:ellipsis;white-space:nowrap}
+#itbM .c-dk-seen{flex:none;padding:0 6px;border-radius:999px;background:var(--panel);color:var(--ink2);font-size:calc(11px*var(--tz,1));font-weight:700;line-height:1.55}
+#itbM .c-dk-r.is-seen .c-sb-name,#itbM .c-dt .is-seen .is-nm button{color:var(--ink2)}
+#itbM .c-dt{width:100%;margin:6px 0 0;border-collapse:collapse;font-size:calc(13px*var(--tz,1));line-height:1.35}
+#itbM .c-dt th,#itbM .c-dt td{padding:0 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;vertical-align:middle}
+#itbM .c-dt th{position:sticky;top:0;z-index:1;padding:0 8px;background:var(--bg);font-size:calc(12.5px*var(--tz,1));font-weight:800;white-space:nowrap}
+#itbM .c-dt th button{display:inline-flex;align-items:center;gap:3px;min-height:36px;margin:0 -8px;padding:0 8px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+#itbM .c-dt th button:hover{background:var(--panel)}
+#itbM .c-dt th svg{width:11px;height:11px;opacity:.28;transform:rotate(90deg)}
+#itbM .c-dt th[aria-sort="ascending"] svg{opacity:1}
+#itbM .c-dt th[aria-sort="ascending"]{color:var(--forest2)}
+#itbM .c-dt tbody tr{cursor:pointer}
+#itbM .c-dt tbody tr:hover td{background:var(--panel)}
+#itbM .c-dt td{height:calc(38px*var(--tz,1))}
+#itbM .c-dt .is-nm{white-space:nowrap}
+#itbM .c-dt .is-nm button{display:inline-flex;align-items:center;gap:8px;max-width:270px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(14px*var(--tz,1));font-weight:800;text-align:left;cursor:pointer;vertical-align:middle}
+#itbM .c-dt .is-nm button>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#itbM .c-dt .is-nm .c-sb-ic{flex:0 0 24px;width:24px;height:24px}
+#itbM .c-dt .is-nm .c-sb-ic svg.c-fic{width:24px;height:24px}
+#itbM .c-dt .is-nm .c-dk-seen{margin-left:6px}
+#itbM .c-dt .is-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#itbM .c-dk-t{display:inline-flex;align-items:center;gap:3px;margin:0 8px 0 0;font-size:calc(12px*var(--tz,1));white-space:nowrap}
+#itbM .c-dk-t svg{width:14px;height:14px;color:var(--forest)}
+#itbM .c-dk-fee{display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
