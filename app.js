@@ -45,7 +45,8 @@
     pinsOn: sget('pins', true) !== false, selPin: -1, selK: -1, parksOn: sget('parks', true) !== false, selPark: -1, black: false,
     memos: [], memoMode: false, memoDlg: null,
     roadsOn: sget('roads', true) !== false, luOn: sget('luon', true) !== false, voiceAt: Math.max(10, Math.min(300, Math.round(+sget('voiceat', 30) / 10) * 10 || 30)), rtMode: ({ auto: 1, right: 1, zig: 1 })[sget('rtmode2', 'auto')] ? sget('rtmode2', 'auto') : 'auto',
-    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, pastSay: sget('pastsay', true) !== false, walk: [], lastGesture: 0
+    hand: false, rt: false, rtKinds: false, rtCfg: sget('rtcfg', null), rtWantHere: false, rtApp: sget('rtapp', 'deliver') === 'direct' ? 'direct' : 'deliver', nav: null, voice: sget('voice', true) !== false, pastSay: sget('pastsay', true) !== false,
+    blackAuto: sget('blackauto', true) !== false, blackSec: Math.max(5, Math.min(600, Math.round(+sget('blacksec', 30)) || 30)), walk: [], lastGesture: 0
   };
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
@@ -164,6 +165,7 @@
     unfull: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    moon: '<svg viewBox="0 0 24 24"><path d="M19.8 14.4A8.2 8.2 0 0 1 9.6 4.2a8.2 8.2 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     hand: '<svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-4.4L15.7 5a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.9 18.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 7.1l3.3 3.3" stroke="currentColor" stroke-width="2"/></svg>'
   };
@@ -188,7 +190,7 @@
     '#itabashi-map .izm-side{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:6px}',
     '#itabashi-map .izm-side button{width:46px;height:44px;border-radius:11px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}',
     '#itabashi-map .izm-side button.izm-lay{height:50px;flex-direction:column;gap:2px;font-size:10.5px;font-weight:700}',
-    '#itabashi-map .izm-side button.izm-on{background:rgba(77,163,255,.24);border-color:rgba(77,163,255,.75);color:#dcedff}',
+    '#itabashi-map .izm-side button.izm-on{background:rgba(31,56,89,.92);border-color:rgba(77,163,255,.75);color:#dcedff}',
     '#itabashi-map .izm-legend{position:absolute;left:10px;bottom:78px;z-index:3;width:170px;padding:6px 10px 7px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:11px;pointer-events:none}',
     '#itabashi-map .izm-lg-bar{height:8px;margin:4px 0 3px;border-radius:4px;background:linear-gradient(90deg,hsl(240,95%,52%),hsl(180,95%,52%),hsl(120,95%,52%),hsl(60,95%,52%),hsl(0,95%,52%))}',
     '#itabashi-map .izm-lg-n{position:relative;height:14px;color:var(--sub);font-variant-numeric:tabular-nums}',
@@ -232,6 +234,13 @@
     '#itabashi-map.izm-fs .izm-toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
     '#itabashi-map.izm-fs.izm-sheet-open .izm-toast{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px))}',
     '#itabashi-map.izm-fs .izm-sheet-body{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}',
+    '#itabashi-map .izm-bk{position:absolute;right:64px;z-index:5;padding:6px 8px 10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;font-weight:700;white-space:nowrap}',
+    '#itabashi-map.izm-fs .izm-bk{right:calc(64px + env(safe-area-inset-right,0px))}',
+    '#itabashi-map .izm-bk-r{display:flex;align-items:center;gap:6px}',
+    '#itabashi-map .izm-bk .izm-x{width:34px;height:34px;margin-left:auto;display:flex;align-items:center;justify-content:center;border-radius:9px}',
+    '#itabashi-map .izm-bk .izm-btn{height:42px;min-width:46px;padding:0;font-size:20px}',
+    '#itabashi-map .izm-bk .izm-btn[data-act=bkoff]{min-width:54px;margin:0 4px 0 6px;font-size:14px}',
+    '#itabashi-map .izm-bk-v{min-width:78px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}',
     '#itabashi-map .izm-pick{position:absolute;left:0;top:0;z-index:6;display:flex;flex-direction:column;gap:5px;padding:5px;border-radius:12px;background:rgba(10,14,24,.96);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px;white-space:nowrap}',
     '#itabashi-map .izm-pick-r{display:flex;align-items:center;gap:6px}',
     '#itabashi-map .izm-pick-r .izm-pick-t{flex:1 1 auto;padding-left:6px}',
@@ -315,9 +324,10 @@
     '#itabashi-map .izm-addrow{margin-top:8px}',
     '#itabashi-map .izm-nv-more{margin-top:6px;gap:6px}',
     '#itabashi-map .izm-rt .izm-nv-more .izm-btn{flex:none;height:32px;padding:0 10px}',
-    '#itabashi-map .izm-nv-va{align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--mut)}',
+    '#itabashi-map .izm-nv-va{align-items:center;gap:8px;flex-wrap:nowrap;margin-top:8px;font-size:12.5px;color:var(--mut)}',
     '#itabashi-map .izm-rt .izm-nv-va .izm-btn{flex:none;width:40px;height:32px;padding:0;font-size:18px;font-weight:700}',
-    '#itabashi-map .izm-nv-vat{min-width:118px;text-align:center;color:var(--tx);font-size:14px}',
+    '#itabashi-map .izm-nv-va span{flex:none}',
+    '#itabashi-map .izm-nv-vat{flex:0 1 118px;min-width:0;white-space:nowrap;text-align:center;color:var(--tx);font-size:14px}',
     '#itabashi-map .izm-addrow .izm-btn{width:100%;height:42px;gap:7px;font-size:13.5px}',
     '#itabashi-map .izm-addrow svg{width:19px;height:19px}',
     '#itabashi-map .izm-hand-row{align-items:center;gap:6px}',
@@ -341,7 +351,11 @@
     '<button type="button" class="izm-lay" data-act="lu" aria-label="住居（青）と住居ではない所（赤）の表示切替">' + ICON.house + '<span>住居</span></button>' +
     '<button type="button" class="izm-lay" data-act="parks" aria-label="公園のピンの表示切替">' + ICON.park + '<span>公園</span></button>' +
     '<button type="button" class="izm-lay" data-act="route" aria-label="配るルート">' + ICON.route + '<span>ルート</span></button>' +
-    '<button type="button" data-act="zin" aria-label="拡大">' + ICON.plus + '</button><button type="button" data-act="zout" aria-label="縮小">' + ICON.minus + '</button></div>' +
+    '<button type="button" data-act="zin" aria-label="拡大">' + ICON.plus + '</button><button type="button" data-act="zout" aria-label="縮小">' + ICON.minus + '</button>' +
+    '<button type="button" class="izm-lay" data-act="bk" aria-label="自動で黒い画面にするまでの秒数">' + ICON.moon + '<span></span></button></div>' +
+    '<div class="izm-bk" hidden><div class="izm-bk-r"><span>さわらないと黒い画面</span><button type="button" class="izm-x" data-act="bkclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
+    '<div class="izm-bk-r"><button type="button" class="izm-btn" data-act="bkm" aria-label="短くする">−</button><b class="izm-bk-v"></b>' +
+    '<button type="button" class="izm-btn" data-act="bkp" aria-label="長くする">＋</button><button type="button" class="izm-btn" data-act="bkoff">なし</button></div></div>' +
     '<div class="izm-banner" hidden></div>' +
     '<div class="izm-rt" hidden></div>' +
     '<div class="izm-bar">' +
@@ -1542,6 +1556,7 @@
     elOsmT.textContent = osm.join('・');
     elPlt.hidden = !S.luOn && !(S.pinsOn && APTN && S.view.s >= 0.5);
     elLegend.hidden = !S.pinsOn || !PINS.length;
+    blackShow();
     q('.izm-lg-k').hidden = !KPINS.length;
     q('.izm-lg-a').hidden = !APTN;
     q('.izm-badge').hidden = !G || Math.sqrt(S.corr.dx * S.corr.dx + S.corr.dy * S.corr.dy) / unitsPerMeter() < 0.5;
@@ -1810,11 +1825,56 @@
   /* ---------- 記録中の黒い画面: 記録中に地図の何もない所をタップすると、画面全体を黒で覆う（もう一度タップで戻す）。
      画面は点いたまま（記録と音声の案内は続く）で、地図は描かない ---------- */
   var blackEl = null, blackT = 0;
+  /* 自動: 記録中、最後に画面をさわってから S.blackSec 秒たつと黒くする（S.blackAuto = false: しない） */
+  var touchAt = Date.now(), autoT = 0, autoDue = 0;
+  function touched() { touchAt = Date.now(); }
+  ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'click', 'keydown', 'input'].forEach(function (t) {
+    document.addEventListener(t, touched, { capture: true, passive: true });
+  });
+  function blackArm() {
+    clearTimeout(autoT); autoT = 0;
+    if (!S.rec || S.black || !S.blackAuto) return;
+    var ms = Math.max(50, touchAt + S.blackSec * 1000 - Date.now());
+    autoDue = Date.now() + ms;
+    autoT = setTimeout(blackDue, ms);
+  }
+  function blackDue() {
+    autoT = 0;
+    // the app was away, or the user is in the middle of something: counted anew from now
+    var now = Date.now(), el = document.activeElement;
+    var busy = nPtr > 0 || S.hand || S.memoMode || S.corrMode || !elDialog.hidden || (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    if (busy || now - autoDue > 2000 || document.visibilityState !== 'visible') touchAt = now;
+    if (S.rec && S.blackAuto && now - touchAt >= S.blackSec * 1000 - 60) blackOn(); else blackArm();
+  }
+  /* the seconds: 5 s apart up to 60, then 10, 30 and 60 s apart */
+  function setBlackSec(d) {
+    var v = S.blackSec, by = d > 0 ? (v < 60 ? 5 : v < 120 ? 10 : v < 300 ? 30 : 60) : (v <= 60 ? 5 : v <= 120 ? 10 : v <= 300 ? 30 : 60);
+    // from なし: the seconds set before come back first
+    if (S.blackAuto) S.blackSec = Math.max(5, Math.min(600, (d > 0 ? Math.floor(v / by) + 1 : Math.ceil(v / by) - 1) * by));
+    S.blackAuto = true;
+    sset('blacksec', S.blackSec); sset('blackauto', true);
+    blackShow(); blackArm();
+  }
+  function blackShow() {
+    q('[data-act=bk] span').textContent = S.blackAuto ? '黒' + S.blackSec + '秒' : '黒なし';
+    q('[data-act=bk]').classList.toggle('izm-on', S.blackAuto);
+    q('.izm-bk-v').textContent = S.blackAuto ? S.blackSec + '秒後' : 'なし';
+    q('[data-act=bkoff]').classList.toggle('izm-sel', !S.blackAuto);
+  }
+  function openBk() {
+    var p = q('.izm-bk'), b = q('[data-act=bk]').getBoundingClientRect(), r = root.getBoundingClientRect();
+    blackShow();
+    p.hidden = false; S.bk = true;
+    p.style.top = Math.max(8, Math.min(r.height - p.offsetHeight - 8, b.top - r.top + b.height / 2 - p.offsetHeight / 2)) + 'px';
+  }
+  function closeBk() { if (S.bk) { S.bk = false; q('.izm-bk').hidden = true; } }
   function blackCancel() { clearTimeout(blackT); blackT = 0; }
   function blackOn() {
     blackT = 0;
     if (S.black || !S.rec) return;
     S.black = true;
+    clearTimeout(autoT); autoT = 0;
+    closeBk();
     var el = blackEl = document.createElement('div');
     el.className = 'izm-black';
     el.setAttribute('role', 'button');
@@ -1834,6 +1894,7 @@
     S.black = false;
     if (blackEl && blackEl.parentNode) blackEl.parentNode.removeChild(blackEl);
     blackEl = null;
+    touched(); blackArm();
     ghostUntil = Date.now() + 400;
     updateHud();
     draw();
@@ -1884,6 +1945,7 @@
     saveCurrent();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
     requestWake();
+    touched(); blackArm();
     followStart(true);
     updateButtons();
     toast('記録を開始しました');
@@ -1895,6 +1957,7 @@
     blackOff();
     clearTimeout(saveT); saveT = 0;
     S.rec = null;
+    blackArm();
     sdel('current');
     clearInterval(S.recTimer); S.recTimer = null;
     if (!S.nav) releaseWake();
@@ -1940,6 +2003,7 @@
     pastStart();
     if (!S.recTimer) S.recTimer = setInterval(updateHud, 1000);
     requestWake();
+    touched(); blackArm();
     followStart(true);
     updateButtons();
     toast('記録を再開しました');
@@ -6204,6 +6268,7 @@
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b || !root.contains(b)) return;
     var act = b.getAttribute('data-act');
+    if (!/^bk/.test(act)) closeBk();
     if (handAct(act, b) || memoAct(act, b) || rtAct(act, b)) return;
     var item = b.closest('.izm-item'), r = item ? findRoute(item.getAttribute('data-id')) : null;
     switch (act) {
@@ -6251,6 +6316,15 @@
         break;
       case 'zin': zoomAt(1.6, S.cw / 2, centerY()); break;
       case 'zout': zoomAt(1 / 1.6, S.cw / 2, centerY()); break;
+      case 'bk': if (S.bk) closeBk(); else openBk(); break;
+      case 'bkm': setBlackSec(-1); break;
+      case 'bkp': setBlackSec(1); break;
+      case 'bkoff':
+        S.blackAuto = !S.blackAuto;
+        sset('blackauto', S.blackAuto);
+        blackShow(); blackArm();
+        break;
+      case 'bkclose': closeBk(); break;
       case 'corrcancel': closeCorr(); break;
       case 'corrreset': resetCorr(); break;
       case 'roadfit': setRoadFit(); break;
@@ -6376,6 +6450,7 @@
   function onTap(p) {
     if (!ready) return;
     if (S.pick) { closePick(); lastTap = null; return; }
+    if (S.bk) { closeBk(); lastTap = null; return; }
     var u = unturn(p);
     if (S.memoMode) {
       lastTap = null; ghostUntil = Date.now() + 600;
@@ -6432,6 +6507,7 @@
       if ((S.rec || S.nav) && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
       if (S.gpsOn) watchGPS();
       if (S.rec || S.nav) requestWake();
+      touched(); blackArm();
       updateStatus(); draw();
     }
   });
