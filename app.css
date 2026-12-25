@@ -1197,3 +1197,34 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 /* 比較表を出しているあいだは、候補が見やすいように、トイレ・Wi-Fi・バスの路線とバス停を隠す */
 #itbM .c-stage.is-cmp .c-wc,#itbM .c-stage.is-cmp .c-wf,#itbM .c-stage.is-cmp .leaflet-itbxBlU-pane,#itbM .c-stage.is-cmp .leaflet-itbxBl-pane,#itbM .c-stage.is-cmp .leaflet-itbxBlP-pane{display:none}
 #itbM .c-stage.is-cmp .c-iapp{display:none}
+#itbM .c-hd-l.is-wait li{height:55px;border-top:1px solid var(--line);background:linear-gradient(var(--panel),var(--panel)) 46px 14px/45% 13px no-repeat,linear-gradient(var(--panel),var(--panel)) 46px 33px/65% 10px no-repeat,radial-gradient(circle at 22px 27px,var(--panel) 13px,transparent 14px)}
+#itbM.is-hand .c-kinds .c-chip-n,#itbM.is-hand .c-conds .c-chip-n{display:none}
+
+/* ==== スマホ・タブレット版の場所の画面：5行までの要点（.c-sum） ==== */
+#itbM .c-sum{padding:2px 0 6px}
+#itbM .c-sum-b::after{content:"";display:block;clear:both}
+#itbM .c-sum-l{margin:0;padding:0;list-style:none}
+#itbM .c-sum-l li{display:flex;align-items:flex-start;gap:8px;margin:0;padding:3px 0;font-size:calc(14.5px*var(--tz,1));line-height:1.5}
+#itbM .c-sum-l li>svg{flex:none;width:17px;height:17px;margin-top:calc(3px*var(--tz,1));color:var(--ink2)}
+#itbM .c-sum-l li>span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#itbM .c-sum-l b{font-weight:800}
+#itbM .c-sum-l b.is-on{color:var(--forest2)}
+#itbM .c-sum-l small{font-size:calc(12px*var(--tz,1));color:var(--ink2)}
+#itbM .c-sum-l .is-warn{padding:5px 9px;margin:0 0 3px;border-radius:10px;background:#fff1e0}
+#itbM .c-sum-l .is-warn>span{-webkit-line-clamp:3}
+#itbM .c-sum-ph{float:right;width:96px;height:72px;margin:3px 0 4px 12px;border-radius:10px;object-fit:cover}
+#itbM .c-sum.is-tight :is(.c-sum-ph,.c-sum-c){display:none}
+#itbM .c-sum-c{margin:2px 0 0;overflow:hidden;font-size:calc(11px*var(--tz,1));line-height:1.5;color:var(--ink2);text-align:right;text-overflow:ellipsis;white-space:nowrap}
+#itbM .c-sum-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+#itbM .c-sum-a .c-btn{width:100%;margin:0;padding:6px 8px}
+#itbM .c-sum-a .c-btn svg{width:18px;height:18px;flex:none}
+#itbM .c-sum-a .c-btn:last-child:nth-child(odd){grid-column:1/-1}
+#itbM .c-sum-a :is(.c-fav,.c-cmp-a)[aria-pressed="true"]{background:var(--fwash);color:var(--forest2)}
+#itbM .c-sum-a [data-act="summore"] svg{width:14px;height:14px;transform:rotate(90deg)}
+#itbM .c-dm[hidden]{display:none}
+#itbM .c-dm:focus{outline:none}
+/* 場所の画面を半分の高さで出しているあいだは、種類のボタンを隠して、地図を広く見せる */
+#itbM.is-hand .c-stage.has-sheet.ps-half .c-kinds{display:none}
+#itbM .c-sum-l .c-stt{margin:0 5px 0 0;vertical-align:1px}
+/* 使い方の練習のあいだは、お知らせの黒い帯と現在地の吹き出しを出さない（練習の説明の文字に重なるため） */
+#itbM.is-tut .c-toast,#itbM.is-tut .c-stage .c-fab .c-locask{display:none}

@@ -351,6 +351,14 @@
       return Object.keys(codes);
     });
   }
+  // 端末の見分け：hand＝スマホ・タブレット版、desk＝PC版（くわしくは start の中の「スマホ・タブレット版とPC版」）
+  var DEV_KEY = "itbx-m-dev-v1";
+  function handAuto() {
+    var ua = navigator.userAgent || "", co = false;
+    try { co = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
+    return co || /iPhone|iPod|iPad|Android/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) ? "hand" : "desk";
+  }
+  function devPick() { var p = store.get(DEV_KEY, ""); return p === "hand" || p === "desk" ? p : ""; }
   function bootData() {
     return getJSON("idx.json").then(function (X) {
       if (!X || X.v !== 2 || !X.files) { throw new Error("idx"); }
@@ -362,10 +370,14 @@
       if (typeof st.a === "string") { X.files.forEach(function (f) { if (f[1] === st.a) { codes.push(f[0]); } }); }
       return (ids.length ? codesOfIds(X, ids) : Promise.resolve([])).then(function (more) {
         var want = codes.concat(more).filter(function (c, i, a) { return a.indexOf(c) === i; });
-        return Promise.all(want.map(function (c) { return getJSON("d/" + c + ".json").then(function (j) { return [c, j.items || []]; }); })).then(function (parts) {
+        // スマホ・タブレット版で、リンクなしで開いたとき（最初の画面は「食べる」）は、板橋区の飲食店だけを先に読む。残りは、要るときに読む
+        // （開き直したときの「食べる」だけのリンクも同じ。検索・場所・コースなどが入っているリンクのときは、全部を読む）
+        var lite = !!X.pt && (devPick() || handAuto()) === "hand" && (!location.hash || (st.u === "food" && Object.keys(st).every(function (k) { return "uopyeb".indexOf(k) !== -1; })));
+        return Promise.all(want.map(function (c) { return getJSON("d/" + c + (lite && X.pt[c] ? "a" : "") + ".json").then(function (j) { return [c, j.items || []]; }); })).then(function (parts) {
           var D = { meta: X.meta, items: [] };
           X.loaded = {};
-          parts.forEach(function (p) { X.loaded[p[0]] = 1; p[1].forEach(function (o) { D.items.push(o); }); });
+          X.part = {};
+          parts.forEach(function (p) { (lite && X.pt[p[0]] ? X.part : X.loaded)[p[0]] = 1; p[1].forEach(function (o) { D.items.push(o); }); });
           return { D: D, K: null, X: X };
         });
       });
@@ -493,8 +505,8 @@
       it.rk = o.rk || null;
       it.ofc = o.of || 0;
       it.kd = o.kd || "";
-      it.gq = o.gq || "";
-      it.gm = o.gq ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.gq) : o.gu || "";
+      it.gq = o.gq === 1 ? o.n + " " + (o.ad || "") : o.gq || ""; // 1＝「名前 住所」
+      it.gm = it.gq ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.gq) : o.gu || "";
       it.g = typeof o.g === "number" ? o.g : -1;
       it.food = Number(o.c) >= 100;
       it.kk = !!o.kk;
@@ -857,12 +869,8 @@
     // 指で操作する端末（iPhone・iPad・Androidと、主な操作が指のほかの端末）は hand、マウスかトラックパッドが主な端末は desk にする。
     // iPadのSafariは自分を「Macintosh」と名乗るので、同時に触れる指の数で見分ける。画面の横幅（isWide）は、並べ方だけに使う。
     // メニューの「見せ方」で選んだ版があれば、選んだ版を優先する（KEY.dev。端末に合わせたままなら空）
-    KEY.dev = "itbx-m-dev-v1";
-    var DV = (function () {
-      var ua = navigator.userAgent || "", p = store.get(KEY.dev, ""), co = false;
-      try { co = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
-      return { auto: co || /iPhone|iPod|iPad|Android/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) ? "hand" : "desk", pick: p === "hand" || p === "desk" ? p : "" };
-    })();
+    KEY.dev = DEV_KEY;
+    var DV = { auto: handAuto(), pick: devPick() };
     function isHand() { return (DV.pick || DV.auto) === "hand"; }
 
     var favs = store.get(KEY.fav, []);
@@ -2358,7 +2366,7 @@
           var key = b.getAttribute("data-key"), tog = b.classList.contains("is-tog"), on = !key ? !S.off.length : tog ? S.off.indexOf(key) === -1 : S.kind === key, k = key ? kc[key] || 0 : all;
           b.setAttribute("aria-pressed", on ? "true" : "false");
           $(".c-chip-n", b).textContent = k;
-          b.classList.toggle("is-zero", k === 0 && !on);
+          b.classList.toggle("is-zero", k === 0 && !on && !isHand());
         });
       }
       var had2 = stage.classList.contains("has-kinds2");
@@ -2391,7 +2399,7 @@
         b.hidden = !(act || (p && plain && b.getAttribute("data-show") === "1"));
         b.setAttribute("aria-pressed", act ? "true" : "false");
         $(".c-chip-n", b).textContent = k;
-        b.classList.toggle("is-zero", k === 0 && !act);
+        b.classList.toggle("is-zero", k === 0 && !act && !isHand());
       });
       var co = S.cond.indexOf("co:") === 0;
       condSels.forEach(function (s) { s.value = co ? S.cond : ""; s.parentNode.classList.toggle("is-on", co); });
@@ -2498,16 +2506,16 @@
     listAdd(items);
 
     // ---- 区ごとのファイルを、地図に映っている区の分だけ読み込む ----
-    var LOADED = X ? X.loaded || {} : {}, LOADING = {};
+    var LOADED = X ? X.loaded || {} : {}, LOADING = {}, PART = X ? X.part || {} : {}; // PART＝飲食店だけを読んである区
     function loadCodes(codes, cb) {
       var want = codes.filter(function (c, i) { return !LOADED[c] && codes.indexOf(c) === i; });
       if (!want.length) { if (cb) { cb(); } return; }
       Promise.all(want.map(function (c) {
-        if (!LOADING[c]) { LOADING[c] = getJSON("d/" + c + ".json").then(function (j) { return j.items || []; }, function () { delete LOADING[c]; return null; }); }
+        if (!LOADING[c]) { LOADING[c] = getJSON("d/" + c + (PART[c] ? "b" : "") + ".json").then(function (j) { return j.items || []; }, function () { delete LOADING[c]; return null; }); }
         return LOADING[c].then(function (list) { return [c, list]; });
       })).then(function (parts) {
         var add = [];
-        parts.forEach(function (p) { if (p[1] && !LOADED[p[0]]) { LOADED[p[0]] = 1; add = add.concat(p[1]); } });
+        parts.forEach(function (p) { if (p[1] && !LOADED[p[0]]) { LOADED[p[0]] = 1; delete PART[p[0]]; add = add.concat(p[1]); } });
         if (add.length) { addChunk(add); }
         if (cb) { cb(); }
       });
@@ -2519,12 +2527,20 @@
     function ensureIds(ids, cb) {
       var miss = ids.filter(function (id) { return !byId[id]; });
       if (!X || !miss.length) { cb(); return; }
-      codesOfIds(X, miss).then(function (codes) { loadCodes(codes, cb); });
+      // 目次（q.json）を読めなかったときは、飲食店だけを読んである区の残りから探す
+      codesOfIds(X, miss).then(function (codes) { loadCodes(codes.length ? codes : Object.keys(PART), cb); });
+    }
+    // 四角い範囲にかかる区のうち、まだ読んでいない区。スマホ・タブレット版で「食べる」などを選んでいるときは、選んだ地図の場所がある区だけにする
+    function boxCodes(s, w, n, e) {
+      var k = isHand() && S.purp && !allOn() && !S.ws.length && !S.hint ? S.purp : "";
+      return X.files.filter(function (f) {
+        return !LOADED[f[0]] && boxHit(f[3], s, w, n, e) && !(k && ((k === "food" && PART[f[0]]) || (f[5] && !(f[5][k] > 0))));
+      }).map(function (f) { return f[0]; });
     }
     function ensureView() {
       if (!X || !map) { return; }
-      var b = map.getBounds().pad(0.15), s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
-      loadCodes(X.files.filter(function (f) { return boxHit(f[3], s, w, n, e); }).map(function (f) { return f[0]; }));
+      var b = map.getBounds().pad(0.15);
+      loadCodes(boxCodes(b.getSouth(), b.getWest(), b.getNorth(), b.getEast()));
     }
     var VOCAB = null, QTX = null;
     function ensureQuery() {
@@ -2584,6 +2600,13 @@
           .then(function (j) { KKM = j && j.v === 1 && j.items ? j.items : {}; return KKM; });
       }
       return KKM_P;
+    }
+    // ピンと一覧に写真を出すために読む。スマホ・タブレット版の「食べる」では使わないので、ほかの地図を選ぶまで読まない
+    var KKM_B = false;
+    function kkBoot() {
+      if (KKM_B || !ready || (isHand() && S.purp === "food" && !S.ws.length && !S.hint)) { return; }
+      KKM_B = true;
+      kkMore().then(function () { if (pinLayer) { pinLayer.redraw(); } sbBuild(); });
     }
     function kkTarget(it) { return it.kk || it.pk || it.tags.some(function (t) { return t.indexOf("観光:") === 0; }); }
     function kkThumb(p, w, host) {
@@ -3326,7 +3349,7 @@
     var PURP_ALL = {};
     function purpAll() {
       var k = S.purp;
-      if (!X || !k || PURP_ALL[k]) { return; }
+      if (!X || !k || PURP_ALL[k] || isHand()) { return; } // スマホ・タブレット版は、件数を出さないので、見ている所の区だけを読む
       PURP_ALL[k] = 1;
       setTimeout(function () {
         var miss = X.files.filter(function (f) { return f[5] && f[5][k] > 0 && !LOADED[f[0]]; }).map(function (f) { return f[0]; });
@@ -3405,6 +3428,7 @@
       if (S.rings) { drawRings(); } else { paintDist(); buildRail(); }
       sbBuild();
       saveHash();
+      kkBoot();
     }
     function showFor(it) {
       // 地図に出ていない場所を選んだときは、その場所の目的に切り替える
@@ -3619,6 +3643,15 @@
       if (lab) { h += '<p class="c-sh-label">' + icon("star") + esc(lab) + "</p>"; }
       h += sssPart(it);
       h += dealHTML(it);
+      h += isHand() ? smHTML(it) : itemBody(it);
+      h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
+      showPanel({ type: "item", id: it.id }, h);
+      seenAdd(it.id);
+      apInit();
+    }
+    // 場所の説明の全部
+    function itemBody(it) {
+      var h = "";
       h += detailHTML(it, "sheet");
       if (it.pin) {
         h += '<button type="button" class="c-sh-ring" data-act="ringhere" aria-pressed="' + (S.rings ? "true" : "false") + '">' + icon("walk") + "徒歩5〜20分の範囲を表示</button>" +
@@ -3632,10 +3665,7 @@
           }).join("") + "</ul></div>";
         }
       }
-      h += '<p class="c-sig">板橋QOL 児玉ユースケ</p>';
-      showPanel({ type: "item", id: it.id }, h);
-      seenAdd(it.id);
-      apInit();
+      return h;
     }
     function viewAt(it) {
       if (!map || !it.pin) { return; }
@@ -3978,7 +4008,7 @@
     var trLineU = null, trLineO = null, trSt = [], trBus = [], trStG = null, trBusG = null, trLblG = null, trAttr = false;
     var trLR = null, trLR2 = null, trPtR = null, trGot = { r: {}, b: {} }, trTB = {}, trFailAt = 0, trSoon = 0;
     // スマホ・タブレット版は、駅・バス停・バスの路線・トイレとWi-Fiを、PC版より拡大してから出す
-    function wcZoom() { return isHand() ? 16 : SN.on ? SN_Z : ST_ZOOM; }
+    function wcZoom() { return isHand() ? 17 : SN.on ? SN_Z : ST_ZOOM; }
     function stZoom() { return isHand() ? 15 : SN.on ? SN_Z : ST_ZOOM; }
     function busZoom() { return isHand() ? 17 : BUS_ZOOM; }
     function blZoom() { return isHand() ? 17 : BL_ZOOM; }
@@ -6347,7 +6377,13 @@
       });
       return old && !now ? 1 : 0;
     }
+    // 休館中・一部休止中などの札がある場所も、3つ目を1にする（「開いている」と札が食い違わないように）
     function nowOf(it, J, cl, j) {
+      var r = nowRaw(it, J, cl, j);
+      if (!r[2] && r[0] && r[0] !== "shut" && statusOf(it)) { r[2] = 1; }
+      return r;
+    }
+    function nowRaw(it, J, cl, j) {
       var off, R, h, k, od = 0;
       if (it.shut.some(function (w) { return (!w[0] || J.day >= w[0]) && (!w[1] || J.day <= w[1]); }) || osuClosed(cl, j, false)) { return ["shut", 0]; }
       if (cl && cl.q && cl.q.some(function (r) { return thIn(r, j.md); })) { return ["maybe", 0]; }
@@ -6673,7 +6709,7 @@
             me.on("add", paintHeading);
           }
           paintHeading();
-          if (HD.on && sheet.hidden && (!quiet || HD.b)) { hdGo({ lat: pos.lat, lng: pos.lng, me: 1 }); if (narrow() && PS.snap === "peek") { setSnap("half"); hdFit(); } }
+          if (HD.on && sheet.hidden && (!quiet || (HD.b && (HD.b.st || HD.b.me) && !HD.mv))) { hdGo({ lat: pos.lat, lng: pos.lng, me: 1, q: quiet ? 1 : 0 }); if (narrow() && PS.snap === "peek") { setSnap("half"); hdFit(); } }
           else if (!quiet) { map.setView([pos.lat, pos.lng], CFG.meZoomOut != null ? map.getMaxZoom() - CFG.meZoomOut : 14); }
         }
         locAsk(false);
@@ -6949,9 +6985,9 @@
       { no: 1, get: function () { var c = $('.c-kind[data-key="' + CFG.tutKind + '"]', kindsEl); return c && !kindsEl.hidden ? c : null; },
         text: function () { var k = kindName(CFG.tutKind); return "地図の上の「" + k + "」を押してみてください。" + k + "の店のピンが隠れます。もう一度押すと、また出ます。長押しすると、" + k + "の店だけを出せます。"; } },
       { no: 2, get: function () { return $(".c-map"); },
-        text: function () { return "地図のピンを押してみてください。住所や営業時間などの詳しい情報が開きます。"; } },
-      { no: 3, get: function () { return sheet.hidden ? null : $(".c-item-acts", sheet); }, block: true,
-        text: function () { return "行きたい場所は「コースに入れる」でまとめられます。「共有」を押すと、LINEなどで送れます。"; } },
+        text: function () { return SN && snWant() ? "地図の円の数字は、駅ごとの店の数です。円を押して近づき、出てきたピンを押してみてください。住所や営業時間などの詳しい情報が開きます。" : "地図のピンを押してみてください。住所や営業時間などの詳しい情報が開きます。"; } },
+      { no: 3, get: function () { return sheet.hidden ? null : $(".c-item-acts", sheet) || $(".c-sum-a", sheet); }, block: true,
+        text: function () { return "行きたい場所は「コースに入れる」でまとめられます。" + ($(".c-sum-a", sheet) ? "「くわしく」を押すと、残りの説明や「共有」のボタンが出ます。" : "「共有」を押すと、LINEなどで送れます。"); } },
     ];
     function tutStart() {
       if (T) { return; }
@@ -6962,6 +6998,7 @@
       menu(legend, false);
       menu(trMenu, false);
       hideTagHint();
+      root.classList.add("is-tut");
       T = { step: 0, snap: stateObj(false), rings: S.rings, view: [map.getCenter(), map.getZoom()] };
       if (S.panel) { closePanel(); }
       if (S.rings) { setRings(false); }
@@ -6986,7 +7023,7 @@
       }
       if (n === 4) {
         sheet.scrollTop = 0;
-        var acts = $(".c-item-acts", sheet), hd = $(".c-sh-head", sheet);
+        var acts = $(".c-item-acts", sheet) || $(".c-sum-a", sheet), hd = $(".c-sh-head", sheet);
         if (acts) {
           var shr = sheet.getBoundingClientRect(), ar = acts.getBoundingClientRect(), hh = hd ? hd.offsetHeight : 0;
           if (ar.bottom > shr.bottom - 8) { sheet.scrollTop += ar.top - shr.top - hh - 8; }
@@ -6998,8 +7035,15 @@
       $(".c-tut-text", tut).textContent = st.text();
       $('[data-act="tutdone"]', tut).hidden = !st.block;
       $(".c-tut-block", tut).hidden = !st.block;
-      tutPlace();
+      T.t0 = Date.now();
+      tutRun();
       try { (st.block ? $('[data-act="tutdone"]', tut) : el).focus({ preventScroll: true }); } catch (e) {}
+    }
+    // 下のパネルがせり上がり終わるまで（0.7秒）は、囲みの位置を合わせ続ける
+    function tutRun() {
+      if (!T) { return; }
+      tutPlace();
+      if (Date.now() - T.t0 < 700) { requestAnimationFrame(tutRun); }
     }
     function tutPut(el, x, y, w, h) {
       el.style.left = x + "px";
@@ -7032,6 +7076,7 @@
       if (!T) { return; }
       var t = T;
       T = null;
+      root.classList.remove("is-tut");
       tut.hidden = true;
       menu(legend, false);
       closePanel();
@@ -7241,6 +7286,7 @@
         openCourse(null, true);
       }
       else if (act === "fav") { toggleFav(id); }
+      else if (act === "summore") { smMore(); }
       else if (act === "cmp") { cmToggle(id); }
       else if (act === "cmpgo") { cmOpen(); }
       else if (act === "cmpclear") { CM.ids = []; cmSave(); if (S.panel && S.panel.type === "cmp") { panelX(); } toast("くらべる候補を全部外しました"); }
@@ -7401,7 +7447,7 @@
     function openFromState(st) {
       if (!map) { return; }
       var vp = visible().filter(function (it) { return it.pin; });
-      if (st === st0 && startFood) { if (!startView()) { fitTo(vp); } }
+      if (st === st0 && (startFood || HD.on)) { if (!startView()) { fitTo(vp); } }
       else if (filtering() && vp.length) { fitTo(vp); }
       var ks = Array.isArray(st.k) ? st.k.filter(function (x, i) { return byId[x] && st.k.indexOf(x) === i; }) : [];
       if (Array.isArray(st.k) && st.k.length && !ks.length) {
@@ -9233,7 +9279,7 @@
     // 中心は、現在地か、地図の真ん中。近い順に3件ずつ、3回分（9件）まで出し、あとは「歩いて10分」の一覧へ送る。3件は番号つきのピン、ほかの場所は薄い点にする。
     // 閉まっているとわかる場所と、歩いて行く店ではない所（配食・仕出し・出前専門）は外す。暮らす・出かける・目的別は、1回の3件で同じ種類が重ならないようにする。
     // 地図を指で動かすと、真ん中から近い3件に変わる。中心にした場所の位置は、リンクにも、この端末にも残さない
-    var HD = { on: false, keep: false, b: null, key: "", pg: 0, list: [], num: null, n10: 0, sig: "", mv: false, t0: 0, ret: null, mk: null, dock: null, more: 0 };
+    var HD = { on: false, keep: false, b: null, key: "", pg: 0, list: [], num: null, n10: 0, sig: "", mv: false, t0: 0, ret: null, mk: null, dock: null, more: 0, r: 900, bad: {}, w: false, want: false };
     var HD_PER = 3, HD_PAGES = 3, HD_10 = 800, HD_WAIT = 9000, HD_NG = { "112-7": 1, "112-8": 1, "112-9": 1 };
     var HD_T = { food: ["近くの店", "現在地から近い店"], live: ["近くの施設", "現在地から近い施設"], out: ["近くのお出かけ先", "現在地から近いお出かけ先"], stay: ["近くで過ごせる場所", "現在地の近くで過ごせる場所"] };
     // 種類や条件で絞っているときも、絞った中の近い3件を出す（検索・区や町・タグ・目的の一覧のときは出さない）
@@ -9334,7 +9380,7 @@
     }
     function hdNums(two) {
       HD.num = {};
-      hdPage().forEach(function (x, i) { if (!two || i < HD_PER - 1) { HD.num[x.it.id] = HD.pg * HD_PER + i + 1; } });
+      (HD.w ? [] : hdPage()).forEach(function (x, i) { if (!two || i < HD_PER - 1) { HD.num[x.it.id] = HD.pg * HD_PER + i + 1; } });
       if (pinLayer) { pinLayer.redraw(); }
     }
     function hdPaint() {
@@ -9344,10 +9390,10 @@
       st = st ? String(st[0]).replace(/駅$/, "") + "駅" : "";
       st = pz ? pz.label + (st ? "・" + st : "") : st + (st && st.length < 6 ? "のまわり" : "");
       sbHd.innerHTML = '<div class="c-hd-h"><div class="c-hd-t"><p class="c-hd-n"><span>' + t[HD.b.me ? 1 : 0] + "</span><small>" + (HD.pg ? from + "〜" + (from + a.length - 1) + "番目" : esc(st)) + "</small></p>" +
-        (HD.n10 ? '<button type="button" class="c-hd-all" data-act="hdall">歩いて10分に<b>' + HD.n10.toLocaleString("ja-JP") + "</b>" + esc(u) + icon("chevron") + "</button>" :
-          '<p class="c-hd-no10">歩いて10分の範囲には、載せている' + (u === "店" ? "店" : "場所") + "がありません</p>") + "</div>" +
-        (HD.pg ? btn("hdprev", "前へ", " is-sub") : "") + (more ? btn("hdnext", "ほかの" + Math.min(HD_PER, n - (HD.pg + 1) * HD_PER) + (u === "店" ? "店" : "件")) : HD.pg && HD.n10 ? btn("hdall", "全部を見る") : "") + "</div>" +
-        (a.length ? '<ol class="c-hd-l" start="' + from + '">' + a.map(hdRow).join("") + "</ol>" : '<p class="c-hd-no10">近くには、いま出せる場所がありません。地図を動かすか、上の種類を選んでください。</p>');
+        (HD.w ? '<p class="c-hd-no10">読み込んでいます…</p>' : HD.n10 ? '<button type="button" class="c-hd-all" data-act="hdall">歩いて10分に<b>' + HD.n10.toLocaleString("ja-JP") + "</b>" + esc(u) + icon("chevron") + "</button>" :
+          a.length ? '<p class="c-hd-no10">歩いて10分の範囲には、載せている' + (u === "店" ? "店" : "場所") + "がありません</p>" : "") + "</div>" +
+        (HD.pg ? btn("hdprev", "前へ", " is-sub") : "") + (HD.w ? "" : more ? btn("hdnext", "ほかの" + Math.min(HD_PER, n - (HD.pg + 1) * HD_PER) + (u === "店" ? "店" : "件")) : HD.pg && HD.n10 ? btn("hdall", "全部を見る") : "") + "</div>" +
+        (HD.w ? '<ul class="c-hd-l is-wait" aria-hidden="true"><li></li><li></li><li></li></ul>' : a.length ? '<ol class="c-hd-l" start="' + from + '">' + a.map(hdRow).join("") + "</ol>" : '<p class="c-hd-no10">' + (HD.b.me && !narrowed() && !S.off.length ? (S.purp === "food" ? "現在地の近くには、載せている店がありません。店を載せているのは、板橋区とまわりの区・市です。" : "現在地の近くには、載せている場所がありません。載せているのは、東京23区とまわりの市の場所です。") : "近くには、いま出せる場所がありません。地図を動かすか、上の種類を選んでください。") + "</p>");
       if (fk) { f = $('[data-act="' + fk + '"]', sbHd) || $(".c-hd-b", sbHd); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }
       HD.t0 = Date.now();
       hdNums();
@@ -9366,6 +9412,8 @@
     function hdFit() {
       var b = HD.b, a = hdPage(), pd, hw, hh, z, c;
       if (!HD.on || !b) { return; }
+      HD.want = HD.w; // 読み込んでいる間は動かさず、そろったら合わせる
+      if (HD.w) { return; }
       pd = mapPad();
       hw = Math.max(40, (stage.clientWidth - pd.l - pd.r) / 2 - 16);
       hh = Math.max(40, (stage.clientHeight - pd.t - pd.b) / 2 - 16);
@@ -9373,17 +9421,42 @@
       for (z = 16.5; z > 12; z -= 0.5) { c = map.project([b.lat, b.lng], z); if (a.every(inside)) { break; } }
       viewPoint(b.lat, b.lng, z);
     }
+    // 近い3件に要る区のデータを読む。まず中心から900m（歩いて10分の一覧が入る範囲）、次の3件までに足りなければ、8kmまで広げる
+    // 開いたときに自動で使う現在地（q）では2kmまでに1件もなければ、現在地をやめて、いつもの駅のまわりから始める（現在地のボタンを押したときは、どこでも現在地へ動く）
+    var HD_R = 900, HD_RMAX = 8000, HD_RQ = 2000;
+    // 中心から m メートルの範囲の、まだ読んでいない区（読めなかった区は除く）
+    function hdMiss(m) {
+      if (!X || !HD.b) { return []; }
+      var dy = m / NKY, dx = m / NKX;
+      return boxCodes(HD.b.lat - dy, HD.b.lng - dx, HD.b.lat + dy, HD.b.lng + dx).filter(function (q) { return !HD.bad[q]; });
+    }
+    function hdFar(a) { return a.reduce(function (m, x) { return Math.max(m, x.m); }, 0); }
+    // いまの3件が、あとから読む区のせいで入れ替わるかもしれないか（true の間は「読み込んでいます」と出し、地図も動かさない）
+    function hdWaits() { var a = hdPage(); return hdMiss(a.length < HD_PER ? HD.r : hdFar(a)).length > 0; }
+    function hdLoad() {
+      if (!X || !HD.b) { return; }
+      var n = HD_PER * Math.min(HD_PAGES, HD.pg + 2), c;
+      for (;;) {
+        c = hdMiss(HD.r);
+        if (c.length) { break; }
+        if (HD.b.q && ((HD.list[0] && HD.list[0].m <= HD.r) || HD.r >= HD_RQ)) {
+          HD.b.q = 0;
+          if (!HD.list[0] || HD.list[0].m > HD_RQ) { hdGo(hdBase()); return; }
+        }
+        if ((HD.list.length >= n && hdFar(HD.list) <= HD.r) || HD.r >= HD_RMAX) { return; }
+        HD.r = Math.min(HD.b.q ? HD_RQ : HD_RMAX, HD.r * 2);
+      }
+      loadCodes(c, function () { c.forEach(function (q) { if (!LOADED[q]) { HD.bad[q] = 1; } }); HD.sig = ""; hdSync(); });
+    }
     function hdGo(b, keep) {
-      var r = 1700, dy = r / NKY, dx = r / NKX;
       HD.b = b; HD.mv = false; HD.ret = null; HD.sig = "";
       if (!keep) { HD.pg = 0; }
-      if (X) { loadCodes(X.files.filter(function (q) { return boxHit(q[3], b.lat - dy, b.lng - dx, b.lat + dy, b.lng + dx); }).map(function (q) { return q[0]; }), function () { hdSync(); }); }
       hdSync();
       hdFit();
     }
     // 開いたとき：位置情報を許可してあれば現在地から、なければ店がいちばん多い駅のまわりから始める
     function hdStart() {
-      hdGo(pos ? { lat: pos.lat, lng: pos.lng, me: 1 } : hdBase());
+      hdGo(pos ? { lat: pos.lat, lng: pos.lng, me: 1, q: 1 } : hdBase());
       if (!pos && geoSt === "granted") { locateMe(true); }
     }
     function hdSync() {
@@ -9412,12 +9485,17 @@
         c = hdMid();
         if (meters(c, HD.b) > 12) { HD.b = c; HD.pg = 0; HD.more = 0; } else { hdMark(); }
       }
+      c = [HD.b.lat.toFixed(5), HD.b.lng.toFixed(5), S.purp].join("|");
+      if (HD.rk !== c) { HD.rk = c; HD.r = HD_R; HD.bad = {}; }
       sig = [HD.b.lat.toFixed(5), HD.b.lng.toFixed(5), HD.b.me ? 1 : 0, fk, items.length, OS.d === 2 ? 1 : 0, Math.floor((NOW || nowInfo()).min / 10), TODAY].join("|");
       if (sig !== HD.sig) {
         HD.sig = sig;
         hdCalc();
         HD.pg = Math.min(HD.pg, Math.max(0, Math.ceil(HD.list.length / HD_PER) - 1));
+        HD.w = hdWaits();
         hdPaint();
+        hdLoad();
+        if (HD.want && !HD.w) { HD.want = false; fit = true; }
       }
       if (!was && sheet.hidden && narrow()) { setSnap("half"); }
       if (fit && ready && sheet.hidden) { hdFit(); }
@@ -9436,8 +9514,10 @@
     function hdClick(act) {
       if (act === "hdnext" || act === "hdprev") {
         HD.pg = Math.max(0, Math.min(Math.ceil(HD.list.length / HD_PER) - 1, HD.pg + (act === "hdnext" ? 1 : -1)));
+        HD.w = hdWaits();
         hdPaint();
         hdFit();
+        hdLoad();
       } else if (act === "hdall") {
         if (narrow()) { setSnap("full"); } else { pcOpen(true); }
         setTimeout(function () { pbase.scrollTop = Math.max(0, sbList.offsetTop - lhead.offsetHeight - 4); }, 30);
@@ -9936,6 +10016,80 @@
         "</tbody></table><p class=\"p-line\">時間・休み・料金は変わることがあります。行く前に確かめてください。</p>" + printQr(CM.ids));
     }
 
+    // ---- スマホ・タブレット版の場所の画面：まず5行までの要点と、よく使うボタンだけを出す。残り（写真・設備・空から今と昔など）は「くわしく」で開く ----
+    // 店の今日の営業時間
+    function smDay(it, J) {
+      var s = spansOn(it.oh, J.wd, J.hol, J.week), a = [], k;
+      if (s.length === 2 && s[0] === 0 && s[1] === 1440) { return "24時間"; }
+      for (k = 0; k < s.length; k += 2) { a.push(nrHM(s[k]) + "〜" + (s[k + 1] >= 1440 ? "翌" : "") + nrHM(s[k + 1])); }
+      return a.join("、");
+    }
+    // ひとこと：おすすめの一覧のひとこと、なければ説明の1文目
+    function smWhy(it, k) {
+      var t = k ? k.w || "" : "";
+      if (!t && it.lead) { t = it.lead.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1").split("。")[0]; if (/確かめてください|載っている(店|施設)/.test(t)) { t = ""; } }
+      return t.length > 64 ? t.slice(0, 63) + "…" : t;
+    }
+    function smPhoto(it) {
+      var p = KKM && KKM[it.id] && KKM[it.id].p, o;
+      if (!p) { o = OS.it.filter(function (x) { return x.id === it.id; })[0]; p = o && o.p; }
+      return p || null;
+    }
+    function smHTML(it) {
+      var j = osuDate(), J = dayAt(Date.now()), k = OS.d === 2 ? nrKnow(j)[it.id] : null, x = nowOf(it, J, k ? k.cl : null, j), fd = isFd(it), sss = !!SSS.by[it.id], L = [], st = dkSt(it), p = smPhoto(it), t, a, m, q;
+      function add(ic, html, cls) { if (html && L.length < 5) { L.push("<li" + (cls ? ' class="' + cls + '"' : "") + ">" + icon(ic) + "<span>" + html + "</span></li>"); } }
+      if (it.notices.length) { add("info", statusHTML(it) + rich(it.notices[0]), "is-warn"); } else if (statusHTML(it)) { add("info", statusHTML(it)); }
+      if (fd) {
+        t = it.oh ? smDay(it, J) : "";
+        a = !it.oh ? "" : x[0] === "now" ? '<b class="is-on">' + (newYear() ? "ふだんなら営業中" : "いま営業中") + "</b>" : "<b>" + (x[0] === "shut" ? "今日は休み" : x[0] === "soon" ? "いまは準備中" : "いまは営業時間外") + "</b>";
+        add("clock", it.oh ? a + (t && x[0] !== "shut" ? "・今日は" + t : "") : "営業時間は店に確認");
+      } else {
+        t = cmTx(it, /^時間/, 44);
+        q = cmTx(it, /^休み/, 28);
+        a = x[2] ? "" : x[0] === "now" ? '<b class="is-on">' + (newYear() ? "ふだんなら" : "いま") + "開いている</b>" : x[0] === "soon" ? "<b>今日は" + nrHM(x[1]) + "から</b>" : x[0] === "done" ? "<b>今日はもう終わり</b>" : x[0] === "shut" && !it.notices.length ? "<b>今日は休み</b>" : "";
+        add("clock", [a, t, q ? "休み：" + q : ""].filter(Boolean).join("・"));
+      }
+      m = pos && it.pin ? meters(pos, it) : 0;
+      add("rail", [st[0] ? esc(st[0]) + "駅 " + esc(st[1]) : "", m ? "現在地から" + (m > 2400 ? fmtDist(m) : "徒歩" + walkMin(m) + "分") : ""].filter(Boolean).join("・"));
+      if (!fd && !sss) { add("yen", cmTx(it, /^料金/, 44)); }
+      if (fd) {
+        a = ["togo", "wkend", "morning", "late", "kidsmenu", "wifi", "park", "drink", "smoke"].filter(function (r) { return PRESET[r] && PRESET[r].test(it); }).map(function (r) { return esc(PRESET[r].label); });
+        if (it.has("支払い:いたばしPay")) { a.unshift("いたばしPay"); }
+        add("check", a.slice(0, 6).join("・"));
+      } else if (!sss) { add("bulb", esc(smWhy(it, k))); }
+      add("pin", rich(it.addr || it.area + it.town));
+      q = firstTel(it);
+      a = '<a class="c-btn is-main" href="' + esc(routeHref(it)) + '" target="_blank" rel="noopener">' + icon("route") + '経路を開く</a><button type="button" class="c-btn c-fav" data-act="fav" data-id="' + esc(it.id) + '" aria-pressed="false">' + icon("star") + "<span>コースに入れる</span></button>" +
+        (cmUse() ? '<button type="button" class="c-btn c-cmp-a" data-act="cmp" data-id="' + esc(it.id) + '" aria-pressed="' + (cmHas(it.id) ? "true" : "false") + '">' + icon("list") + "<span>くらべる候補に入れる</span></button>" : "") +
+        (it.url ? '<a class="c-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + icon("ext") + linkWord(it) + "</a>" : q ? '<a class="c-btn" href="tel:' + esc(q[1]) + '">' + icon("phone") + "電話</a>" :
+          '<a class="c-btn" href="' + esc(it.gm || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapsQuery(it))) + '" target="_blank" rel="noopener">' + icon("pin") + "Googleマップ</a>") +
+        '<button type="button" class="c-btn" data-act="summore">くわしく' + icon("chevron") + "</button>";
+      return '<div class="c-sum"><div class="c-sum-b">' + (p ? '<img class="c-sum-ph" src="' + esc(kkThumb(p, 250)) + '" alt="" loading="lazy" decoding="async"' + (p[7] ? ' data-fb="' + esc(kkThumb(p, p[7], "thumb")) + '"' : "") + ">" : "") + '<ul class="c-sum-l">' + L.join("") + "</ul></div>" +
+        (p ? '<p class="c-sum-c">写真：' + esc(p[4] + "（" + p[5] + "）") + "／Wikimedia Commons</p>" : "") + '<div class="c-sum-a">' + a + '</div></div><div class="c-dm" tabindex="-1" hidden></div>';
+    }
+    // 低い画面で「経路を開く」まで入らないときは、要点の写真を省く（写真は「くわしく」に出る）
+    function smFit(su, H) {
+      var k = stage.clientWidth + "x" + H, b = $(".c-sum-a", su);
+      if (su.getAttribute("data-fit") === k || !b) { return; }
+      su.setAttribute("data-fit", k);
+      su.classList.remove("is-tight");
+      if (24 + b.firstElementChild.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + sheet.scrollTop + 4 > Math.round(H * 0.7)) { su.classList.add("is-tight"); }
+    }
+    // 「くわしく」：要点と入れ替えて、全部の説明を出す
+    function smMore() {
+      var it = byId[selId()], m = $(".c-dm", sheet), s = $(".c-sum", sheet);
+      if (!it || !m || !s) { return; }
+      m.innerHTML = itemBody(it);
+      m.hidden = false;
+      s.parentNode.removeChild(s);
+      if (narrow()) { setSnap("full"); }
+      paintFavs();
+      paintWent();
+      cmPaint();
+      apInit();
+      try { m.focus({ preventScroll: true }); } catch (e) {}
+    }
+
     var hdX = document.createElement("div");
     hdX.className = "c-hd-x";
     hdX.hidden = true;
@@ -9945,6 +10099,7 @@
       if (HD.ret) { HD.ret.mv = true; }
       if (DK.ret) { DK.ret.mv = true; }
       if (CM.ret) { CM.ret.mv = true; }
+      HD.want = false;
       if (!HD.on) { return; }
       HD.mv = true;
       if (!sheet.hidden || !hdX.hidden) { return; }
@@ -10052,8 +10207,10 @@
       if (S.panel) { closePanel(); }
       dvPaint();
       apply(false);
-      if (HD.on) { hdFit(); }
+      if (HD.on) { hdFit(); } else { ensureView(); }
       trSync();
+      wcSync();
+      wfSync();
       sideFit();
       clearTimeout(OS.wait);
       OS.wait = setTimeout(osuShow, 1500);
@@ -10271,6 +10428,8 @@
     function snapPx0(s) {
       var H = stage.clientHeight, sr = stage.getBoundingClientRect(), top = topBar.getBoundingClientRect().bottom - sr.top + 8;
       if (s === "full") { return Math.max(160, Math.round(H - top)); }
+      var su = s === "half" && isHand() && !sheet.hidden ? $(".c-sum", sheet) : null;
+      if (su) { smFit(su, H); return Math.min(Math.round(H - top), Math.max(260, Math.min(Math.round(H * 0.7), 24 + su.offsetTop + su.offsetHeight + 12))); }
       if (s === "half" && HD && HD.on && sheet.hidden) { return Math.min(Math.round(H - top), Math.round(H * 0.64), 24 + sbHd.offsetHeight + 8); }
       if (s === "half") {
         var hh = Math.round(H * 0.5), pn = $(".c-panel"), gr = $(".c-home-grid", homeEl);
@@ -10360,6 +10519,7 @@
       $(".c-lhead-name", lhead).textContent = name;
       var np = 0;
       for (var id in visSet) { if (visSet[id] && byId[id] && byId[id].pin) { np++; } }
+      if (isHand() && p && !narrowed() && !S.off.length && !allOn()) { n = np = p.n; }
       $(".c-lhead-n", lhead).innerHTML = "<b>" + n.toLocaleString("ja-JP") + "</b>" + esc(unitWord()) + (np < n ? "（地図に出ているのは" + np + "）" : "");
       if (home !== PS.home) {
         PS.home = home;
@@ -10592,7 +10752,7 @@
     osuBoot();
     ready = true;
     ensureQuery();
-    kkMore().then(function () { if (pinLayer) { pinLayer.redraw(); } sbBuild(); });
+    kkBoot();
     if (X && map) { map.on("moveend", debounce(ensureView, 150)); setTimeout(ensureView, 300); }
     if (map) {
       stage.classList.toggle("is-far", map.getZoom() < 14);

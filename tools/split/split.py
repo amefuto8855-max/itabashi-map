@@ -40,6 +40,7 @@ CODES = {
     "川口市": "11203", "戸田市": "11224", "蕨市": "11223", "和光市": "11229", "朝霞市": "11227", "新座市": "11230",
 }
 ORDER = list(CODES)
+SPLIT2 = ["13119"]  # 飲食店と、ほかの場所に分けたファイルも作る区
 
 
 def load(p):
@@ -1242,6 +1243,21 @@ def main():
         with open(path + ".tmp", "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.join(OUT, "d"), exist_ok=True)
+    # Googleマップの検索の言葉（gq）が「名前 住所」と同じときは、1 とだけ書く（地図の側で組み立てる）
+    for obj in files.values():
+        for o in obj["items"]:
+            if o.get("gq") and o["gq"] == o["n"] + " " + (o.get("ad") or ""):
+                o["gq"] = 1
+    # 場所の多い板橋区は、飲食店だけ（a）と、ほか（b）に分けたものも作る。スマホ版で最初に「食べる」を出すときは、a だけを読む（通信量を減らすため）
+    idx_out["pt"] = {}
+    for code in SPLIT2:
+        if code in files:
+            fd = [o for o in files[code]["items"] if int(o["c"]) >= 100]
+            etc = [o for o in files[code]["items"] if int(o["c"]) < 100]
+            files[code + "a"] = dict(files[code], items=fd)
+            files[code + "b"] = dict(files[code], items=etc)
+            idx_out["pt"][code] = 1
+            print("分けたファイル", code, "飲食店", len(fd), "ほか", len(etc))
     for code, obj in files.items():
         dump(os.path.join(OUT, "d", code + ".json"), obj)
     dump(os.path.join(OUT, "q.json"), {"v": 2, "q": q})
