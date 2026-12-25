@@ -51,6 +51,7 @@
   if (!S.corr || typeof S.corr.dx !== 'number') S.corr = { dx: 0, dy: 0 };
   if (!Array.isArray(S.routes)) S.routes = [];
   loadMemos();
+  loadPinDates();
 
   /* ---------- data (filled after data-v2.json loads) ---------- */
   var D = null, ready = false;
@@ -249,8 +250,20 @@
     '#itabashi-map .izm-pick .izm-btn{height:34px;padding:0 11px}',
     '#itabashi-map .izm-pick .izm-x{width:34px;height:34px}',
     '#itabashi-map .izm-pick i{position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;background:rgba(10,14,24,.96);transform:rotate(45deg)}',
-    '#itabashi-map .izm-pick.izm-up i{bottom:-6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}',
-    '#itabashi-map .izm-pick.izm-down i{top:-6px;border-left:1px solid var(--line);border-top:1px solid var(--line)}',
+    '#itabashi-map .izm-pick.izm-up i,#itabashi-map .izm-pd.izm-up i{bottom:-6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}',
+    '#itabashi-map .izm-pick.izm-down i,#itabashi-map .izm-pd.izm-down i{top:-6px;border-left:1px solid var(--line);border-top:1px solid var(--line)}',
+    '#itabashi-map .izm-pd{position:absolute;left:0;top:0;z-index:6;width:256px;padding:4px 8px 9px 11px;border-radius:12px;background:rgba(10,14,24,.97);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:13px}',
+    '#itabashi-map .izm-pd-h{display:flex;align-items:flex-start;gap:6px}',
+    '#itabashi-map .izm-pd-t{flex:1 1 auto;min-width:0;padding-top:8px;font-weight:700;overflow-wrap:anywhere}',
+    '#itabashi-map .izm-pd-t small{display:block;margin-top:1px;color:#ffd1f0;font-size:12px;font-weight:600}',
+    '#itabashi-map .izm-pd .izm-x{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px}',
+    '#itabashi-map .izm-pd-r{display:flex;align-items:center;gap:8px;margin-top:5px}',
+    '#itabashi-map .izm-pd input[type=date]{color-scheme:dark;-webkit-user-select:auto;user-select:auto;flex:1 1 auto;min-width:0;height:40px;padding:0 8px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-size:16px}',
+    '#itabashi-map .izm-pd-r .izm-btn{flex:none;height:40px;font-size:14px}',
+    '#itabashi-map .izm-pd-l{max-height:126px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}',
+    '#itabashi-map .izm-pd-l div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-left:2px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}',
+    '#itabashi-map .izm-pd-l .izm-btn{flex:none;height:36px}',
+    '#itabashi-map .izm-pd i{position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;background:rgba(10,14,24,.97);transform:rotate(45deg)}',
     '#itabashi-map .izm-toast{position:absolute;left:50%;bottom:80px;z-index:8;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 14px;border-radius:10px;background:rgba(10,14,24,.96);border:1px solid var(--line);font-size:13px;text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}',
     '#itabashi-map .izm-sheet{position:absolute;left:0;right:0;bottom:0;z-index:7;max-height:72%;display:flex;flex-direction:column;background:var(--panel2);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.4)}',
     '#itabashi-map .izm-sheet-head{display:flex;align-items:center;gap:6px;padding:12px 8px 6px 16px;font-size:15px;font-weight:700}',
@@ -376,6 +389,9 @@
     '<button type="button" class="izm-x" data-act="pickclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
     '<div class="izm-pick-r"><button type="button" class="izm-btn izm-sm izm-pri" data-act="pickcopy">座標をコピー</button>' +
     '<button type="button" class="izm-btn izm-sm" data-act="pickgoal">配りながら向かう</button></div><i></i></div>' +
+    '<div class="izm-pd" hidden><div class="izm-pd-h"><span class="izm-pd-t"></span><button type="button" class="izm-x" data-act="pdclose" aria-label="閉じる">' + ICON.close + '</button></div>' +
+    '<div class="izm-pd-r"><input type="date" class="izm-pd-in" aria-label="日付"><button type="button" class="izm-btn izm-pri" data-act="pdadd">入れる</button></div>' +
+    '<div class="izm-pd-l"></div><i></i></div>' +
     '<div class="izm-toast" hidden></div>' +
     '<div class="izm-dialog" hidden></div>';
   root.style.cssText = '';
@@ -830,18 +846,19 @@
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
   function drawPinLabel(c, p) {
-    var s = pinScreen(p), txt = '総戸数 ' + p.n + '戸';
+    var s = pinScreen(p), txt = '総戸数 ' + p.n + '戸', l2 = daysLine(p);
     if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
     c.font = '700 13px ' + FONT;
     var lift = pinMode() === 'pin' ? 21 * 1.3 : 8;
-    var w = c.measureText(txt).width + 20, h = 28, x = s[0] - w / 2, y = s[1] - lift - h - 6;
+    var w = Math.max(c.measureText(txt).width, l2 ? c.measureText(l2).width : 0) + 20, h = l2 ? 46 : 28, x = s[0] - w / 2, y = s[1] - lift - h - 6;
     x = Math.max(6, Math.min(S.cw - w - 6, x));
-    if (y < 6) y = s[1] + 10;
+    if (y < 6) y = s[1] + (l2 ? 24 : 10);
     roundRect(c, x, y, w, h, 8);
     c.fillStyle = 'rgba(10,14,24,.95)'; c.fill();
     c.lineWidth = 1.5; c.strokeStyle = 'hsl(' + p.hue + ',95%,60%)'; c.stroke();
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(txt, x + w / 2, y + h / 2 + 0.5);
+    c.fillText(txt, x + w / 2, y + 14.5);
+    if (l2) c.fillText(l2, x + w / 2, y + 32.5);
     c.textAlign = 'start'; c.textBaseline = 'alphabetic';
   }
   function pickPin(pt) {
@@ -945,6 +962,7 @@
       if (!n && d.c) KPINS.push({ x: d.c[0], y: d.c[1], n: 0, k: k, pin: -1, est: !!d.est });
     });
     if (S.selPin >= 0 && PINS[S.selPin] && PINS[S.selPin].k >= 0) S.selPin = -1;
+    linkPinDates();
   }
   function drawKoudanPin(c, x, y, big, ch) {
     var k = big ? 1.3 : 1, r = 10.5 * k, h = 28 * k;
@@ -983,23 +1001,28 @@
     c.restore();
   }
   function fmtUnits(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* the two lines about a 公団 pin */
+  function koudanText(kp) {
+    var d = KOUDAN[kp.k], ty = ktype(kp.k);
+    return [ty[1] + ' ' + d.name, [kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸' : '', d.units ? ty[2] + ' ' + fmtUnits(d.units) + '戸' : '', kp.est ? '建物は推定' : ''].filter(Boolean).join('・') || ty[1]];
+  }
   function drawKoudanLabel(c, kp) {
-    var d = KOUDAN && KOUDAN[kp.k];
-    if (!d) return;
-    var ty = ktype(kp.k), s = pinScreen(kp), l1 = ty[1] + ' ' + d.name, l2 = [kp.pin >= 0 ? '総戸数 ' + fmtUnits(kp.n) + '戸' : '', d.units ? ty[2] + ' ' + fmtUnits(d.units) + '戸' : '', kp.est ? '建物は推定' : ''].filter(Boolean).join('・') || ty[1];
+    if (!KOUDAN || !KOUDAN[kp.k]) return;
+    var s = pinScreen(kp), lt = koudanText(kp), l1 = lt[0], l2 = lt[1], l3 = daysLine(kp);
     if (s[0] < 0 || s[0] > S.cw || s[1] < 0 || s[1] > S.ch + 20) return;
     c.font = '700 13px ' + FONT;
-    var w1 = c.measureText(l1).width;
+    var w1 = Math.max(c.measureText(l1).width, l3 ? c.measureText(l3).width : 0);
     c.font = '600 12px ' + FONT;
     var w2 = c.measureText(l2).width;
-    var w = Math.max(w1, w2) + 22, h = 44, x = s[0] - w / 2, y = s[1] - 28 * 1.3 - h - 6;
+    var w = Math.max(w1, w2) + 22, h = l3 ? 62 : 44, x = s[0] - w / 2, y = s[1] - 28 * 1.3 - h - 6;
     x = Math.max(6, Math.min(S.cw - w - (S.cw - w - 62 >= 6 ? 62 : 6), x));   /* clear of the buttons on the right */
-    if (y < 6) y = s[1] + 10;
+    if (y < 6) y = s[1] + (l3 ? 24 : 10);
     roundRect(c, x, y, w, h, 9);
     c.fillStyle = 'rgba(10,14,24,.95)'; c.fill();
     c.lineWidth = 2; c.strokeStyle = KOUDAN_COL; c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = '#fff'; c.font = '700 13px ' + FONT; c.fillText(l1, x + w / 2, y + 15);
+    if (l3) c.fillText(l3, x + w / 2, y + 49);
     c.fillStyle = '#ffd1f0'; c.font = '600 12px ' + FONT; c.fillText(l2, x + w / 2, y + 31);
     c.textAlign = 'start'; c.textBaseline = 'alphabetic';
   }
@@ -1010,6 +1033,133 @@
       if (d < (pinM ? 21 : 13) && d <= best) { best = d; hit = i; }
     }
     return hit;
+  }
+  /* ---------- ピンに入れた日付: 記録中に集合住宅のピン（総戸数のピンと、公団・都営・区営・公社のピン。共同住宅の白い点は除く）を
+     押すと、日付を入れる・取り消す札が出る。S.pinDates = [{lat, lon, d: ['2026-12-26', …]（新しい順）}] はブラウザに保存し、
+     「まとめて保存」と「GPXから復元」にも入れる ---------- */
+  var PD_NEAR = 5;   // m: the dates belong to the pin this near (the pins can move a little when their data are made again)
+  function okDay(t) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t), d = m && new Date(+m[1], +m[2] - 1, +m[3], 12);
+    return !!m && d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3];
+  }
+  function sortDays(a) { return a.filter(function (t, i) { return okDay(t) && a.indexOf(t) === i; }).sort().reverse(); }
+  function cleanPinDates(l) {
+    return (Array.isArray(l) ? l : []).filter(function (e) { return e && isFinite(e.lat) && isFinite(e.lon) && Array.isArray(e.d); })
+      .map(function (e) { return { lat: +e.lat, lon: +e.lon, d: sortDays(e.d) }; }).filter(function (e) { return e.d.length; });
+  }
+  function loadPinDates() { S.pinDates = cleanPinDates(sget('pindates', [])); linkPinDates(); }
+  /* a 公団 pin on a 総戸数 pin shares its dates */
+  function pdOf(p) { return p.pin >= 0 ? PINS[p.pin].pd : p.pd; }
+  function pdSet(p, e) { if (p.pin >= 0) PINS[p.pin].pd = e; else p.pd = e; if (e) e._p = p; }
+  /* the pin at a place, and how far it is (squared, in map units) */
+  function pinNear(lat, lon) {
+    var w = rawW(lat, lon), r = PD_NEAR * unitsPerMeter(), b = null, bd = r * r;
+    function see(p) {
+      var dx = p.x - w[0], dy = p.y - w[1];
+      if (dx < r && dx > -r && dx * dx + dy * dy <= bd) { bd = dx * dx + dy * dy; b = p; }
+    }
+    PINS.forEach(see);
+    KPINS.forEach(function (p) { if (p.pin < 0) see(p); });
+    return [b, bd];
+  }
+  function linkPinDates() {
+    if (!G) return;
+    PINS.concat(KPINS).forEach(function (p) { p.pd = null; });
+    // the nearest first: a few pins are only 2 to 5 m apart
+    S.pinDates.map(function (e) { e._p = null; return [e].concat(pinNear(e.lat, e.lon)); })
+      .sort(function (a, b) { return a[2] - b[2]; })
+      .forEach(function (t) { if (t[1] && !pdOf(t[1])) pdSet(t[1], t[0]); });
+  }
+  function dayText(t, short) {
+    var y = +t.slice(0, 4) !== new Date().getFullYear() ? t.slice(0, 4) + '年' : '', md = +t.slice(5, 7) + '月' + +t.slice(8) + '日';
+    return short ? y + md : y + md + '（' + WD[new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8), 12).getDay()] + '）';
+  }
+  /* the line of the label: the last three dates */
+  function daysLine(p) {
+    var e = pdOf(p), n = e ? e.d.length : 0;
+    return n ? '日付 ' + e.d.slice(0, 3).map(function (t) { return dayText(t, true); }).join('・') + (n > 3 ? ' ほか' + (n - 3) + '件' : '') : '';
+  }
+  /* on the map: 12/26, and the year too when it is about a year ago or more */
+  function dayTag(t) { return (Date.now() - ymdStart(t) > 330 * 864e5 ? t.slice(0, 4) + '/' : '') + +t.slice(5, 7) + '/' + +t.slice(8); }
+  /* the last date below each pin that has one; not when the map is zoomed out, where the dates would cover it */
+  function drawPinDates(c) {
+    if (S.view.s < 0.8 || !S.pinDates.length) return;
+    c.save();
+    c.font = '700 11px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    S.pinDates.forEach(function (e) {
+      if (!e._p) return;
+      var s = pinScreen(e._p);
+      if (s[0] < -30 || s[1] < -30 || s[0] > S.cw + 30 || s[1] > S.ch + 30) return;
+      var t = dayTag(e.d[0]), w = c.measureText(t).width + 10;
+      roundRect(c, s[0] - w / 2, s[1] + 3, w, 16, 5);
+      c.fillStyle = 'rgba(10,14,24,.92)'; c.fill();
+      c.lineWidth = 1.2; c.strokeStyle = 'rgba(255,255,255,.85)'; c.stroke();
+      c.fillStyle = '#fff'; c.fillText(t, s[0], s[1] + 11.5);
+    });
+    c.restore();
+  }
+  var elPd = q('.izm-pd'), elPdIn = q('.izm-pd-in'), pdPin = null;
+  /* the pin whose card is open: the pin pressed while recording */
+  function pdWant() {
+    if (!S.rec || !S.pinsOn || S.memoMode || S.corrMode || S.hand || S.pick) return null;
+    return (S.selPin >= 0 ? PINS[S.selPin] : S.selK >= 0 ? KPINS[S.selK] : null) || null;
+  }
+  function pdFill() {
+    var t = pdPin.k >= 0 && pdPin.pin !== undefined ? koudanText(pdPin) : null, e = pdOf(pdPin);
+    q('.izm-pd-t').innerHTML = t ? esc(t[0]) + '<small>' + esc(t[1]) + '</small>' : '総戸数 ' + pdPin.n + '戸';
+    q('.izm-pd-l').innerHTML = (e ? e.d : []).map(function (d) {
+      return '<div><span>' + dayText(d) + '</span><button type="button" class="izm-btn" data-act="pddel" data-day="' + d + '">取消</button></div>';
+    }).join('');
+  }
+  /* called with every drawing: opens, fills, closes and moves the card */
+  function pdPlace() {
+    var p = pdWant();
+    if (p !== pdPin) {
+      pdPin = p;
+      if (!p) elPdIn.blur();
+      elPd.hidden = !p;
+      if (p) { elPdIn.value = ymdToday(); pdFill(); }
+    }
+    if (!p) return;
+    var sp = pinScreen(p), w = elPd.offsetWidth, h = elPd.offsetHeight, lift = pinMode() !== 'pin' ? 8 : p.pin !== undefined ? 37 : 28;
+    var off = sp[0] < -20 || sp[0] > S.cw + 20 || sp[1] < -20 || sp[1] > S.ch + 40;
+    elPd.style.visibility = off ? 'hidden' : '';
+    if (off) return;
+    // clear of the buttons on the right when there is room
+    var left = Math.max(8, Math.min(S.cw - w - (S.cw - w - 64 >= 8 ? 64 : 8), sp[0] - w / 2)), up = sp[1] - lift - h - 10 >= 8;
+    elPd.style.left = Math.round(left) + 'px';
+    elPd.style.top = Math.round(up ? sp[1] - lift - h - 10 : sp[1] + 26) + 'px';
+    elPd.style.setProperty('--ax', Math.round(Math.max(14, Math.min(w - 14, sp[0] - left))) + 'px');
+    elPd.classList.toggle('izm-up', up); elPd.classList.toggle('izm-down', !up);
+  }
+  function pdClose() { S.selPin = -1; S.selK = -1; draw(); }
+  function pdSaved(ok) {
+    if (!ok) { toast('保存領域がいっぱいのため、ブラウザに保存できませんでした', 5000); loadPinDates(); }
+    if (pdPin) pdFill();
+    draw();
+  }
+  function pdAdd() {
+    var d = elPdIn.value;
+    if (!pdPin) return;
+    elPdIn.blur();
+    if (!okDay(d)) { toast('日付を選んでください'); return; }
+    var e = pdOf(pdPin);
+    if (e && e.d.indexOf(d) >= 0) { toast(dayText(d, true) + 'は入っています'); return; }
+    if (!e) {
+      var ll = toLL(pdPin.x, pdPin.y);
+      e = { lat: ll[0], lon: ll[1], d: [] };
+      S.pinDates.push(e); pdSet(pdPin, e);
+    }
+    e.d = sortDays(e.d.concat(d));
+    pdSaved(sset('pindates', S.pinDates));
+  }
+  function pdDel(d) {
+    var e = pdPin && pdOf(pdPin);
+    if (!e) return;
+    e.d = e.d.filter(function (t) { return t !== d; });
+    if (!e.d.length) { pdSet(pdPin, null); S.pinDates = S.pinDates.filter(function (x) { return x !== e; }); }
+    toast(dayText(d, true) + 'を取り消しました');
+    pdSaved(sset('pindates', S.pinDates));
   }
   /* ---------- 公園: a blue pin with a white P (parks-v1.json, from OpenStreetMap) ---------- */
   var PARKS = null, parksLoading = false, parksWait = [], PARK_COL = '#1479ff';
@@ -1508,11 +1658,12 @@
     // pins, memos, the user's dot and labels stand upright at their (turned) places
     ctx.setTransform(d, 0, 0, d, 0, 0);
     if (S.parksOn) drawParks(ctx);
-    if (S.pinsOn) { drawApts(ctx, x0, y0, x1, y1); drawPins(ctx); drawKoudan(ctx); }
+    if (S.pinsOn) { drawApts(ctx, x0, y0, x1, y1); drawPinDates(ctx); drawPins(ctx); drawKoudan(ctx); }
     drawMemos(ctx);
     drawLocation(ctx);
-    if (S.pinsOn && S.selPin >= 0) drawPinLabel(ctx, PINS[S.selPin]);
-    if (S.pinsOn && S.selK >= 0 && KPINS[S.selK]) drawKoudanLabel(ctx, KPINS[S.selK]);
+    pdPlace();
+    if (S.pinsOn && S.selPin >= 0 && !pdPin) drawPinLabel(ctx, PINS[S.selPin]);
+    if (S.pinsOn && S.selK >= 0 && KPINS[S.selK] && !pdPin) drawKoudanLabel(ctx, KPINS[S.selK]);
     if (S.parksOn && PARKS && S.selPark >= 0 && PARKS[S.selPark]) drawParkLabel(ctx, PARKS[S.selPark]);
     drawPick(ctx);
     placePick();
@@ -1721,7 +1872,7 @@
       if (S.outside) toast(AREA_NAME + 'の外にいます（境界まで' + fmtAway(S.outDist) + '）', 4000);
       updateButtons();
     }
-    if (!S.follow && (S.rec || S.nav) && !S.pendingCenter && !S.memoMode && !S.corrMode && !S.hand && !S.pick &&
+    if (!S.follow && (S.rec || S.nav) && !S.pendingCenter && !S.memoMode && !S.corrMode && !S.hand && !S.pick && !(pdPin && (now - touchAt < FOLLOW_BACK || document.activeElement === elPdIn)) &&
         now - (S.lastGesture || 0) > FOLLOW_BACK) { S.follow = true; updateButtons(); }
     if (S.follow) followNow();
     if (S.nav) navOnFix();
@@ -5993,13 +6144,19 @@
       '<extensions><izm:id>' + esc(m.id) + '</izm:id><izm:updated>' + iso(m.u || m.t || Date.now()) + '</izm:updated>' +
       '<izm:color>' + memoColor(m.c).k + '</izm:color></extensions></wpt>');
   }
-  function buildGpx(list, title, memos) {
+  function pinDatesXml(e, out) {
+    var p = e._p, t = p ? (p.k >= 0 && KOUDAN && KOUDAN[p.k] ? koudanText(p)[0] : '総戸数 ' + p.n + '戸') : '';
+    out.push('<wpt lat="' + e.lat.toFixed(6) + '" lon="' + e.lon.toFixed(6) + '"><name>' + esc('日付 ' + e.d[0]) + '</name><desc>' + esc((t ? t + '\n' : '') + e.d.join('\n')) + '</desc>' +
+      '<type>pindate</type><extensions><izm:dates>' + e.d.join(' ') + '</izm:dates></extensions></wpt>');
+  }
+  function buildGpx(list, title, memos, dates) {
     var out = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<gpx version="1.1" creator="itabashi map" xmlns="http://www.topografix.com/GPX/1/1" xmlns:izm="' + GPX_NS + '">',
       '<metadata><name>' + esc(title) + '</name><time>' + iso(Date.now()) + '</time></metadata>'
     ];
     (memos || []).forEach(function (m) { wptXml(m, out); });
+    (dates || []).forEach(function (e) { pinDatesXml(e, out); });
     list.forEach(function (r) { trkXml(r, out); });
     out.push('</gpx>');
     return out.join('\n');
@@ -6023,6 +6180,7 @@
     for (var i = 0; i < list.length; i++) {
       var w = list[i], la = parseFloat(w.getAttribute('lat')), lo = parseFloat(w.getAttribute('lon'));
       if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) continue;
+      if (extEl(w, 'dates')) continue;   // the dates of a pin
       var text = '', tags = ['desc', 'cmt', 'name'];
       for (var j = 0; j < tags.length && !text; j++) { var el = firstTag(w, tags[j]); if (el) text = cleanText(el.textContent); }
       if (!text) continue;
@@ -6033,6 +6191,14 @@
         c: memoColor(colEl ? String(colEl.textContent || '').trim() : '').k });
     }
     return out;
+  }
+  function parsePinDates(doc) {
+    var list = doc.getElementsByTagName('wpt'), out = [];
+    for (var i = 0; i < list.length; i++) {
+      var el = extEl(list[i], 'dates');
+      if (el) out.push({ lat: parseFloat(list[i].getAttribute('lat')), lon: parseFloat(list[i].getAttribute('lon')), d: String(el.textContent || '').trim().split(/\s+/) });
+    }
+    return cleanPinDates(out);
   }
   function parseGpx(text) {
     var doc = new DOMParser().parseFromString(text, 'application/xml');
@@ -6078,7 +6244,7 @@
       if (kind && String(kind.textContent || '').trim() === 'hand') { rec.hand = 1; rec.id = 'h' + start; rec.dist = Math.round(dist); }
       out.push(rec);
     });
-    return { routes: out, memos: parseWpts(doc) };
+    return { routes: out, memos: parseWpts(doc), dates: parsePinDates(doc) };
   }
   function sameMemo(a, b) {
     if (b.id && a.id === b.id) return true;
@@ -6098,7 +6264,7 @@
   function importFiles(files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
-    var added = 0, dup = 0, bad = 0, madded = 0, mdup = 0, pending = list.length;
+    var added = 0, dup = 0, bad = 0, madded = 0, mdup = 0, dadded = 0, ddup = 0, pending = list.length;
     toast('読み込んでいます…', 8000);
     list.forEach(function (f) {
       var fr = new FileReader();
@@ -6109,7 +6275,15 @@
     function handle(text) {
       var res = null;
       try { res = parseGpx(text); } catch (e) { res = null; }
-      if (!res || (!res.routes.length && !res.memos.length)) { bad++; return; }
+      if (!res || (!res.routes.length && !res.memos.length && !res.dates.length)) { bad++; return; }
+      res.dates.forEach(function (e) {
+        var p = G ? pinNear(e.lat, e.lon)[0] : null, o = p && pdOf(p);
+        if (!o) S.pinDates.some(function (x) { if (x.lat === e.lat && x.lon === e.lon) { o = x; return true; } return false; });
+        if (!o) { o = { lat: e.lat, lon: e.lon, d: [] }; S.pinDates.push(o); if (p) pdSet(p, o); }
+        var n0 = o.d.length;
+        o.d = sortDays(o.d.concat(e.d));
+        dadded += o.d.length - n0; ddup += e.d.length - (o.d.length - n0);
+      });
       res.memos.forEach(function (m) {
         for (var i = 0; i < S.memos.length; i++) if (sameMemo(S.memos[i], m)) { mdup++; return; }
         if (!m.id || findMemo(m.id)) m.id = newMemoId();
@@ -6133,17 +6307,21 @@
       var saved = added ? sset('routes', S.routes) : true;
       sset('shown', S.shown);
       if (madded && !commitMemos(function () {})) saved = false;
+      if (dadded && !sset('pindates', S.pinDates)) saved = false;
+      linkPinDates(); if (pdPin) pdFill();
       renderList(); draw();
-      var msg = '', skip = dup + mdup;
-      if (added && madded) msg = '記録' + added + '件とメモ' + madded + '件を復元しました';
+      var msg = '', skip = dup + mdup + ddup;
+      if (dadded) msg = [added ? '記録' + added + '件' : '', madded ? 'メモ' + madded + '件' : '', 'ピンの日付' + dadded + '件'].filter(Boolean).join('と') + 'を復元しました';
+      else if (added && madded) msg = '記録' + added + '件とメモ' + madded + '件を復元しました';
       else if (added) msg = added + '件の記録を復元しました';
       else if (madded) msg = madded + '件のメモを復元しました';
       if (msg) { if (skip) msg += '（復元済みの' + skip + '件は飛ばしました）'; }
+      else if (ddup) msg = 'どの' + [dup ? '記録' : '', mdup ? 'メモ' : '', 'ピンの日付'].filter(Boolean).join('も') + 'も復元済みです';
       else if (dup && mdup) msg = 'どの記録もメモも復元済みです';
       else if (mdup) msg = 'どのメモも復元済みです';
       else if (dup) msg = 'どの記録も復元済みです';
       else msg = 'GPXファイルを読み込めませんでした';
-      if (bad && (added || dup || madded || mdup)) msg += '。読めないファイルが' + bad + '件ありました';
+      if (bad && (added || dup || madded || mdup || dadded || ddup)) msg += '。読めないファイルが' + bad + '件ありました';
       if (!saved) msg = '保存領域がいっぱいのため、ブラウザに保存できませんでした';
       toast(msg, 5000);
     }
@@ -6194,10 +6372,10 @@
     saveFile(new Blob([buildGpx([r], routeName(r))], { type: 'application/gpx+xml' }), '板橋区_' + fileStamp(r.start) + '.gpx');
   }
   function exportAllGpx() {
-    if (!S.routes.length && !S.memos.length) { toast('保存した記録もメモもありません'); return; }
+    if (!S.routes.length && !S.memos.length && !S.pinDates.length) { toast('保存した記録もメモもありません'); return; }
     var list = S.routes.slice().sort(function (a, b) { return a.start - b.start; });
     var memos = S.memos.slice().sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
-    saveFile(new Blob([buildGpx(list, AREA_NAME + ' 全記録', memos)], { type: 'application/gpx+xml' }), '板橋区_全記録_' + fileStamp(Date.now()) + '.gpx');
+    saveFile(new Blob([buildGpx(list, AREA_NAME + ' 全記録', memos, S.pinDates)], { type: 'application/gpx+xml' }), '板橋区_全記録_' + fileStamp(Date.now()) + '.gpx');
   }
 
   /* ---------- fullscreen ---------- */
@@ -6275,6 +6453,9 @@
       case 'pickcopy': pickCopy(); break;
       case 'pickgoal': if (S.pick) rtGoalAt(S.pick.w); break;
       case 'pickclose': closePick(); break;
+      case 'pdadd': pdAdd(); break;
+      case 'pddel': pdDel(b.getAttribute('data-day')); break;
+      case 'pdclose': pdClose(); break;
       case 'locate': onLocate(); break;
       case 'rec': if (S.rec) stopRec(); else startRec(); break;
       case 'fix': if (S.corrMode) closeCorr(); else openCorr(); break;
@@ -6514,6 +6695,7 @@
   window.addEventListener('pagehide', saveCurrent);
   window.addEventListener('pagehide', function () { if (RP.restored) rtSave(); });
   window.addEventListener('storage', function (e) {
+    if (e.key === null || e.key === KP + 'pindates') { loadPinDates(); if (pdPin) pdFill(); draw(); }
     if (e.key !== null && e.key !== KP + 'memos') return;
     loadMemos(); draw();
   });
@@ -6547,6 +6729,7 @@
     }
     PMIN = data.pinRange[0]; PMAX = data.pinRange[1];
     PINS = data.pins.map(function (p) { return { x: p[0], y: p[1], n: p[2], hue: pinHue(p[2]) }; });
+    linkPinDates();
     buildLegend();
     tilesIn(TZ_BASE, OB[0], OB[1], OB[2], OB[3]).forEach(function (t) { loadTile(t[0], t[1], t[2]); });
     ready = true;
