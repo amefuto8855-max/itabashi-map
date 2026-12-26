@@ -665,7 +665,13 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM.is-app .c-stage .c-lhead .c-kind.is-tog[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--c)}
 #itbM.is-app .c-stage .c-lhead .c-kind.is-tog[aria-pressed="false"]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 #itbM .c-kind svg:not(.c-fic){width:17px;height:17px;color:var(--c,currentColor)}
-#itbM .c-kind.is-tog{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#itbM .c-kind.is-tog,#itbM .c-kind.is-feat{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#itbM .c-kind.is-feat[aria-pressed="false"]{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px #a9b6af,0 1px 6px rgba(20,40,30,.16)}
+#itbM .c-kind.is-feat[aria-pressed="true"]{background:var(--ink);color:#fff}
+#itbM .c-kind.is-feat[aria-pressed="true"] svg:not(.c-fic){color:#fff}
+#itbM .c-kg .c-dl{margin:8px 0 0}
+#itbM .c-stage.is-kg.is-far .leaflet-itbxTrL-pane,#itbM .c-stage.is-kg.is-far .leaflet-itbxTrL2-pane{opacity:.45}
+#itbM .c-kg .c-mm-src{margin:8px 0 0}
 #itbM .c-kind.is-tog.is-hold,#itbM.is-app .c-stage>.c-kinds .c-kind.is-tog.is-hold[aria-pressed]{background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 28%,transparent));background-size:0% 100%;background-repeat:no-repeat;animation:itbm-khold .55s linear .15s forwards}
 @keyframes itbm-khold{to{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){#itbM .c-kind.is-tog.is-hold,#itbM.is-app .c-stage>.c-kinds .c-kind.is-tog.is-hold[aria-pressed]{animation:none}}
@@ -1088,6 +1094,11 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-kt thead button:hover{background:var(--panel)}
 #itbM .c-kt-v{max-height:calc(90px*var(--tz,1));writing-mode:vertical-rl;text-align:left;word-break:keep-all;overflow-wrap:normal;font-size:calc(12px*var(--tz,1));line-height:1.25}
 #itbM .c-kt thead svg{width:20px;height:20px;flex:none}
+#itbM .c-kt.is-many{border-spacing:1px 2px}
+#itbM .c-kt.is-many thead td{width:calc(58px*var(--tz,1))}
+#itbM .c-kt.is-many thead th:nth-child(2){width:calc(41px*var(--tz,1))}
+#itbM .c-kt.is-many td button{font-size:calc(12px*var(--tz,1));letter-spacing:-.03em}
+#itbM .c-kt.is-many .is-all td button{font-size:calc(11.5px*var(--tz,1));letter-spacing:-.04em}
 #itbM .c-kt tbody th{overflow:hidden;vertical-align:middle;text-align:left;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
 #itbM .c-kt td button{display:block;width:100%;height:calc(26px*var(--tz,1));padding:0;border:0;border-radius:5px;background:rgba(var(--rgb),var(--a,0));color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 #itbM .c-kt td.is-n button,#itbM .c-kt .is-all td button{font-weight:900}

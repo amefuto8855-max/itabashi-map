@@ -332,12 +332,13 @@ def main():
     # ---- 足したデータ：暮らすの美容・マッサージと銭湯・サウナ（life.json、tools/life/build.py）と、
     #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py）と、
     #      いたばしPayの加盟店のうち地図の分類に入る店（pay.json、tools/pay/build.py）と、
-    #      22区のオープンデータの公園・児童館・図書館・スポーツ施設・集会施設など（ku.json、tools/ku/build.py） ----
+    #      22区のオープンデータの公園・児童館・図書館・スポーツ施設・集会施設など（ku.json、tools/ku/build.py）と、
+    #      板橋区の個人経営の店（shop.json、tools/shop/build.py）と、孤独のグルメ出演店（kodoku.json、tools/kodoku/build.py） ----
     subs = dict(M.get("subs", {}))
     src_all, ext_codes, ext_picks = [], {}, []
     for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館"),
                       ("pay.json", "いたばしPayの加盟店から足した店"), ("ku.json", "22区のオープンデータの施設"),
-                      ("wifi.json", "Wi-Fi・電源が使えるチェーン店")):
+                      ("wifi.json", "Wi-Fi・電源が使えるチェーン店"), ("shop.json", "板橋区の個人経営の店"), ("kodoku.json", "孤独のグルメ出演店")):
         ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
         E = load(ep) if os.path.exists(ep) else {}
         a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
@@ -347,6 +348,9 @@ def main():
             cats[c] = v
         subs.update(E.get("subs", {}))
         ext_codes.update(E.get("codes", {}))
+        for f in E.get("facets", []):
+            if not any(g[0] == f[0] for g in facets):
+                facets.append(f)
         for v in E.get("areas", []):
             if v not in ORDER:
                 ORDER.append(v)
@@ -390,6 +394,17 @@ def main():
                         o["tg"] = list(o.get("tg", [])) + [t]
                 n_on += 1
             print("  Wi-Fi・電源のタグを足した地図の店", n_on, "／", len(E["tagon"]))
+        # kodoku.json の put：地図にすでにある店に足す、タグ（tg）と、ほかの項目（kg＝登場した回など）
+        for iid, e in E.get("put", {}).items():
+            o = get(iid)
+            if o is None:
+                print("  タグを足す店が見つかりません", iid)
+                continue
+            for k, v in e.items():
+                if k == "tg":
+                    o["tg"] = list(o.get("tg", [])) + [t for t in (idx(ti, tags, nm) for nm in v) if t not in o.get("tg", [])]
+                elif v:
+                    o[k] = v
 
     here = os.path.dirname(os.path.abspath(__file__))
     # ---- 足した場所（add.json）：地図にまだなかった場所。区・タグ・項目名は名前で書く ----
@@ -1068,7 +1083,7 @@ def main():
                                           ("観光:名所", "meisho"), ("観光:動物園・水族館・植物園", "zoo"), ("観光:展望・タワー", "tower"), ("観光:遊園地・テーマパーク", "amuse"))]
     ok_sub = {"7-1": "tower", "7-2": "amuse", "7-3": "jisha", "7-4": "shiseki"}
     ok_cat = {"5": "museum", "6": "zoo", "21": "jisha", "22": "shiseki", "23": "museum", "24": "zoo", "25": "garden", "26": "tower", "27": "amuse", "28": "meisho", "29": "shopx", "30": "hotel"}
-    live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14"}
+    live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14", "15", "16"}
     x_wifi = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
 
     def out_kind(o):
@@ -1139,6 +1154,14 @@ def main():
     }
     if src_all:
         idx_out["lf"] = {"src": src_all}
+    # 板橋区（ファイルを分けてある区）にしかない、分類・種類・施設の種類のタグ。検索の言葉がこれだけに当てはまるときは、
+    # 全部の区を読まずに、板橋区だけを読む（地図の ensureQuery）
+    lo_code = SPLIT2[0]
+    lo_name = next((r[1] for r in area_rows if r[0] == lo_code), "")
+    rest = [o for o in items if areas[o["a"]] != lo_name]
+    seen = {"c": {str(o["c"]) for o in rest}, "s": {o.get("s") or "" for o in rest}, "t": {t for o in rest for t in o["tg"]}}
+    idx_out["lo"] = {"f": lo_code, "c": [c for c in cats if str(c) not in seen["c"]], "s": [k for k in subs if k not in seen["s"]],
+                     "t": [i for i, t in enumerate(tags) if t.startswith("施設の種類:") and i not in seen["t"]]}
     # 前の ID → 今の ID（共有したリンクと、端末に残した「行きたい」「行った」の記録を、今の場所につなぐ）
     al = {k: get(k)["i"] for k in sorted(AL) if k not in by_id and get(k)}
     if al:
@@ -1248,6 +1271,13 @@ def main():
         for o in obj["items"]:
             if o.get("gq") and o["gq"] == o["n"] + " " + (o.get("ad") or ""):
                 o["gq"] = 1
+    # 孤独のグルメ出演店だけのファイル（kg.json）。区ごとのファイルを全部読まなくても、23区の店を出せるようにする。idx.json の kg は、区ごとの店の数
+    kgs = [(code, o) for code, obj in files.items() for o in obj["items"] if o.get("kg")]
+    if kgs:
+        idx_out["kg"] = {}
+        for code, o in kgs:
+            idx_out["kg"][code] = idx_out["kg"].get(code, 0) + 1
+        print("孤独のグルメ出演店", len(kgs), "店 ／", len(idx_out["kg"]), "の区と市")
     # 場所の多い板橋区は、飲食店だけ（a）と、ほか（b）に分けたものも作る。スマホ版で最初に「食べる」を出すときは、a だけを読む（通信量を減らすため）
     idx_out["pt"] = {}
     for code in SPLIT2:
@@ -1261,6 +1291,9 @@ def main():
     for code, obj in files.items():
         dump(os.path.join(OUT, "d", code + ".json"), obj)
     dump(os.path.join(OUT, "q.json"), {"v": 2, "q": q})
+    if kgs:
+        dump(os.path.join(OUT, "kg.json"), {"v": 1, "items": [o for _, o in kgs]})
+        os.replace(os.path.join(OUT, "kg.json.tmp"), os.path.join(OUT, "kg.json"))
     dump(os.path.join(OUT, "idx.json"), idx_out)
     if picks is not None:
         dump(os.path.join(OUT, "pick.json"), picks)
