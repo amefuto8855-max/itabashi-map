@@ -326,6 +326,9 @@ def main():
         x["tg"] = [t_map[k] for k in o["tg"]]
         x["sp"] = [[l_map[s[0]], s[1]] for s in o.get("sp", [])]
         x["kk"] = 1
+        # 検索用の別の名前に付いている「(休館~R7年度予定)」のような古い添え書きは除く
+        if re.search(r"[(（][^()（）]*(?:休館|閉館|休止|予定|工事)[^()（）]*[)）]", x.get("k", "")):
+            x["k"] = "・".join(dict.fromkeys(re.sub(r"\s*[(（][^()（）]*(?:休館|閉館|休止|予定|工事)[^()（）]*[)）]", "", w).strip() for w in x["k"].split("・")))
         items.append(x)
         by_id[x["i"]] = x
 
@@ -1227,6 +1230,10 @@ def main():
                     # 「」の前が「バス」のものは停留所の名前なので、駅としては出さない
                     if m and not re.search(r"バス[^「」]{0,14}$", v[:m.start()]):
                         return re.sub(r"駅$", "", re.sub(r"〈[^〉]*〉", "", m.group(1))) + "駅 徒歩" + m.group(2) + "分"
+                    # 「銀座」A9出口すぐ・「渋谷」直結（通路や地下街を長く歩くものは除く。app.js の SB_ST2 と同じ）
+                    m = None if m else re.search(r"「([^」]+)」([^／「」]{0,12}?)(直結|すぐ)", v or "")
+                    if m and not re.search(r"バス[^「」]{0,14}$", v[:m.start()]) and not re.search(r"バス|通路|経由", m.group(2)):
+                        return re.sub(r"駅$", "", re.sub(r"〈[^〉]*〉", "", m.group(1))) + "駅 " + m.group(3)
             sd = o.get("sd")
             if sd and sd[0] and sd[1] <= 2000:
                 return re.sub(r"駅$", "", str(sd[0])) + "駅 徒歩" + str(max(1, -(-int(sd[1]) // 80))) + "分"

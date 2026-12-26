@@ -3,7 +3,8 @@
   python build.py <元データのフォルダ> <出力フォルダ（tr）>
 
 作るもの
-  i.json        目次（路線の名前と色、バス会社の名前、ファイルの区切り方、ファイルがある区画）
+  i.json        目次（路線の名前と色、バス会社の名前、ファイルの区切り方、ファイルがある区画、
+                駅の印を押したときに添えるひとこと sn＝tools/tr/stn.json）
   r/<行>_<列>.json  鉄道の線と駅（約6.7km四方ごと）
   b/<行>_<列>.json  バス停（約2.2km四方ごと）
 
@@ -607,6 +608,9 @@ def main():
         "o": list(O), "rt": list(RT), "bt": list(BT),
         "L": Ltab, "bo": bo, "r": rkeys, "b": bkeys,
     }
+    # 駅のコインロッカーと、歩いて乗り換えられる駅（手で書いた表）
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stn.json"), encoding="utf-8") as f:
+        meta["sn"] = json.load(f)["sn"]
     dump("i.json", meta)
     nsec = len(jr_secs) + sum(len(v) for v in other.values()) - len(jr_secs)
     if nst < 500 or nbus < 3000 or nsec < 1000:
