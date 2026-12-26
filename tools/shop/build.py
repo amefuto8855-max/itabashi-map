@@ -60,7 +60,7 @@ def load(p, d=None):
 def bare(n):
     """会社の種類と空白のちがいを除いた名前"""
     n = re.sub(r"\s+", " ", nfkc(n)).strip()
-    return re.sub(r"^(有限会社|株式会社|合資会社|合同会社|\(有\)|\(株\))\s*", "", n)
+    return re.sub(r"^(有限会社|株式会社|合資会社|合同会社|\(有\)|\(株\))\s*|\s*(有限会社|株式会社|\(有\)|\(株\))$", "", n)
 
 
 def adkey(a):
@@ -80,17 +80,27 @@ def adkey(a):
 def pretty(a):
     """「板橋区赤塚二丁目19番4号」→「板橋区赤塚2-19-4」。うしろの建物名は、1文字あけて残す"""
     a = re.sub(r"\s+", " ", re.sub(r"^\s*東京都\s*", "", nfkc(a)).replace("板橋区 ", "板橋区")).strip()
-    a = re.sub(r"([一二三四五六七八九十]+)丁目", lambda m: "%d-" % (ISJ.kan(m.group(1)) or 0), a)
-    a = re.sub(r"(\d+)\s*丁目\s*番?", r"\1-", a)
-    a = re.sub(r"(\d+)\s*番地?\s*(?=\d)", r"\1-", a)
-    a = re.sub(r"(\d+)\s*番地?", r"\1", a)
-    a = re.sub(r"(\d+)号(?!室)", r"\1 ", a)
-    a = re.sub(r"(?<=\d)[‐−–—ー－](?=\d)", "-", a)
-    a = re.sub(r"(-\d+) (\d+)(号室|号)?$", r"\1-\2", a)
     a = re.sub(r"[()（）]", " ", a)
-    a = re.sub(r"\s+", " ", a).strip()
-    a = re.sub(r"(-\d+)(?=[^\d\s\-])", r"\1 ", a)
-    return a if a.startswith("板橋区") else "板橋区" + a
+    if not a.startswith("板橋区"):
+        a = "板橋区" + a
+    # 町の名前 ＋ 数字の部分（丁目・番・号）だけを「1-2-3」にそろえる
+    m = re.match(r"^(板橋区\D*?)\s*((?:[一二三四五六七八九十]+(?=丁目)|\d+)(?:\s*(?:丁目\s*番?|番地?|号(?!室)|[-‐−–—ー－])\s*\d*)*)(.*)$", a)
+    if not m:
+        return a
+    t, num, rest = m.groups()
+    num = re.sub(r"[一二三四五六七八九十]+", lambda k: str(ISJ.kan(k.group(0)) or 0), num)
+    num = re.sub(r"\s*(?:丁目\s*番?|番地?|[-‐−–—ー－])\s*", "-", num)
+    num = re.sub(r"\s*号\s*(?=\d)", " ", num).replace("号", "").strip("- ")
+    if " " in num:  # 「24番14号 1階」：号のうしろの数字は、建物の階や部屋
+        num, r2 = num.split(" ", 1)
+        rest = r2 + rest
+    # 「16-6-1階」「15-12 1F」：最後の数字が階のとき
+    k = re.match(r"^\s*(階|F|f)", rest)
+    if k and num.count("-") >= 2:
+        num, fl = num.rsplit("-", 1)
+        rest = " " + fl + rest.strip()
+    rest = rest.strip()
+    return re.sub(r"\s+", " ", t + num + (" " + rest if rest else "")).strip()
 
 
 def hid(*k):
@@ -101,8 +111,15 @@ def hid(*k):
 DAYS = "月火水木金土日祝"
 
 
+def day_word(x):
+    """「月〜水・金」→「月〜水・金曜」、「木・日・祝」→「木・日曜・祝日」（地図のほかの場所と、同じ書き方にする）"""
+    m = re.match(r"^(.*?)・?(祝)?$", x)
+    w = m.group(1) + "曜" if m.group(1) else ""
+    return w + ("・" if w and m.group(2) else "") + ("祝日" if m.group(2) else "")
+
+
 def hours(r, ix):
-    """(時間, 休み)。「月〜金 9:00〜19:00、土 9:00〜13:00」「日・祝、12/30〜1/3」の形"""
+    """(時間, 休み)。「月〜金曜 9:00〜19:00、土曜 9:00〜13:00」「日曜・祝日、12/30〜1/3」の形"""
     def t(x):
         m = re.match(r"^(\d{1,2}):(\d{2})$", (x or "").strip())
         return "%d:%s" % (int(m.group(1)), m.group(2)) if m else ""
@@ -113,6 +130,10 @@ def hours(r, ix):
         for k in range(1, 5):
             a, b = t(r[ix["%s_開店時間帯%d_開始時間" % (d, k)]]), t(r[ix["%s_開店時間帯%d_終了時間" % (d, k)]])
             if a and b and a != b:
+                if int(a.split(":")[0]) < 6:
+                    return "", ""  # 「1:00〜5:00」のような、午前と午後をまちがえた書き方のデータは使わない
+                if [a, b] in sl:
+                    continue
                 if sl and sl[-1][1] == a:
                     sl[-1][1] = b
                 else:
@@ -151,7 +172,7 @@ def hours(r, ix):
                 e += 1
             s.append(DAYS[ds[k]] + "〜" + DAYS[ds[e]] if e - k >= 2 else "・".join(DAYS[x] for x in ds[k:e + 1]))
             k = e + 1
-        return "・".join(s)
+        return day_word("・".join(s))
 
     tm = "、".join(name(ds) + " " + h for ds, h in merged)
     off = [DAYS[k] for k in range(8) if not day[k]]
@@ -164,8 +185,8 @@ def hours(r, ix):
         if any(w) and len(set(w)) > 1:
             part.append(DAYS[k])
     if part:
-        tm += "（" + "・".join(part) + "は、休む週があります）"
-    o = "・".join(off)
+        tm += "（" + day_word("・".join(part)) + "は、休む週があります）"
+    o = day_word("・".join(off))
     x = nfkc(r[ix["その他の閉店日(gw、お盆等)"]])
     md = sorted({(int(a), int(b)) for a, b in re.findall(r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", x)} | {(int(a), int(b)) for a, b in re.findall(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", x)})
     ny = [d for d in md if d[0] == 12 and d[1] >= 26] + [d for d in md if d[0] == 1 and d[1] <= 7]
@@ -299,7 +320,22 @@ def main():
             c["lq"] = LQ[s]
         C.append(c)
 
+    for c in C:  # 建物の名前が店の名前と同じとき、「〇階店の名前」のときは、店の名前を消す
+        m = re.match(r"^(板橋区\D+[\d\-]+) (.+)$", c["ad"])
+        if m:
+            r = m.group(2).replace(c["n"], "").strip()
+            c["ad"] = m.group(1) + (" " + r if r and r not in c["n"] else "")
     # ---- 位置の点検 ----
+    # 団地や工場のある大きな街区では、街区の代表点が遠い。同じ番地のほかの店の位置（地図・薬局のデータ・国土地理院）が近くにあれば、もとの位置をそのまま使う
+    ref = collections.defaultdict(list)
+    for o in exist:
+        if o.get("ad") and not o.get("f", 0) & 9:
+            ref[adkey(o["ad"])].append(((o["y"], o["x"]), "map"))
+    for r in tb["rows"]:
+        if r[ix["所在地座標(緯度)"]]:
+            ref[adkey(r[ix["所在地"]])].append(((float(r[ix["所在地座標(緯度)"]]), float(r[ix["所在地座標(経度)"]])), "yk"))
+    for a, g in geo.items():
+        ref[adkey(a)].append(((g[0], g[1]), "gsi"))
     for c in C:
         q = A.find("東京都" + c["ad"], "板橋区")
         c["f"] = 0
@@ -310,7 +346,17 @@ def main():
             continue
         pt, lv, rad = q
         d = B.meters(c["pos"], pt) if c["pos"] else 1e9
-        if d > (max(rad, 60) + 70 if lv == "b" else rad + 120):
+        if d > (150 if lv == "b" else rad + 120):
+            rs = ref.get(adkey(c["ad"]), [])
+            if c["pos"] and any(k != c["how"] and B.meters(c["pos"], g) <= 160 for g, k in rs):
+                continue
+            if c["pos"] and c["how"] in ("yk", "gsi") and d <= 500:
+                continue
+            g = next((g for g, k in rs if k == "gsi"), None)
+            if g and B.meters(g, pt) <= 150:
+                warn.append("位置を国土地理院の住所検索の位置にする %s %s（もとは %dm 離れている）" % (c["n"], c["ad"], int(B.meters(c["pos"], g)) if c["pos"] else -1))
+                c["pos"], c["how"] = g, "gsi"
+                continue
             warn.append("位置を街区の代表点にする %s %s（%s・%sm・もと %s）" % (c["n"], c["ad"], lv, "なし" if d > 1e8 else int(d), c["how"]))
             c["pos"], c["how"] = pt, "isj"
             c["f"] = 1 | 128 if lv == "b" else 1 | 8
@@ -357,7 +403,7 @@ def main():
     # 足す店どうしの重なり
     final = []
     for c in keep:
-        w = next((x for x in final if x["s"] == c["s"] and (adkey(x["ad"]) == adkey(c["ad"]) or B.meters(x["pos"], c["pos"]) <= 40) and alike(x["n"], c["n"])), None)
+        w = next((x for x in final if x["s"] == c["s"] and ((adkey(x["ad"]) == adkey(c["ad"]) and alike(x["n"], c["n"])) or (B.meters(x["pos"], c["pos"]) <= 40 and B.same_shop(x["n"], c["n"]) == 3))), None)
         if w:
             dup.append((c, {"n": w["n"], "i": w["i"]}, "足す店どうし"))
             continue
@@ -408,6 +454,8 @@ def main():
             x["kd"] = c["kd"]
         if c["how"] == "isj":
             x["pq"] = "isj"
+        elif c["how"] in ("gsi", "yk"):
+            x["pq"] = c["how"]  # yk＝医療情報ネットのデータの緯度・経度
         sp = [[li(a), b] for a, b in c.get("sp", []) if b]
         if sp:
             x["sp"] = sp

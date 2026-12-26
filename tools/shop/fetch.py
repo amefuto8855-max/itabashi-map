@@ -1,4 +1,4 @@
-"""板橋区の個人経営の店（クリーニング店・薬局）の元データを集める（GitHub Actions で動かす）。
+"""板橋区の個人経営の店（クリーニング店・薬局）の元データを集める（GitHub Actions の shop.yml が動かす）。
 
   python tools/shop/fetch.py <出力フォルダ>
 
