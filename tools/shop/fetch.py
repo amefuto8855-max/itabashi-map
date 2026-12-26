@@ -4,7 +4,7 @@
 
 集めるもの
   kankyo.json    板橋区「環境衛生営業施設一覧」（毎月の Excel）のクリーニング所・コインランドリーの表。施設名称・施設所在地・許可（確認）日・種別だけ
-  geocode.json   クリーニング所などの住所 → 緯度・経度（国土地理院の住所検索。前回の結果を使い回す）
+  geocode.json   クリーニング所と、table.py の EXTRA の店の住所 → 緯度・経度（国土地理院の住所検索。前回の結果を使い回す）
   yakkyoku.json  厚生労働省「医療情報ネットのオープンデータ」（PDL1.0）の薬局のうち、板橋区の行。名前・所在地・位置・営業時間・ホームページだけ
   yakkyoku_names.txt.gz  同じデータの、全国の薬局の名前だけ（いくつもの店を出している会社を見分けるため）
   kyoka/rows.json 板橋区「食品営業許可施設一覧」の月ごとの表（屋号・所在地・営業の種類・許可年月日だけ。読み方は tools/food/fetch.py と同じ）
@@ -88,10 +88,23 @@ def fetch_kyoka():
     L.LOG.extend(F.LOG)
 
 
+def fetch_geocode():
+    """クリーニング所と、table.py の EXTRA の店の住所を、緯度・経度にする（住所の読み込みは tools/life/fetch.py の施術所の一覧の形を借りる）"""
+    sys.path.insert(0, HERE)
+    import table
+    rows = [ln.split("|")[:2] for ln in table.EXTRA.strip().split("\n")]
+    tmp = os.path.join(L.OUT, "sejutsu.json")
+    L.save("sejutsu.json", {"rows": rows})
+    try:
+        L.fetch_geocode()
+    finally:
+        os.remove(tmp)
+
+
 def main():
     L.OUT = sys.argv[1]
     os.makedirs(L.OUT, exist_ok=True)
-    for f in (L.fetch_kankyo, fetch_yakkyoku, fetch_kyoka, L.fetch_geocode):
+    for f in (L.fetch_kankyo, fetch_yakkyoku, fetch_kyoka, fetch_geocode):
         try:
             f()
         except Exception as e:  # noqa: BLE001
