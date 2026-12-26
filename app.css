@@ -1293,3 +1293,55 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-sb-none .c-sb-none-h{flex:1 0 100%;margin:6px 0 0;font-size:calc(13px*var(--tz,1));font-weight:800}
 #itbM .c-sb-none .c-act{min-height:44px;text-align:left}
 #itbM .c-sb-none .c-act svg{flex:none;width:18px;height:18px}
+/* ==== 「？」：できることの一覧と、1つずつ試す案内 ==== */
+#itbM .c-hpbtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:50%;color:var(--forest)}
+#itbM .c-hpbtn:hover,#itbM .c-hpbtn[aria-expanded="true"]{background:var(--fwash)}
+#itbM .c-hpbtn svg{width:28px;height:28px;stroke-width:2.1}
+#itbM .c-hp{padding-bottom:20px}
+#itbM .c-hp-n{margin:2px 0 10px;font-size:calc(13px*var(--tz,1));line-height:1.6;color:var(--ink2)}
+#itbM .c-hp-n b{color:var(--ink)}
+#itbM .c-hp-1st{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;border-radius:16px;background:var(--forest);color:#fff;text-align:left}
+#itbM .c-hp-1st:hover{background:var(--forest2)}
+#itbM .c-hp-1st svg{width:24px;height:24px;flex:none}
+#itbM .c-hp-1st b{display:block;font-size:calc(15px*var(--tz,1))}
+#itbM .c-hp-1st small{display:block;font-size:calc(12.5px*var(--tz,1));font-weight:600}
+#itbM .c-hp-tabs{position:sticky;top:var(--hph,64px);z-index:1;display:flex;gap:6px;margin:12px -16px 0;padding:8px 16px;overflow-x:auto;scrollbar-width:none;background:var(--bg);box-shadow:inset 0 -1px 0 var(--line)}
+#itbM .c-hp-tabs::-webkit-scrollbar{display:none}
+#itbM:not(.is-hand) .c-hp-tabs{position:static;flex-wrap:wrap}
+@media (max-height:430px){#itbM .c-hp-tabs{position:static}}
+#itbM .c-hp-tabs .c-pill{flex:none;min-height:38px;white-space:nowrap}
+#itbM .c-hp-h{margin:18px 0 2px;font-size:calc(15px*var(--tz,1));font-weight:800;color:var(--forest)}
+#itbM .c-hp-l{margin:0;padding:0;list-style:none}
+#itbM .c-hp-l li+li{border-top:1px solid var(--line)}
+#itbM .c-hp-r{scroll-margin:calc(var(--hph,64px) + 60px) 0 8px;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left}
+#itbM .c-hp-r:hover .c-hp-st{background:var(--forest2)}
+#itbM .c-hp-ic{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:12px;background:var(--fwash);color:var(--forest)}
+#itbM .c-hp-ic svg{width:22px;height:22px}
+#itbM .c-hp-tx{flex:1 1 auto;min-width:0}
+#itbM .c-hp-tx b{display:block;font-size:calc(15px*var(--tz,1));font-weight:800;line-height:1.4}
+#itbM .c-hp-tx small{display:block;margin-top:1px;font-size:calc(12.5px*var(--tz,1));font-weight:500;line-height:1.5;color:var(--ink2)}
+#itbM .c-hp-st{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:58px;min-height:34px;padding:0 12px;flex:none;border-radius:999px;background:var(--forest);color:#fff;font-size:calc(13px*var(--tz,1));font-weight:700;white-space:nowrap}
+#itbM .c-hp-r.is-seen .c-hp-st{padding:0 8px;background:none;color:var(--forest)}
+#itbM .c-hp-r.is-seen:hover .c-hp-st{background:var(--fwash)}
+#itbM .c-hp-st svg{width:16px;height:16px}
+#itbM .c-hp-o{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:var(--panel);font-size:calc(13px*var(--tz,1));line-height:1.7;color:var(--ink2)}
+/* 案内：囲みと札 */
+#itbM.is-hpt .c-toast,#itbM.is-hpt .c-stage .c-fab .c-round.is-ask .c-locask,#itbM.is-hpt .c-stage .c-iapp,#itbM.is-hpt .c-hintpop{display:none}
+#itbM .c-hpt{z-index:1480}
+#itbM .c-hpt .c-tut-dim{touch-action:none;cursor:default}
+#itbM .c-hpt .c-tut-pop{touch-action:none;width:min(330px,calc(100% - 16px));transition:top .18s,left .18s}
+#itbM .c-hpt-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:calc(12.5px*var(--tz,1));font-weight:700;color:var(--forest)}
+#itbM .c-hpt-h span{display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--ink2)}
+#itbM .c-hpt.is-last .c-hpt-h span{color:var(--forest)}
+#itbM .c-hpt-h svg{width:15px;height:15px}
+#itbM .c-hpt .c-tut-text{margin:4px 0 10px;line-height:1.65}
+#itbM .c-hpt .c-tut-acts{flex-wrap:wrap}
+#itbM .c-hpt .c-tut-acts button{min-height:42px;padding:0 13px}
+#itbM .c-hpt.is-free .c-tut-dim,#itbM .c-hpt.is-none .c-tut-ring{display:none}
+#itbM .c-hpt.is-none .c-tut-dim{background:rgba(16,28,22,.12)}
+#itbM .c-hpt.is-last .c-tut-dim{background:rgba(16,28,22,.28)}
+#itbM .c-hpt.is-ok .c-tut-ring{animation:none;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--forest)}
+#itbM .c-hpt .c-tut-ring.is-hey{animation:itbM-hey .5s ease-out}
+@keyframes itbM-hey{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#itbM .c-hpt .c-tut-pop{transition:none}#itbM .c-hpt .c-tut-ring.is-hey{animation:none}}
+#itbM .c-sharemenu{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain}
