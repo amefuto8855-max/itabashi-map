@@ -7,6 +7,7 @@
   geocode.json   クリーニング所などの住所 → 緯度・経度（国土地理院の住所検索。前回の結果を使い回す）
   yakkyoku.json  厚生労働省「医療情報ネットのオープンデータ」（PDL1.0）の薬局のうち、板橋区の行。名前・所在地・位置・営業時間・ホームページだけ
   yakkyoku_names.txt.gz  同じデータの、全国の薬局の名前だけ（いくつもの店を出している会社を見分けるため）
+  kyoka/rows.json 板橋区「食品営業許可施設一覧」の月ごとの表（屋号・所在地・営業の種類・許可年月日だけ。読み方は tools/food/fetch.py と同じ）
   log.txt        取得の記録
   ※ 申請者・開設者の名前、電話番号・FAX・メールの列は残さない（公開ブランチに置くため）
 """
@@ -21,9 +22,17 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sp = importlib.util.spec_from_file_location("lifefetch", os.path.join(HERE, "..", "life", "fetch.py"))
-L = importlib.util.module_from_spec(sp)
-sp.loader.exec_module(L)  # robots.txt の読み方・ダウンロード・表の読み方は、tools/life/fetch.py と同じ
+
+
+def tool(name):
+    sp = importlib.util.spec_from_file_location(name + "fetch", os.path.join(HERE, "..", name, "fetch.py"))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+L = tool("life")  # robots.txt の読み方・ダウンロード・表の読み方は、tools/life/fetch.py と同じ
+F = tool("food")  # 食品営業許可の表の読み方は、tools/food/fetch.py と同じ
 
 L.PREV = "https://raw.githubusercontent.com/amefuto8855-max/itabashi-map/shop-src/"
 L.WANT_SHEET = re.compile(r"クリーニング|ランドリー")
@@ -70,10 +79,19 @@ def fetch_yakkyoku():
         f.write("\n".join(names) + "\n")
 
 
+def fetch_kyoka():
+    if not L.allowed(F.KYOKA):
+        L.log("robots.txt で断っているので取りません", F.KYOKA)
+        return
+    F.OUT = L.OUT
+    F.fetch_kyoka()
+    L.LOG.extend(F.LOG)
+
+
 def main():
     L.OUT = sys.argv[1]
     os.makedirs(L.OUT, exist_ok=True)
-    for f in (L.fetch_kankyo, fetch_yakkyoku, L.fetch_geocode):
+    for f in (L.fetch_kankyo, fetch_yakkyoku, fetch_kyoka, L.fetch_geocode):
         try:
             f()
         except Exception as e:  # noqa: BLE001
