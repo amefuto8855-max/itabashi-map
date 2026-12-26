@@ -8,6 +8,7 @@
   yakkyoku.json  厚生労働省「医療情報ネットのオープンデータ」（PDL1.0）の薬局のうち、板橋区の行。名前・所在地・位置・営業時間・ホームページだけ
   yakkyoku_names.txt.gz  同じデータの、全国の薬局の名前だけ（いくつもの店を出している会社を見分けるため）
   kyoka/rows.json 板橋区「食品営業許可施設一覧」の月ごとの表（屋号・所在地・営業の種類・許可年月日だけ。読み方は tools/food/fetch.py と同じ）
+  kodoku_geo.json 「孤独のグルメ出演店」（tools/kodoku/table.py）の住所 → 緯度・経度（国土地理院の住所検索）
   log.txt        取得の記録
   ※ 申請者・開設者の名前、電話番号・FAX・メールの列は残さない（公開ブランチに置くため）
 """
@@ -19,6 +20,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.parse
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -101,10 +104,44 @@ def fetch_geocode():
         os.remove(tmp)
 
 
+def fetch_kodoku():
+    """「孤独のグルメ出演店」の住所を、緯度・経度にする（前回の結果を使い回す）"""
+    sp = importlib.util.spec_from_file_location("kodokutable", os.path.join(HERE, "..", "kodoku", "table.py"))
+    t = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(t)
+    out = {}
+    try:
+        raw, _ = L.get(L.PREV + "kodoku_geo.json", tries=2, timeout=60)
+        out = json.loads(raw)
+    except Exception as e:  # noqa: BLE001
+        L.log("前回の「孤独のグルメ出演店」の位置はありません", repr(e)[:100])
+    keep = {}
+    for ln in t.LIST.strip().split("\n"):
+        _, w, ad = ln.split("|")[:3]
+        if ad.startswith("~"):
+            continue
+        pref = "埼玉県" if w in ("新座市", "川口市") else "東京都"
+        q = pref + w + re.sub(r"\s.*$", "", ad)
+        if q not in out:
+            try:
+                raw, _ = L.get(L.GSI + urllib.parse.quote(q), tries=3, timeout=30)
+                hit = next((r for r in json.loads(raw) if r.get("properties", {}).get("title", "").startswith(pref + w)), None)
+                if hit:
+                    x, y = hit["geometry"]["coordinates"]
+                    out[q] = [round(y, 6), round(x, 6), hit["properties"]["title"]]
+            except Exception as e:  # noqa: BLE001
+                L.log("  住所を調べられませんでした", q, repr(e)[:120])
+            time.sleep(0.5)
+        if q in out:
+            keep[q] = out[q]
+    L.save("kodoku_geo.json", keep)
+    L.log("「孤独のグルメ出演店」の位置", len(keep), "件")
+
+
 def main():
     L.OUT = sys.argv[1]
     os.makedirs(L.OUT, exist_ok=True)
-    for f in (L.fetch_kankyo, fetch_yakkyoku, fetch_kyoka, fetch_geocode):
+    for f in (L.fetch_kankyo, fetch_yakkyoku, fetch_kyoka, fetch_geocode, fetch_kodoku):
         try:
             f()
         except Exception as e:  # noqa: BLE001
