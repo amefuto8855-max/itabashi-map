@@ -1035,6 +1035,7 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-hd-mt em{font-style:normal;font-weight:800;color:var(--ink)}
 #itbM .c-hd-mt em.is-on{color:var(--forest)}
 #itbM .c-hd-d{font-size:calc(12px*var(--tz,1));font-weight:700;color:var(--ink2);white-space:nowrap}
+#itbM .c-hd-d{text-align:right}#itbM .c-hd-d small{display:block;font-size:calc(10.5px*var(--tz,1));font-weight:700;line-height:1.2}
 #itbM .c-hd-d b{margin:0 1px;font-size:calc(17px*var(--tz,1));font-weight:900;color:var(--ink)}
 #itbM .c-hd-mr{width:100%;margin-top:10px;justify-content:center}
 /* 3件目の場所に入れる、入れ替わるおすすめ */

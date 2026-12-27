@@ -10068,10 +10068,12 @@
       return ["近くの" + n, "現在地から近い" + n];
     }
     function hdPage() { return HD.list.slice(HD.pg * HD_PER, (HD.pg + 1) * HD_PER); }
+    // 徒歩の分数：現在地がわかるときは、地図を動かして別の町を見ていても、いつも現在地から測る（店を選ぶ中心の HD.b からは測らない）
+    function hdDist(it, m) { return pos ? meters(pos, it) : m; }
     function hdRow(x, i) {
       var it = x.it;
       return '<li><button type="button" class="c-hd-r" data-act="select" data-id="' + esc(it.id) + '"><span class="c-hd-ic">' + sbIcon(it) + '<b class="c-hd-no">' + (HD.pg * HD_PER + i + 1) + "</b></span>" +
-        '<span class="c-hd-tx"><span class="c-hd-nm">' + esc(it.name) + '</span><span class="c-hd-mt">' + hdMeta(x) + '</span></span><span class="c-hd-d">' + (x.m > 3200 ? "<b>" + esc(fmtDist(x.m)) + "</b>" : "徒歩<b>" + walkMin(x.m) + "</b>分") + "</span></button></li>";
+        '<span class="c-hd-tx"><span class="c-hd-nm">' + esc(it.name) + '</span><span class="c-hd-mt">' + hdMeta(x) + '</span></span><span class="c-hd-d">' + (pos && !HD.b.me ? "<small>現在地から</small>" : "") + (hdDist(it, x.m) > 3200 ? "<b>" + esc(fmtDist(hdDist(it, x.m))) + "</b>" : "徒歩<b>" + walkMin(hdDist(it, x.m)) + "</b>分") + "</span></button></li>";
     }
     function hdNums(two) {
       HD.num = {};
@@ -10182,7 +10184,7 @@
       }
       c = [HD.b.lat.toFixed(5), HD.b.lng.toFixed(5), S.purp].join("|");
       if (HD.rk !== c) { HD.rk = c; HD.r = HD_R; HD.bad = {}; }
-      sig = [HD.b.lat.toFixed(5), HD.b.lng.toFixed(5), HD.b.me ? 1 : 0, fk, items.length, OS.d === 2 ? 1 : 0, Math.floor((NOW || nowInfo()).min / 10), TODAY].join("|");
+      sig = [HD.b.lat.toFixed(5), HD.b.lng.toFixed(5), HD.b.me ? 1 : 0, pos ? pos.lat.toFixed(3) + "," + pos.lng.toFixed(3) : "", fk, items.length, OS.d === 2 ? 1 : 0, Math.floor((NOW || nowInfo()).min / 10), TODAY].join("|");
       if (sig !== HD.sig) {
         HD.sig = sig;
         hdCalc();
@@ -10203,7 +10205,7 @@
       if (!l.length) { return ""; }
       return '<div class="c-sb-lh"><p class="c-sb-h">' + (kg ? "孤独のグルメ出演店" : "歩いて10分の" + (u === "店" ? "店" : "場所")) + '<span class="c-sb-n"><b>' + l.length.toLocaleString("ja-JP") + "</b>" + esc(u) + "</span></p></div>" +
         '<p class="c-sb-from">' + (HD.b.me ? "現在地" : "地図の真ん中") + "から近い順（直線距離の目安）</p>" +
-        '<ul class="c-sb-rows">' + l.slice(0, max).map(function (x) { return sbRowHTML(x[1], null, p.conds).replace("</button></li>", '<span class="c-sb-d">' + (x[0] > 3200 ? fmtDist(x[0]) : "徒歩" + walkMin(x[0]) + "分") + "</span></button></li>"); }).join("") + "</ul>" +
+        '<ul class="c-sb-rows">' + l.slice(0, max).map(function (x) { return sbRowHTML(x[1], null, p.conds).replace("</button></li>", '<span class="c-sb-d">' + (pos && !HD.b.me ? "<small>現在地から</small>" : "") + (hdDist(x[1], x[0]) > 3200 ? fmtDist(hdDist(x[1], x[0])) : "徒歩" + walkMin(hdDist(x[1], x[0])) + "分") + "</span></button></li>"); }).join("") + "</ul>" +
         (l.length > max ? '<button type="button" class="c-btn c-hd-mr" data-act="hdmore">あと' + (l.length - max) + esc(u) + "を見る</button>" : "");
     }
     function hdClick(act) {
