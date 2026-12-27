@@ -2309,12 +2309,21 @@
 "南館の地下1階"
 ],
 [
+"時間",
+"8:30〜17:00（一部の窓口だけ、火曜は19:00まで、第2日曜は9:00〜17:00も開く）"
+],
+[
+"休み",
+"土日、祝日、12/29〜1/3"
+],
+[
 "無料Wi-Fi",
 "都の無料Wi-Fi（TOKYO FREE Wi-Fi）が使えます"
 ]
 ],
 "so": [
-"https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html"
+"https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
+"https://www.city.itabashi.tokyo.jp/kusei/chosha/1043016/1043099/1042903.html"
 ],
 "u": "https://www.city.itabashi.tokyo.jp/kusei/chosha/1043016/1043099/1042900.html",
 "ul": "公式ページ",
@@ -2709,6 +2718,14 @@
 "12-w17": {
 "sp": [
 [
+"時間",
+"7:40〜17:00"
+],
+[
+"休み",
+"日曜、年末年始"
+],
+[
 "無料Wi-Fi",
 "都の無料Wi-Fi（TOKYO FREE Wi-Fi）が使えます"
 ]
@@ -2718,7 +2735,7 @@
 ],
 "u": "https://www.city.itabashi.tokyo.jp/kusei/soshiki/shigenkankyo/1007020.html",
 "ul": "公式ページ",
-"ld": "ごみと資源の収集を受け持つ、区の事務所です。",
+"ld": "ごみと資源の収集を受け持つ、区の事務所です。粗大ごみの中継所もあります。",
 "drop": [
 "料金"
 ],
@@ -2955,6 +2972,14 @@
 "消費生活の相談（7階）、区民相談（4階）、介護保険の認定（3階）"
 ],
 [
+"時間",
+"消費者センターの相談 9:00〜16:30"
+],
+[
+"休み",
+"土日、祝日、年末年始"
+],
+[
 "無料Wi-Fi",
 "都の無料Wi-Fi（TOKYO FREE Wi-Fi）が使えます"
 ]
@@ -2967,7 +2992,8 @@
 "ck": "2026-12-27",
 "u": "https://www.city.itabashi.tokyo.jp/kusei/chosha/1043016/1043099/1042900.html",
 "so": [
-"https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html"
+"https://www.city.itabashi.tokyo.jp/kusei/joho/1010232.html",
+"https://www.city.itabashi.tokyo.jp/tetsuduki/soudan/shohi/1038251/index.html"
 ]
 },
 "3-39": {

@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import clean  # noqa: E402  住所と町名の書き方をそろえる
 import fit  # noqa: E402  目的別と条件の印を、場所の記載に合わせる
 import near as nst  # noqa: E402  最寄り駅
+import words  # noqa: E402  説明の言葉の目次
 
 DATA, KANKO, OUT = sys.argv[1:4]
 RAW = sys.argv[4] if len(sys.argv) > 4 else ""
@@ -916,6 +917,19 @@ def main():
             o["sd"] = [q[0][1], max(10, int(round(q[0][0] / 10.0) * 10))]
             n_ns += 1
     print("最寄り駅を付けた場所", n_ns)
+    # ---- 飲食店の「駅近」は、いちばん近い駅までの直線距離が400m以内のときに付ける（印と距離が違う店があったため） ----
+    t_ek, n_ek = ti.get("条件:駅近"), [0, 0]
+    for o in items:
+        if t_ek is None or int(o["c"]) < 100 or not o.get("sd"):
+            continue
+        on, near = t_ek in o["tg"], o["sd"][1] <= 400
+        if near and not on:
+            o["tg"] = list(o["tg"]) + [t_ek]
+            n_ek[0] += 1
+        elif on and not near:
+            o["tg"] = [t for t in o["tg"] if t != t_ek]
+            n_ek[1] += 1
+    print("駅近を足した店", n_ek[0], "／外した店", n_ek[1])
     # ---- まとめた場所（fix.json の del）を消す ----
     # 閉店・閉館した場所（fix.json の gone と、状態が閉館・閉店・閉園の場所）も消す
     shut = {o["i"] for o in items if (o.get("st") or "") in ("閉館", "閉店", "閉園", "閉場")} | set(FX.get("gone", {}))
@@ -1173,6 +1187,9 @@ def main():
         idx_out["al"] = al
     print("ID を引き継ぐ場所", len(al))
     q = [[o["i"], o["a"], o["n"], " ".join(x for x in (o.get("on", ""), o.get("k", ""), o["t"], o.get("sk", "")) if x)] for o in items]
+    # 説明とできることの言葉（区ごと）。名前とタグにない言葉でも、どの区にあるかがわかるようにする
+    vocab = " ".join([c["name"] for c in cats.values()] + list(subs.values()) + [t.split(":", 1)[1] for t in tags])
+    q_words = words.build({c: f["items"] for c, f in files.items()}, labels, vocab, {e[0]: words.norm(e[2] + " " + e[3]) for e in q})
 
     # ---- おすすめの場所（pick.json）：数秒ごとに切り替わるカードと、パネルの「今日のおすすめ」 ----
     # pick.json・pick_itb.json は、地図のピンの段（pk）と、23区の特に行くべき100か所・板橋区のおすすめ公共施設の一覧
@@ -1306,9 +1323,11 @@ def main():
     t_nop = ti.get("情報源:公式ページ未確認")
     n_ul = 0
     for o in items:
+        if o.get("u") and re.search(r"//(?:www\.)?instagram\.com/", o["u"]):
+            o["ul"] = "Instagram"
         if int(o["c"]) >= 100 or not o.get("u"):
             continue
-        other = (o.get("s") in ("7-3", "7-4") and not o.get("ul") and intro.search(o["u"])) or "//www.gotokyo.org/" in o["u"]
+        other = (o.get("s") in ("7-3", "7-4") and not o.get("ul") and intro.search(o["u"])) or re.search(r"//www\.(?:gotokyo\.org|tokyo-jinjacho\.or\.jp)/", o["u"])
         if (other or (same.get(o["u"], 0) >= 3 and "chocozap.jp" not in o["u"])) and (o.get("ul") or "公式ページ") == "公式ページ" and (o.get("ul") or t_nop not in o["tg"]):
             o["ul"] = "東京都の一覧（CSV）" if o["u"].endswith(".csv") else "案内ページ"
             n_ul += 1
@@ -1343,7 +1362,7 @@ def main():
             print("分けたファイル", code, "飲食店", len(fd), "ほか", len(etc))
     for code, obj in files.items():
         dump(os.path.join(OUT, "d", code + ".json"), obj)
-    dump(os.path.join(OUT, "q.json"), {"v": 2, "q": q})
+    dump(os.path.join(OUT, "q.json"), {"v": 2, "q": q, "w": q_words})
     if kgs:
         dump(os.path.join(OUT, "kg.json"), {"v": 1, "items": [o for _, o in kgs]})
         os.replace(os.path.join(OUT, "kg.json.tmp"), os.path.join(OUT, "kg.json"))
