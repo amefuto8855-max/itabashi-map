@@ -23,6 +23,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import clean  # noqa: E402  住所と町名の書き方をそろえる
+import fit  # noqa: E402  目的別と条件の印を、場所の記載に合わせる
 import near as nst  # noqa: E402  最寄り駅
 
 DATA, KANKO, OUT = sys.argv[1:4]
@@ -1019,6 +1020,14 @@ def main():
             json.dump(cache, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     print("町名を逆ジオコーダで調べた数", asked, "／町名がわからない場所", unknown)
 
+    # ---- 目的別と条件の印を、場所の記載に合わせる（fit.py・fit.json） ----
+    def closed_in(o):
+        """窓口・貸室・高齢者向けの施設・相談の窓口（行っても、そのまま過ごせない所）"""
+        s = o.get("s") or ""
+        return s in ("4-2", "8-1", "8-2", "8-4", "8-5") or str(o["c"]) == "12"
+    fit.fit(items, tags, labels, ti, idx, get, closed_in)
+    fit.check(items, tags, labels)
+
     # ---- 区ごとに分ける ----
     by_area = {}
     for o in items:
@@ -1073,8 +1082,8 @@ def main():
     ptests = {}
     # 過ごす：勉強・PC作業／雨の日（屋内）／子連れ向け／花や紅葉の名所／散歩・運動（公園・緑地・庭園・運動施設）／夜（地図の qMatch と同じ決まり）
     t_in, t_kids, t_late = ti.get("時間・天候:屋内"), ti.get("子連れ:子連れ向け"), ti.get("条件:深夜営業")
-    t_night = {ti[t] for t in ("時間・天候:夜21時以降も開いている", "時間・天候:24時間") if t in ti}
-    t_flower = {ti["季節:" + f] for f in ("梅", "桜", "ツツジ", "バラ", "アジサイ", "紅葉", "モクレン") if "季節:" + f in ti}
+    t_night = {ti[t] for t in ("時間・天候:夜21時以降も開いている", "時間・天候:夜21時まで開いている", "時間・天候:24時間") if t in ti}
+    t_flower = {ti["季節:" + f] for f in ("梅", "桜", "藤", "ツツジ", "バラ", "花菖蒲", "アジサイ", "紅葉", "モクレン") if "季節:" + f in ti}
     ok_tags = [(ti.get(t), k) for t, k in (("観光:買い物", "shopx"), ("観光:ホテル", "hotel"), ("観光:寺社", "jisha"), ("観光:史跡・文化財", "shiseki"), ("観光:博物館・美術館", "museum"), ("観光:庭園・公園", "garden"),
                                           ("観光:名所", "meisho"), ("観光:動物園・水族館・植物園", "zoo"), ("観光:展望・タワー", "tower"), ("観光:遊園地・テーマパーク", "amuse"))]
     ok_sub = {"7-1": "tower", "7-2": "amuse", "7-3": "jisha", "7-4": "shiseki"}
@@ -1090,7 +1099,7 @@ def main():
         return ok_sub.get(o.get("s") or "") or ok_cat.get(str(o["c"])) or ""
 
     t_hall = ti.get("施設の種類:ホール")
-    lk_hall = {"12-w18", "12-w19", "12-w21"}  # 地図の LK_HALL（都の無料Wi-Fiの分類にある、ホール）
+    lk_hall = {"12-w21"}  # 地図の LK_HALL（ホールの印はないが、ホールと同じに扱う施設）
 
     def desk_or_room(o):
         """区役所・出張所・保健所などの窓口と、予約して借りる集会室・高齢者向けの施設（地図の liveKind が gov・meeting のもの）"""
@@ -1099,7 +1108,7 @@ def main():
             return not x_wifi.search(n) and o["i"] not in lk_hall and "公園" not in n
         if s in ("8-4", "8-5", "4-2"):
             return True
-        return s == "8-1" and (t_hall is None or t_hall not in tg)
+        return s == "8-1" and (t_hall is None or t_hall not in tg) and o["i"] not in lk_hall
 
     def stay(o):
         c, s, tg, n = str(o["c"]), o.get("s") or "", set(o["tg"]), o.get("n") or ""
@@ -1292,10 +1301,15 @@ def main():
 
     # 同じリンクが3か所以上に付いているときは、その場所だけのページではないので「公式ページ」と呼ばない（チェーン店のサイトは除く）
     same = Counter(o["u"] for o in items if o.get("u") and int(o["c"]) < 100)
+    # 板橋区の寺・神社・史跡の、区や観光協会の紹介ページと、都の観光サイトのページも、その場所の公式ページではない
+    intro = re.compile(r"//(?:www\.)?(?:city\.itabashi\.tokyo\.jp|itabashi-kanko\.jp)/")
     t_nop = ti.get("情報源:公式ページ未確認")
     n_ul = 0
     for o in items:
-        if int(o["c"]) < 100 and same.get(o.get("u"), 0) >= 3 and "chocozap.jp" not in o["u"] and (o.get("ul") or "公式ページ") == "公式ページ" and (o.get("ul") or t_nop not in o["tg"]):
+        if int(o["c"]) >= 100 or not o.get("u"):
+            continue
+        other = (o.get("s") in ("7-3", "7-4") and not o.get("ul") and intro.search(o["u"])) or "//www.gotokyo.org/" in o["u"]
+        if (other or (same.get(o["u"], 0) >= 3 and "chocozap.jp" not in o["u"])) and (o.get("ul") or "公式ページ") == "公式ページ" and (o.get("ul") or t_nop not in o["tg"]):
             o["ul"] = "東京都の一覧（CSV）" if o["u"].endswith(".csv") else "案内ページ"
             n_ul += 1
     print("一覧のページへのリンクを「公式ページ」と呼ばないようにした場所", n_ul)
