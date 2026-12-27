@@ -2506,7 +2506,7 @@
       });
     });
     function condToast() { if (S.cond) { toast(condSay(S.cond, countVis())); } }
-    var rowSig = null, areaSig = null;
+    var rowSig = null, areaSig = null, kgAt = -1;
     function kindChip(k) {
       return '<button type="button" class="c-chip c-kind" data-act="kind" data-key="' + esc(k[0]) + '" aria-pressed="false" title="' + esc(k[3] || k[1]) + '">' + kindIc(k[0]) + esc(k[1]) + '<span class="c-chip-n"></span></button>';
     }
@@ -2515,7 +2515,7 @@
       return '<button type="button" class="c-chip c-kind is-tog" data-act="kind" data-key="' + esc(k[0]) + '" aria-pressed="true" title="' + esc((k[3] || k[1]) + "。押すと隠す・出す") + '" style="--c:' + c + '">' +
         kindIc(k[0]) + esc(k[1]) + '<span class="c-chip-n"></span></button>';
     }
-    // 種類の段の先頭に出す、しぼり込みのボタン（孤独のグルメ出演店）
+    // 種類の段の一番奥（最後）に出す、しぼり込みのボタン（孤独のグルメ出演店）。ふだん使う種類を先に見せる
     function featChip(k) {
       var q = PRESET[k];
       return q && kgN() ? '<button type="button" class="c-chip c-kind is-feat" data-act="feat" data-key="' + k + '" aria-pressed="false" title="' + esc(q.title) + '" style="--c:var(--ink)">' + icon(q.icon) + esc(q.label) + '<span class="c-chip-n"></span></button>' : "";
@@ -2591,8 +2591,9 @@
         // 目的が変わったときだけ、種類のボタンと条件の並びを作り直す（条件は当てはまる場所の多い順）
         rowSig = sig;
         kindsEl.innerHTML = p && p.kinds.length >= 2 ? '<button type="button" class="c-chip c-kind c-kall" data-act="kindall" data-key="" aria-pressed="true" title="全部の種類を隠す・出す">すべて<span class="c-chip-n"></span></button>' +
-          (p.feat || []).map(featChip).join("") + p.kinds.map(kindTog).join("") : "";
+          p.kinds.map(kindTog).join("") + (p.feat || []).map(featChip).join("") : "";
         kindsEl.scrollLeft = 0;
+        kgAt = -1;
         var ord = condOrd(p);
         $$(".c-cond", condsEl).forEach(function (b) { var o = ord[b.getAttribute("data-key")]; b.style.order = o || 90; b.setAttribute("data-show", o ? "1" : "0"); });
         condsEl.scrollLeft = 0;
@@ -2631,6 +2632,14 @@
           $(".c-chip-n", b).textContent = num ? k : "";
           b.classList.toggle("is-zero", num && k === 0 && !on);
         });
+      }
+      // 出演店だけを出しているときは、一番奥にあるボタンを見える所まで送る（リンクや、店の説明の中の名前から出したときに、何でしぼっているかがわかるように）。
+      // 件数が入って段が長くなったときは、読者が段を動かしていなければ、もう一度送る
+      if (!kgOn()) { kgAt = -1; }
+      else if (!kindsEl.hidden && (kgAt < 0 || Math.abs(kindsEl.scrollLeft - kgAt) < 3)) {
+        var fc = $(".c-kind.is-feat", kindsEl), fa = fc && fc.getBoundingClientRect(), fb = kindsEl.getBoundingClientRect();
+        if (fc && (fa.left < fb.left + 2 || fa.right > fb.right - 2)) { kindsEl.scrollLeft += fa.left - fb.left - Math.max(10, (fb.width - fa.width) / 2); }
+        kgAt = kindsEl.scrollLeft;
       }
       var had2 = stage.classList.contains("has-kinds2");
       stage.classList.toggle("has-kinds2", !kinds2El.hidden);
