@@ -15,6 +15,7 @@ import math
 import os
 import re
 import sys
+from collections import Counter
 import time
 import unicodedata
 import urllib.request
@@ -1037,33 +1038,24 @@ def main():
         area_rows.append([code, name, len(lst), bb, [[t, n] for t, n in tl]])
 
     # ---- 勉強・PC作業ができる場所（地図の条件「勉強・PC作業」。暮らす・食べる・出かけるのどこから選んでも、全部を出す。f の 256） ----
-    # 1. 学習席・自習スペース、PC席、持ち込みPC席のある場所
-    # 2. Wi-Fiか電源がある飲食店（わかる店だけ）
-    # 3. 無料Wi-Fiが使える屋内の施設：図書館・博物館など・集会や学習の施設・区や市の体育館と、屋内の植物館・区の窓口の施設
-    #    公園・庭園と民間のジムは入れない（ジムは、コワーキングスペースのある店だけ入れる）。説明に「Wi-Fiなし」とある場所も入れない
-    st_seat = {ti[t] for t in ("学習・PC:学習席・自習スペース", "学習・PC:PC席", "学習・PC:持ち込みPC席") if t in ti}
+    # 1. 施設：学習席・自習スペース、パソコンを持ち込める席、電源のどれかを確かめた所。コワーキングスペースのあるジムも入れる
+    #    備え付けのPCだけの所は、持ち込んだ資料での勉強が禁止なら入れない（清水図書館・蓮根図書館：PCは調べもの用）
+    #    無料Wi-Fiが使えるだけの施設（区民事務所・地域センター・体育館・美術館など）は入れない
+    # 2. 店：Wi-Fiか電源がある飲食店（わかる店だけ）
+    st_seat = {ti[t] for t in ("学習・PC:学習席・自習スペース", "学習・PC:持ち込みPC席", "学習・PC:電源") if t in ti}
+    st_pc = ti.get("学習・PC:PC席")
     st_food = {ti[t] for t in ("条件:Wi-Fiあり", "条件:電源あり") if t in ti}
-    st_wifi = {ti[t] for t in ("設備:TOKYO FREE Wi-Fi", "設備:区の無料Wi-Fi", "学習・PC:Wi-Fi") if t in ti}
-    st_in = ti.get("時間・天候:屋内")
-    st_xn = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
 
     def study(o):
         tg = set(o["tg"])
+        if int(o["c"]) >= 100:
+            return bool(tg & (st_seat | st_food)) or st_pc in tg
+        txt = " ".join(str(s[1]) for s in o.get("sp", []))
         if tg & st_seat:
             return True
-        c = str(o["c"])
-        if int(c) >= 100:
-            return bool(tg & st_food)
-        if not tg & st_wifi or st_xn.search(o.get("n") or ""):
-            return False
-        txt = " ".join(str(s[1]) for s in o.get("sp", []))
-        if "Wi-Fiなし" in txt:
-            return False
-        if c in ("3", "5", "8") or o.get("s") == "2-1":
-            return True
-        if c in ("6", "12"):
-            return st_in in tg
-        return c == "2" and "コワーキング" in txt
+        if st_pc in tg:
+            return "資料だけでの勉強" not in txt
+        return str(o["c"]) == "2" and "コワーキング" in txt
     n_st = 0
     for o in items:
         if study(o):
@@ -1297,6 +1289,16 @@ def main():
     # ランドマーク（landmark.json）
     lm_p = os.path.join(here, "landmark.json")
     lm_out = landmarks(load(lm_p), get, areas, lambda v: round(v, 5)) if os.path.exists(lm_p) else None
+
+    # 同じリンクが3か所以上に付いているときは、その場所だけのページではないので「公式ページ」と呼ばない（チェーン店のサイトは除く）
+    same = Counter(o["u"] for o in items if o.get("u") and int(o["c"]) < 100)
+    t_nop = ti.get("情報源:公式ページ未確認")
+    n_ul = 0
+    for o in items:
+        if int(o["c"]) < 100 and same.get(o.get("u"), 0) >= 3 and "chocozap.jp" not in o["u"] and (o.get("ul") or "公式ページ") == "公式ページ" and (o.get("ul") or t_nop not in o["tg"]):
+            o["ul"] = "東京都の一覧（CSV）" if o["u"].endswith(".csv") else "案内ページ"
+            n_ul += 1
+    print("一覧のページへのリンクを「公式ページ」と呼ばないようにした場所", n_ul)
 
     # ---- 書き出す（全部を作り終えてから。途中で失敗したときに、ファイルどうしが食い違わないように） ----
     def dump(path, obj):
