@@ -27,6 +27,7 @@ import near as nst  # noqa: E402  最寄り駅
 DATA, KANKO, OUT = sys.argv[1:4]
 RAW = sys.argv[4] if len(sys.argv) > 4 else ""
 UA = "itabashi-map-data/1.0 (+https://github.com/amefuto8855-max/itabashi-map)"
+LW_MIN = 15  # 出かけるの「主な場所」を、どの区にもこの数以上にする
 PREV = "https://raw.githubusercontent.com/amefuto8855-max/itabashi-map/kanko-src/towns.json"
 REV = "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=%.6f&lon=%.6f"
 
@@ -1264,6 +1265,35 @@ def main():
         # SSSランクの場所（sss.json）
         if os.path.exists(os.path.join(here, "sss.json")):
             picks["sss"] = sss_list(load(os.path.join(here, "sss.json")), get, areas, pos5, osu_st, km)
+    # ---- 出かける（PC版）の3段（地図の outStep）。広い地図＝おすすめ（pk）と区ごとの数の円、区まで近づいた地図＝pk と lw のある場所、町まで近づいた地図＝全部 ----
+    # lw＝「主な場所」の強さ（1〜100）。豆知識（mk）・目的のカード・SSSのどれかに入っている場所と、pk の場所に付ける
+    # 23区のうち、pk と lw を合わせて LW_MIN か所に足りない区には、博物館・公園・街などから先に、足りない分を足す（史跡と寺社は後）
+    # 強さは、ウィキペディアの記事がある言語の数（lead.json）。印が重なるときに、強い方を先に出す
+    if "out" in ptests:
+        lead = load(os.path.join(here, "lead.json"))["n"] if os.path.exists(os.path.join(here, "lead.json")) else {}
+        why = set()
+        for fn, rows_of in (("theme.json", lambda j: [e[0] for t in j["th"] for e in t.get("it", [])]), ("sss.json", lambda j: [e.get("id") if isinstance(e, dict) else e[0] for e in j.get("it", [])])):
+            if os.path.exists(os.path.join(here, fn)):
+                why |= {o["i"] for o in (get(i) for i in rows_of(load(os.path.join(here, fn))) if i) if o}
+        by_w = {}
+        for o in items:
+            o.pop("lw", None)
+            if ptests["out"](o) and o.get("y") is not None:
+                by_w.setdefault(areas[o["a"]], []).append(o)
+        n_lw, n_add = 0, []
+        for w, lst in by_w.items():
+            top = [o for o in lst if o.get("pk") or o.get("mk") or o["i"] in why]
+            if w.endswith("区") and len(top) < LW_MIN:
+                have = {id(o) for o in top}
+                more = [o for o in lst if id(o) not in have and not o.get("st")]
+                more.sort(key=lambda o: (out_kind(o) in ("shiseki", "jisha", "hotel"), -lead.get(o["i"], 2), not o.get("u"), -len(o.get("ld") or ""), o["n"]))
+                more = more[:LW_MIN - len(top)]
+                n_add.append(w + str(len(more)))
+                top += more
+            for o in top:
+                o["lw"] = min(100, max(1, lead.get(o["i"], 2)))
+            n_lw += len(top)
+        print("出かけるの主な場所（lw）", n_lw, "／ 足りない区に足した数", " ".join(n_add))
     # ランドマーク（landmark.json）
     lm_p = os.path.join(here, "landmark.json")
     lm_out = landmarks(load(lm_p), get, areas, lambda v: round(v, 5)) if os.path.exists(lm_p) else None
