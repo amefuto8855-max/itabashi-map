@@ -1272,7 +1272,7 @@
   }
   function memoW(m) { if (!m._w) m._w = rawW(m.lat, m.lon); return m._w; }
   function memoSmall() { return S.view.s < 0.5; }
-  function drawMemoPin(c, x, y, big, small, fill) {
+  function drawMemoPin(c, x, y, big, small, fill, blank) {
     var k = big ? 1.3 : small ? 0.85 : 1, w = 20 * k, h = 15 * k, tip = 7 * k, r = 3.5 * k;
     var bx = x - w / 2, by = y - tip - h;
     c.save();
@@ -1291,11 +1291,13 @@
     if (big) { c.lineWidth = 5.5; c.strokeStyle = 'rgba(0,0,0,.55)'; c.stroke(); }
     c.fillStyle = fill; c.fill();
     c.lineWidth = big ? 2.4 : 1.6; c.strokeStyle = big ? '#fff' : 'rgba(255,255,255,.92)'; c.stroke();
-    c.lineCap = 'round'; c.lineWidth = 1.8 * k; c.strokeStyle = '#fff';
-    c.beginPath();
-    c.moveTo(bx + 5 * k, by + 5 * k); c.lineTo(bx + w - 5 * k, by + 5 * k);
-    c.moveTo(bx + 5 * k, by + 10 * k); c.lineTo(bx + w - 8.5 * k, by + 10 * k);
-    c.stroke();
+    if (!blank) {   // the lines: there is something to read
+      c.lineCap = 'round'; c.lineWidth = 1.8 * k; c.strokeStyle = '#fff';
+      c.beginPath();
+      c.moveTo(bx + 5 * k, by + 5 * k); c.lineTo(bx + w - 5 * k, by + 5 * k);
+      c.moveTo(bx + 5 * k, by + 10 * k); c.lineTo(bx + w - 8.5 * k, by + 10 * k);
+      c.stroke();
+    }
     c.restore();
   }
   function drawMemos(c) {
@@ -1305,12 +1307,12 @@
       if (d && d.id === m.id) { sel = m; continue; }
       var w = memoW(m), sp = turnPt(v.tx + w[0] * v.s, v.ty + w[1] * v.s), x = sp[0], y = sp[1];
       if (x < -30 || y < -10 || x > S.cw + 30 || y > S.ch + 40) continue;
-      drawMemoPin(c, x, y, false, small, memoColor(m.c).fill);
+      drawMemoPin(c, x, y, false, small, memoColor(m.c).fill, !m.text);
     }
     if (d) {
       var p = d.mode === 'new' ? [d.x, d.y] : sel ? memoW(sel) : null;
       var col = d.mode === 'view' ? (sel && sel.c) : d.color;
-      if (p) { var dp = turnPt(v.tx + p[0] * v.s, v.ty + p[1] * v.s); drawMemoPin(c, dp[0], dp[1], true, false, memoColor(col).fill); }
+      if (p) { var dp = turnPt(v.tx + p[0] * v.s, v.ty + p[1] * v.s); drawMemoPin(c, dp[0], dp[1], true, false, memoColor(col).fill, !!sel && !sel.text); }
     }
   }
   function pickMemo(pt) {
@@ -2361,7 +2363,7 @@
     var place = cur ? '今いる場所（' + placeName(x, y) + '）' : placeName(x, y);
     showMemoCard(
       memoHead('メモを置く', place) + colorRow(S.memoDlg.color) +
-      '<textarea class="izm-ta" maxlength="2000" placeholder="メモを入力"></textarea>' +
+      '<textarea class="izm-ta" maxlength="2000" placeholder="メモを入力（なしでも置けます）"></textarea>' +
       '<div class="izm-row">' +
       (cur ? '' : '<button type="button" class="izm-btn" data-act="mhere">今いる場所に置く</button>') +
       '<span class="izm-mgrp"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
@@ -2381,10 +2383,10 @@
     S.memoDlg = { mode: 'view', id: m.id };
     var w = memoW(m), t = m.t || Date.now();
     showMemoCard(
-      memoHead('メモ', placeName(w[0], w[1]) + '・' + fmtDay(t, new Date(t).getFullYear() !== new Date().getFullYear()) + ' ' + hhmm(t)) +
-      '<div class="izm-mtext">' + esc(m.text) + '</div>' +
+      memoHead(m.text ? 'メモ' : 'ピン', placeName(w[0], w[1]) + '・' + fmtDay(t, new Date(t).getFullYear() !== new Date().getFullYear()) + ' ' + hhmm(t)) +
+      (m.text ? '<div class="izm-mtext">' + esc(m.text) + '</div>' : '') +
       '<div class="izm-row"><button type="button" class="izm-btn izm-danger" data-act="mdel">削除</button>' +
-      '<button type="button" class="izm-btn" data-act="medit">書き直し</button>' +
+      '<button type="button" class="izm-btn" data-act="medit">' + (m.text ? '書き直し' : 'メモを書く') + '</button>' +
       '<button type="button" class="izm-btn izm-pri" data-act="mclose">閉じる</button></div>', null, m.c);
     placeMemoCard(w);
   }
@@ -2393,7 +2395,7 @@
     S.memoDlg = { mode: 'edit', id: m.id, color: col, keep: { id: m.id, lat: m.lat, lon: m.lon, t: m.t } };
     var w = memoW(m);
     showMemoCard(
-      memoHead('メモを書き直す', placeName(w[0], w[1])) + colorRow(col) +
+      memoHead(m.text ? 'メモを書き直す' : 'メモを書く', placeName(w[0], w[1])) + colorRow(col) +
       '<textarea class="izm-ta" maxlength="2000"></textarea>' +
       '<div class="izm-row"><button type="button" class="izm-btn" data-act="mclose">やめる</button>' +
       '<button type="button" class="izm-btn izm-pri" data-act="msave">保存</button></div>', m.text, col);
@@ -2401,8 +2403,7 @@
   function saveMemo(atCurrent) {
     var d = S.memoDlg, ta = elDialog.querySelector('.izm-ta');
     if (!d || !ta) return;
-    var text = cleanText(ta.value);
-    if (!text) { toast('メモを入力してください'); try { ta.focus(); } catch (e) {} return; }
+    var text = cleanText(ta.value);   // may be empty: ピンだけ
     var now = Date.now(), ok;
     if (d.mode === 'new') {
       var x = d.x, y = d.y;
@@ -2410,7 +2411,7 @@
       var ll = toLL(x, y), m = { id: newMemoId(), lat: ll[0], lon: ll[1], text: text, t: now, u: now, c: memoColor(d.color).k };
       ok = commitMemos(function (list) { list.push(m); });
       closeMemoDlg();
-      toast(ok ? (atCurrent ? '今いる場所にメモを置きました' : 'メモを置きました') : SAVE_FULL, ok ? 2200 : 7000);
+      toast(ok ? (atCurrent ? '今いる場所に' : '') + (text ? 'メモ' : 'ピン') + 'を置きました' : SAVE_FULL, ok ? 2200 : 7000);
     } else if (d.mode === 'edit') {
       var keep = d.keep, col = memoColor(d.color).k;
       ok = commitMemos(function (list) {
@@ -2418,7 +2419,7 @@
         list.push({ id: keep.id, lat: keep.lat, lon: keep.lon, text: text, t: keep.t || now, u: now, c: col });
       });
       closeMemoDlg();
-      toast(ok ? 'メモを書き直しました' : SAVE_FULL, ok ? 2200 : 7000);
+      toast(ok ? (text ? 'メモを書き直しました' : 'ピンを保存しました') : SAVE_FULL, ok ? 2200 : 7000);
     }
   }
   function askDeleteMemo() {
@@ -6183,7 +6184,7 @@
     var first = Array.from ? Array.from(m.text.split('\n')[0]) : m.text.split('\n')[0].split('');
     var name = first.length > 40 ? first.slice(0, 40).join('') + '…' : first.join('');
     out.push('<wpt lat="' + m.lat.toFixed(6) + '" lon="' + m.lon.toFixed(6) + '"><time>' + iso(m.t || Date.now()) + '</time>' +
-      '<name>' + esc(name) + '</name><desc>' + esc(m.text) + '</desc><type>memo</type>' +
+      '<name>' + esc(name || 'ピン') + '</name><desc>' + esc(m.text) + '</desc><type>memo</type>' +
       '<extensions><izm:id>' + esc(m.id) + '</izm:id><izm:updated>' + iso(m.u || m.t || Date.now()) + '</izm:updated>' +
       '<izm:color>' + memoColor(m.c).k + '</izm:color></extensions></wpt>');
   }
@@ -6224,10 +6225,13 @@
       var w = list[i], la = parseFloat(w.getAttribute('lat')), lo = parseFloat(w.getAttribute('lon'));
       if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) continue;
       if (extEl(w, 'dates')) continue;   // the dates of a pin
-      var text = '', tags = ['desc', 'cmt', 'name'];
-      for (var j = 0; j < tags.length && !text; j++) { var el = firstTag(w, tags[j]); if (el) text = cleanText(el.textContent); }
-      if (!text) continue;
-      var t = gpxTime(firstTag(w, 'time')), u = extTime(w, 'updated'), idEl = extEl(w, 'id'), colEl = extEl(w, 'color');
+      var text = '', tags = ['desc', 'cmt', 'name'], idEl = extEl(w, 'id'), desc = firstTag(w, 'desc');
+      // a pin without words written by this app: its <name> is not a memo
+      if (!(idEl && desc && !cleanText(desc.textContent))) {
+        for (var j = 0; j < tags.length && !text; j++) { var el = firstTag(w, tags[j]); if (el) text = cleanText(el.textContent); }
+        if (!text) continue;
+      }
+      var t = gpxTime(firstTag(w, 'time')), u = extTime(w, 'updated'), colEl = extEl(w, 'color');
       var id = idEl ? String(idEl.textContent || '').trim() : '';
       if (t == null) t = now;
       out.push({ id: /^m[0-9a-z]{1,40}$/.test(id) ? id : '', lat: r6(la), lon: r6(lo), text: text, t: t, u: u != null ? u : t,
@@ -6291,7 +6295,8 @@
   }
   function sameMemo(a, b) {
     if (b.id && a.id === b.id) return true;
-    return Math.abs(a.lat - b.lat) < 2e-6 && Math.abs(a.lon - b.lon) < 2e-6 && a.text === b.text;
+    return Math.abs(a.lat - b.lat) < 2e-6 && Math.abs(a.lon - b.lon) < 2e-6 && a.text === b.text &&
+      (!!a.text || memoColor(a.c).k === memoColor(b.c).k);   // pins without words: the color tells them apart
   }
   function edgePoints(r) {
     var f = null, l = null, n = 0;
