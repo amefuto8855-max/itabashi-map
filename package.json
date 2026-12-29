@@ -1,0 +1,8 @@
+{
+  "name": "itabashi-3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3Dの板橋区（板橋区民のためのシティホットスポットMAPの「3D」）",
+  "scripts": { "build": "bash src/build.sh" },
+  "dependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
