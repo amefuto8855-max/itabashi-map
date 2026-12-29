@@ -120,6 +120,7 @@ for o,l in ML:
         s=8
         while s<l.length-6:
             a=l.interpolate(s); b=l.interpolate(s+1); ux,uy=b.x-a.x,b.y-a.y; off=o[4]+1.3; x,y=a.x-uy*off*sd,a.y+ux*off*sd; s+=13; q=Point(x,y)
+            if y>{'新大宮バイパス':4870,'中山道':5130}.get(o[0],1e9): continue # 笹目橋と戸田橋の上
             if not play.contains(q) or inb(q,1.6) or any(m is not l and m.distance(q)<p[4]+2 for p,m in ML) or any(RS[k].distance(q)<R[k][1]/2+1.5 for k in RT.query(q.buffer(8))) or any(t.distance(q)<7 for t in RL): continue
             i,j=ck(x,y); CK[i,j]['t'].append([q1(x-i*CH),q1(y-j*CH),q1(random.uniform(5.5,8))]); ntr+=1
 print('電柱',npo,'街路樹',ntr,round(time.time()-T0),'秒')
