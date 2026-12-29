@@ -1,7 +1,7 @@
 // 建物のほかの大きな物：山手通りの橋、首都高、都営三田線の高架、踏切、電車
 import { Mesh, Group, BoxGeometry, SphereGeometry, CylinderGeometry, InstancedMesh, Object3D } from 'three';
 import { TAU, SX, SY, CELL, clamp, dec, hex, lineLen, at, dist, Buf, boxAt } from './geo.js';
-import { litMat, deckMat, shadowMat, U } from './mat.js';
+import { litMat, deckMat, shadowMat, dkMat, U } from './mat.js';
 import { toGeo } from './world.js';
 import { paint, merge } from './parts.js';
 
@@ -56,38 +56,46 @@ function overpass(scene, sh, B, over, segs) {
 // ---------- 高架（位置と高さはおおよそ） ----------
 const d4 = (a) => { const o = [], v = [0, 0, 0, 0]; for (let i = 0; i + 3 < a.length; i += 4) { for (let k = 0; k < 4; k++) { v[k] += a[i + k]; } o.push(v.map((e) => e / 10)); } return o; };
 export function decks(scene, base) {
-  const D = base.dk.map((a, i) => ({ p: d4(a), k: 0, c2: i > 1 })); D.push({ p: d4(base.mt), k: 1 });
+  const D = base.dk.map((a, i) => ({ p: d4(a), k: 0, nm: base.dn[i][0], mm: base.dn[i][1] })), MT = { p: d4(base.mt), k: 1, nm: 2, mm: 0 }; D.push(MT);
   const HC = 16, H = new Map(), hk = (a, b) => a * 8192 + b;
   D.forEach((d, di) => { d.n = d.p.map((q, i) => { const a = d.p[Math.max(0, i - 1)], b = d.p[Math.min(d.p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }); for (let i = 1; i < d.p.length; i++) { const a = d.p[i - 1], b = d.p[i], w = Math.max(a[3], b[3]) + 1.5; for (let x = Math.floor((Math.min(a[0], b[0]) - w) / HC); x <= Math.floor((Math.max(a[0], b[0]) + w) / HC); x++) { for (let y = Math.floor((Math.min(a[1], b[1]) - w) / HC); y <= Math.floor((Math.max(a[1], b[1]) + w) / HC); y++) { const k = hk(x, y); let l = H.get(k); if (!l) { H.set(k, l = []); } l.push([di, i]); } } } });
   // その点の上にある高架。[高さ, 中心からのずれ, 幅の半分, 番号, 区切り, 割合]
   function find(x, y) { const l = H.get(hk(Math.floor(x / HC), Math.floor(y / HC))); if (!l) { return null; } const B = new Map(); for (const [di, i] of l) { const a = D[di].p[i - 1], b = D[di].p[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1), ex = x - a[0] - dx * t, ey = y - a[1] - dy * t, d = Math.hypot(ex, ey), w = a[3] + (b[3] - a[3]) * t; if (d > w) { continue; } const o = B.get(di); if (!o || d < Math.abs(o[1])) { B.set(di, [a[2] + (b[2] - a[2]) * t, (dx * ey - dy * ex) < 0 ? -d : d, w, di, i, t]); } } return B.size ? [...B.values()] : null; }
-  const over5 = (x, y, h) => { const l = find(x, y); return !!l && l.some((q) => q[3] < 2 && Math.abs(q[0] - h) < 2.5 && Math.abs(q[1]) < q[2] - 0.2); };
-  const lm = litMat(), CON = hex('#b4b6b3'), DK = hex('#8f9492'), PAR = hex('#c9cecd'), TOP = [hex('#6b6f72'), hex('#8b857c')], LN = [hex('#e9ebea'), hex('#c3c8cb')], big = (i, p) => i % 25 === 0 && i;
-  D.forEach((d) => {
-    let r = null, sh = null, prev = null; const N = d.p.length, flush = () => { if (r && r.n) { const m = new Mesh(toGeo(r.out()), lm); m.geometry.computeBoundingSphere(); m.matrixAutoUpdate = false; scene.add(m); d.m = (d.m || []); d.m.push(m); const s = new Mesh(toGeo(sh.out()), shadowMat); s.geometry.computeBoundingSphere(); s.matrixAutoUpdate = false; s.renderOrder = -9; s.sh = true; scene.add(s); (d.s = d.s || []).push(s); } r = new Buf({ position: 3, normal: 3, c: 3, e: 1 }); sh = new Buf({ position: 3 }); prev = null; }; flush();
+  // 同じ高さの別の高架とつながっている所では、ふちの壁を作らない。真上に別の高架がある所では、写真を貼らない
+  const joined = (x, y, h, di) => { const l = find(x, y); return !!l && l.some((q) => q[3] !== di && Math.abs(q[0] - h) < 1.5 && Math.abs(q[1]) < q[2] - 0.5); };
+  const covered = (x, y, h, di) => { const l = find(x, y); return !!l && l.some((q) => q[3] !== di && q[0] > h + 2.5); };
+  const lm = litMat(), LW = 0.16, CON = hex('#b4b6b3'), DK = hex('#8f9492'), PAR = hex('#c9cecd'), TOP = [hex('#6b6f72'), hex('#8b857c')], LN = [hex('#e9ebea'), hex('#c3c8cb')], big = (i) => i % 25 === 0 && i;
+  D.forEach((d, di) => {
+    let r = null, sh = null, prev = null; const N = d.p.length, flush = () => { if (r && r.n) { const m = new Mesh(toGeo(r.out()), d.k ? lm : dkMat); m.geometry.computeBoundingSphere(); m.matrixAutoUpdate = false; scene.add(m); d.m = (d.m || []); d.m.push(m); const s = new Mesh(toGeo(sh.out()), shadowMat); s.geometry.computeBoundingSphere(); s.matrixAutoUpdate = false; s.renderOrder = -9; s.sh = true; scene.add(s); (d.s = d.s || []).push(s); } r = new Buf({ position: 3, normal: 3, c: 3, e: 1 }); sh = new Buf({ position: 3 }); prev = null; }; flush();
     for (let i = 0; i < N; i++) {
       const row = (R2) => {
-        const q = d.p[i], [ux, uy] = d.n[i], nx = -uy, ny = ux, w = q[3], h = q[2], pr = d.k ? 1.05 : 1.25, e0 = d.c2 && over5(q[0] - nx * w, q[1] - ny * w, h), e1 = d.c2 && over5(q[0] + nx * w, q[1] + ny * w, h), b = d.k ? 1.3 : 1.7;
-        const S = [[-w, h + (e0 ? -0.05 : pr), PAR], [-w, h - 0.1, PAR], [-w * 0.62, h - b, DK], [w * 0.62, h - b, DK], [w, h - 0.1, PAR], [w, h + (e1 ? -0.05 : pr), PAR]], cur = [], f = (o, z, n, c) => cur.push(R2.v({ position: [q[0] + nx * o, z, -(q[1] + ny * o)], normal: n, c, e: 0 }));
+        const q = d.p[i], [ux, uy] = d.n[i], nx = -uy, ny = ux, w = q[3], h = q[2], pr = d.k ? 1.05 : 1.25, e0 = !d.k && joined(q[0] - nx * w, q[1] - ny * w, h, di), e1 = !d.k && joined(q[0] + nx * w, q[1] + ny * w, h, di), b = d.k ? 1.3 : 1.7, ph = d.k || covered(q[0], q[1], h, di) ? 0 : 1;
+        const S = [[-w, h + (e0 ? -0.05 : pr), PAR], [-w, h - 0.1, PAR], [-w * 0.62, h - b, DK], [w * 0.62, h - b, DK], [w, h - 0.1, PAR], [w, h + (e1 ? -0.05 : pr), PAR]], cur = [], f = (o, z, n, c, e = 0) => cur.push(R2.v({ position: [q[0] + nx * o, z, -(q[1] + ny * o)], normal: n, c, e }));
         for (let k = 0; k + 1 < S.length; k++) { const a = S[k], c = S[k + 1], ex = c[0] - a[0], ez = c[1] - a[1], l = Math.hypot(ex, ez) || 1, no = [nx * ez / l, -ex / l, -ny * ez / l], cc = a[2] === c[2] ? a[2] : DK; f(a[0], a[1], no, cc); f(c[0], c[1], no, cc); }
-        f(-w, h, [0, 1, 0], TOP[d.k]); f(w, h, [0, 1, 0], TOP[d.k]); for (const s of d.k ? [-2.42, -1.35, 1.35, 2.42] : [-w + 0.55, w - 0.7]) { f(s, h + 0.04, [0, 1, 0], LN[d.k]); f(s + 0.15, h + 0.04, [0, 1, 0], LN[d.k]); } return cur;
+        f(-w, h, [0, 1, 0], TOP[d.k], ph); f(w, h, [0, 1, 0], TOP[d.k], ph); for (const s of d.k ? [-2.42, -1.35, 1.35, 2.42] : [-w + 0.55, w - 0.7, -LW / 2]) { f(s, h + 0.04, [0, 1, 0], LN[d.k], ph * 2); f(s + 0.15, h + 0.04, [0, 1, 0], LN[d.k], ph * 2); } return cur;
       };
-      const cur = row(r); if (prev) { for (let k = 0; k < cur.length; k += 2) { r.quad(prev[k], prev[k + 1], cur[k + 1], cur[k]); } const o = d.p[i - 1], q = d.p[i], a = d.n[i - 1], b = d.n[i]; sh.quad(...[[o[0] + a[1] * o[3], o[1] - a[0] * o[3], o[2]], [o[0] - a[1] * o[3], o[1] + a[0] * o[3], o[2]], [q[0] - b[1] * q[3], q[1] + b[0] * q[3], q[2]], [q[0] + b[1] * q[3], q[1] - b[0] * q[3], q[2]]].map((t) => sh.v({ position: [t[0] + SX * t[2], 0, -(t[1] + SY * t[2])] }))); } prev = cur;
+      const cur = row(r); if (prev) { for (let k = 0; k < cur.length - (!d.k && i % 2 ? 2 : 0); k += 2) { r.quad(prev[k], prev[k + 1], cur[k + 1], cur[k]); } const o = d.p[i - 1], q = d.p[i], a = d.n[i - 1], b = d.n[i]; sh.quad(...[[o[0] + a[1] * o[3], o[1] - a[0] * o[3], o[2]], [o[0] - a[1] * o[3], o[1] + a[0] * o[3], o[2]], [q[0] - b[1] * q[3], q[1] + b[0] * q[3], q[2]], [q[0] + b[1] * q[3], q[1] - b[0] * q[3], q[2]]].map((t) => sh.v({ position: [t[0] + SX * t[2], 0, -(t[1] + SY * t[2])] }))); } prev = cur;
       if (big(i)) { flush(); if (i < N - 1) { prev = row(r); } }
     } flush();
   });
   // 柱
+  // 種類0 = 2階建ての門の形、1 = 都営三田線、2 = 1本足で、上のはりが横に広い（足は道の真ん中へずらしてある）
   const G = {}, segs = []; for (const q of base.pi) {
-    const x = q[0] / 10, y = q[1] / 10, a = q[2] * Math.PI / 180, w = q[4] / 10, h0 = q[5] / 10, h1 = q[6] / 10, k = Math.floor(x / 400) + ',' + Math.floor(y / 400), r = G[k] || (G[k] = new Buf({ position: 3, normal: 3, c: 3, e: 1 })), ux = Math.cos(a), uy = Math.sin(a); let lx, ly;
-    if (q[3]) { for (const t of [-1, 1]) { boxAt(r, x - uy * t * 2.7, y + ux * t * 2.7, 0, a, 1.15, 1.15, h0 - 1.9, CON); } boxAt(r, x, y, h0 - 2.3, a, 1.4, 7.4, 1.05, CON); lx = 0.6; ly = 3.3; }
-    else {
-      const two = h1 - h0 > 3, W = two ? w : w + 5; boxAt(r, x, y, 0, a, 2.3, 2.6, h0 - 2.6, CON); boxAt(r, x, y, h0 - 2.9, a, 2.3, W * 1.5, 1.25, CON); lx = 1.2; ly = 1.35;
-      if (two) { boxAt(r, x, y, h1 - 2.9, a, 2.3, w * 1.5, 1.25, CON); for (const t of [-1, 1]) { boxAt(r, x - uy * t * (w + 0.9), y + ux * t * (w + 0.9), h0 - 2.9, a, 1.7, 1.2, h1 - h0 + 1.25, CON); boxAt(r, x - uy * t * (w * 0.75 + 0.6), y + ux * t * (w * 0.75 + 0.6), h0 - 2.9, a, 2.1, w * 0.55, 1.25, CON); boxAt(r, x - uy * t * (w * 0.75 + 0.6), y + ux * t * (w * 0.75 + 0.6), h1 - 2.9, a, 2.1, w * 0.55, 1.25, CON); } }
-    }
-    const K = [[-lx, -ly], [lx, -ly], [lx, ly], [-lx, ly]].map((t) => [x + ux * t[0] - uy * t[1], y + uy * t[0] + ux * t[1]]); for (let i = 0; i < 4; i++) { segs.push([...K[i], ...K[(i + 1) % 4], 0]); }
+    const x = q[0] / 10, y = q[1] / 10, a = q[2] * Math.PI / 180, w = q[4] / 10, h0 = q[5] / 10, h1 = q[6] / 10, k = Math.floor(x / 400) + ',' + Math.floor(y / 400), r = G[k] || (G[k] = new Buf({ position: 3, normal: 3, c: 3, e: 1 })), ux = Math.cos(a), uy = Math.sin(a), P = (o) => [x - uy * o, y + ux * o]; let lx = 1.2, ly = 1.35, c = [x, y];
+    const box = (o, z, lu, lv, h) => { const e = P(o); boxAt(r, e[0], e[1], z, a, lu, lv, h, CON); };
+    if (q[3] === 1) { for (const t of [-1, 1]) { box(t * 2.7, 0, 1.15, 1.15, h0 - 1.9); } box(0, h0 - 2.3, 1.4, 7.4, 1.05); lx = 0.6; ly = 3.3; }
+    else if (q[3] === 2) { const o = q[7] / 10; c = P(o); box(o, 0, 2.3, 2.6, h0 - 2.6); box(0, h0 - 2.9, 2.3, w, 1.25); if (h1 - h0 > 0.6) { box(q[8] * w * 0.27, h0 - 1.8, 1.8, w * 0.3, h1 - h0); } }
+    else { box(0, 0, 2.3, 2.6, h0 - 2.6); for (const h of [h0, h1]) { box(0, h - 2.9, 2.3, w * 1.5, 1.25); for (const t of [-1, 1]) { box(t * (w * 0.75 + 0.6), h - 2.9, 2.1, w * 0.55, 1.25); } } for (const t of [-1, 1]) { box(t * (w + 0.9), h0 - 2.9, 1.7, 1.2, h1 - h0 + 1.25); } }
+    const K = [[-lx, -ly], [lx, -ly], [lx, ly], [-lx, ly]].map((t) => [c[0] + ux * t[0] - uy * t[1], c[1] + uy * t[0] + ux * t[1]]); for (let i = 0; i < 4; i++) { segs.push([...K[i], ...K[(i + 1) % 4], 0]); }
   }
   for (const k in G) { const m = new Mesh(toGeo(G[k].out()), lm); m.geometry.computeBoundingSphere(); m.matrixAutoUpdate = false; scene.add(m); }
-  return { D, find, segs, over: (x, y) => !!find(x, y), shadow(v) { for (const d of D) { for (const s of d.s || []) { s.visible = v; } } } };
+  // 料金所の屋根：路面の上に浮かせ、角の近くを細い柱で支える
+  { const r = new Buf({ position: 3, normal: 3, c: 3, e: 1 }), WH = hex('#dfe3e2'); for (const t of base.tg || []) {
+    const zt = t[0] / 10, z0 = t[1] / 10, zb = zt - 1.1, p = dec(t, 2), n = p.length, V = (q, z, nn, e = 0) => r.v({ position: [q[0], z, -q[1]], normal: nn, c: WH, e }); let A = 0, cx = 0, cy = 0; for (let i = 0; i < n; i++) { const q = p[(i + 1) % n]; A += p[i][0] * q[1] - q[0] * p[i][1]; cx += p[i][0] / n; cy += p[i][1] / n; } const sg = A > 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nn = [(b[1] - a[1]) / l * sg, 0, (b[0] - a[0]) / l * sg]; r.quad(V(a, zb, nn), V(b, zb, nn), V(b, zt, nn), V(a, zt, nn)); if (l > 4) { boxAt(r, a[0] + (cx - a[0]) * 0.1, a[1] + (cy - a[1]) * 0.1, z0, 0, 0.45, 0.45, zb - z0, CON); } }
+    for (const [z, y, e] of [[zt, 1, 1], [zb, -1, 0]]) { const o = V([cx, cy], z, [0, y, 0], e); for (let i = 0; i < n; i++) { const a = V(p[i], z, [0, y, 0], e), b = V(p[(i + 1) % n], z, [0, y, 0], e); r.quad(o, a, b, b); } }
+  } if (r.n) { const m = new Mesh(toGeo(r.out()), dkMat); m.geometry.computeBoundingSphere(); m.matrixAutoUpdate = false; scene.add(m); } }
+  return { D, MT, find, segs, over: (x, y) => !!find(x, y), shadow(v) { for (const d of D) { for (const s of d.s || []) { s.visible = v; } } } };
 }
 export function overBridge(scene, B, DK, segs) { const sh = new Buf({ position: 3 }); overpass(scene, sh, B, DK.over, segs); const s = new Mesh(toGeo(sh.out()), shadowMat); s.geometry.computeBoundingSphere(); s.matrixAutoUpdate = false; s.renderOrder = -9; scene.add(s); return s; }
 // 動かない壁（橋・柱・柵）を升目で引く

@@ -8,7 +8,7 @@ const hit = (L, b) => L.some((e) => e[0] < b[0] + b[2] && b[0] < e[0] + e[2] && 
 
 // ---------- 小さい地図 ----------
 export function mapper(base, main, decks) {
-  const ROADS = main.filter((m) => m.k < 2).map((m) => ({ n: m.n.replace('新大宮バイパス', '新大宮BP'), no: m.no, k: m.k, p: m.p, id: m.n || m.no })), HW = [0, 2].map((i) => decks[i].p.filter((q, n) => n % 4 === 0));
+  const ROADS = main.filter((m) => m.k < 2).map((m) => ({ n: m.n.replace('新大宮バイパス', '新大宮BP'), no: m.no, k: m.k, p: m.p, id: m.n || m.no })), HW = decks.filter((d) => d.mm).map((d) => d.p.filter((q, n) => n % 3 === 0 || n === d.p.length - 1));
   const RAILS = base.t.map((t) => ({ n: t[0], c: t[1], sub: t[2], ps: t[3].map((q) => { const p = D1(q[0]); return { p, sh: q[1] ? [...q[1]].map((v) => v / 9) : null, ug: q[2] ? [...q[2]].map(Number) : null }; }) }));
   const STA = base.s.map((s) => ({ n: s[0], v: s[1] })), AN = new Map(), PT = new Map(); let shK = 0;
   // 大通りの真下を走る地下鉄は、重ならないように横へずらす
@@ -43,9 +43,10 @@ function sign(g, x, y, r, no) { // 国道の番号（角の丸い逆三角）
 
 // ---------- 3Dの街 ----------
 // 道は、うすい色の面と、濃いふちの線。線路は濃い面。地下鉄は、道の上に点線。建物に隠れる所は、うすく透かす
-export function streets(scene, main, rl, deck, ug, se, zAt) {
+// 高速道路の高架の下では、透かしても出さない（高架の路面に色が付いて見えるため）
+export function streets(scene, main, rl, deck, ug, se, zAt, over) {
   const CS = 600, G = {}, c = new Color(), out = [], E = 0.35, up = (h) => { c.set(h); if (c.r + c.g + c.b < 1.1) { c.offsetHSL(0, 0, 0.18); } };
-  const tri = (q, al) => { const k = Math.floor(q[0][0] / CS) + ',' + Math.floor(q[0][1] / CS), g = G[k] || (G[k] = { P: [], C: [], A: [] }); for (const i of [0, 1, 2, 0, 2, 3]) { const e = q[i]; g.P.push(e[0], (e[2] === undefined ? zAt(e[0], e[1]) : e[2]) + E, -e[1]); g.C.push(c.r, c.g, c.b); g.A.push(al); } };
+  const tri = (q, al) => { const k = Math.floor(q[0][0] / CS) + ',' + Math.floor(q[0][1] / CS), g = G[k] || (G[k] = { P: [], C: [], A: [], S: [] }), sh = q[0][2] === undefined && q.some((e) => over(e[0], e[1])) ? 0 : 1; for (const i of [0, 1, 2, 0, 2, 3]) { const e = q[i]; g.P.push(e[0], (e[2] === undefined ? zAt(e[0], e[1]) : e[2]) + E, -e[1]); g.C.push(c.r, c.g, c.b); g.A.push(al); g.S.push(sh); } };
   const strip = (p, w0, w1, al, on, gap, z) => { const a = shift(p, w0), b = shift(p, w1); for (let i = 1; i < p.length; i++) { if (on && p[i][2] % (on + gap) > on) { continue; } const h = z ? [z[i - 1], z[i]] : [undefined, undefined]; tri([[a[i - 1][0], a[i - 1][1], h[0]], [b[i - 1][0], b[i - 1][1], h[0]], [b[i][0], b[i][1], h[1]], [a[i][0], a[i][1], h[1]]], al); } };
   const name = (n, sub, col, ink, p, z) => out.push({ n, sub, c: col, ink, p: cut(p, 24).map((q) => [q[0], q[1], z === undefined ? zAt(q[0], q[1]) : z]) });
   for (const m of main) { if (m.k > 1) { continue; } const p = cut(m.p, 9), h = m.h; c.set(RC[m.k]); strip(p, -h, h, 0.34); strip(p, h - 1.5, h + 0.5, 0.96); strip(p, -h - 0.5, -h + 1.5, 0.96); if (m.n) { name(m.n, m.no ? '国道' + m.no + '号' : '', RC[m.k], m.k ? '#2b2000' : '#fff', m.p); } }
@@ -53,9 +54,9 @@ export function streets(scene, main, rl, deck, ug, se, zAt) {
   track(cut(rl, 9), '#004098'); name('東武東上線', '', '#004098', '#fff', rl); for (const p of se) { track(cut(p, 9), '#00ac9b'); name('JR埼京線', '', '#00907f', '#fff', p); }
   { const p = deck.p.map((q, i) => [q[0], q[1], i * 8]), z = deck.p.map((q) => q[2] + 0.05); track(p, '#0079c2', z); name('都営三田線', '高架', '#0079c2', '#fff', deck.p, 9); }
   for (const u of ug) { const p = cut(u.p, 7.67); up(u.c); strip(shift(p, u.off), -2.1, 2.1, 1, 15, 8); if (u.off <= 0 || !ug.some((e) => e !== u && e.off < 0 && dist(e.p[e.p.length >> 1], u.p) < 60)) { name(u.off < 0 ? '有楽町線・副都心線' : u.n, '地下', u.c, '#fff', u.p); } }
-  const op = { value: 0 }, mat = (k, df) => new ShaderMaterial({ uniforms: { uO: op, uK: { value: k } }, transparent: true, depthWrite: false, depthFunc: df, side: DoubleSide,
-    vertexShader: 'attribute vec3 c; attribute float a; varying vec3 vC; varying float vA; varying float vD; void main(){ vC=c; vA=a; vec4 p=viewMatrix*vec4(position,1.); vD=length(p.xyz); gl_Position=projectionMatrix*p; }',
+  const op = { value: 0 }, mat = (k, df) => new ShaderMaterial({ uniforms: { uO: op, uK: { value: k }, uS: { value: df === GreaterDepth ? 1 : 0 } }, transparent: true, depthWrite: false, depthFunc: df, side: DoubleSide,
+    vertexShader: 'attribute vec3 c; attribute float a; attribute float s; uniform float uS; varying vec3 vC; varying float vA; varying float vD; void main(){ vC=c; vA=a*mix(1.,s,uS); vec4 p=viewMatrix*vec4(position,1.); vD=length(p.xyz); gl_Position=projectionMatrix*p; }',
     fragmentShader: 'uniform float uO; uniform float uK; varying vec3 vC; varying float vA; varying float vD; void main(){ gl_FragColor=vec4(vC, vA*uO*uK*(1.-smoothstep(560.,1050.,vD))); }' }), M1 = mat(0.24, GreaterDepth), M2 = mat(1, LessEqualDepth), L = [];
-  for (const k in G) { const g = new BufferGeometry(), q = G[k]; g.setAttribute('position', new BufferAttribute(new Float32Array(q.P), 3)); g.setAttribute('c', new BufferAttribute(new Float32Array(q.C), 3)); g.setAttribute('a', new BufferAttribute(new Float32Array(q.A), 1)); g.computeBoundingSphere(); for (const [m, o] of [[M1, 2.4], [M2, 2.6]]) { const e = new Mesh(g, m); e.renderOrder = o; e.matrixAutoUpdate = false; e.visible = false; scene.add(e); L.push(e); } }
+  for (const k in G) { const g = new BufferGeometry(), q = G[k]; g.setAttribute('position', new BufferAttribute(new Float32Array(q.P), 3)); g.setAttribute('c', new BufferAttribute(new Float32Array(q.C), 3)); g.setAttribute('a', new BufferAttribute(new Float32Array(q.A), 1)); g.setAttribute('s', new BufferAttribute(new Float32Array(q.S), 1)); g.computeBoundingSphere(); for (const [m, o] of [[M1, 2.4], [M2, 2.6]]) { const e = new Mesh(g, m); e.renderOrder = o; e.matrixAutoUpdate = false; e.visible = false; scene.add(e); L.push(e); } }
   return { names: out, set(o) { op.value = o; }, get: () => op.value, show(x, y) { for (const m of L) { const s = m.geometry.boundingSphere; m.visible = op.value > 0.01 && Math.hypot(s.center.x - x, -s.center.z - y) < s.radius + 1100; } } };
 }

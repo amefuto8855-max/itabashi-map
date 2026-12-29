@@ -173,3 +173,11 @@ export const roofMat = new ShaderMaterial({ uniforms: U, side: DoubleSide,
   fragmentShader: HEAD + PHO + `varying vec3 vC; varying float vE; varying vec3 vP; varying float vS; varying float vY;
   void main(){ vec4 n=uPho>.01?phN(vP.xz):vec4(0.); if(vE>.0001&&vE<.001&&n.a>.5) discard; cut(vP); vec3 b=vC*min(vS,1.12); vec3 c=light(vY>.3?mix(b,n.rgb,n.a):b,vP); float e=vE>.01?min(vE,1.)*uN:0.; gl_FragColor=vec4(fog(mix(c,vC*1.12,e),vP),1.); }`
 });
+
+// 高速道路の高架。路面（e = 1）には、上から見た写真を貼る。e = 2 は自分で引いた線で、写真があるときは描かない
+export const dkMat = new ShaderMaterial({ uniforms: U, side: DoubleSide,
+  vertexShader: `attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; varying float vS; uniform vec3 uSun;
+  void main(){ vC=c; vE=e; vS=.66+.30*max(dot(normal,uSun),0.)+.14*normal.y; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
+  fragmentShader: HEAD + PHO + `varying vec3 vC; varying float vE; varying vec3 vP; varying float vS;
+  void main(){ cut(vP); vec3 b=vC*min(vS,1.12); if(vE>.5&&uPho>.01){ vec4 f=phF(vP.xz), n=phN(vP.xz); float w=1.-uLow*(1.-smoothstep(28.,72.,distance(vP,cameraPosition))); if(vE>1.5){ if(max(f.a,n.a)*w>.5) discard; } else { b=mix(b,f.rgb,f.a*w); b=mix(b,n.rgb,n.a*w); } } gl_FragColor=vec4(fog(light(b,vP),vP),1.); }`
+});

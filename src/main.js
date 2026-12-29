@@ -33,10 +33,10 @@ let rs = false; addEventListener('resize', () => { rs = true; }); size(); // rs 
 const sky = new Mesh(new SphereGeometry(500, 24, 12), skyMat); sky.frustumCulled = false; sky.renderOrder = -20; scene.add(sky);
 const gnd = new Mesh(new PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), baseMat); gnd.frustumCulled = false; gnd.renderOrder = -10; scene.add(gnd);
 const main = base.main.map((m, i) => { const p = dec(m, 7); return { n: m[0], no: m[1], k: m[2], f: m[3] / 10, h: m[4] / 10, md: m[6], lanes: m[5], p, bb: bbox(p), L: lineLen(p), un: base.un.filter((u) => u[0] === i).map((u) => [u[1], u[2]]) }; });
-const RL = dec(base.tj, 0), TJ = track(RL), YM = main.findIndex((m) => m.n === '山手通り'), BR = bridge(main[YM].p, RL), DK = decks(scene, base), MT = (() => { const d = DK.D[4], p = d.p.map((q) => [q[0], q[1]]), L = lineLen(p); return track(p, (s) => { const i = clamp(Math.floor(s / 8), 0, d.p.length - 2), t = clamp((s - L[i]) / (L[i + 1] - L[i] || 1), 0, 1); return d.p[i][2] + (d.p[i + 1][2] - d.p[i][2]) * t; }); })();
+const RL = dec(base.tj, 0), TJ = track(RL), YM = main.findIndex((m) => m.n === '山手通り'), BR = bridge(main[YM].p, RL), DK = decks(scene, base), MT = (() => { const d = DK.MT, p = d.p.map((q) => [q[0], q[1]]), L = lineLen(p); return track(p, (s) => { const i = clamp(Math.floor(s / 8), 0, d.p.length - 2), t = clamp((s - L[i]) / (L[i + 1] - L[i] || 1), 0, 1); return d.p[i][2] + (d.p[i + 1][2] - d.p[i][2]) * t; }); })();
 const segs0 = DK.segs.slice(), brS = overBridge(scene, BR, DK, segs0), WS = walls(segs0), X8 = crossings(scene, base.x, TJ), CROSS = X8.C;
 { let x = 0, y = 0; base.wp = []; for (let i = 0; i < base.ward.length; i += 2) { x += base.ward[i]; y += base.ward[i + 1]; base.wp.push([x, y]); } }
-const roadH = (x, y) => (BR.in(x, y) ? BR.z(BR.uv(x, y)[0]) : 0), ST = streets(scene, main, RL, DK.D[4], base.ug.map((u) => ({ n: u[0], c: u[1], off: u[2], p: dec(u, 3) })), base.se.map((q) => dec(q, 0)), roadH); let lnOn = true; // 線路と大通りの色
+const roadH = (x, y) => (BR.in(x, y) ? BR.z(BR.uv(x, y)[0]) : 0), ST = streets(scene, main, RL, DK.MT, base.ug.map((u) => ({ n: u[0], c: u[1], off: u[2], p: dec(u, 3) })), base.se.map((q) => dec(q, 0)), roadH, DK.over); let lnOn = true; // 線路と大通りの色
 const LMK = base.lm, ED = new Map(); // 目印の建物のふち取り
 const WD = world(scene, (k) => url('w/' + k + '.json'), base, main.map((m) => ({ p: m.p, f: m.f, h: m.h, n: m.lanes, md: m.md, un: m.un })), [RL], { m: YM, s: BR.s, R: BR.R }, { tree: tree(), pole: pole() }, (c, on) => {
   if (!on) { for (const m of ED.get(c.k) || []) { scene.remove(m); m.geometry.dispose(); } ED.delete(c.k); return; } const L = [];
@@ -58,7 +58,7 @@ function ray(x0, y0, x1, y1) { // 0〜1。1 = 何にも当たらない
   return best;
 }
 // 高さ h にいるとき、真下にある面。高架と山手通りの橋は、下にいるあいだは数えない
-function surf(x, y, h) { let t = WD.hAt(x, y); const l = DK.find(x, y); if (l) { for (const q of l) { const z = q[0] + (Math.abs(q[1]) > q[2] - 0.9 ? (q[3] === 4 ? 1.05 : 1.25) : 0.02); if (z > t && h > z - 3) { t = z; } } } if (t < 7 && BR.in(x, y)) { const z = BR.z(BR.uv(x, y)[0]); if (h > z - 2) { t = Math.max(t, z); } } return t; }
+function surf(x, y, h) { let t = WD.hAt(x, y); const l = DK.find(x, y); if (l) { for (const q of l) { const z = q[0] + (q[2] - Math.abs(q[1]) < 0.9 && !l.some((o) => o !== q && Math.abs(o[0] - q[0]) < 1.5 && o[2] - Math.abs(o[1]) >= 0.9) ? (DK.D[q[3]].k ? 1.05 : 1.25) : 0.02); if (z > t && h > z - 3) { t = z; } } } if (t < 7 && BR.in(x, y)) { const z = BR.z(BR.uv(x, y)[0]); if (h > z - 2) { t = Math.max(t, z); } } return t; }
 function top(x, y, q, h = 999) { let t = surf(x, y, h); for (let i = 0; i < 8; i++) { t = Math.max(t, surf(x + Math.cos(i * TAU / 8) * q, y + Math.sin(i * TAU / 8) * q, h)); } return t; }
 
 
@@ -127,10 +127,12 @@ const inp = { f: 0, s: 0, u: 0 }, key = {}, HMAX = 400, HR = 0.35; // HR = ヘ�
 // 着陸：どの高さからでも、1秒ほどで地面に着く。真下が建物なら、いちばん近い道へ寄りながら降りる。道の近くなら、道の向きにそろえる
 // 高架の上：向きを高架にそろえ、ふちから離す
 function lane(q) { const n = DK.D[q[3]].n[q[4]], a0 = Math.atan2(n[1], n[0]), k = clamp(q[1], -(q[2] - 2.6), q[2] - 2.6) - q[1], f = Math.cos(a0 - car.a) < 0 ? Math.PI : 0; return { x: car.x - n[1] * k, y: car.y + n[0] * k, a: a0 + f, ok: true }; }
+// 高さ h の高架。重なっている所では、ふちからいちばん遠いもの
+function deckAt(x, y, h) { const l = DK.find(x, y); let b = null; if (l) { for (const q of l) { if (Math.abs(q[0] - h) < 1.6 && (!b || q[2] - Math.abs(q[1]) > b[2] - Math.abs(b[1]))) { b = q; } } } return b; }
 let ld = null; const sm = (v) => { const k = clamp(v, 0, 1); return k * k * (3 - 2 * k); };
 function landing(dt) {
   if (!ld) {
-    const b = WD.hAt(car.x, car.y), l = DK.find(car.x, car.y), on = l ? l.filter((q) => q[0] > b && q[0] < car.h + 1).sort((p, q) => q[0] - p[0])[0] : null, s = on ? lane(on) : snap(car.x, car.y, car.a, b > 0.5 ? 150 : 25), t = s.ok ? s : car, d = Math.hypot(t.x - car.x, t.y - car.y); let hi = 0; for (let i = 0; i <= 12; i++) { hi = Math.max(hi, WD.hAt(car.x + (t.x - car.x) * i / 12, car.y + (t.y - car.y) * i / 12)); }
+    const b = WD.hAt(car.x, car.y), l = DK.find(car.x, car.y), up = l ? l.filter((q) => q[0] > b && q[0] < car.h + 1).sort((p, q) => q[0] - p[0])[0] : null, on = up && deckAt(car.x, car.y, up[0]), s = on ? lane(on) : snap(car.x, car.y, car.a, b > 0.5 ? 150 : 25), t = s.ok ? s : car, d = Math.hypot(t.x - car.x, t.y - car.y); let hi = 0; for (let i = 0; i <= 12; i++) { hi = Math.max(hi, WD.hAt(car.x + (t.x - car.x) * i / 12, car.y + (t.y - car.y) * i / 12)); }
     const br = BR.in(t.x, t.y) ? BR.z(BR.uv(t.x, t.y)[0]) : 0; ld = { x0: car.x, y0: car.y, a0: car.a, h0: car.h, x: t.x, y: t.y, a: Math.atan2(Math.sin(t.a - car.a), Math.cos(t.a - car.a)), h: on ? surf(t.x, t.y, on[0] + 1) : s.ok ? br : surf(car.x, car.y, car.h), m: !on && d > 2 && hi > 0.5 ? Math.min(car.h, hi + 2) : null, k: 0, T: clamp(0.5 + (car.h - car.g) * 0.0022 + d * 0.004, 0.55, 1.2) };
   }
   ld.k += dt / ld.T; const k = ld.k, e = sm(k / (ld.m === null ? 0.8 : 0.6)); car.x = ld.x0 + (ld.x - ld.x0) * e; car.y = ld.y0 + (ld.y - ld.y0) * e; car.a = ld.a0 + ld.a * e; car.v *= Math.exp(-dt * 8); car.s *= Math.exp(-dt * 8); car.vh = 0; car.w = 0;
@@ -183,7 +185,7 @@ function drive(dt) {
   if (car.roof) { // 屋上か高架の上。ふちから出ると落ちる
     const c = Math.cos(car.a), n = Math.sin(car.a), hi = (x, y) => Math.max(surf(x + c * 1.5, y + n * 1.5, car.h), surf(x - c * 1.5, y - n * 1.5, car.h), surf(x, y, car.h)) > car.h + 0.6; if (hi(car.x, car.y) && !hi(ox, oy)) { if (!hi(car.x, oy)) { car.y = oy; } else if (!hi(ox, car.y)) { car.x = ox; } else { car.x = ox; car.y = oy; } if (Math.abs(car.v) > 4) { car.hit = 0.4; } car.v *= Math.exp(-dt * 9); }
     car.g = surf(car.x, car.y, car.h); if (car.h > car.g + 0.02) { car.vh -= 16 * dt; car.h += car.vh * dt; } if (car.h <= car.g + 0.02) { if (car.vh < -5) { car.hit = Math.min(1, -car.vh / 20); } car.h = car.g; car.vh = 0; if (car.g < 7 && (car.g < 0.1 || BR.in(car.x, car.y))) { car.roof = false; level(true); car.h = car.z; settle(); level(true); car.h = car.z; } }
-    const o = fence(car.x, car.y); if (o) { car.x = o[0]; car.y = o[1]; car.edge = true; } car.pz = 0; return;
+    if (fence(car.x, car.y)) { const o = fence(ox, oy); car.x = o ? o[0] : ox; car.y = o ? o[1] : oy; car.v = 0; car.edge = true; } car.pz = 0; return; // 飛べる範囲の端では、横へ押し出さずに止める
   }
   car.v -= 9.8 * Math.sin(car.pz) * dt * 0.35; level(); car.h = car.g = car.z;
   let hit = 0; const fx = Math.cos(car.a), fy = Math.sin(car.a);
@@ -201,7 +203,7 @@ let sw = null; // 視点をなめらかに移すための、変わる前のカ�
 function swap() { car.tm = 0; car.w = 0; sw = first ? null : [cam.position.clone(), lk.clone()]; }
 function toCar() {
   swap(); car.mode = 1; car.auto = 0; ld = null; car.vh = 0; car.s = 0; car.st = 0; car.v = clamp(car.v, -3, 9); car.h = car.g = surf(car.x, car.y, car.h + 0.5);
-  { const l = DK.find(car.x, car.y), q = l && l.find((e) => Math.abs(e[0] - car.h) < 1.6); if (q && Math.abs(q[1]) > q[2] - 2.4) { const d = DK.D[q[3]], n = d.n[q[4]], k = (Math.abs(q[1]) - (q[2] - 2.4)) * Math.sign(q[1]); car.x += n[1] * k; car.y -= n[0] * k; car.h = car.g = surf(car.x, car.y, car.h + 2); } } // 高架のふちに降りたら、道の内側へ寄せる
+  { const q = deckAt(car.x, car.y, car.h); if (q && Math.abs(q[1]) > q[2] - 2.4) { const d = DK.D[q[3]], n = d.n[q[4]], k = (Math.abs(q[1]) - (q[2] - 2.4)) * Math.sign(q[1]); car.x += n[1] * k; car.y -= n[0] * k; car.h = car.g = surf(car.x, car.y, car.h + 2); } } // 高架のふちに降りたら、道の内側へ寄せる
   car.roof = car.g > 0.1 && !(car.g < 7 && BR.in(car.x, car.y)); car.lv = car.z = car.pz = 0; if (!car.roof) { level(true); car.h = car.z; settle(); level(true); car.h = car.z; } tip(TOUCH ? '車になりました。「離陸」でヘリに戻ります' : '車になりました。Wキーで離陸して、ヘリに戻ります', 2600); modeUI();
 }
 function toHeli() { swap(); car.mode = 0; car.roof = false; car.v = clamp(car.v, -6, 12); car.g = surf(car.x, car.y, car.h); car.h += 0.12; car.vh = 9; car.auto = 2; car.up = Math.min(HMAX, Math.max(car.h + 14, top(car.x, car.y, 5) + 6)); /* まわりの屋根より上まで上がる */ car.lv = 0; modeUI(); }
@@ -367,7 +369,7 @@ function minimap() {
 
 
 // ---------- 今いる所の住所 ----------
-const DN = ['首都高5号池袋線', '首都高5号池袋線', '首都高中央環状線', '首都高中央環状線', '都営三田線']; function where() { if (car.mode && car.h > 5) { const l = DK.find(car.x, car.y), q = l && l.find((e) => Math.abs(e[0] - car.h) < 1.6); if (q) { return DN[q[3]]; } }
+const DN = ['首都高5号池袋線', '首都高中央環状線', '都営三田線']; function where() { if (car.mode && car.h > 5) { const q = deckAt(car.x, car.y, car.h); if (q) { return DN[DK.D[q[3]].nm]; } }
   for (const m of main) { if (m.n && inBox(m.bb, car.x, car.y, 30) && dist([car.x, car.y], m.p) < m.h) { return m.n; } } return null; }
 let wT = 0, wS = '';
 // 番地の無い所（線路や広い道の上）では、60m以内でいちばん近い番地を出す
@@ -433,7 +435,7 @@ const FR = U.uFogR.value.clone();
 function sim(dt) { acc += dt; while (acc >= 1 / 90) { step(1 / 90); acc -= 1 / 90; } runTrains(dt); runCross(dt, T); }
 let phT = 0, px0 = 0, py0 = 0, shw = 0;
 function draw(dt) {
-  zk += (zt - zk) * (first ? 1 : 1 - Math.exp(-dt * 9)); const pho = pm === 0 && P1.start() && P2.start(), up = view === 2, h = car.h, lo = 1 - clamp((h - 5) / 16, 0, 1), eye = h + (up ? birdH() : 0), k = FR.y / 620; U.uCut.value = view === 1 || (car.mode && !up) ? 0 : 1; U.uLow.value = lo; U.uPho.value += ((pho ? 1 : 0) - U.uPho.value) * Math.min(1, dt * 6);
+  zk += (zt - zk) * (first ? 1 : 1 - Math.exp(-dt * 9)); const pho = pm === 0 && P1.start() && P2.start(), up = view === 2, h = car.h, lo = car.mode && car.roof && deckAt(car.x, car.y, h) ? 1 : 1 - clamp((h - 5) / 16, 0, 1), eye = h + (up ? birdH() : 0), k = FR.y / 620; U.uCut.value = view === 1 || (car.mode && !up) ? 0 : 1; U.uLow.value += (lo - U.uLow.value) * (first ? 1 : Math.min(1, dt * 5)); U.uPho.value += ((pho ? 1 : 0) - U.uPho.value) * Math.min(1, dt * 6);
   U.uFogR.value.set((300 + eye * 1.8) * k, (820 + eye * 3) * k);
   if (pho) { phT -= dt; if (phT <= 0) { phT = 0.12; const a = up ? birdH() * 0.4 : Math.min(260, 110 + h * 0.7); px0 = car.x + Math.cos(camA) * a; py0 = car.y + Math.sin(camA) * a; P1.near(px0, py0, Math.min(P1.R, (260 + eye * 1.5) * (car.v > 45 ? 0.6 : 1))); /* 速く飛ぶあいだは、細かい写真を読む範囲をせばめる */ P2.near(px0, py0, Math.min(P2.R, 900 + eye * 4)); const [a1, b1] = P1.count(), [a2] = P2.count(); if (!phBad && a1 + a2 === 0 && b1 >= 5) { phBad = true; side(); } } P1.flush(4); P2.flush(3); P1.pos(py0); P2.pos(py0); U.uPc.value.set(px0, -py0, P1.R, P2.R); }
   ptr.visible = up && zk > 1.5; if (ptr.visible) { ptr.position.set(car.x, h, -car.y); ptr.rotation.y = car.a; const q = birdH() / Math.sin(birdP()) * (cam.aspect < 1 ? 0.030 : 0.024); ptr.scale.set(q, 1, q); }

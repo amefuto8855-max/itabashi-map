@@ -58,9 +58,10 @@ for n,l in enumerate(LMK['in']):
     else: c=[]
     if c: lmb[max(c,key=lambda j:(G[j].contains(q)*1e6+B0[j][2]*G[j].area**.5))]=n
 print('店の入る棟',len(shop),'目印の棟',len(lmb)); cnt=collections.Counter(); nb=0
+from wdk import GATE
 for n,(k,g,h) in enumerate(B0):
     a=g.area
-    if a<5 or h<=1.2 or not near.intersects(g): continue
+    if k in GATE or a<5 or h<=1.2 or not near.intersects(g): continue
     far=not play.intersects(g); g2=g.simplify(.5 if far else .22); g2=g2 if g2.geom_type=='Polygon' and g2.is_valid and g2.area>0 else g; e=Polygon(g2.exterior); r=e.exterior; pts=list(r.coords)[:-1]
     if not r.is_ccw: pts=pts[::-1]
     mr=e.minimum_rotated_rectangle; mc=list(mr.exterior.coords) if mr.geom_type=='Polygon' else None
