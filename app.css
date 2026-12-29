@@ -1079,6 +1079,18 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-morebox .c-round-t{display:block;min-width:0;line-height:1.35}
 #itbM .c-morebox .c-round-t b{display:block;font-size:calc(15px*var(--tz,1));font-weight:800}
 #itbM .c-morebox .c-round-t small{display:block;font-size:calc(12px*var(--tz,1));font-weight:500;color:var(--ink2)}
+/* 3D：地図のボタンと、画面いっぱいの枠 */
+#itbM .c-d3-t{font-size:17px;font-weight:900;line-height:1;letter-spacing:-.02em}
+#itbM .c-guide-ic .c-d3-t{font-size:12.5px;color:var(--forest)}
+#itbM .c-d3row{display:none}
+#itbM.is-app.is-hand .c-stage.is-d3in .c-d3btn,#itbM .c-stage.is-d3in .c-side .c-d3btn{display:none}
+#itbM.is-app .c-stage .c-morebox .c-d3row{display:none}
+#itbM.is-app .c-stage.is-d3in .c-morebox .c-d3row{display:grid}
+#itbM.is-app.is-hand .c-stage .c-side>.c-d3btn{margin-right:3px}
+#itbM .c-d3{position:fixed;inset:0;z-index:2147483000;background:#e9eee9}
+#itbM .c-d3-w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font-size:15px;font-weight:700;color:var(--ink)}
+#itbM .c-d3-f{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#e9eee9}
+@media print{#itbM .c-d3{display:none}}
 /* 案内の吹き出しは、1つずつ */
 #itbM.is-hand .c-stage:not(.is-tip-loc) .c-fab .c-locask{visibility:hidden}
 #itbM.is-hand .c-stage:not(.is-tip-ia) .c-iapp{visibility:hidden}
