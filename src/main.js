@@ -367,7 +367,8 @@ function minimap() {
 
 
 // ---------- 今いる所の住所 ----------
-function where() { for (const m of main) { if (m.n && inBox(m.bb, car.x, car.y, 30) && dist([car.x, car.y], m.p) < m.h) { return m.n; } } return null; }
+const DN = ['首都高5号池袋線', '首都高5号池袋線', '首都高中央環状線', '首都高中央環状線', '都営三田線']; function where() { if (car.mode && car.h > 5) { const l = DK.find(car.x, car.y), q = l && l.find((e) => Math.abs(e[0] - car.h) < 1.6); if (q) { return DN[q[3]]; } }
+  for (const m of main) { if (m.n && inBox(m.bb, car.x, car.y, 30) && dist([car.x, car.y], m.p) < m.h) { return m.n; } } return null; }
 let wT = 0, wS = '';
 // 番地の無い所（線路や広い道の上）では、60m以内でいちばん近い番地を出す
 function block(x, y) { const g = (a, b) => { const i = Math.floor(a / CH), j = Math.floor(b / CH), c = WD.CK.get(WD.key(i, j)); if (!c || !c.AG) { return null; } const v = c.AG[(124 - clamp(Math.floor((b - j * CH) / 4), 0, 124)) * 125 + clamp(Math.floor((a - i * CH) / 4), 0, 124)]; return v < 0 ? null : c.an[v]; }; let v = g(x, y); for (let k = 1; v === null && k <= 15; k++) { for (let i = 0; i < 16 && v === null; i++) { v = g(x + Math.cos(i * TAU / 16) * k * 4, y + Math.sin(i * TAU / 16) * k * 4); } } return v; }
