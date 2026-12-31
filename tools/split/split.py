@@ -1367,7 +1367,25 @@ def main():
         for code, o in kgs:
             idx_out["kg"][code] = idx_out["kg"].get(code, 0) + 1
         print("孤独のグルメ出演店", len(kgs), "店 ／", len(idx_out["kg"]), "の区と市")
-    # 場所の多い板橋区は、飲食店だけ（a）と、ほか（b）に分けたものも作る。スマホ版で最初に「食べる」を出すときは、a だけを読む（通信量を減らすため）
+    # 公共施設だけのファイル（kou.json。全部の区と市の分）。最初の地図が「公共施設」なので、スマホ版はこれだけを読んで始める。idx.json の ko は、このファイルがある印（数）
+    kous = [o for obj in files.values() for o in obj["items"] if o.get("kb")]
+    if kous:
+        idx_out["ko"] = len(kous)
+    # 開いたときの場所（idx.json の hb）：板橋区で飲食店がいちばん多い駅の、300m以内の店の真ん中。スマホ版は、どの地図でもここから始める
+    st = {}
+    for o in files.get("13119", {"items": []})["items"]:
+        if int(o["c"]) >= 100 and o.get("sd") and isinstance(o.get("y"), (int, float)):
+            e = st.setdefault(o["sd"][0], [0, 0, 0.0, 0.0])
+            e[0] += 1
+            if o["sd"][1] <= 300:
+                e[1] += 1
+                e[2] += o["y"]
+                e[3] += o["x"]
+    nm, top = max(((k, e) for k, e in st.items() if e[1]), key=lambda x: x[1][0], default=("", None))
+    if top:
+        idx_out["hb"] = [round(top[2] / top[1], 6), round(top[3] / top[1], 6), nm]
+        print("公共施設だけのファイル", len(kous), "か所／開いたときの場所", idx_out["hb"])
+    # 場所の多い板橋区は、飲食店だけ（a）と、ほか（b）に分けたものも作る。スマホ版で「食べる」を出すときは、a だけを読む（通信量を減らすため）
     idx_out["pt"] = {}
     for code in SPLIT2:
         if code in files:
@@ -1383,6 +1401,12 @@ def main():
     if kgs:
         dump(os.path.join(OUT, "kg.json"), {"v": 1, "items": [o for _, o in kgs]})
         os.replace(os.path.join(OUT, "kg.json.tmp"), os.path.join(OUT, "kg.json"))
+    if kous:
+        # km：公共施設の写真（kanko_more.json の p）。スマホ版は、最初に kanko_more.json の全部を読まないため
+        km_p = os.path.join(OUT, "kanko_more.json")
+        km = load(km_p).get("items", {}) if os.path.exists(km_p) else {}
+        dump(os.path.join(OUT, "kou.json"), {"v": 1, "items": kous, "km": {o["i"]: km[o["i"]]["p"] for o in kous if km.get(o["i"], {}).get("p")}})
+        os.replace(os.path.join(OUT, "kou.json.tmp"), os.path.join(OUT, "kou.json"))
     dump(os.path.join(OUT, "idx.json"), idx_out)
     if picks is not None:
         dump(os.path.join(OUT, "pick.json"), picks)

@@ -1,7 +1,8 @@
 """公共施設（地図のいちばん左の大分類）の表 pub.json を、地図の場所に重ねる。split.py から呼ぶ
 
   add … まだ地図にない施設。書き方は add.json と同じ（区・タグ・項目名は名前で書く）
-  put … もうある施設に足す項目。sp＝項目名と文、drop＝消す項目名、ph＝電話、so＝出典のページ、ck＝その項目を確かめた日（地図のデータでは k2）、ld＝説明、u＝公式ページ、tg＝タグ
+  put … もうある施設に足す項目。sp＝項目名と文、drop＝消す項目名、ph＝電話、so＝出典のページ、ck＝その項目を確かめた日（地図のデータでは k2）、ld＝説明、u＝公式ページ、tg＝タグ、
+        st＝状態（休館中など。いつまでか決まっていないもの。期間がわかるものは fix.json の wh に書く）、no＝お知らせの文
         kq＝データの出典（src の番号）、rp＝電話が役所の代表のとき 1
   kb  … 場所の id → 種類（lib 図書館、gym 体育館・プール、fld 運動場・コート、prk 大きい公園、ofc 役所・窓口、hal 集会所・ホール、kid 児童館・子育て、sen 高齢者、mus 美術館・動植物園）
   kw  … 国・都の施設の id
@@ -72,6 +73,10 @@ def put(D, get, idx, maps):
         for k in ("ph", "ld", "u", "kq", "rp"):
             if e.get(k):
                 o[k] = e[k]
+        if e.get("st"):
+            o["st"] = e["st"]
+        if e.get("no"):
+            o["no"] = e["no"] + [x for x in o.get("no", []) if x not in e["no"]]
         if e.get("ck"):
             o["k2"] = e["ck"]  # 確かめ直した日。もとの ck（場所を載せたときに確かめた日）は、そのまま残す
         for t in e.get("tg", []):
