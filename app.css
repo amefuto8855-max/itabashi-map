@@ -939,32 +939,6 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-th-i.is-sss{background:#f3b80e;color:#33260a}
 /* 近くのおすすめ */
 #itbM .c-sh-ring+.c-sh-ring{margin-left:8px}
-#itbM .c-nr{padding-bottom:6px}
-#itbM .c-nr-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 0}
-#itbM .c-nr-bt{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:4px 6px;border-radius:12px;background:var(--panel);font-size:calc(13.5px*var(--tz,1));font-weight:800;line-height:1.3;color:var(--ink);text-align:center}
-#itbM .c-nr-bt svg{flex:none;width:18px;height:18px}
-#itbM .c-nr-bt span{word-break:keep-all}
-#itbM .c-nr-bt:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
-#itbM .c-nr-bt[aria-pressed="true"],#itbM .c-nr-bt[aria-expanded="true"]{background:var(--ink);color:#fff}
-#itbM .c-nr-bt.is-ask{background:#1f5fd0;color:#fff}
-#itbM .c-nr-f{margin:8px 0 0}
-#itbM input.c-nr-q{display:block;box-sizing:border-box;width:100%;min-height:46px;margin:0;padding:8px 13px;border:0;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink3);font:inherit;font-size:16px;font-weight:700;color:var(--ink)}
-#itbM input.c-nr-q:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--forest)}
-#itbM input.c-nr-q::placeholder{color:#6b7a72;font-weight:500;font-size:14px}
-#itbM .c-nr-sug{background:var(--panel)}
-#itbM .c-nr-at{margin:12px 0 0;font-size:calc(14px*var(--tz,1));line-height:1.6}
-#itbM .c-nr-at b{font-weight:900}
-#itbM div.c-nr-at{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
-#itbM .c-nr-m{position:relative;display:inline-flex;align-items:center}
-#itbM select.c-nr-min{appearance:none;-webkit-appearance:none;margin:0;min-height:38px;padding:0 32px 0 13px;border:0;border-radius:10px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:max(16px,calc(14px*var(--tz,1)));font-weight:800;cursor:pointer}
-#itbM select.c-nr-min:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
-#itbM .c-nr-m svg{position:absolute;right:10px;top:50%;width:14px;height:14px;transform:translateY(-50%) rotate(90deg);pointer-events:none}
-#itbM .c-nr-nt{margin:6px 0 0;font-size:calc(13px*var(--tz,1));line-height:1.65;color:var(--ink2)}
-#itbM .c-nr .c-pills{margin-top:8px}
-#itbM .c-nr-nx{display:flex;justify-content:center;width:100%;margin:10px 0 0}
-#itbM .c-rtpt.is-nr::before{background:#c2410c}
-#itbM .c-rtpt.is-nr span{background:#c2410c}
-@media (hover:hover){#itbM .c-nr-bt:hover{filter:brightness(.96)}}
 /* 豆知識のページ：種類のボタンと、区を選ぶ欄 */
 #itbM .c-mmp-tabs{display:flex;gap:7px;margin:12px -18px 0;padding:2px 18px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #itbM .c-mmp-tabs::-webkit-scrollbar{display:none}
