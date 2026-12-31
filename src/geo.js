@@ -2,6 +2,12 @@
 export const TAU = Math.PI * 2, CH = 500, MG = 60, CELL = 12, GN = Math.ceil((CH + MG * 2) / CELL), HN = CH + MG * 2;
 export const SUN = (() => { const l = Math.hypot(-0.5, 0.74, 0.58); return { x: -0.5 / l, y: 0.74 / l, z: 0.58 / l }; })(), SX = -SUN.x / SUN.y, SY = SUN.z / SUN.y;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// 座標。原点は北緯35.75度・東経139.706度で、x = 東へ何m、y = 北へ何m。tx・ty = 地図のタイルの番号（小数つき）
+export const LA0 = 35.75, LO0 = 139.706, KX = Math.cos(LA0 * Math.PI / 180) * 111319.49, KY = 110940;
+export const lat = (y) => LA0 + y / KY, lng = (x) => LO0 + x / KX, toXY = (la, lo) => [(lo - LO0) * KX, (la - LA0) * KY];
+export const tx = (x, z = 18) => (LO0 + x / KX + 180) / 360 * 2 ** z, ty = (y, z = 18) => (1 - Math.asinh(Math.tan((LA0 + y / KY) * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
+// 標高の升目：左下・1マスの大きさ・数。粗い升目（高架の高さを決めるのに使う）は 64m
+export const GX0 = -9600, GY0 = -3200, GS = 8, GW = 1600, GH = 1360, DS = 64, DW = GW * GS / DS, DH = GH * GS / DS;
 export const dec = (a, i, ox = 0, oy = 0) => { const o = []; let x = 0, y = 0; for (; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x / 10 + ox, y / 10 + oy]); } return o; };
 export const hex = (h) => { const v = parseInt(h.slice(1), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; };
 export function lineLen(p) { let s = 0; const o = [0]; for (let i = 1; i < p.length; i++) { s += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); o.push(s); } return o; }
@@ -18,8 +24,8 @@ export const bbox = (p) => { const b = [1e9, 1e9, -1e9, -1e9]; for (const q of p
 // 頂点をためる入れ物
 const U8 = { c: 1, cc: 1 };
 export class Buf {
-  constructor(sz) { this.sz = sz; this.d = {}; for (const k in sz) { this.d[k] = []; } this.i = []; this.n = 0; }
-  v(o) { for (const k in this.sz) { const a = o[k]; if (this.sz[k] === 1) { this.d[k].push(a); } else { for (let j = 0; j < this.sz[k]; j++) { this.d[k].push(a[j]); } } } return this.n++; }
+  constructor(sz) { this.sz = sz; this.df = {}; /* df = 書かなかったときの値 */ this.d = {}; for (const k in sz) { this.d[k] = []; } this.i = []; this.n = 0; }
+  v(o) { for (const k in this.sz) { const a = o[k] === undefined ? this.df[k] : o[k]; if (this.sz[k] === 1) { this.d[k].push(a); } else { for (let j = 0; j < this.sz[k]; j++) { this.d[k].push(a[j]); } } } return this.n++; }
   tri(a, b, c) { this.i.push(a, b, c); }
   quad(a, b, c, d) { this.i.push(a, b, c, a, c, d); }
   // そのまま渡せる配列にする。色は1バイトずつ（4つ組にそろえる。3つ組は、iPhoneで遅くなる）
