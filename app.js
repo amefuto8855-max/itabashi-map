@@ -4375,6 +4375,7 @@ uniform sampler2D uS0; uniform sampler2D uS1; uniform sampler2D uA0; uniform vec
 float h11(float p){ p=fract(p*.1031); p*=p+33.33; p*=p+p; return fract(p); }
 float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+float vn3(vec3 p){ float i=floor(p.z),f=p.z-i; f=f*f*(3.-2.*f); return mix(vn(p.xy+i*37.7),vn(p.xy+(i+1.)*37.7),f); }
 float beamC(vec3 w){ vec2 v=w.xz-uCar.xz; float l=length(v); float c=dot(v,uDir)/max(l,.01); return uN*smoothstep(.80,.97,c)*smoothstep(46.,5.,l)*smoothstep(1.2,3.5,l)*smoothstep(7.,1.,w.y-uCar.y)*smoothstep(-3.,-1.4,w.y-uCar.y); }
 float beam(vec3 w){ if(uSpot.w<0.) return beamC(w); float l=length(w.xz-uSpot.xy); return uN*uSpot.w*smoothstep(uSpot.z,uSpot.z*.55,l)*step(w.y,uCar.y+1.); }
 vec3 light(vec3 c, vec3 w){ vec3 n=c*vec3(.17,.20,.30); return mix(c,n,uN)+c*vec3(1.,.93,.78)*beam(w)*.95; }
@@ -4443,7 +4444,9 @@ vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothst
       #else
         vec3 P=vP+n*.25;
       #endif
-      if(vT>.5){ float fp=fwidth(vP.x)+fwidth(vP.y)+fwidth(vP.z), q=1.-smoothstep(.08,.30,fp), q2=1.-smoothstep(.02,.09,fp); float t=(vn(vP.xz*2.1)+vn(vP.xy*2.3+7.)+vn(vP.zy*2.2+13.))*.15+(vn(vP.xz*6.3)+vn(vP.xy*6.7+3.)+vn(vP.zy*6.1+5.))*.11+mix(.22,(vn(vP.xz*17.)+vn(vP.xy*18.+3.)+vn(vP.zy*16.+5.))*.147,q2); { float rim=1.-abs(dot(n,normalize(vP-cameraPosition))); if(q>.2&&t<.24+.30*smoothstep(.35,1.,rim)) discard; } t=clamp((t-.5)*2.1+.5,0.,1.); a*=mix(.86,.45+.86*t,q); g=g*.6+.30*(t-.35); am*=.62+.55*smoothstep(-.6,.9,n.y); } // \u8449\u306E\u304B\u305F\u307E\u308A
+      if(vT>.5){ float fp=fwidth(vP.x)+fwidth(vP.y)+fwidth(vP.z), q=1.-smoothstep(.12,.40,fp), q2=1.-smoothstep(.05,.18,fp), q3=1.-smoothstep(.02,.07,fp); // \u8449\u306E\u304B\u305F\u307E\u308A\uFF1A3\u3064\u306E\u7D30\u304B\u3055\u306E\u7ACB\u4F53\u306E\u6A21\u69D8\u3067\u3001\u660E\u308B\u3044\u8449\u5148\u3068\u6697\u3044\u3059\u304D\u9593\u3092\u4F5C\u308A\u3001\u3075\u3061\u3092\u6B20\u3051\u3055\u305B\u308B
+        float t=.5+(vn3(vP*1.7)-.5)*.9*q+(vn3(vP*4.6+9.)-.5)*.75*q2+(vn3(vP*13.+3.)-.5)*.55*q3, rim=1.-abs(dot(n,normalize(vP-cameraPosition))); if(q2>.15&&t<.62*smoothstep(.42,1.,rim)-.02) discard;
+        t=clamp(t,0.,1.); a*=mix(vec3(.92),mix(vec3(.30,.36,.34),vec3(1.32,1.24,1.02),t),q); g=g*.62+.50*(t-.30); am*=.50+.62*smoothstep(-.7,.9,n.y); } // \u8449\u306E\u304B\u305F\u307E\u308A
       float s=max(g,0.)*sunAt(P,.15)*(1.-uN); vec3 b=a*EW(s,am), c=light(b,vP);
       #ifdef CAR
         { vec3 v=normalize(vP-cameraPosition), r=reflect(v,n); float F=.05+.55*pow(1.-max(-dot(v,n),0.),4.); vec3 k=mix(vec3(.45,.46,.47),mix(vec3(.80,.86,.91),vec3(.40,.58,.80),smoothstep(.0,.8,r.y)),smoothstep(-.05,.10,r.y)); b=mix(b,k,F*(1.-uN)); b+=vec3(1.,.95,.85)*pow(max(dot(r,uSun),0.),60.)*.7*sunAt(P,.15)*(1.-uN); c=mix(b,b*vec3(.46,.48,.58),uN); }
@@ -4460,7 +4463,7 @@ vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothst
     vec2 sd=normalize(N.xz+vec2(1e-5,0.)); float r=dot(q,sd)/max(N.y,.3), t=dot(q,vec2(-sd.y,sd.x)); float day=1.-uN;
     float a1=1.-smoothstep(.10,.34,px), a2=1.-smoothstep(.03,.10,px);
     // \u5C4B\u6839\u6750\uFF1A\u74E6\u30FB\u30B9\u30EC\u30FC\u30C8\u306E\u6BB5\u3068\u7D99\u304E\u76EE\u3002\u5E73\u3089\u306A\u5C4B\u6839\u306F\u9632\u6C34\u306E\u7D99\u304E\u76EE
-    float det=1.; if(!fl&&up){ float f1=fract(r/.27), rw=floor(r/.27); det=1.-.20*smoothstep(.72,.98,f1)*a1+.06*(1.-f1)*a1; det*=1.-.12*smoothstep(.40,.49,abs(fract(t/.30+.5*mod(rw,2.))-.5))*a2; det*=1.+(h21(vec2(floor(t/.30+.5*mod(rw,2.)),rw))-.5)*.12*a2; }
+    float det=1.; if(!fl&&up){ float f1=fract(r/.27), rw=floor(r/.27); det=1.-.12*smoothstep(.72,.98,f1)*a1+.04*(1.-f1)*a1; det*=1.-.05*smoothstep(.40,.49,abs(fract(t/.30+.5*mod(rw,2.))-.5))*a2; det*=1.+(h21(vec2(floor(t/.30+.5*mod(rw,2.)),rw))-.5)*.10*a2; }
     else if(fl){ det=1.-.07*a1*max(smoothstep(.485,.5,abs(fract(t/2.4)-.5)),smoothstep(.485,.5,abs(fract(r/2.4)-.5))); }
     bool rm=vE>.002&&vE<.0035; float s=sunAt(vP+N*.12,rm?.70:fl?.10:.75); if(rm) n.a=0.; else if(vE>.0035&&vE<.005) s=0.;
     vec3 g=vC*(.93+.10*vn(q*1.3)+.08*(vn(q*7.)-.5)*a2)*det*E(max(dot(N,uSun),0.)*s*day,.80+.20*N.y);
