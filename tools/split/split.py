@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import clean  # noqa: E402  住所と町名の書き方をそろえる
 import fit  # noqa: E402  目的別と条件の印を、場所の記載に合わせる
+import pub as kousetsu  # noqa: E402  公共施設の表を重ねる
 import near as nst  # noqa: E402  最寄り駅
 import words  # noqa: E402  説明の言葉の目次
 
@@ -431,6 +432,10 @@ def main():
         by_id[x["i"]] = x
         n_add += 1
     print("足した場所", n_add)
+    # ---- 公共施設の表（pub.json）：まだ地図になかった施設を足す ----
+    PB = kousetsu.load()
+    pb_maps = (ai, areas, ti, tags, li, labels)
+    kousetsu.add(PB, items, by_id, idx, pb_maps)
     # ---- 東京23区の豆知識に合わせて足した場所（tools/mame/pins.json の add）。書き方は add.json と同じ ----
     mm_p = os.path.join(os.path.dirname(here), "mame", "pins.json")
     MM = load(mm_p) if os.path.exists(mm_p) else {}
@@ -583,6 +588,8 @@ def main():
                 o[k] = e[k]
         n_ex += 1
     print("上書きした場所", n_ex)
+    # ---- 公共施設の表（pub.json）：もうある施設に、電話・時間・休みなどの項目を足す ----
+    kousetsu.put(PB, get, idx, pb_maps)
     # ---- 東京23区の豆知識（tools/mame/pins.json の on）：もうあるピンに、足りない行（最寄駅・2023年5月の案内）・タグと、
     #      豆知識の印（mk）・行事の月（em）・検索の言葉（sk）を足す。豆知識の文は mame.json にある ----
     n_on = 0
@@ -1041,6 +1048,8 @@ def main():
         return s in ("4-2", "8-1", "8-2", "8-4", "8-5") or str(o["c"]) == "12"
     fit.fit(items, tags, labels, ti, idx, get, closed_in)
     fit.check(items, tags, labels)
+    # ---- 公共施設（いちばん左の大分類）の印。項目の並べ替えと、そろっていない項目もここで書く ----
+    kousetsu.mark(PB, items, get, idx, pb_maps)
 
     # ---- 区ごとに分ける ----
     by_area = {}
@@ -1157,6 +1166,12 @@ def main():
             test = (lambda cs, want, xr: lambda o: (o["c"] in cs or any(t in want for t in o["tg"])) and not (xr and xr.search(o.get("n") or "")))(cs, want, xr)
             ptests[p["key"]] = test
             pn[p["key"]] = n_of(test)
+    # 公共施設：pub.json で印を付けた場所。出かけるの観光スポットと同じ場所（dk）は、観光スポットの方だけ数える（地図の inPurp と同じ）
+    def kou(o):
+        w = by_id.get(o.get("dk") or "")
+        return bool(o.get("kb")) and not (w is not None and w is not o and w.get("kb"))
+    ptests["kou"] = kou
+    pn["kou"] = n_of(kou)
     # 勉強・PC作業は、3つの地図に共通の条件。区ごとの件数で、当てはまる場所のある区だけを読み込む
     ptests["study"] = lambda o: bool((o.get("f") or 0) & 256)
     pn["study"] = n_st
@@ -1173,6 +1188,8 @@ def main():
     }
     if src_all:
         idx_out["lf"] = {"src": src_all}
+    if PB.get("src"):
+        idx_out["kq"] = PB["src"]  # 公共施設の電話・時間などの、もとのデータ
     # 板橋区（ファイルを分けてある区）にしかない、分類・種類・施設の種類のタグ。検索の言葉がこれだけに当てはまるときは、
     # 全部の区を読まずに、板橋区だけを読む（地図の ensureQuery）
     lo_code = SPLIT2[0]
