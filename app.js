@@ -11236,7 +11236,7 @@
     // 画面いっぱいの枠（iframe）の中で動かすので、地図の見た目・操作とは混ざらない。閉じると枠ごと消えて、使っていたメモリも空く。
     // 渡すもの・受け取るものは window.__itb3d にまとめる（tools/split/README.md）
     var D3 = { el: null, l: null, n: 0, foc: null, ov: null };
-    var D3_URL = root.getAttribute("data-d3") || "https://cdn.jsdelivr.net/gh/amefuto8855-max/itabashi-map@9a7b783ce89e8bb49a9442dd2038f0c5d615a611/";
+    var D3_URL = root.getAttribute("data-d3") || "https://cdn.jsdelivr.net/gh/amefuto8855-max/itabashi-map@fdf795a2c5fd889b8556104bdb177f597ae488b3/";
     function d3Open(id) {
       var it = id && byId[id] && byId[id].area === "板橋区" && byId[id].pin && !byId[id].approx ? byId[id] : null, c = it || (map ? map.containerPointToLatLng(hpMid()) : null), box = document.createElement("div");
       if (D3.el) { return; }
