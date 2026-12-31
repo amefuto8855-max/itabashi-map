@@ -2,10 +2,9 @@
 // 絵は、自機のまわりだけを入れておき、動くと、離れた所のマスを新しい所のタイルで塗りかえる
 import { Mesh, PlaneGeometry, MeshBasicMaterial, WebGLRenderTarget, Texture, Scene, OrthographicCamera, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three';
 
-const S = 256, LA0 = 35.75, LO0 = 139.706; export const KX = Math.cos(LA0 * Math.PI / 180) * 111319.49, KY = 110940;
-export const lat = (y) => LA0 + y / KY, lng = (x) => LO0 + x / KX, toXY = (la, lo) => [(lo - LO0) * KX, (la - LA0) * KY];
-export const tx = (x, z = 18) => (LO0 + x / KX + 180) / 360 * 2 ** z, ty = (y, z = 18) => (1 - Math.asinh(Math.tan((LA0 + y / KY) * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
-const URL0 = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/', mod = (a, n) => ((a % n) + n) % n;
+import { tx, ty } from './geo.js';
+
+const S = 256; export const URL0 = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/'; const mod = (a, n) => ((a % n) + n) % n;
 
 export function layer(R, z, n, par, uT, uM) {
   const m1 = 1 / Math.abs(ty(1, z) - ty(0, z)); let rt = null; // m1 = 1枚の辺が何mか
