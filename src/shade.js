@@ -27,22 +27,22 @@ export function shade(R, scene, lite) {
   const qs = new Scene(), qc = new OrthographicCamera(-1, 1, 1, -1, 0, 1), qm = new Mesh(new PlaneGeometry(2, 2), SW); qm.frustumCulled = false; qs.add(qm); const cc = new Color();
   const rt = (n, d) => new WebGLRenderTarget(n, n, { type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: d, stencilBuffer: false, generateMipmaps: false });
   const pass = (m, to) => { qm.material = m; R.setRenderTarget(to); R.render(qs, qc); };
-  // n = 絵の画素の数、w = 何m四方か、uT = 影の絵、uC =（中心x, 中心z, 1/幅, あり）、bl = まわりの建物の高さをぼかした絵（すき間の暗がり用）
-  function level(n, w, uT, uC, bl) {
-    let a = rt(n, true), b = rt(n, true); const px = w / n, cam = new OrthographicCamera(-w / 2, w / 2, w / 2, -w / 2, 1, 700), k = bl ? [rt(bl, false), rt(bl, false)] : null; cam.layers.set(1); cam.up.set(DX, 0, DZ);
-    let u0 = 1e9, v0 = 1e9, dirty = true, tm = -1e9; const nb = Math.min(10, Math.ceil(Math.log2(130 / px + 1)));
-    function run(x, z, now) {
-      const g = px * 8, u = Math.round((-x * DZ + z * DX) / g) * g, v = Math.round((x * DX + z * DZ + w * 0.10) / g) * g; // 太陽の側を広めに取る
+  // n = 絵の画素の数、w0 = 何m四方か（道を走るあいだは狭くして細かくする）、uT = 影の絵、uC =（中心x, 中心z, 1/幅, あり）、bl = まわりの建物の高さをぼかした絵（すき間の暗がり用）
+  function level(n, w0, uT, uC, bl) {
+    let a = rt(n, true), b = rt(n, true), w = w0; const cam = new OrthographicCamera(-w / 2, w / 2, w / 2, -w / 2, 1, 700), k = bl ? [rt(bl, false), rt(bl, false)] : null; cam.layers.set(1); cam.up.set(DX, 0, DZ);
+    let u0 = 1e9, v0 = 1e9, dirty = true, tm = -1e9;
+    function run(x, z, now, w1) {
+      if (w1 && w1 !== w) { w = w1; dirty = true; tm = -1e9; cam.left = cam.bottom = -w / 2; cam.right = cam.top = w / 2; cam.updateProjectionMatrix(); } const px = w / n, nb = Math.min(11, Math.ceil(Math.log2(130 / px + 1))), g = px * 8, u = Math.round((-x * DZ + z * DX) / g) * g, v = Math.round((x * DX + z * DZ + w * 0.10) / g) * g; // 太陽の側を広めに取る
       if (!(Math.max(Math.abs(u - u0), Math.abs(v - v0)) > w * 0.10 || (dirty && now - tm > 220))) { return false; } u0 = u; v0 = v; dirty = false; tm = now;
       const cx = -u * DZ + v * DX, cz = u * DX + v * DZ; cam.position.set(cx, 500, cz); cam.lookAt(cx, 0, cz); cam.updateMatrixWorld(true);
       const p = R.getRenderTarget(), al = R.getClearAlpha(), ac = R.autoClear; R.getClearColor(cc); R.setClearColor(0, 1); R.autoClear = true; scene.overrideMaterial = HM; R.setRenderTarget(a); R.render(scene, cam); scene.overrideMaterial = null;
-      if (k) { BL.uniforms.t.value = a.texture; BL.uniforms.o.value.set(1 / bl, 0, 1, 0); pass(BL, k[0]); BL.uniforms.t.value = k[0].texture; BL.uniforms.o.value.set(0, 1 / bl, 0, 0); pass(BL, k[1]); U.uA0.value = k[1].texture; }
+      if (k) { BL.uniforms.t.value = a.texture; BL.uniforms.o.value.set(2.2 / w, 0, 1, 0); pass(BL, k[0]); BL.uniforms.t.value = k[0].texture; BL.uniforms.o.value.set(0, 2.2 / w, 0, 0); pass(BL, k[1]); U.uA0.value = k[1].texture; }
       for (let i = 0; i < nb; i++) { const s = 2 ** i; SW.uniforms.t.value = a.texture; SW.uniforms.o.value.set(s / n, s * px * TAN, 0, 0); pass(SW, b); const t = a; a = b; b = t; }
       SM.uniforms.t.value = a.texture; SM.uniforms.o.value.set(1 / n, px * TAN * 1.05, 0, 0); pass(SM, b); { const t = a; a = b; b = t; }
-      uT.value = a.texture; uC.value.set(cx, cz, 1 / w, 1); R.setRenderTarget(p); R.setClearColor(cc, al); R.autoClear = ac; return true;
+      uT.value = a.texture; uC.value.set(cx, cz, 1 / w, 1); if (bl) { U.uSe.value.w = 1 / n; } R.setRenderTarget(p); R.setClearColor(cc, al); R.autoClear = ac; return true;
     }
     return { run, dirt: () => { dirty = true; }, end: () => { a.dispose(); b.dispose(); if (k) { k.forEach((t) => t.dispose()); } } };
   }
   const N = level(lite ? 1024 : 2048, lite ? 420 : 560, U.uS0, U.uSc, lite ? 192 : 256), F = level(lite ? 768 : 1024, lite ? 1500 : 2300, U.uS1, U.uSd, 0);
-  let tn = 0; return { run: (x, z, now) => { const q = N.run(x, z, now); if (!q || tn++ < 4) { F.run(x, z, now); } }, dirt: () => { N.dirt(); F.dirt(); }, end: () => { N.end(); F.end(); } }; // 2枚とも作り直すときは、次のコマに分ける
+  let tn = 0; return { run: (x, z, now, low) => { const q = N.run(x, z, now, low ? (lite ? 220 : 300) : (lite ? 420 : 560)); if (!q || tn++ < 4) { F.run(x, z, now); } }, dirt: () => { N.dirt(); F.dirt(); }, end: () => { N.end(); F.end(); } }; // 2枚とも作り直すときは、次のコマに分ける
 }

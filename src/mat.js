@@ -1,7 +1,10 @@
 // 色と光。太陽の向きは、国土地理院の航空写真に写っている影から測った値（影は、ほぼ真北へ、高さの0.98倍）。
 // 影は shade.js の絵から読む。壁の素材・窓の奥行き・写真の細かい模様は、画面の点ごとに計算する（絵のデータは持たない）
-import { ShaderMaterial, Color, Vector2, Vector3, Vector4, DoubleSide, FrontSide, BackSide, CustomBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, ZeroFactor, OneFactor } from 'three';
+import { ShaderMaterial as SM0, Color, Vector2, Vector3, Vector4, DoubleSide, FrontSide, BackSide, CustomBlending, SrcAlphaFactor, OneMinusSrcAlphaFactor, ZeroFactor, OneFactor } from 'three';
 
+const LT = { on: false, all: [] }; export const lite = () => { LT.on = true; for (const m of LT.all) { m.defines.LITE = 1; } }; // スマホ：影の読み取りを2点に減らし、小物を省く
+// 説明の文字は、シェーダーに渡す前に取りのぞく
+export const ShaderMaterial = function (o) { const f = (t) => t.replace(/\/\/[^\n]*/g, ''); o.vertexShader = f(o.vertexShader); o.fragmentShader = f(o.fragmentShader); const m = new SM0(o); if (LT.on) { m.defines.LITE = 1; } else { LT.all.push(m); } return m; };
 export const SUN = new Vector3(-0.08, 1, 0.98).normalize();
 export const U = {
   uN: { value: 0 },                                  // 夜の度合い 0〜1
@@ -37,7 +40,14 @@ vec2 sUV(vec2 q, vec4 c){ vec2 r=q-c.xy; return vec2(dot(r,vec2(-uSe.y,uSe.x)),d
 float sunAt(vec3 P, float b){
   vec2 u=sUV(P.xz,uSc), m=min(u,1.-u); float k=uSc.w*smoothstep(.0,.05,m.x)*smoothstep(.0,.05,u.y)*smoothstep(.10,.18,1.-u.y), a=1., f=1.;
   if(k<.99&&uSd.w>.5){ vec2 v=sUV(P.xz,uSd), e=min(v,1.-v); f=mix(1.,1.-smoothstep(-.4,1.4,texture2D(uS1,v).r-P.y-b-.5),step(0.,min(e.x,e.y))); }
-  if(k>.01) a=1.-smoothstep(-.10,.28,texture2D(uS0,u).r-P.y-b);
+  if(k>.01){ float z=P.y+b, o=uSe.w, x=u.x/o-.5, i=floor(x), c=x-i; // 太陽と平行に近い壁のきわや電柱の影が、ぎざぎざ・しま模様にならないように、横に並んだ列をなめらかに混ぜる
+    #define SC(n) smoothstep(-.10,.28,texture2D(uS0,vec2((i+n)*o,u.y)).r-z)
+    #ifdef LITE
+    a=1.-mix(SC(.5),SC(1.5),c);
+    #else
+    a=1.-(SC(-.5)*(1.-c)+SC(.5)+SC(1.5)+SC(2.5)*c)/3.;
+    #endif
+  }
   return mix(f,a,k); }
 // まわりの建物に囲まれて暗くなる度合い。1 = 開けている
 float aoAt(vec3 P){ vec2 u=sUV(P.xz,uSc), m=min(u,1.-u); float k=uSc.w*smoothstep(0.,.05,min(m.x,m.y)); if(k<.01) return 1.; float h=texture2D(uA0,u).r-P.y; return 1.-k*.50*smoothstep(-.5,7.5,h); }

@@ -1,10 +1,9 @@
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, Group, SphereGeometry, BoxGeometry, CylinderGeometry, BufferGeometry, BufferAttribute, Vector3, Color, ColorManagement, LinearSRGBColorSpace, CircleGeometry, RingGeometry, PlaneGeometry, Shape, ShapeGeometry, MeshBasicMaterial } from 'three';
 import { TAU, CH, clamp, dec, dist, lineLen, at, bbox, inBox } from './geo.js';
-import { U, litMat, skyMat, baseMat } from './mat.js';
+import { U, litMat, skyMat, baseMat, lite } from './mat.js';
 import { paint, merge, tree, pole } from './parts.js';
 import { layer, tx, ty, lat, lng, toXY } from './photo.js';
 import { world } from './world.js';
-import { WDEF } from './wall.js';
 import { shade } from './shade.js';
 import { signs } from './signs.js';
 import { bridge, decks, overBridge, walls, track, trains, crossings } from './special.js';
@@ -41,7 +40,7 @@ const segs0 = DK.segs.slice(), brS = overBridge(scene, BR, DK, segs0), WS = wall
 { let x = 0, y = 0; base.wp = []; for (let i = 0; i < base.ward.length; i += 2) { x += base.ward[i]; y += base.ward[i + 1]; base.wp.push([x, y]); } }
 const roadH = (x, y) => (BR.in(x, y) ? BR.z(BR.uv(x, y)[0]) : 0), ST = streets(scene, main, RL, DK.MT, base.ug.map((u) => ({ n: u[0], c: u[1], off: u[2], p: dec(u, 3) })), base.se.map((q) => dec(q, 0)), roadH, DK.over); let lnOn = true; // 線路と大通りの色
 const LMK = base.lm, ED = new Map(); // 目印の建物のふち取り
-if (TOUCH) { WDEF.LITE = 1; } const SHD = shade(R, scene, TOUCH); // 影の絵
+if (TOUCH) { lite(); } const SHD = shade(R, scene, TOUCH); // 影の絵
 const WD = world(scene, (k) => url('w/' + k + '.json'), base, main.map((m) => ({ p: m.p, f: m.f, h: m.h, n: m.lanes, md: m.md, un: m.un })), [RL], { m: YM, s: BR.s, R: BR.R }, { tree: tree(), pole: pole() }, (c, on) => { SHD.dirt();
   if (!on) { for (const m of ED.get(c.k) || []) { scene.remove(m); m.geometry.dispose(); } ED.delete(c.k); return; } const L = [];
   for (const [, h, p] of c.ed || []) { const V = [], n = p.length; let A = 0; for (let i = 0; i < n; i++) { const q = p[(i + 1) % n]; A += p[i][0] * q[1] - q[0] * p[i][1]; } const g = A > 0 ? 1 : -1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * g * 1.5, ny = (b[0] - a[0]) / l * g * 1.5, ux = (b[0] - a[0]) / l * 0.3, uy = (b[1] - a[1]) / l * 0.3, q = [[a[0] - ux, a[1] - uy], [b[0] + ux, b[1] + uy], [b[0] + ux + nx, b[1] + uy + ny], [a[0] - ux + nx, a[1] - uy + ny]].map((t) => [t[0], h, -t[1]]); V.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]); } const G = new BufferGeometry(); G.setAttribute('position', new BufferAttribute(new Float32Array(V), 3)); const m = new Mesh(G, EDM); m.matrixAutoUpdate = false; m.renderOrder = 2; scene.add(m); L.push(m); } if (L.length) { ED.set(c.k, L); }
@@ -454,7 +453,7 @@ function draw(dt) {
   { const g = car.g, q = 1.5 + Math.min(3, (h - g) * 0.025); blob.position.set(car.x, car.mode ? h + 0.05 : g + 0.3, -car.y); blob.rotation.set(0, car.mode ? car.a : 0, 0); if (car.mode) { blob.scale.set(2.05, 1, 0.98); } else { blob.scale.set(q, 1, q); } blob.material.opacity = (0.40 - Math.min(0.2, (h - g) * 0.0016)) * (1 - U.uN.value * 0.6); }
   camera(dt); sky.position.copy(cam.position); gnd.position.set(Math.round(cam.position.x / 50) * 50, 0, Math.round(cam.position.z / 50) * 50); U.uCar.value.set(car.x, h, -car.y); U.uDir.value.set(Math.cos(car.a), -Math.sin(car.a)); U.uTime.value = T; { const d = 7 + h * 0.6; U.uSpot.value.set(car.x + Math.cos(car.a) * d, -(car.y + Math.sin(car.a) * d), 8 + h * 0.24, car.mode ? -1 : clamp(1.25 - h / 260, 0.3, 1)); U.uBrake.value = car.mode && (key.dn || inp.f < -0.2) ? 1 : 0; }
   const n = U.uN.value + (nG - U.uN.value) * Math.min(1, dt * 2.5); U.uN.value = Math.abs(n - nG) < 0.004 ? nG : n; U.uFog.value.copy(DAY).lerp(NGT, U.uN.value); { const v = (U.uPho.value < 0.5 || lo > 0.4) && U.uN.value < 0.98; if ((shw++ & 7) === 0) { WD.show(cam.position.x, -cam.position.z, cam.position.y, car.x, car.y, U.uCut.value > 0.5); DK.shadow(v); brS.visible = v; ST.show(cam.position.x, -cam.position.z); } }
-  { const a = up ? 0 : Math.min(180, 40 + h * 0.6); SHD.run(car.x + Math.cos(camA) * a, -(car.y + Math.sin(camA) * a), performance.now()); }
+  { const a = up ? 0 : Math.min(180, 40 + h * 0.6); SHD.run(car.x + Math.cos(camA) * a, -(car.y + Math.sin(camA) * a), performance.now(), car.mode && !up); }
   R.render(scene, cam);
 }
 function hud(now, dt) {

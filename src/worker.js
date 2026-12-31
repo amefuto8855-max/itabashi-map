@@ -8,7 +8,7 @@ const KAWARA = ['#4c5157', '#5d5550', '#6b4a3f', '#3f4a57', '#59605a', '#7a6a5d'
 const capIdx = (p) => { const f = []; for (const q of p) { f.push(q[0], q[1]); } const t = Earcut(f, null, 2), o = []; for (let i = 0; i < t.length; i += 3) { o.push([t[i], t[i + 1], t[i + 2]]); } return o; };
 let G = null; // 全体のデータ：大通り・線路・大山の橋
 
-function gable(r, rc, he, h, L, B, roof, wall, tile) {
+function gable(r, rc, he, h, L, B, roof, wall, tile, W, seed) {
   const cx = rc[0], cy = rc[1], a = rc[2] / 10 * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), T = (s, t) => [cx + ux * s - uy * t, cy + uy * s + ux * t];
   const ov = 0.32, sl = (h - he) / (B / 2), lo = he - ov * sl, l2 = L / 2 + ov, b2 = B / 2 + ov, rl = roof === 1 ? l2 : Math.max(0.05, L / 2 - B * 0.42);
   const face = (pts, nr) => { const v = pts.map((q) => { const t = T(q[0], q[1]); return r.v({ position: [t[0], q[2], -t[1]], normal: nr, c: tile, e: 0 }); }); for (let i = 1; i + 1 < v.length; i++) { r.tri(v[0], v[i], v[i + 1]); } };
@@ -17,7 +17,7 @@ function gable(r, rc, he, h, L, B, roof, wall, tile) {
   const fas = (a, b, nr) => { const m = [ux * nr[0] - uy * nr[1], 0, -(uy * nr[0] + ux * nr[1])], c = tile.map((v) => v * 0.55 + 0.30), q = [a, b, [b[0], b[1], b[2] - 0.17], [a[0], a[1], a[2] - 0.17]].map((t) => { const e = T(t[0], t[1]); return r.v({ position: [e[0], t[2], -e[1]], normal: m, c, e: 0.003 }); }); r.quad(...q); };
   fas([-l2, b2, lo], [l2, b2, lo], [0, 1]); fas([-l2, -b2, lo], [l2, -b2, lo], [0, -1]); for (const s of [1, -1]) { if (roof === 2) { fas([s * l2, -b2, lo], [s * l2, b2, lo], [s, 0]); } else { fas([s * l2, -b2, lo], [s * l2, 0, h], [s, 0]); fas([s * l2, 0, h], [s * l2, b2, lo], [s, 0]); } }
   if (roof === 2) { face([[rl, 0, h], [l2, b2, lo], [l2, -b2, lo]], N(1, 0)); face([[-rl, 0, h], [-l2, b2, lo], [-l2, -b2, lo]], N(-1, 0)); } else {
-    for (const s of [1, -1]) { const q = [[s * L / 2, B / 2, he], [s * L / 2, -B / 2, he], [s * L / 2, 0, h]], nr = [ux * s, 0, -uy * s]; const v = q.map((t) => { const e = T(t[0], t[1]); return r.v({ position: [e[0], t[2], -e[1]], normal: nr, c: wall, e: 0 }); }); r.tri(v[0], v[1], v[2]); }
+    for (const s of [1, -1]) { const q = [[s * L / 2, B / 2, he], [s * L / 2, -B / 2, he], [s * L / 2, 0, h]], nr = [ux * s, 0, -uy * s]; const v = q.map((t) => { const e = T(t[0], t[1]); return W.v({ position: [e[0], t[2], -e[1]], a: [B / 2 - s * t[1], t[2]], w: [B, he, 40, seed], c: wall, n2: [nr[0], nr[2]] }); }); if (s > 0) { W.tri(v[1], v[0], v[2]); } else { W.tri(v[0], v[1], v[2]); } }
   }
 }
 // 屋上のふち。外側の線から 0.22m 内側へ、上の面と、内向きの低い壁。e = 0.003 は写真を貼らない印
@@ -70,7 +70,7 @@ function build(i, j, D) {
     for (let m = 0; m < p.length; m++) {
       const a = p[m], c = p[(m + 1) % p.length], dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy); if (l < 0.05) { continue; }
       const nx = dy / l, ny = -dx / l, front = l > 2.2 && facing((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, nx, ny);
-      const dt = nx * bx + ny * by; let k = kind === 0 ? (front || (ny < -0.6 && l > 5 && seed > 0.35) ? 1 : 0) : apt ? (dt > 0.86 && l > 2.4 ? 2 : dt < -0.86 && l > 4.5 ? 5 : 6) : kind === 1 ? (front || l > 9 ? 3 : 6) : kind === 2 ? 3 : 4; if (front && (shop || (kind === 1 && h > 15 && seed < 0.30) || (kind === 2 && seed < 0.4)) && l > 2.6) { k += 10; } if (rc) { k += 20; }
+      const dt = nx * bx + ny * by; let k = kind === 0 ? (front || (ny < -0.6 && l > 5 && seed > 0.35) ? 1 : 0) : apt ? (dt > 0.86 && l > 2.4 ? 2 : dt < -0.86 && l > 4.5 ? 5 : 6) : kind === 1 ? (front || l > 9 ? 3 : 6) : kind === 2 ? 3 : 4; if (front && (shop || (kind === 1 && h > 15 && seed < 0.30) || (kind === 2 && seed < 0.4)) && l > 2.6) { k += 10; } if (rc) { k += roof === 1 && Math.abs(nx * Math.cos(rc[2] / 10 * Math.PI / 180) + ny * Math.sin(rc[2] / 10 * Math.PI / 180)) > 0.7 ? 40 : 20; }
       const q = [l, he, k, seed], n2 = [nx, -ny], V = (t, u, z) => W.v({ position: [t[0], z, -t[1]], a: [u, z], w: q, c: col, n2 }); W.quad(V(a, 0, 0), V(c, l, 0), V(c, l, he), V(a, 0, he)); S.push(a[0], a[1], c[0], c[1], 0);
     }
     const cap = capIdx(p);
@@ -78,7 +78,7 @@ function build(i, j, D) {
       const pw = parap(kind, h), zr = h - pw; if (pw) { rim(R, p, h, pw, col); }
       const fc = kind === 0 ? pick(rnd() < 0.55 ? KAWARA : FLAT) : pick(FLAT), v = p.map((t) => R.v({ position: [t[0], zr, -t[1]], normal: [0, 1, 0], c: fc, e: 0 })); for (const t of cap) { R.tri(v[t[0]], v[t[1]], v[t[2]]); }
       if (kind === 1 && h > 13 || kind === 2) { const mx = p.reduce((s, t) => s + t[0], 0) / p.length, my = p.reduce((s, t) => s + t[1], 0) / p.length; boxAt(R, mx, my, h, Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]), 3.4, 2.6, 2.5, col, 0.0002); }
-    } else { gable(R, rc, he, h, L, B, roof, col, pick(KAWARA)); }
+    } else { gable(R, rc, he, h, L, B, roof, col, pick(KAWARA), W, seed); }
     if (LMB.has(bi)) { ED.push([LMB.get(bi), h + 0.5, p]); }
   });
   // ---------- 地面：道・空き地 ----------  k：0 = 写真のときは近くだけ、1 = いつも、2 = 絵のときだけ

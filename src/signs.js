@@ -1,6 +1,6 @@
 // 店の看板。地図に載っている店の名前を、道に面した壁に付ける。名前だけを自分で描き、店のマークや実物の色は使わない
-import { BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, CanvasTexture, LinearMipmapLinearFilter, LinearFilter, DoubleSide } from 'three';
-import { U, HEAD } from './mat.js';
+import { BufferGeometry, BufferAttribute, Mesh, CanvasTexture, LinearMipmapLinearFilter, LinearFilter, DoubleSide } from 'three';
+import { U, HEAD, ShaderMaterial } from './mat.js';
 
 const NOT = /商店街|公園|広場|緑地|庭園|農園|遊び場|グラウンド|コート|図書館|児童館|集会|会議|手続き|相談|史跡|文化財|寺|神社|名所|ホール|美術館|博物館|動物園|学校|病院|保育|配達/; // 看板を出さない種類
 const MIN = /そば|うどん|寿司|すし|和食|和菓子|割烹|鮨|懐石|茶/;

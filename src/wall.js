@@ -1,7 +1,7 @@
 // 壁。素材（タイル・横板・塗り・金属板・コンクリート）と、窓・ベランダ・廊下・店先の奥行きを、点ごとの計算で描く。
 // 奥行きは、目からの線を壁の穴の中までのばして、どの面（奥・横・床・天井）に当たるかで出す
-import { ShaderMaterial, FrontSide } from 'three';
-import { U, HEAD } from './mat.js';
+import { FrontSide } from 'three';
+import { U, HEAD, ShaderMaterial } from './mat.js';
 
 const FN = `
 varying vec2 vA; flat varying vec4 vW; flat varying vec3 vNN; varying vec3 vC; varying vec3 vP;
@@ -31,19 +31,18 @@ vec3 refl(vec3 rd, vec3 n, float id){ vec3 r=reflect(rd,normalize(n+vec3(id-.5,(
 vec3 sash(vec2 q, vec2 s, vec2 f, float id, float g, float sn, float am, vec3 rd, vec3 n, inout vec3 em, float of){
   float fr=1.-bx(q.x,.045,s.x-.045,f.x)*bx(q.y,.05,s.y-.045,f.y); if(s.x>1.05) fr=max(fr,bx(q.x,s.x*.5-.035,s.x*.5+.035,f.x)); if(s.y>1.7&&g<.5) fr=max(fr,bx(q.y,.78,.83,f.y));
   float c1=h11(id*91.7), hf=q.x<s.x*.5?0.:1.; vec3 in1; float cu=0.; // 中：カーテン・障子・暗い部屋
-  if(of>.5){ float dn=c1<.30?s.y:c1<.72?s.y*(.25+.5*h11(id*9.)):0.; cu=smoothstep(s.y-dn-f.y,s.y-dn+f.y,q.y)*step(.01,dn); in1=mix(mix(vec3(.13,.14,.15),vec3(.30,.30,.28),smoothstep(s.y*.35,s.y,q.y)),vec3(.56,.58,.58)*(1.-.22*ln(q.y,.05,.016,f.y)),cu); fr=max(1.-bx(q.x,.03,s.x-.03,f.x)*bx(q.y,.04,s.y-.04,f.y),0.); c1=.9; }
+  if(of>.5){ float dn=c1<.30?s.y:c1<.72?s.y*(.25+.5*h11(id*9.)):0.; cu=smoothstep(s.y-dn-f.y,s.y-dn+f.y,q.y)*step(.01,dn); in1=mix(mix(vec3(.17,.18,.19),vec3(.34,.34,.32),smoothstep(s.y*.35,s.y,q.y)),vec3(.56,.58,.58)*(1.-.22*ln(q.y,.05,.016,f.y)),cu); fr=max(1.-bx(q.x,.03,s.x-.03,f.x)*bx(q.y,.04,s.y-.04,f.y),0.); c1=.9; }
   else if(c1<.40){ cu=1.; in1=vec3(.78,.78,.75)*(.95+.05*sin(q.x*62.+2.*vn(q*vec2(2.,.4)))*(1.-smoothstep(.012,.04,f.x))); }
   else if(c1<.58){ float w=s.x*(.16+.20*h11(id*5.1)); cu=1.-bx(q.x,w,s.x-w,f.x+.02); vec3 k=c1<.46?vec3(.62,.55,.45):c1<.52?vec3(.45,.50,.52):vec3(.70,.66,.58); in1=mix(vec3(.12,.13,.14),k*(.90+.10*sin(q.x*52.)*(1.-smoothstep(.012,.045,f.x))),cu); }
   else if(c1<.64){ cu=1.; in1=vec3(.62,.63,.63)*(1.-.22*ln(q.y,.09,.02,f.y)); fr*=.4; } // 下ろしたシャッター
   else in1=mix(vec3(.13,.14,.15),vec3(.30,.30,.28),smoothstep(s.y*.3,s.y,q.y)*h11(id*3.3));
   in1*=EW(sn*.80*cu,am*(.55+.45*cu));
-  float ndv=max(-dot(rd,n),0.), F=.07+.93*pow(1.-ndv,5.); if(c1>=.58&&c1<.64) F*=.08; vec3 rf=refl(rd,n,h11(id*17.+hf)); vec3 c=in1*(1.-F)*.84+rf*mix(F,1.,of>.5?.30:.21);
+  float ndv=max(-dot(rd,n),0.), F=.07+.93*pow(1.-ndv,5.); if(c1>=.58&&c1<.64) F*=.08; vec3 rf=refl(rd,n,h11(id*17.+hf)); vec3 c=in1*(1.-F)*.84+rf*mix(F,1.,of>.5?.40:.22);
   float lit=step(h11(id*31.),.46); em+=vec3(1.,.80,.50)*lit*(1.-fr)*(.42+.42*h11(id*13.))*(c1<.40?.9:1.);
   vec3 fc=vec3(g)*EW(sn,am); return mix(c,fc,fr); }
 `;
-export const WDEF = {}; // スマホでは LITE（洗濯物・室外機などを省く）
 export const wallMat = (d) => new ShaderMaterial({
-  uniforms: U, side: FrontSide, defines: Object.assign(d, WDEF),
+  uniforms: U, side: FrontSide, defines: d,
   vertexShader: `
   attribute vec2 a; attribute vec4 w; attribute vec3 c; attribute vec2 n2;
   varying vec2 vA; flat varying vec4 vW; flat varying vec3 vNN; varying vec3 vC; varying vec3 vP;
@@ -53,7 +52,7 @@ export const wallMat = (d) => new ShaderMaterial({
     #ifdef CUT
     cut(vP);
     #endif
-    float L=vW.x, H=vW.y, k=floor(vW.z+.5), sd=vW.w, bb=0.; if(k>19.5){ k-=20.; bb=1.; } bool shop=k>9.5; if(shop) k-=10.; // bb = 庇のある家
+    float L=vW.x, H=vW.y, k=floor(vW.z+.5), sd=vW.w, bb=0.; if(k>39.5){ k-=40.; bb=2.; } else if(k>19.5){ k-=20.; bb=1.; } bool shop=k>9.5; if(shop) k-=10.; // bb = 庇のある家
     vec3 N=vNN, T=vec3(N.z,0.,-N.x), rv=vP-cameraPosition; float dist=length(rv); vec3 rd=rv/dist, v=vec3(dot(rd,T),rd.y,max(-dot(rd,N),.04)), l=vec3(dot(uSun,T),uSun.y,dot(uSun,N));
     vec2 f=fwidth(vA)*.55+1e-4;
     float sh=l.z>0.?sunAt(vP+N*.55,0.):0., day=1.-uN, sn=max(l.z,0.)*sh*day, dir=1.+.10*dot(N.xz,uSe.xy), ao=aoAt(vP+N*1.8)*mix(.80,1.,smoothstep(0.,2.2,vA.y)), am=.80*dir*ao;
@@ -144,7 +143,7 @@ export const wallMat = (d) => new ShaderMaterial({
         c=mix(c,z,op); em*=op; }
       float sg=bx(q0.x,.08,w2-.08,f.x)*bx(q0.y,2.66,3.42,f.y); vec3 sc=bc*(1.-.18*(1.-bx(q0.x,.14,w2-.14,f.x)*bx(q0.y,2.72,3.36,f.y))); float sbk=sg; c=mix(c,sc*EW(sn,am),sbk); em=mix(em,sc*.62*step(.3,r1),sbk); c*=1.-.35*bx(q0.y,2.56,2.66,f.y+.01); }
     // 上のふち：陸屋根は笠木、庇のある家は庇の影
-    if(bb>.5){ float t=H-vA.y; c*=1.-(sn>.02?.46:.24)*(1.-smoothstep(.26,.44+f.y,t))*(1.-far*.5); } else { float t=bx(vA.y,H-.10,H+1.,f.y); c=mix(c,vec3(.74,.75,.75)*EW(sn,am),t*.75); c*=1.-.22*bx(vA.y,H-.16,H-.10,f.y); }
+    if(bb>1.5){} else if(bb>.5){ float t=H-vA.y; c*=1.-(sn>.02?.46:.24)*(1.-smoothstep(.26,.44+f.y,t))*(1.-far*.5); } else { float t=bx(vA.y,H-.10,H+1.,f.y); c=mix(c,vec3(.74,.75,.75)*EW(sn,am),t*.75); c*=1.-.22*bx(vA.y,H-.16,H-.10,f.y); }
     c=light(c,vP)+em*uN; gl_FragColor=vec4(fog(c,vP),1.);
   }`
 });
