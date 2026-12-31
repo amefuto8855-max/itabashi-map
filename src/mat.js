@@ -59,8 +59,8 @@ vec4 phG(vec2 q){ vec4 c=phF(q); c.rgb=gr(c.rgb); return c; }
 // 計算した影を写真に重ねる。写真にもう写っている影は、二重に暗くしない
 vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01)),vec3(1.),s); }
 // 写真の1点より細かい模様。色から、舗装・緑・そのほかを見分ける。px = 画面の1点が何mか
-vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothstep(.015,.06,c.g-max(c.r,c.b)), n1=vn(q*2.1)-.5, n2=vn(q*9.)-.5, n3=h21(floor(q*42.))-.5; float a1=1.-smoothstep(.12,.45,px), a2=1.-smoothstep(.03,.11,px), a3=1.-smoothstep(.006,.024,px);
-  float r=n1*.10*a1+n2*.10*a2+n3*.13*a3; float v=(n1*.55*a1+n2*.75*a2+n3*.35*a3); return c*(1.+mix(r,v,g)); }
+vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothstep(.015,.06,c.g-max(c.r,c.b)), n0=vn(q*.9)-.5, n1=vn(q*2.3)-.5, n2=vn(q*7.)-.5, n3=vn(q*21.)-.5, n4=h21(floor(q*46.))-.5; float a1=1.-smoothstep(.12,.45,px), a2=1.-smoothstep(.04,.15,px), a3=1.-smoothstep(.014,.05,px), a4=1.-smoothstep(.006,.022,px);
+  float r=(n0*.05+n1*.08)*a1+n2*.13*a2+n3*.15*a3+n4*.10*a4, v=n1*.45*a1+n2*.75*a2+n3*.55*a3; c*=1.+mix(r,v,g); float w=smoothstep(.80,1.,l)*a1; return c*(1.-.10*w); }
 `;
 
 // いちばん下の地面：敷地の色の上に、遠くの写真、近くの写真
