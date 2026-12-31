@@ -710,7 +710,7 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-kind.is-tog.is-hold,#itbM.is-app .c-stage>.c-kinds .c-kind.is-tog.is-hold[aria-pressed]{background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 28%,transparent));background-size:0% 100%;background-repeat:no-repeat;animation:itbm-khold .55s linear .15s forwards}
 @keyframes itbm-khold{to{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){#itbM .c-kind.is-tog.is-hold,#itbM.is-app .c-stage>.c-kinds .c-kind.is-tog.is-hold[aria-pressed]{animation:none}}
-#itbM.is-app .c-stage>.c-kinds{position:absolute;top:calc(114px + var(--pk,0px) + env(safe-area-inset-top,0px));left:0;right:62px;z-index:1040;margin:0;padding:2px 10px 6px}
+#itbM.is-app .c-stage>.c-kinds{position:absolute;top:calc(114px + var(--pk,0px) + env(safe-area-inset-top,0px));left:0;right:62px;z-index:1040;margin:0;padding:2px 24px 6px 10px}
 #itbM.is-app .c-stage>.c-kinds.is-sub{top:calc(158px + var(--pk,0px) + env(safe-area-inset-top,0px))}
 #itbM.is-app .c-stage.is-tight>.c-kinds{right:114px}
 #itbM.is-app .c-stage>.c-kinds[hidden],#itbM.is-app .c-stage.is-home>.c-kinds{display:none}
@@ -903,9 +903,9 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-trsw-lm svg{width:26px;height:26px;fill:initial;stroke:none}
 /* SSS：知ると暮らしが変わる場所。金色の印 */
 #itbM .c-sss-t{display:inline-block;font-weight:900;font-size:calc(11px*var(--tz,1));line-height:1;letter-spacing:.01em;white-space:nowrap}
-#itbM.is-app .c-stage .c-sssbtn,#itbM .c-sssbtn{background:linear-gradient(155deg,#ffe58a,#f3b80e 58%,#dd9a00);color:#33260a}
-#itbM .c-sssbtn .c-sss-t{font-size:15.5px}
-#itbM.is-app .c-stage .c-sssbtn[aria-pressed="true"],#itbM .c-sssbtn[aria-pressed="true"]{background:var(--ink);color:#ffd84d}
+/* 目的別の種類の段の、いちばん右のSSS */
+#itbM .c-kind.is-sssk .c-sss-t{display:inline-flex;align-items:center;justify-content:center;height:21px;margin-right:6px;padding:0 6px;border-radius:7px;background:linear-gradient(155deg,#ffe58a,#f3b80e 58%,#dd9a00);color:#33260a;font-size:12.5px}
+#itbM .c-kind.is-sssk[aria-pressed="false"]{box-shadow:inset 0 0 0 1.5px #d99a00,0 1px 6px rgba(20,40,30,.16)}
 #itbM .c-item-pict .c-sss-t{font-size:10.5px}
 #itbM .c-guide-ic.is-sss{background:#f3b80e;color:#33260a}
 #itbM .c-guide-ic.is-sss .c-sss-t{font-size:11px}
@@ -1103,7 +1103,6 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM.is-app .c-stage .c-morebox .c-round:hover,#itbM.is-app .c-stage .c-morebox .c-round:active{background:var(--panel)}
 #itbM .c-morebox .c-round>svg{width:40px;height:40px;padding:8px;border-radius:50%;background:var(--panel);box-sizing:border-box}
 #itbM .c-morebox .c-round[aria-pressed="true"]>svg{background:var(--forest);color:#fff}
-#itbM .c-morebox .c-sssbtn .c-sss-t{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ffd84d,#f0aa00);color:#3a2600}
 #itbM .c-morebox .c-round::before,#itbM .c-morebox .c-round::after{content:none}
 #itbM .c-morebox .c-round-t{display:block;min-width:0;line-height:1.35}
 #itbM .c-morebox .c-round-t b{display:block;font-size:calc(15px*var(--tz,1));font-weight:800}
@@ -1306,7 +1305,7 @@ html.itbM-lock,html.itbM-lock body{overflow:hidden!important;overscroll-behavior
 #itbM .c-dm[hidden]{display:none}
 #itbM .c-dm:focus{outline:none}
 /* 場所の画面を半分の高さで出しているあいだは、種類のボタンを隠して、地図を広く見せる */
-#itbM.is-hand .c-stage.has-sheet.ps-half .c-kinds{display:none}
+#itbM.is-hand .c-stage.has-sheet.ps-half:not(.is-sssl) .c-kinds{display:none}
 #itbM .c-sum-l .c-stt{margin:0 5px 0 0;vertical-align:1px}
 /* 使い方の練習のあいだは、お知らせの黒い帯と現在地の吹き出しを出さない（練習の説明の文字に重なるため） */
 #itbM.is-tut .c-toast,#itbM.is-tut .c-stage .c-fab .c-locask{display:none}
