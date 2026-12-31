@@ -18,17 +18,19 @@ const mat = (near) => new ShaderMaterial({
     if(s<.02){ gl_Position=vec4(2.,2.,2.,1.); return; }
     float a=iC.w*6.2832, c=cos(a), e=sin(a); mat2 r=mat2(c,e,-e,c); vec3 q=position; q.xz=r*q.xz; vec3 p=vec3(iA.x+q.x*iA.w*s,b+q.y*iA.z*s,iA.y+q.z*iA.w*s);
     vN=normalize(vec3(r*normal.xz,normal.y*iA.w/iA.z*2.)); vK=k; vH=clamp((q.y-.26)/.74,0.,1.); vC=k>.5?iC.rgb:vec3(.40,.33,.27); vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-  fragmentShader: HEAD + `varying vec3 vC; varying vec3 vP; varying vec3 vN; varying float vK; varying float vH;
+  fragmentShader: HEAD + `float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+  float v3(vec3 p){ vec3 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1.,0.,0.)),f.x),mix(h3(i+vec3(0.,1.,0.)),h3(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(h3(i+vec3(0.,0.,1.)),h3(i+vec3(1.,0.,1.)),f.x),mix(h3(i+vec3(0.,1.,1.)),h3(i+vec3(1.)),f.x),f.y),f.z); }
+  varying vec3 vC; varying vec3 vP; varying vec3 vN; varying float vK; varying float vH;
   void main(){ vec3 n=normalize(vN), v=vP-cameraPosition; float L=length(v);
     #ifdef NEAR
-      float g=vn(vec2(vP.x*1.9+vP.y*1.3,vP.z*1.9-vP.y*1.1)*1.7), g2=vn(vec2(vP.x-vP.y*1.7,vP.z+vP.y*1.4)*5.3);
+      float g=v3(vP*2.1), g2=v3(vP*5.6+7.);
       if(vK>.5&&abs(dot(n,v))/L<.20+.42*(g*.45+g2*.55-.35)) discard; // 枝先のふちを、葉の形にちぎる
       float z=1.-smoothstep(2.5,6.5,L); vec3 a=uCar+vec3(0.,1.,0.)-cameraPosition; float M=length(a); if(M>1.5){ a/=M; float t=dot(v,a); if(t<M+1.) z=max(z,1.-smoothstep(mix(1.5,4.,uCut),mix(3.4,8.,uCut),length(v-a*t))); }
       if(z>.02&&z>h21(floor(gl_FragCoord.xy))*.98+.01) discard; // 自機を隠す葉は、すかす
     #else
-      cut(vP); float g=vn(vP.xz*.9+vP.y*.7), g2=g;
+      cut(vP); float f=1.-smoothstep(160.,620.,L), g=mix(.5,v3(vP*.95),.45+.55*f), g2=mix(.5,v3(vP*2.6+7.),f);
     #endif
-    float b=.66+.36*max(dot(n,uSun),0.)+.10*n.y; vec3 c=vC*b; if(vK>.5) c*=mix(.80,1.10,vH)*(.80+.20*g+.22*g2); gl_FragColor=vec4(fog(light(c,vP),vP),1.); }`
+    float b=.66+.36*max(dot(n,uSun),0.)+.10*n.y; vec3 c=vC*b; if(vK>.5) c*=mix(.80,1.10,vH)*mix(.64,1.20,smoothstep(.18,.82,g*.52+g2*.48)); gl_FragColor=vec4(fog(light(c,vP),vP),1.); }`
 });
 // 形。横は枝の広さの半分を1、高さは木の高さを1とする。k：1 = 葉、0 = 幹
 const join = (L) => { const p = [], n = [], k = [], I = []; for (const [g, v] of L) { const o = p.length / 3, a = g.attributes.position.array, b = g.attributes.normal.array; for (let i = 0; i < a.length; i++) { p.push(a[i]); n.push(b[i]); } for (let i = 0; i < a.length / 3; i++) { k.push(v); } for (const i of g.index.array) { I.push(i + o); } } return { position: new BufferAttribute(new Float32Array(p), 3), normal: new BufferAttribute(new Float32Array(n), 3), k: new BufferAttribute(new Float32Array(k), 1), I: new BufferAttribute(new Uint16Array(I), 1) }; };

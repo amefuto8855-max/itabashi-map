@@ -41,5 +41,5 @@ def along(p,q):
 b['gs']=[]
 for q in b['sp']:
     if 'm' in q:
-        r=road(q['m']); u,v=along(r,q['p'][0]),along(r,q['p'][-1]); print('大通りの橋',b['main'][q['m']][0],[round(z,1) for z in u+v]); s0,s1=sorted((u[1],v[1])); b['gs'].append([q['m'],round(s0-14),round(s1+14)])
+        r=road(q['m']); u,v=along(r,q['p'][0]),along(r,q['p'][-1]); print('大通りの橋',b['main'][q['m']][0],[round(z,1) for z in u+v]); s0,s1=sorted((u[1],v[1])); b['gs'].append([q['m'],round(s0-1),round(s1+1)])
 json.dump(b,open(P,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
