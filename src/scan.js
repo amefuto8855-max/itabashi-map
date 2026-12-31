@@ -12,7 +12,7 @@ export function scan(m) { // m.px = 写真（四角。m.w × m.h 点）、m.X・
     const k = (j + 1) * M + i + 1, q = (j * N + i) * 2; if (!T[k] || m.tp[q] === -128) { continue; } let c = 0; for (const a of [-M - 1, -M, -M + 1, -1, 0, 1, M - 1, M, M + 1]) { c += T[k + a]; }
     const gi = m.i * N + i, gj = m.j * N + j, r = hs(gi, gj, 1), e = hs(gi, gj, 2); if (c === 9 && (gi + gj & 1)) { continue; } // 林の中は、1つおきに大きい木
     const h = c === 9 ? 10.5 + r * 5 : c > 5 ? 7.5 + r * 3.5 : c > 2 ? 5.6 + r * 2.6 : 4.2 + r * 1.8, w = c === 9 ? 4.5 + e * 1 : c > 5 ? 3.3 + e * 0.9 : c > 2 ? 2.5 + e * 0.8 : 1.9 + e * 0.6; // 高さ・枝の広さは、木のまとまりの大きさからの見当
-    let R = K[k * 3], G = K[k * 3 + 1], B = K[k * 3 + 2]; const Y = 0.3 * R + 0.59 * G + 0.11 * B, t = Math.max(1.18, 98 / Y) * (0.93 + 0.14 * hs(gi, gj, 3)), y = Y * t; R = y + (R * t - y) * 1.35; G = y + (G * t - y) * 1.35; B = y + (B * t - y) * 1.35; // 写真の色を、少し明るく、少しはっきりさせる
+    let R = K[k * 3], G = K[k * 3 + 1], B = K[k * 3 + 2]; const Y = 0.3 * R + 0.59 * G + 0.11 * B, t = Math.max(1.16, 94 / Y) * (0.90 + 0.18 * hs(gi, gj, 3)), y = Y * t, f = hs(gi, gj, 5), mix = (v, g) => v * t * 0.36 + y * g * 0.64; R = mix(R, 0.82 + 0.17 * f); G = mix(G, 1.12 - 0.05 * f); B = mix(B, 0.62); // 空からの写真は、かすみで青くなるので、葉の緑を混ぜる
     L.push([i * C + C / 2 + m.tp[q] / 10, j * C + C / 2 + m.tp[q + 1] / 10, h, w, clamp(R, 0, 255), clamp(G, 0, 255), clamp(B, 0, 255), Math.floor(hs(gi, gj, 4) * 256)]);
   } } }
   L.sort((a, b) => b[3] - a[3]); const a = new Float32Array(L.length * 4), c = new Uint8Array(L.length * 4); L.forEach((q, i) => { a.set([m.i * CH + q[0], -(m.j * CH + q[1]), q[2], q[3]], i * 4); c.set(q.slice(4), i * 4); }); return { scan: 1, i: m.i, j: m.j, a, c };

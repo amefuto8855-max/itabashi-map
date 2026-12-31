@@ -7,8 +7,8 @@ import { spawn } from './wk.js';
 const tex = (d, w, h, f) => { const t = new DataTexture(d, w, h, f, HalfFloatType); t.minFilter = t.magFilter = LinearFilter; t.needsUpdate = true; return t; };
 U.uG.value = tex(new Uint16Array(1), 1, 1, RedFormat); U.uD.value = tex(new Uint16Array(2), 1, 1, RGFormat);
 
-export function hill(scene, fl, onUp) {
-  const W = spawn(), st = new Map(), H = { ver: 0, W }; let A = null, D = null, T0 = 0, dead = false; W.postMessage({ dem: 1, fl }); // st：0 = 読んでいる、1 = 読めた、-1 = 読めなかった
+export function hill(scene, fl, rd, onUp) {
+  const W = spawn(), st = new Map(), H = { ver: 0, W }; let A = null, D = null, T0 = 0, dead = false; W.postMessage({ dem: 1, fl, rd }); // st：0 = 読んでいる、1 = 読めた、-1 = 読めなかった
   W.addEventListener('message', (e) => {
     const m = e.data; if (!m.dem || dead) { return; } for (const i of m.ok) { st.set(i, 1); } for (const i of m.ng) { st.set(i, -1); } if (!m.a) { return; }
     const was = A ? [A, D] : null; onUp(() => { A = m.a; D = m.dv; H.ver++; if (!was) { U.uG.value = tex(m.hf, GW, GH, RedFormat); U.uD.value = tex(m.dh, DW, DH, RGFormat); } else { for (const [u, d] of [[U.uG, m.hf], [U.uD, m.dh]]) { u.value.image.data = d; u.value.needsUpdate = true; } } });

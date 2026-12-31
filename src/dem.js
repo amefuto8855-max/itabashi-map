@@ -1,6 +1,6 @@
 // 標高（裏で動く側）。国土地理院の標高タイル（PNG。1点の色が、そのまま高さの数字）を、見る人のブラウザが直接読み込み、8mの升目に直す。
 // 画面用のしくみ（canvas）を通すと、色を少し変えるブラウザがあり、高さが大きく狂うので、PNGは自分でほどく
-import { GX0, GY0, GS, GW, GH, DS, DW, DH, clamp, tx, ty } from './geo.js';
+import { GX0, GY0, GS, GW, GH, DS, DW, DH, clamp, tx, ty, cut } from './geo.js';
 
 const URLS = ['https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/14/', 'https://cyberjapandata.gsi.go.jp/xyz/dem_png/14/'], Z = 14, T = 256; // 5m間隔の標高。無い所は10m間隔
 const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
@@ -37,7 +37,8 @@ export function height(buf) { // PNG → 高さ（cm）
 // ---------- 8mの升目 ----------
 const N = GW * GH, UNK = 2e9, WAT = 1e9, SEA = 1; let raw = null, V = null, M = null, TB = null; const TL = new Map(); // SEA = 低地の川の水面の高さ（おおよそ）
 let FL = []; // 埋めもどす所：[半径, 点の列]。道の下をくぐる切り通しなど、上を通る道や線路まで落ちこんでしまう所
-export function setup(fl) { FL = fl || []; }
+let RD = []; // 大通り：[幅の半分, 8mごとの点の列（x, y, 1 = 橋の上）]
+export function setup(fl, rd) { FL = fl || []; RD = (rd || []).map(([w, p, sk]) => [w, cut(p, GS).map((q) => [q[0], q[1], sk.some((e) => q[2] > e[0] && q[2] < e[1]) ? 1 : 0])]); }
 function sample(a, b) { // タイル1枚の分を、升目に写す
   const X = (i) => tx(GX0 + i * GS, Z) * T - 0.5, Y = (j) => ty(GY0 + j * GS, Z) * T - 0.5, kx = 1 / (X(1) - X(0)), ky = 1 / (Y(1) - Y(0)); const i0 = Math.max(0, Math.floor((a * T - 1 - X(0)) * kx)), i1 = Math.min(GW - 1, Math.ceil(((a + 1) * T + 1 - X(0)) * kx)), j0 = Math.max(0, Math.floor(((b + 1) * T + 1 - Y(0)) * ky) - 4), j1 = Math.min(GH - 1, Math.ceil((b * T - 1 - Y(0)) * ky) + 4);
   BB[0] = Math.min(BB[0], i0); BB[1] = Math.min(BB[1], j0); BB[2] = Math.max(BB[2], i1); BB[3] = Math.max(BB[3], j1);
@@ -53,6 +54,28 @@ const HF = new Uint16Array(8192); { const f = new Float32Array(1), u = new Uint3
 function near(p, r, f) { // 折れ線から r m以内の升目。f(横, 縦)
   for (let q = 1; q < p.length; q++) { const [ax, ay] = p[q - 1], [bx, by] = p[q], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1; for (let j = Math.ceil((Math.min(ay, by) - r - GY0) / GS); j <= Math.floor((Math.max(ay, by) + r - GY0) / GS); j++) { for (let i = Math.ceil((Math.min(ax, bx) - r - GX0) / GS); i <= Math.floor((Math.max(ax, bx) + r - GX0) / GS); i++) { const x = GX0 + i * GS - ax, y = GY0 + j * GS - ay, t = clamp((x * dx + y * dy) / l, 0, 1); if (Math.hypot(x - dx * t, y - dy * t) <= r) { f(i, j); } } } }
 }
+// 大通りの坂を、急でも GR までにならす。標高のデータは、土地を切ったり、橋で渡ったりしている所で、道の線の上に崖が残る。
+// 道の線に沿った高さを、上から押さえた線と下から持ち上げた線の真ん中に直し、直した分を、道の幅と、そのまわりへなだらかに移す
+const GR = 0.06; let QD = null, QV = null;
+function grade(X0, Y0, W, H) {
+  if (!QD || QD.length < V.length) { QD = new Float32Array(V.length).fill(1e9); QV = new Float32Array(V.length); }
+  const hi = (x, y) => { const p = (x - GX0) / GS - X0, q = (y - GY0) / GS - Y0, i = Math.floor(p), j = Math.floor(q); if (i < 0 || j < 0 || i >= W - 1 || j >= H - 1) { return NaN; } const k = j * W + i, u = p - i, v = q - j; for (const e of [k, k + 1, k + W, k + W + 1]) { if (M[e] === 2 || (M[e] === 1 && V[e] <= SEA)) { return NaN; } } return (V[k] * (1 - u) + V[k + 1] * u) * (1 - v) + (V[k + W] * (1 - u) + V[k + W + 1] * u) * v; };
+  const ext = (z, r, f) => z.map((_, i) => { let o = z[i]; for (let q = Math.max(0, i - r); q <= Math.min(z.length - 1, i + r); q++) { o = f(o, z[q]); } return o; }), g = GR * GS;
+  for (const [w, c] of RD) {
+    const n = c.length, Z = c.map((q) => (q[2] ? NaN : hi(q[0], q[1]))), T = []; for (let a = 0; a < n; a++) {
+      if (Z[a] !== Z[a]) { continue; } let b = a; while (b < n && Z[b] === Z[b]) { b++; } const z = Z.slice(a, b), m = z.length, o = a; a = b; if (m < 6) { continue; }
+      const f = ext(ext(z, 2, Math.max), 2, Math.min), U = f.slice(), D = f.slice(); for (let i = 1; i < m; i++) { U[i] = Math.max(U[i], U[i - 1] - g); D[i] = Math.min(D[i], D[i - 1] + g); } for (let i = m - 2; i >= 0; i--) { U[i] = Math.max(U[i], U[i + 1] - g); D[i] = Math.min(D[i], D[i + 1] + g); }
+      const d = z.map((v, i) => { const e = Math.min(1, i / 3, (m - 1 - i) / 3); return ((U[i] + D[i]) / 2 - v) * e; }); // 橋のたもとでは、直さない
+      for (let i = 1; i < m; i++) {
+        const e = Math.max(Math.abs(d[i - 1]), Math.abs(d[i])); if (e < 0.12) { continue; } const r = w + 4 + clamp(6 * e, 10, 40), [ax, ay] = c[o + i - 1], [bx, by] = c[o + i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
+        for (let y = Math.max(0, Math.ceil((Math.min(ay, by) - r - GY0) / GS) - Y0); y <= Math.min(H - 1, Math.floor((Math.max(ay, by) + r - GY0) / GS) - Y0); y++) { for (let x = Math.max(0, Math.ceil((Math.min(ax, bx) - r - GX0) / GS) - X0); x <= Math.min(W - 1, Math.floor((Math.max(ax, bx) + r - GX0) / GS) - X0); x++) {
+          const px = GX0 + (x + X0) * GS - ax, py = GY0 + (y + Y0) * GS - ay, t = clamp((px * dx + py * dy) / l, 0, 1), s = Math.hypot(px - dx * t, py - dy * t), k = y * W + x; if (s >= QD[k] || s > r) { continue; } if (QD[k] > 1e8) { T.push(k); } QD[k] = s; const v = d[i - 1] + (d[i] - d[i - 1]) * t, h = 1 - clamp((s - w - 4) / clamp(6 * Math.abs(v), 10, 40), 0, 1); QV[k] = v * h * h * (3 - 2 * h);
+        } }
+      }
+    }
+    for (const k of T) { if (M[k] !== 1) { V[k] += QV[k]; } QD[k] = 1e9; }
+  }
+}
 const BB = [GW, GH, 0, 0]; // 読めたタイルを囲む四角（升目の番号）
 function derive() { // 値の無い所を埋め、ならして、渡せる形にする。読めた所のまわりだけを計算し、離れた所は平らにしておく
   const n = DS / GS, X0 = Math.max(0, Math.floor((BB[0] - 64) / n) * n), Y0 = Math.max(0, Math.floor((BB[1] - 64) / n) * n), X1 = Math.min(GW, Math.ceil((BB[2] + 65) / n) * n), Y1 = Math.min(GH, Math.ceil((BB[3] + 65) / n) * n), W = X1 - X0, H = Y1 - Y0, K = W * H;
@@ -64,6 +87,7 @@ function derive() { // 値の無い所を埋め、ならして、渡せる形に
     for (let l = P.length - 2; l >= 0; l--) { const q = P[l], c = P[l + 1], cv = c.v, cw = c.w; for (let y = 0, k = 0; y < q.h; y++) { const b = (y >> 1) * cw, y2 = clamp((y >> 1) + (y & 1 ? 1 : -1), 0, c.h - 1) * cw; for (let x = 0; x < q.w; x++, k++) { if (q.n ? q.n[k] : !M[k]) { continue; } const a = x >> 1, a2 = clamp(a + (x & 1 ? 1 : -1), 0, cw - 1); q.v[k] = (9 * cv[b + a] + 3 * cv[b + a2] + 3 * cv[y2 + a] + cv[y2 + a2]) / 16; } } } }
   { const L = []; for (let y = 1; y < H - 1; y++) { for (let x = 1; x < W - 1; x++) { const k = y * W + x; if (M[k] & 1) { L.push(k); } } } for (let q = 0; q < 60; q++) { for (const k of L) { V[k] = (V[k - 1] + V[k + 1] + V[k - W] + V[k + W]) / 4; } } }
   for (let k = 0; k < K; k++) { if (M[k] === 1 && V[k] < 8 && V[k] > SEA) { V[k] = SEA; } }
+  grade(X0, Y0, W, H);
   for (let y = 0; y < H; y++) { const s = y * W, e = s + W - 1; TB[s] = V[s]; TB[e] = V[e]; for (let k = s + 1; k < e; k++) { TB[k] = (V[k - 1] + 2 * V[k] + V[k + 1]) / 4; } }
   V.set(TB.subarray(0, W)); V.set(TB.subarray(K - W, K), K - W); for (let k = W; k < K - W; k++) { V[k] = (TB[k - W] + 2 * TB[k] + TB[k + W]) / 4; }
   const a = new Int16Array(N), hf = new Uint16Array(N), av = clamp(Math.round(avg * 32), -1024, 7000); if (K < N) { a.fill(av << 1); hf.fill(HF[av + 1024]); }
