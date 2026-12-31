@@ -36,7 +36,7 @@ let rs = false; addEventListener('resize', () => { rs = true; }); size(); // rs 
 const sky = new Mesh(new SphereGeometry(500, 24, 12), skyMat); sky.frustumCulled = false; sky.renderOrder = -20; scene.add(sky);
 const main = base.main.map((m, i) => { const p = dec(m, 7); return { n: m[0], no: m[1], k: m[2], f: m[3] / 10, h: m[4] / 10, md: m[6], lanes: m[5], p, bb: bbox(p), L: lineLen(p), un: base.un.filter((u) => u[0] === i).map((u) => [u[1], u[2]]) }; });
 // 標高。HG.G(x, y) = 地面の標高（m）。この下に書いてある「高さ h」は、とくに書かないかぎり、真下の地面からの高さ。「標高 A」は、海面からの高さ（画面の y）
-const HG = hill(scene, (base.fl || []).map((q) => [q[0], dec(q, 1).map((e) => [e[0] * 10, e[1] * 10])]), main.map((m, i) => [m.f, m.p, (base.gs || []).filter((g) => g[0] === i).map((g) => [g[1], g[2]])]), (swp) => { // 標高が届いた。自機とカメラを、地面と一緒に持ち上げる
+const HG = hill(scene, (base.fl || []).map((q) => [q[0], dec(q, 1).map((e) => [e[0] * 10, e[1] * 10])]), main.map((m, i) => [m.f, m.p, (base.gs || []).filter((g) => g[0] === i).map((g) => [g[1], g[2]])]), dec(base.tj, 0), (swp) => { // 標高が届いた。自機とカメラを、地面と一緒に持ち上げる
   const a = HG.G(car.x, car.y); swp(); const d = HG.G(car.x, car.y) - a; cam.position.y += d; lk.y += d; if (sw) { sw[0].y += d; sw[1].y += d; } DK.lift(); X8.lift(HG); for (const L of ED.values()) { L.forEach(seat); }
 });
 const RL = dec(base.tj, 0), YM = main.findIndex((m) => m.n === '山手通り'), BR = bridge(main[YM].p, RL), DK = decks(scene, base, HG, RL, (d) => { if (d.rd !== undefined) { ST.bridge(d, d.p, d.hs, d.p[0][3] - 0.6, main[d.rd].k); } }), TJ = track(RL, DK.rz), MT = track(DK.MT.p.map((q) => [q[0], q[1]]), DK.mz);
