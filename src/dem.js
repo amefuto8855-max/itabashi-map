@@ -37,8 +37,8 @@ export function height(buf) { // PNG → 高さ（cm）
 // ---------- 8mの升目 ----------
 const N = GW * GH, UNK = 2e9, WAT = 1e9, SEA = 1; let raw = null, V = null, M = null, TB = null; const TL = new Map(); // SEA = 低地の川の水面の高さ（おおよそ）
 let FL = []; // 埋めもどす所：[半径, 点の列]。道の下をくぐる切り通しなど、上を通る道や線路まで落ちこんでしまう所
-let RD = [], RW = []; // RD = 大通り：[幅の半分, 8mごとの点の列（x, y, 1 = 橋の上）]、RW = 線路の点の列
-export function setup(fl, rd, rw) { RW = rw || []; FL = fl || []; RD = (rd || []).map(([w, p, sk]) => [w, cut(p, GS).map((q) => [q[0], q[1], sk.some((e) => q[2] > e[0] && q[2] < e[1]) ? 1 : 0])]); }
+let RD = [], RW = []; // RD = 大通り：[幅の半分, 8mごとの点の列（x, y, 1 = 橋の上）]、RW = 線路の点の列（x, y, 1 = 鉄橋で道や川を渡る所）
+export function setup(fl, rd, rw) { RW = rw ? cut(rw[0], GS).map((q) => [q[0], q[1], rw[1].some((e) => q[2] > e[0] && q[2] < e[1]) ? 1 : 0]) : []; FL = fl || []; RD = (rd || []).map(([w, p, sk]) => [w, cut(p, GS).map((q) => [q[0], q[1], sk.some((e) => q[2] > e[0] && q[2] < e[1]) ? 1 : 0])]); }
 function sample(a, b) { // タイル1枚の分を、升目に写す
   const X = (i) => tx(GX0 + i * GS, Z) * T - 0.5, Y = (j) => ty(GY0 + j * GS, Z) * T - 0.5, kx = 1 / (X(1) - X(0)), ky = 1 / (Y(1) - Y(0)); const i0 = Math.max(0, Math.floor((a * T - 1 - X(0)) * kx)), i1 = Math.min(GW - 1, Math.ceil(((a + 1) * T + 1 - X(0)) * kx)), j0 = Math.max(0, Math.floor(((b + 1) * T + 1 - Y(0)) * ky) - 4), j1 = Math.min(GH - 1, Math.ceil((b * T - 1 - Y(0)) * ky) + 4);
   BB[0] = Math.min(BB[0], i0); BB[1] = Math.min(BB[1], j0); BB[2] = Math.max(BB[2], i1); BB[3] = Math.max(BB[3], j1);
@@ -56,11 +56,11 @@ function near(p, r, f) { // 折れ線から r m以内の升目。f(横, 縦)
 }
 // 大通りを、急でも GR までの坂にし、道の幅の中を平らにする。標高のデータは、土地を切ったり、橋で渡ったりしている所で、道の線の上に崖が残る。
 // 道の線に沿った高さを、上から押さえた線と下から持ち上げた線の真ん中に直し、道の幅はその高さにそろえ、まわりの土地へなだらかにつなぐ
-const GR = 0.06; let QD = null, QV = null, QR = null; // QD = 大通りまでの距離（2乗）、QV = 合わせる高さ、QR = 線路までの距離
+const GR = 0.06; let QD = null, QV = null, QR = null, QF = null; // QD = 大通りまでの距離（2乗）、QV = 合わせる高さ、QR = 線路までの距離、QF = 1 なら鉄橋のそば
 function grade(X0, Y0, W, H) {
-  if (!QD || QD.length < V.length) { QD = new Float32Array(V.length).fill(1e9); QV = new Float32Array(V.length); QR = new Float32Array(V.length).fill(1e9); }
-  const RT = []; for (let q = 1; q < RW.length; q++) { // 線路のそばは、もとの高さのまま残す
-    const [ax, ay] = RW[q - 1], dx = RW[q][0] - ax, dy = RW[q][1] - ay, l = dx * dx + dy * dy || 1; for (let y = Math.max(0, Math.ceil((Math.min(ay, ay + dy) - 24 - GY0) / GS) - Y0); y <= Math.min(H - 1, Math.floor((Math.max(ay, ay + dy) + 24 - GY0) / GS) - Y0); y++) { for (let x = Math.max(0, Math.ceil((Math.min(ax, ax + dx) - 24 - GX0) / GS) - X0); x <= Math.min(W - 1, Math.floor((Math.max(ax, ax + dx) + 24 - GX0) / GS) - X0); x++) { const px = GX0 + (x + X0) * GS - ax, py = GY0 + (y + Y0) * GS - ay, t = clamp((px * dx + py * dy) / l, 0, 1), d = Math.hypot(px - dx * t, py - dy * t), k = y * W + x; if (d < 24) { if (QR[k] > 1e8) { RT.push(k); } if (d < QR[k]) { QR[k] = d; } } } }
+  if (!QD || QD.length < V.length) { QD = new Float32Array(V.length).fill(1e9); QV = new Float32Array(V.length); QR = new Float32Array(V.length).fill(1e9); QF = new Uint8Array(V.length); }
+  const RT = []; for (let q = 1; q < RW.length; q++) { // 線路のそばは、もとの高さのまま残す。鉄橋の下の道だけは、ならす
+    const [ax, ay] = RW[q - 1], dx = RW[q][0] - ax, dy = RW[q][1] - ay, l = dx * dx + dy * dy || 1; for (let y = Math.max(0, Math.ceil((Math.min(ay, ay + dy) - 24 - GY0) / GS) - Y0); y <= Math.min(H - 1, Math.floor((Math.max(ay, ay + dy) + 24 - GY0) / GS) - Y0); y++) { for (let x = Math.max(0, Math.ceil((Math.min(ax, ax + dx) - 24 - GX0) / GS) - X0); x <= Math.min(W - 1, Math.floor((Math.max(ax, ax + dx) + 24 - GX0) / GS) - X0); x++) { const px = GX0 + (x + X0) * GS - ax, py = GY0 + (y + Y0) * GS - ay, t = clamp((px * dx + py * dy) / l, 0, 1), d = Math.hypot(px - dx * t, py - dy * t), k = y * W + x; if (d < 24) { if (QR[k] > 1e8) { RT.push(k); } if (d < QR[k]) { QR[k] = d; QF[k] = RW[q][2] & RW[q - 1][2]; } } } }
   }
   const hi = (x, y) => { const p = (x - GX0) / GS - X0, q = (y - GY0) / GS - Y0, i = Math.floor(p), j = Math.floor(q); if (i < 0 || j < 0 || i >= W - 1 || j >= H - 1) { return NaN; } const k = j * W + i, u = p - i, v = q - j; for (const e of [k, k + 1, k + W, k + W + 1]) { if (M[e] === 2 || (M[e] === 1 && V[e] <= SEA)) { return NaN; } } return (V[k] * (1 - u) + V[k + 1] * u) * (1 - v) + (V[k + W] * (1 - u) + V[k + W + 1] * u) * v; };
   const ext = (z, r, f) => z.map((_, i) => { let o = z[i]; for (let q = Math.max(0, i - r); q <= Math.min(z.length - 1, i + r); q++) { o = f(o, z[q]); } return o; }), g = GR * GS;
@@ -68,7 +68,7 @@ function grade(X0, Y0, W, H) {
     const n = c.length, Z = c.map((q) => (q[2] ? NaN : hi(q[0], q[1]))), T = [], r = w + 28; for (let a = 0; a < n; a++) {
       if (Z[a] !== Z[a]) { continue; } let b = a; while (b < n && Z[b] === Z[b]) { b++; } const z = Z.slice(a, b), m = z.length, o = a; a = b; if (m < 6) { continue; }
       const f = ext(ext(z, 2, Math.max), 2, Math.min), U = f.slice(), D = f.slice(); for (let i = 1; i < m; i++) { U[i] = Math.max(U[i], U[i - 1] - g); D[i] = Math.min(D[i], D[i - 1] + g); } for (let i = m - 2; i >= 0; i--) { U[i] = Math.max(U[i], U[i + 1] - g); D[i] = Math.min(D[i], D[i + 1] + g); }
-      const h = z.map((v, i) => v + ((U[i] + D[i]) / 2 - v) * Math.min(1, i / 3, (m - 1 - i) / 3)); // 橋のたもとの高さは、変えない
+      const h = z.map((v, i) => { const q = c[o + i], k = (Math.round((q[1] - GY0) / GS) - Y0) * W + Math.round((q[0] - GX0) / GS) - X0, e = QF[k] && QR[k] < 24 ? 1 - (QR[k] / 24) ** 2 : 0; return v + ((U[i] + D[i]) / 2 - v) * Math.min(1, i / 3, (m - 1 - i) / 3) - 0.9 * e; }); // 橋のたもとの高さは、変えない。鉄橋の下は、8mの升目にして浅くなった分を掘り下げる
       for (let i = 1; i < m; i++) {
         if (!full && Math.abs(h[i - 1] - z[i - 1]) < 0.1 && Math.abs(h[i] - z[i]) < 0.1) { continue; } const [ax, ay] = c[o + i - 1], [bx, by] = c[o + i], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1, r2 = r * r, u0 = i === 1, u1 = i === m - 1, h0 = h[i - 1], h1 = h[i] - h0;
         for (let y = Math.max(0, Math.ceil((Math.min(ay, by) - r - GY0) / GS) - Y0); y <= Math.min(H - 1, Math.floor((Math.max(ay, by) + r - GY0) / GS) - Y0); y++) { for (let x = Math.max(0, Math.ceil((Math.min(ax, bx) - r - GX0) / GS) - X0); x <= Math.min(W - 1, Math.floor((Math.max(ax, bx) + r - GX0) / GS) - X0); x++) {
@@ -76,9 +76,9 @@ function grade(X0, Y0, W, H) {
         } }
       }
     }
-    for (const k of T) { if (M[k] !== 1) { const d = QV[k] - V[k], e = 1 - clamp((Math.sqrt(QD[k]) - w - 4) / clamp(6 * Math.abs(d), 8, 24), 0, 1), q = clamp((QR[k] - 8) / 16, 0, 1); V[k] += d * e * e * (3 - 2 * e) * q * q * (3 - 2 * q); } QD[k] = 1e9; }
+    for (const k of T) { if (M[k] !== 1) { const d = QV[k] - V[k], a = Math.sqrt(QD[k]) - w, e = 1 - clamp((a - 4) / clamp(6 * Math.abs(d), 8, 24), 0, 1), q = Math.max(clamp((QR[k] - 8) / 16, 0, 1), QF[k] ? 1 - clamp((a - 2) / 8, 0, 1) : 0); V[k] += d * e * e * (3 - 2 * e) * q * q * (3 - 2 * q); } QD[k] = 1e9; }
   } }
-  for (const k of RT) { QR[k] = 1e9; }
+  for (const k of RT) { QR[k] = 1e9; QF[k] = 0; }
 }
 const BB = [GW, GH, 0, 0]; // 読めたタイルを囲む四角（升目の番号）
 function derive() { // 値の無い所を埋め、ならして、渡せる形にする。読めた所のまわりだけを計算し、離れた所は平らにしておく
