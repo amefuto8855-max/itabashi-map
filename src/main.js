@@ -201,10 +201,10 @@ function drive(dt) {
 }
 let sw = null; // 視点をなめらかに移すための、変わる前のカメラ
 function swap() { car.tm = 0; car.w = 0; sw = first ? null : [cam.position.clone(), lk.clone()]; }
-function toCar() {
+function toCar(q) {
   swap(); car.mode = 1; car.auto = 0; ld = null; car.vh = 0; car.s = 0; car.st = 0; car.v = clamp(car.v, -3, 9); car.h = car.g = surf(car.x, car.y, car.h + 0.5);
   { const q = deckAt(car.x, car.y, car.h); if (q && Math.abs(q[1]) > q[2] - 2.4) { const d = DK.D[q[3]], n = d.n[q[4]], k = (Math.abs(q[1]) - (q[2] - 2.4)) * Math.sign(q[1]); car.x += n[1] * k; car.y -= n[0] * k; car.h = car.g = surf(car.x, car.y, car.h + 2); } } // 高架のふちに降りたら、道の内側へ寄せる
-  car.roof = car.g > 0.1 && !(car.g < 7 && BR.in(car.x, car.y)); car.lv = car.z = car.pz = 0; if (!car.roof) { level(true); car.h = car.z; settle(); level(true); car.h = car.z; } tip(TOUCH ? '車になりました。「離陸」でヘリに戻ります' : '車になりました。Wキーで離陸して、ヘリに戻ります', 2600); modeUI();
+  car.roof = car.g > 0.1 && !(car.g < 7 && BR.in(car.x, car.y)); car.lv = car.z = car.pz = 0; if (!car.roof) { level(true); car.h = car.z; settle(); level(true); car.h = car.z; } if (!q) { tip(TOUCH ? '車になりました。「離陸」でヘリに戻ります' : '車になりました。Wキーで離陸して、ヘリに戻ります', 2600); } modeUI();
 }
 function toHeli() { swap(); car.mode = 0; car.roof = false; car.v = clamp(car.v, -6, 12); car.g = surf(car.x, car.y, car.h); car.h += 0.12; car.vh = 9; car.auto = 2; car.up = Math.min(HMAX, Math.max(car.h + 14, top(car.x, car.y, 5) + 6)); /* まわりの屋根より上まで上がる */ car.lv = 0; modeUI(); }
 function modeUI() { $('#gt').textContent = car.mode ? '離陸' : '上昇'; $('#brk').style.visibility = car.mode ? 'hidden' : ''; $('#bk b').textContent = car.mode ? '離陸' : '着陸'; document.documentElement.classList.toggle('drv', !!car.mode); }
@@ -212,10 +212,10 @@ function modeUI() { $('#gt').textContent = car.mode ? '離陸' : '上昇'; $('#b
 // 建物の外で、車が入る広さがあるか
 function open0(x, y) { if (inB(x, y)) { return false; } let ok = true; around(x, y, 1.5, (s) => { const dx = s[2] - s[0], dy = s[3] - s[1], t = clamp(((x - s[0]) * dx + (y - s[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); if (Math.hypot(s[0] + dx * t - x, s[1] + dy * t - y) < 1.15) { ok = false; } }); return ok; }
 // 近くの道。大通りでは左側の車線に置く
-function snap(x, y, dir, lim = 260) {
+function snap(x, y, dir, lim = 260, f = null) { // f＝選ぶ道をしぼる条件（ファストトラベルで、選んだ町の中の道を選ぶ）
   const C = [], T = (p, w, m) => { const L = lineLen(p); for (let s = 1; s < L[L.length - 1] - 1; s += 2) { const a = at(p, L, s), d = Math.hypot(a[0] - x, a[1] - y) - (m ? m.h : 0); if (d < lim) { C.push({ d, a, m, w }); } } };
   for (const m of main) { if (inBox(m.bb, x, y, lim + 20) && dist([x, y], m.p) < lim + m.h) { T(m.p, 0, m); } } for (const c of WD.CK.values()) { if (c.rd && Math.abs((c.i + 0.5) * CH - x) < CH && Math.abs((c.j + 0.5) * CH - y) < CH) { for (const r of c.rd) { if (r.w >= 3.4 && inBox(r.b || (r.b = bbox(r.p)), x, y, lim)) { T(r.p, r.w, null); } } } }
-  C.sort((p, q) => p.d - q.d); const b = C.slice(0, 300).find((q) => (q.m || !BR.in(q.a[0], q.a[1])) && !fence(q.a[0], q.a[1]) && open0(q.a[0], q.a[1])) || (lim < 200 ? null : C[0]); if (!b) { return { x, y, a: dir || 0, ok: false }; }
+  C.sort((p, q) => p.d - q.d); const b = C.slice(0, f ? 2400 : 300).find((q) => (q.m || !BR.in(q.a[0], q.a[1])) && !fence(q.a[0], q.a[1]) && (!f || f(q.a[0], q.a[1])) && open0(q.a[0], q.a[1])) || (lim < 200 || f ? null : C[0]); if (!b) { return { x, y, a: dir || 0, ok: false }; }
   let h = Math.atan2(b.a[3], b.a[2]); if (dir !== undefined && Math.cos(h - dir) < 0) { h += Math.PI; } let px = b.a[0], py = b.a[1]; if (b.m) { const o = b.m === main[YM] ? 8.1 : Math.max(2, b.m.h - 5.2); px -= Math.sin(h) * o; py += Math.cos(h) * o; } return { x: px, y: py, a: h, ok: true };
 }
 
@@ -362,16 +362,16 @@ function pickLabels() {
   // 前から出ているものを先に、同じ形のまま置く（止まっているときに、入れ替わりをくり返さないように）。そのあと、近い順に足す
   const was = now - 1, F0 = c.filter((e) => e[1].full === was), F1 = c.filter((e) => e[1].full !== was), S0 = c.filter((e) => e[1].on === was && e[1].full !== was), S1 = c.filter((e) => e[1].on !== was || e[1].full === was);
   // 名前つき
-  let nn = 0; const lo = top - (tall() ? 34 : 6), nm = (p, keep) => { if (st && !p.vis && p.i !== foc) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 20 || q[0] > W - 20 || (!st && q[1] > bot + 12)) { return; } const y = clamp(q[1], top, bot), x = clamp(q[0], p.w / 2 + 6, W - p.w / 2 - RM()) - p.w / 2, u = lift(p, keep ? p.lv : 0, y, y === q[1] ? 36 : 0, 2, lo + 30, (v) => [x, y - v - 34, p.w, 36]); if (u < 0) { return; } p.up = u; p.on = p.full = now; out.push(p); nn++; };
+  let nn = 0; const lo = top - (tall() ? 34 : 6), nm = (p, keep) => { if (st && !p.vis && p.i !== foc) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 20 || q[0] > W - 20 || (!st && q[1] > bot + 12)) { return; } const y = clamp(q[1], top, bot), x = clamp(q[0], p.w / 2 + 6, W - p.w / 2 - RM()) - p.w / 2, u = lift(p, keep ? p.lv : 0, y, y === q[1] ? 36 : 0, 2, lo + 30, (v) => [x, y - v - 34, p.w, 36]); if (u < 0) { return; } p.up = u; p.zy = y - u; p.on = p.full = now; out.push(p); nn++; };
   for (const [, p] of F0) { if (nn < NAME) { nm(p, true); } } for (let k = 0; k < F1.length && k < NAME * 5 && nn < NAME; k++) { nm(F1[k][1], false); }
   // 絵だけ：残りを、すき間に
-  let np = 0; const xr = W - RM() - 8, sm = (p, keep) => { if (p.full === now) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 14 || q[0] > xr || q[1] < lo || q[1] > bot + 12) { return; } const k = clamp(1.12 - Math.hypot(p.x - car.x, p.y - car.y) / (st ? 640 : 1100), SMP ? 0.8 : TOUCH ? 0.76 : 0.66, 1), w = PS * k, u = lift(p, keep ? p.lv : 0, q[1], 30 * k, SMP ? 7 : 4, lo, (v) => [q[0] - w / 2, q[1] - v - w - 6, w, w + 3]); if (u < 0) { return; } p.up = u; p.on = now; p.sc = k; out.push(p); np++; };
+  let np = 0; const xr = W - RM() - 8, sm = (p, keep) => { if (p.full === now) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 14 || q[0] > xr || q[1] < lo || q[1] > bot + 12) { return; } const k = clamp(1.12 - Math.hypot(p.x - car.x, p.y - car.y) / (st ? 640 : 1100), SMP ? 0.8 : TOUCH ? 0.76 : 0.66, 1), w = PS * k, u = lift(p, keep ? p.lv : 0, q[1], 30 * k, SMP ? 7 : 4, lo, (v) => [q[0] - w / 2, q[1] - v - w - 6, w, w + 3]); if (u < 0) { return; } p.up = u; p.zy = q[1] - u; p.on = now; p.sc = k; out.push(p); np++; };
   for (const [, p] of S0) { if (np < PIN) { sm(p, true); } } for (const [, p] of S1) { if (np >= PIN) { break; } sm(p, false); }
   shown = out;
   for (const b of pool) { if (b._p && b._p.on !== now) { b._p.el = null; b._p = null; b.classList.remove('on'); } }
   for (const p of out) {
     let b = p.el; if (!b) { b = pool.find((e) => !e._p); if (!b) { p.on = 0; continue; } b._p = p; p.el = b; p.u = p.up; b.style.setProperty('--c', p.c); b.firstChild.innerHTML = p.svg; b.lastChild.textContent = p.n; b.setAttribute('aria-label', p.n + '（' + p.k + '）'); b.classList.add('on'); b.classList.toggle('fo', p.i === foc); }
-    const f = p.full === now; b.classList.toggle('s', !f); b.classList.toggle('bk', st && !p.vis); b.tabIndex = f ? 0 : -1; b.style.setProperty('--u', (p.up / (f ? 1 : p.sc)).toFixed(0) + 'px'); b.style.zIndex = p.i === foc ? 900 : f ? 800 - out.indexOf(p) : Math.max(1, 700 - Math.round(p.d));
+    const f = p.full === now; b.classList.toggle('s', !f); b.classList.toggle('bk', st && !p.vis); b.tabIndex = f ? 0 : -1; b.style.setProperty('--u', (p.up / (f ? 1 : p.sc)).toFixed(0) + 'px'); b.style.zIndex = p.i === foc ? 930 : Math.round(f ? 800 + clamp(p.zy / 14, 0, 120) : clamp(p.zy / 2, 1, 790)); // 画面の下にあるものほど手前（上の札の柱が、下の札の文字に重ならないように）
   }
 }
 function moveLabels() { moveLM(); const top = topY(), bot = botY(); for (const b of pool) { const p = b._p; if (!p) { continue; } const q = proj(lbP(p, lbS)); if (!q) { b.style.transform = 'translate(-999px,0)'; continue; } p.u += (p.up - p.u) * 0.25; q[1] -= p.u; if (p.full !== lbN) { b.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-100%) scale(' + p.sc.toFixed(2) + ')'; continue; } const w = p.w / 2; b.style.transform = 'translate(' + clamp(q[0], w + 6, innerWidth - w - RM()).toFixed(1) + 'px,' + clamp(q[1], top - p.u, bot).toFixed(1) + 'px) translate(-50%,-100%)'; } }
@@ -408,7 +408,7 @@ function address() { const v = block(car.x, car.y), n = v ? v.split('|') : null,
 
 // ---------- 操作 ----------
 const K = { ArrowUp: 'up', ArrowDown: 'dn', ArrowLeft: 'lf', ArrowRight: 'rt', KeyW: 'hi', KeyS: 'lo', KeyA: 'sl', KeyD: 'sr', Space: 'hi', ShiftLeft: 'lo', ShiftRight: 'lo' };
-addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) { return; } if (K[e.code]) { if (!open) { key[K[e.code]] = 1; e.preventDefault(); } } else if (e.repeat) { return; } else if (e.code === 'KeyC') { setView((view + 1) % 3); } else if (e.code === 'KeyR') { back(); } else if (!open && e.code === 'KeyP') { rePh(); setPhoto(phBad ? 0 : 1 - pm); phBad = false; } else if (view !== 1 && !open && (e.key === '+' || e.key === ';' || e.key === '=')) { zoom(1 / 1.25); } else if (view !== 1 && !open && e.key === '-') { zoom(1.25); } else if (e.code === 'KeyN') { night(!nightOn); } else if (!open && e.code === 'KeyL') { lines(!lnOn); } else if (e.code === 'Escape') { if (open) { close(); } else { quitAt(); } } });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || (e.target.id === 'fq' && e.code !== 'Escape')) { return; } if (K[e.code]) { if (!open) { key[K[e.code]] = 1; e.preventDefault(); } } else if (e.repeat) { return; } else if (e.code === 'KeyC') { setView((view + 1) % 3); } else if (!open && !go && e.code === 'KeyT') { e.preventDefault(); fv(); } else if (e.code === 'KeyR') { back(); } else if (!open && e.code === 'KeyP') { rePh(); setPhoto(phBad ? 0 : 1 - pm); phBad = false; } else if (view !== 1 && !open && (e.key === '+' || e.key === ';' || e.key === '=')) { zoom(1 / 1.25); } else if (view !== 1 && !open && e.key === '-') { zoom(1.25); } else if (e.code === 'KeyN') { night(!nightOn); } else if (!open && e.code === 'KeyL') { lines(!lnOn); } else if (e.code === 'Escape') { if (open) { close(); } else { quitAt(); } } });
 addEventListener('keyup', (e) => { if (K[e.code]) { key[K[e.code]] = 0; } }); addEventListener('blur', () => { for (const k in key) { key[k] = 0; } inp.f = inp.s = inp.u = 0; });
 (function () {
   const w = $('#wh'), wi = $('#kn'); let id = null, x0 = 0, y0 = 0; const R1 = 46, cv = (t) => Math.sign(t) * Math.max(0, Math.abs(t) - 0.12) / 0.88;
@@ -431,22 +431,45 @@ let tipT = 0; function tip(t, ms) { const e = $('#tip'); e.textContent = t; e.cl
 function rePh() { P1.retry(); P2.retry(); }
 
 // ---------- 案内と場所の札 ----------
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let open = null; const SPOT = ['大山駅', '板橋区役所', '高島平駅', '成増駅', 'ときわ台駅', '東京大仏', '志村坂上駅', '上板橋駅', '下赤塚駅', '蓮根駅', '浮間舟渡駅', '城北中央公園'].map((n) => LS.find((l) => l.n === n));
 function close() { if (open) { open.classList.remove('on'); open = null; document.documentElement.classList.remove('ov'); last = performance.now(); } }
 function show(el) { if (open) { open.classList.remove('on'); } open = el; el.classList.add('on'); document.documentElement.classList.add('ov'); for (const k in key) { key[k] = 0; } inp.f = inp.s = inp.u = 0; }
 function menu() { $('#fps').textContent = fps ? '毎秒' + Math.round(fps) + 'コマ' : '―'; show($('#mn')); }
 function quitAt() { if (H.close) { H.close([lat(car.y), lng(car.x)]); } }
-$('#sp').innerHTML = SPOT.map((s, i) => '<button type="button" data-s="' + i + '">' + s.n + '</button>').join('');
 let go = null; // 飛び先の街が届くのを待っているとき
 const NORTH = Math.PI / 2, facing = (x, y, h) => jump(x, y - 110, NORTH, Math.max(80, (h || 0) + 45)); // 目当ての場所が正面に見えるように、南へ離れて北を向く
 function jump(x, y, a, h) { const f = fence(x, y); if (f) { x = f[0]; y = f[1]; } car.x = x; car.y = y; car.v = car.s = car.vh = 0; go = { x, y, a, h, t: performance.now() }; $('#load').hidden = false; $('#load').classList.add('mv'); }
-$('#sp').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { const s = SPOT[b.dataset.s]; close(); facing(s.x, s.y, s.h); } });
+// ---------- ファストトラベル：駅・町・丁目・目印を押すと、すぐ移る。駅と町の一覧は、地図から受け取る（H.places・H.find） ----------
+const FV = { p: null, tab: 'st', g: [] }, nk = (t) => t.normalize('NFKC').toLowerCase().replace(/\s+/g, ''), LSN = new Map(LS.map((l) => [l.n, l]));
+function goal(n, la, lo, st) { const l = st && LSN.get(n), [x, y] = l ? [l.x, l.y] : toXY(la, lo); return fence(x, y) ? null : { n, x, y, h: l ? l.h : 0, f: !!st }; } // 3Dの範囲の外なら null。f＝正面に見えるように着く
+function fbt(g, t, c) { FV.g.push(g); return '<button type="button"' + (c ? ' class="' + c + '"' : '') + ' data-f="' + (FV.g.length - 1) + '"' + (t !== g.n ? ' aria-label="' + esc(g.n) + '"' : '') + '>' + esc(t) + '</button>'; }
+function fvPaint() {
+  const b = $('#fb'), q = $('#fq').value.trim(), P = FV.p; FV.g = []; for (const e of $('#ft-t').children) { e.setAttribute('aria-pressed', e.dataset.t === FV.tab && !q ? 'true' : 'false'); }
+  if (q) {
+    const k = nk(q), L = (H.find ? H.find(q) : []).map((p) => [goal(p.n, p.la, p.lo, p.st), p.s]).filter((e) => e[0]).concat(LS.filter((l) => l.k !== 'eki' && nk(l.n).includes(k)).map((l) => [{ n: l.n, x: l.x, y: l.y, h: l.h, f: true }, '目印'])).slice(0, 24);
+    b.innerHTML = L.length ? '<div class="fl">' + L.map(([g, t]) => { FV.g.push(g); return '<button type="button" data-f="' + (FV.g.length - 1) + '"><b>' + esc(g.n) + '</b><small>' + esc(t) + '</small></button>'; }).join('') + '</div>' : '<p class="ld">見つかりませんでした。3Dで行けるのは、板橋区の中の駅・町・目印です。</p>'; return;
+  }
+  if (FV.tab === 'lm') { b.innerHTML = '<div class="fr">' + LS.filter((l) => l.k !== 'eki').map((l) => fbt({ n: l.n, x: l.x, y: l.y, h: l.h, f: true }, l.n)).join('') + '</div>'; return; }
+  if (!P) { b.innerHTML = '<p class="ld" role="status">' + (P === null ? '一覧を読み込んでいます…' : '駅と町の一覧を読み込めませんでした。「目印」からは選べます。') + '</p>'; return; }
+  if (FV.tab === 'st') { b.innerHTML = P.l.map((l) => { const L = l.s.map((p) => goal(p.n, p.la, p.lo, 1)).filter(Boolean); return L.length ? '<p class="fh"><i style="background:' + esc(l.c) + '"></i>' + esc(l.n) + '</p><div class="fr">' + L.map((g) => fbt(g, g.n.replace(/駅$/, ''))).join('') + '</div>' : ''; }).join(''); return; }
+  let pre = ''; const ks = [], h = P.t.map((t) => { const g = goal(t.n, t.la, t.lo), k = '\u3042\u304b\u3055\u305f\u306a\u306f\u307e\u3084\u3089\u308f'.split('').filter((c) => c <= t.y[0] || c === '\u3042').pop(), hd = g && k !== pre ? '<p class="fk" data-h="' + k + '">' + k + '</p>' : ''; if (hd) { pre = k; ks.push(k); } return g ? hd + '<div class="ft">' + fbt(g, t.n, 'n') + '<span>' + t.c.map((c) => { const e = goal(c.m, c.la, c.lo); return e ? fbt(e, String(c.n), 'c') : ''; }).join('') + '</span></div>' : ''; }).join('');
+  b.innerHTML = '<p class="fn">町の名前を押すと、町の真ん中へ。数字を押すと、押した番号の丁目へ移ります。</p><div class="fr" role="group" aria-label="町の名前の最初の文字">' + ks.map((k) => '<button type="button" class="k" data-j="' + k + '">' + k + '</button>').join('') + '</div>' + h;
+}
+function fv() { $('#fq').value = ''; fvPaint(); show($('#fv')); $('#fv .scr').scrollTop = 0; if (!TOUCH) { $('#fq').focus({ preventScroll: true }); } if (!FV.p) { if (H.places) { FV.p = null; H.places((p) => { FV.p = p || undefined; if (open === $('#fv')) { fvPaint(); } }); } else { FV.p = undefined; fvPaint(); } } }
+function travel(g) { // 車のときは車のまま近くの道へ、ヘリのときはヘリのまま。駅と目印は正面に、町と丁目は真下に見える所に着く
+  if (!g) { return; } const c = car.mode && !car.roof; close(); if (document.activeElement) { document.activeElement.blur(); }
+  if (c) { jump(g.x, g.y); } else if (g.f) { facing(g.x, g.y, g.h); } else { jump(g.x, g.y - 45, NORTH, 100); } go.to = g; go.car = c;
+}
+$('#tb').addEventListener('click', fv); $('#fx').addEventListener('click', close); $('#fq').addEventListener('input', fvPaint);
+$('#fq').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && $('#fq').value.trim() && FV.g[0]) { e.preventDefault(); travel(FV.g[0]); } });
+$('#ft-t').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { FV.tab = b.dataset.t; $('#fq').value = ''; fvPaint(); } });
+$('#fb').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'), k = e.target.closest('[data-j]'); if (b) { travel(FV.g[b.dataset.f]); } else if (k) { const q = $('#fv .scr'), h = $('#fb [data-h="' + k.dataset.j + '"]'); q.scrollTop += h.getBoundingClientRect().top - q.getBoundingClientRect().top - 8; } });
 $('#mb').addEventListener('click', menu); $('#ln').addEventListener('change', (e) => { lnOn = e.target.checked; }); $('#mx').addEventListener('click', close); $('#vw').addEventListener('click', () => setView((view + 1) % 3)); $('#nt').addEventListener('click', () => night(!nightOn)); if (TOUCH) { const b = $('#bk'); $('#ped').prepend(b); b.addEventListener('pointerdown', (e) => { e.preventDefault(); back(); }); } else { $('#bk').addEventListener('click', back); } $('#qt').addEventListener('click', quitAt);
 $('#ph').addEventListener('click', () => { rePh(); setPhoto(phBad ? 0 : 1 - pm); phBad = false; side(); }); $('#zi').addEventListener('click', () => zoom(1 / 1.35)); $('#zo').addEventListener('click', () => zoom(1.35));
 for (const el of [$('#gl'), LB]) { el.addEventListener('wheel', (e) => { e.preventDefault(); if (view !== 1) { zoom(Math.exp(clamp(e.deltaY, -60, 60) * 0.004)); } }, { passive: false }); } // 印の上でも、街の上と同じに効くように
 { const F = new Map(); let d0 = 0; for (const gl of [$('#gl'), LB]) { const len = () => { const [a, b] = [...F.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }; gl.addEventListener('pointerdown', (e) => { F.set(e.pointerId, [e.clientX, e.clientY]); if (F.size === 2) { d0 = len(); } }); gl.addEventListener('pointermove', (e) => { if (!F.has(e.pointerId)) { return; } F.set(e.pointerId, [e.clientX, e.clientY]); if (F.size === 2 && view !== 1) { const d = len(); if (d0 > 10 && d > 10) { zoom(d0 / d); } d0 = d; } }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) { gl.addEventListener(n, (e) => F.delete(e.pointerId)); } } }
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function card(p) {
   $('#cd-b').innerHTML = '<div class="cd-h"><span class="cd-i" style="--c:' + esc(p.c || '#14523a') + '">' + p.svg + '</span><div><span class="cd-k">' + esc(p.k) + '</span><h2>' + esc(p.n) + '</h2></div></div>' + (p.t ? '<p>' + esc(p.t) + '</p>' : '') + (p.ad ? '<dl><dt>住所</dt><dd>' + esc(p.ad) + '</dd></dl>' : '') + (p.i && H.open ? '<button type="button" class="go">地図で詳しく見る</button>' : ''); const g = $('#cd-b .go'); if (g) { g.addEventListener('click', () => H.open(p.i)); } show($('#cd'));
 }
@@ -494,12 +517,15 @@ function loop(now) {
 let dead = false, stT = 0; const RB = TOUCH ? 620 : 860;
 function stream(dt) { stT -= dt; if (stT <= 0) { stT = 0.15; const sp = Math.min(1, Math.abs(car.v) / 40); WD.want(car.x, car.y, (RB + Math.min(car.h, 300) * (TOUCH ? 0.5 : 1.1)) * clamp(FR.y / 620, 0.6, 1), Math.cos(car.a) * sp, Math.sin(car.a) * sp); } WD.step(go ? 6 : 1); }
 function ready() { // 飛び先のまわりが組み上がったら、飛び始める
-  const L = [[0, 0], [170, 0], [-170, 0], [0, 170], [0, -170]], n = L.filter((q) => WD.ready(go.x + q[0], go.y + q[1])).length; $('#load p').textContent = '街を組み立てています… ' + Math.round(n / L.length * 100) + '%';
-  if (n < L.length && performance.now() - go.t < 20000) { return; } const g = go; go = null; const s = g.a === undefined ? snap(g.x, g.y) : { x: g.x, y: g.y, a: g.a }; put({ x: s.x, y: s.y, a: s.a, h: g.h }); $('#load').hidden = true;
+  const L = [[0, 0], [170, 0], [-170, 0], [0, 170], [0, -170]], n = L.filter((q) => WD.ready(go.x + q[0], go.y + q[1])).length; $('#load p').textContent = (go.to ? go.to.n + 'へ移っています… ' : '街を組み立てています… ') + Math.round(n / L.length * 100) + '%';
+  if (n < L.length && performance.now() - go.t < 20000) { return; } const g = go; go = null; const T0 = g.to && !g.to.f ? g.to : null, own = T0 ? (x, y) => (block(x, y) || '').startsWith(T0.n) : null; // 町と丁目は、着いた所の住所が、選んだ町になるようにする
+  let s = { x: g.x, y: g.y, a: g.a };
+  if (g.a === undefined) { s = own ? snap(g.x, g.y, undefined, 260, own) : null; const f = s && s.ok ? own : null; if (!f) { s = snap(g.x, g.y); } if (g.car && s.ok && (g.to.x - s.x) * Math.cos(s.a) + (g.to.y - s.y) * Math.sin(s.a) < -3) { const o = snap(g.x, g.y, s.a + Math.PI, 260, f); if (o.ok) { s = o; } } /* 目当ての場所が前に来る向き */ if (f && !f(s.x, s.y)) { const o = snap(g.x, g.y, s.a + Math.PI, 260, f); if (o.ok && f(o.x, o.y)) { s = o; } } /* 大通りの反対側の車線が、隣の町のとき */ } else if (own) { const o = [45, 30, 15, 0].find((q) => own(T0.x, T0.y - q)); s.y = T0.y - (o === undefined ? 45 : o); }
+  put({ x: s.x, y: s.y, a: s.a, h: g.h }); if (g.car && s.ok) { car.h = 0.5; toCar(1); } $('#load').hidden = true; if (g.to) { tip(g.to.n + 'に着きました' + (g.car && !s.ok ? '。近くに車の入れる道がないので、ヘリに替えました' : ''), 2800); }
   if (!ready.t) { ready.t = 1; setView(0); tip(TOUCH ? '左下の丸を動かした方へ飛びます。「着陸」を押すと、すぐ降りて車になります' : '↑ 前へ、← → 向き、W 上昇、S 下降。Rキーですぐ着陸して、車になります', 6500); if (H.go) { H.go(); } }
 }
 window.__quit = () => { dead = true; try { WD.end(); R.dispose(); R.forceContextLoss(); } catch (e) { /* 閉じる途中 */ } };
 $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!dead) { fail('3Dの表示が止まりました。地図に戻って、開き直してください。'); } });
 side(); { const a = H.at, p = a ? toXY(a[0], a[1]) : null; if (p && !fence(p[0], p[1])) { const e = foc || H.z === undefined || H.z >= 15 ? null : LS.filter((l) => l.k === 'eki').sort((a1, b1) => Math.hypot(a1.x - p[0], a1.y - p[1]) - Math.hypot(b1.x - p[0], b1.y - p[1]))[0]; /* 広い地図から開いたときは、真ん中にいちばん近い駅から */ if (e) { facing(e.x, e.y, e.h); } else if (foc) { facing(p[0], p[1], 0); } else { jump(p[0], p[1], NORTH, 90); } } else { foc = ''; facing(SPOT[0].x, SPOT[0].y, SPOT[0].h); } } requestAnimationFrame(loop);
-window.__d = { pick: pickLabels, mv: moveLabels, scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS };
+window.__d = { fv, travel, FV, goal, pick: pickLabels, mv: moveLabels, scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS };
 }

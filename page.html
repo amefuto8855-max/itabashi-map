@@ -79,15 +79,19 @@ html.touch .key{display:none}.key span{display:inline-block;margin-right:11px}.k
 .scr button,.scr a,.scr summary{touch-action:manipulation}
 h1{font-size:23px;line-height:1.3;display:flex;align-items:center;gap:9px;text-wrap:balance}
 .ld{font-size:14.5px;line-height:1.7;margin:7px 0 13px;color:#33483f}
-#sp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#sp button{text-align:left;background:#edf3ee;border-radius:12px;padding:9px 13px;min-height:46px;font-size:15px;font-weight:700;line-height:1.3}
-#sp button:active,#sp button:hover{background:var(--g);color:#fff}
+#fq{display:block;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px #7b8b83;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}#fq:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--g)}#fq::placeholder{color:#66776f;font-weight:500;font-size:15px}
+#ft-t{display:flex;gap:7px;margin:11px 0 4px}#ft-t button{flex:1 1 0;min-height:42px;border-radius:21px;box-shadow:inset 0 0 0 1px #c9d3cc;font-size:15px;font-weight:700}#ft-t [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.fr{display:flex;flex-wrap:wrap;gap:7px;padding:6px 0 10px}.fr button,.ft .c{min-height:42px;padding:0 13px;border-radius:11px;background:#edf3ee;font-size:15px;font-weight:700}#fb button:active,#fb button:hover{background:var(--g);color:#fff}
+.fh{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:14px;font-weight:700}.fh i{width:18px;height:6px;border-radius:3px}.fn{margin:9px 0 5px;font-size:13px;line-height:1.55;color:#3a4d45}
+.ft{display:grid;grid-template-columns:minmax(76px,max-content) 1fr;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.ft .n{min-height:42px;padding:0 8px;margin-left:-8px;border-radius:11px;text-align:left;font-size:16px;font-weight:700}.ft span{display:flex;flex-wrap:wrap;gap:7px}.ft .c{min-width:42px;padding:0}
+.fr .k{min-width:40px;min-height:40px;padding:0;background:#e0eee5;color:var(--g2)}.fk{margin:14px 0 2px;font-size:14px;font-weight:700;color:var(--sub)}
+.fl button{display:block;width:100%;min-height:52px;padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.fl b{display:block;font-size:16px;font-weight:700}.fl small{font-size:13px;opacity:.85}
 details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px;font-size:13px;line-height:1.75;color:#3a4d45}
 details+details{margin-top:10px}
 summary{font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
 details p{margin-top:7px}details a{color:var(--g2)}
 .x{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;background:#edf3ee;font-size:20px;line-height:42px;text-align:center}
-#cd{place-items:end center}
+#cd{place-items:end center}#fv{place-items:start center}
 #cd .scr{padding-bottom:18px}
 .cd-h{display:flex;gap:11px;align-items:center;padding-right:48px}
 .cd-i{flex:none;width:44px;height:44px;border-radius:50%;background:#edf3ee;display:grid;place-items:center}.cd-i svg{width:31px;height:31px}
@@ -97,7 +101,7 @@ h2{font-size:19px;line-height:1.35}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:11px;font-size:14px;line-height:1.6}dt{color:var(--sub);font-weight:700}dd{margin:0}
 .go{display:block;width:100%;margin-top:15px;background:var(--g);color:#fff;text-align:center;font-weight:700;font-size:15px;text-decoration:none;border-radius:24px;padding:13px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f0a91c;outline-offset:2px}
-@media (max-height:480px) and (orientation:landscape){#mm{width:92px;height:92px}.side{top:calc(108px + var(--t));flex-direction:row-reverse}#wh{width:118px;height:118px;bottom:calc(12px + var(--b))}#ped{bottom:calc(12px + var(--b))}#gas{height:78px}#brk{height:78px}#tip{bottom:calc(96px + var(--b))}#sp{grid-template-columns:repeat(3,1fr)}#ad{max-width:50vw}html.touch #sp0{left:calc(146px + var(--l));transform:none;bottom:calc(14px + var(--b))}.sm .top{max-width:calc(50vw - 150px)}html.touch #cr{left:50%;transform:translateX(-50%)}}
+@media (max-height:480px) and (orientation:landscape){#mm{width:92px;height:92px}.side{top:calc(108px + var(--t));flex-direction:row-reverse}#wh{width:118px;height:118px;bottom:calc(12px + var(--b))}#ped{bottom:calc(12px + var(--b))}#gas{height:78px}#brk{height:78px}#tip{bottom:calc(96px + var(--b))}#ad{max-width:50vw}html.touch #sp0{left:calc(146px + var(--l));transform:none;bottom:calc(14px + var(--b))}.sm .top{max-width:calc(50vw - 150px)}html.touch #cr{left:50%;transform:translateX(-50%)}}
 @media (max-height:600px) and (orientation:portrait){html.touch .zb{display:none}}
 @media (max-width:350px){html.touch #ped{grid-template-columns:62px 70px;gap:8px;right:8px}html.touch.drv #ped{grid-template-columns:0 70px}#wh{left:10px}}
 @media (min-width:900px){#mm{width:168px;height:168px}.side{top:192px}}
@@ -108,7 +112,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f0
 <body>
 <canvas id="gl" aria-label="板橋区の3Dの街"></canvas>
 <div id="lb"></div>
-<div class="top"><button type="button" class="rb q" id="qt" aria-label="3Dを終えて、地図に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>地図</b></button><button type="button" class="rb" id="mb" aria-label="メニュー"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>場所</b></button><div id="ad" aria-live="off"></div></div>
+<div class="top"><button type="button" class="rb q" id="qt" aria-label="3Dを終えて、地図に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>地図</b></button><button type="button" class="rb" id="tb" aria-label="ファストトラベル（駅や町へすぐ移る）"><svg viewBox="0 0 24 24"><path d="M15.200 21s5.600-5 5.600-9.700a5.600 5.600 0 0 0-11.200 0C9.600 16 15.200 21 15.200 21z"/><circle cx="15.200" cy="11.200" r="1.900"/><path d="M3.200 7.800h3.400M2 11.900h4.200M3.200 16h3.900"/></svg><b>駅・町へ</b></button><button type="button" class="rb" id="mb" aria-label="メニュー"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>メニュー</b></button><div id="ad" aria-live="off"></div></div>
 <canvas id="mm" aria-label="今いる所の地図"></canvas>
 <canvas id="cp" aria-label="進行方向の方位"></canvas>
 <div class="side">
@@ -121,16 +125,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f0
 </div>
 <a id="cr" hidden href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">航空写真：国土地理院（地理院タイル）</a>
 <div id="sp0"><div><div id="kmh">0</div><span>km/h</span></div><div><div id="alt">70</div><span>高さ m</span></div></div>
-<div class="key"><p><span><kbd>↑</kbd><u class="k0">前へ</u><u class="k1">アクセル</u></span><span><kbd>↓</kbd><u class="k0">後ろへ</u><u class="k1">ブレーキ・バック</u></span><span><kbd>←</kbd><kbd>→</kbd><u class="k0">向き</u><u class="k1">ハンドル</u></span><span><kbd>W</kbd><u class="k0">上昇</u><u class="k1">離陸</u></span><span class="k0"><kbd>S</kbd>下降</span><span class="k0"><kbd>A</kbd><kbd>D</kbd>横へ</span><span><kbd>R</kbd><u class="k0">すぐ着陸</u><u class="k1">離陸</u></span></p><p><span><kbd>C</kbd>視点</span><span><kbd>N</kbd>昼夜</span><span><kbd>P</kbd>写真・絵</span><span><kbd>L</kbd>路線の色</span><span><kbd>+</kbd><kbd>−</kbd>視点の近さ</span><span><kbd>Esc</kbd>地図に戻る</span></p></div>
+<div class="key"><p><span><kbd>↑</kbd><u class="k0">前へ</u><u class="k1">アクセル</u></span><span><kbd>↓</kbd><u class="k0">後ろへ</u><u class="k1">ブレーキ・バック</u></span><span><kbd>←</kbd><kbd>→</kbd><u class="k0">向き</u><u class="k1">ハンドル</u></span><span><kbd>W</kbd><u class="k0">上昇</u><u class="k1">離陸</u></span><span class="k0"><kbd>S</kbd>下降</span><span class="k0"><kbd>A</kbd><kbd>D</kbd>横へ</span><span><kbd>R</kbd><u class="k0">すぐ着陸</u><u class="k1">離陸</u></span></p><p><span><kbd>T</kbd>駅・町へ</span><span><kbd>C</kbd>視点</span><span><kbd>N</kbd>昼夜</span><span><kbd>P</kbd>写真・絵</span><span><kbd>L</kbd>路線の色</span><span><kbd>+</kbd><kbd>−</kbd>視点の近さ</span><span><kbd>Esc</kbd>地図に戻る</span></p></div>
 <div class="ctl" id="wh" role="group" aria-label="飛ぶ方向"><svg viewBox="0 0 138 138"><circle cx="69" cy="69" r="66" fill="rgba(20,38,32,.42)" stroke="#fff" stroke-width="4"/><path d="M69 12l8 10H61zM69 126l8-10H61zM12 69l10-8v16zM126 69l-10-8v16z" fill="#fff"/></svg><i id="kn"></i></div>
 <div class="ctl" id="ped"><button type="button" class="pd" id="brk"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>下降</button><button type="button" class="pd" id="gas"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span id="gt">上昇</span></button></div>
 <div id="tip" role="status"></div>
+<div class="dlg" id="fv"><div class="scr"><button type="button" class="x" id="fx" aria-label="閉じる">×</button>
+<h1>ファストトラベル</h1>
+<p class="ld">押した場所へ、すぐ移ります。車のときは車のまま、近くの道に着きます。</p>
+<input type="search" id="fq" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="駅・町（例：高島平二丁目）" aria-label="駅・町・目印の名前で探す">
+<div id="ft-t" role="group" aria-label="選び方"><button type="button" data-t="st">駅</button><button type="button" data-t="tw">町・丁目</button><button type="button" data-t="lm">目印</button></div>
+<div id="fb"></div>
+</div></div>
 <div class="dlg" id="mn"><div class="scr"><button type="button" class="x" id="mx" aria-label="閉じる">×</button>
 <h1>3Dで飛ぶ板橋区</h1>
-<p class="ld">板橋区の全域を、ヘリコプターで飛べます。着陸すると車に変わり、道を走れます。押した場所へ、すぐ移動します。</p>
-<div id="sp"></div>
+<p class="ld">板橋区の全域を、ヘリコプターで飛べます。着陸すると車に変わり、道を走れます。駅や町へすぐ移るときは、左上の「駅・町へ」を押してください。</p>
 <label class="sw"><input type="checkbox" id="ln" checked>街の中でも、線路と大通りに色を付ける</label>
-<details><summary>動かし方</summary><p><b>スマホ・タブレット</b><br>左下の丸を、行きたい方へ動かします。「上昇」は、押しているあいだ上がります。「着陸」を押すと、約1秒で近くの道に降りて、車になります。「下降」は、押しているあいだ真下に降ります。車のときは、左の丸で曲がり、右のボタンで進みます。「離陸」でヘリに戻ります。</p><p><b>パソコン</b><br>矢印キーで進み、向きを変えます。Wで上昇、Sで下降、A・Dで横に動きます。Rを押すと約1秒で近くの道に降り、もう一度押すと離陸します。Cで視点、Nで昼と夜、Pで写真と絵、Lで路線の色を切り替えます。</p></details>
+<details><summary>動かし方</summary><p><b>スマホ・タブレット</b><br>左下の丸を、行きたい方へ動かします。「上昇」は、押しているあいだ上がります。「着陸」を押すと、約1秒で近くの道に降りて、車になります。「下降」は、押しているあいだ真下に降ります。車のときは、左の丸で曲がり、右のボタンで進みます。「離陸」でヘリに戻ります。</p><p><b>パソコン</b><br>矢印キーで進み、向きを変えます。Wで上昇、Sで下降、A・Dで横に動きます。Rを押すと約1秒で近くの道に降り、もう一度押すと離陸します。Tで駅や町へすぐ移ります。Cで視点、Nで昼と夜、Pで写真と絵、Lで路線の色を切り替えます。</p></details>
 <details><summary>本物と違うところ</summary><p>建物の位置・形・高さは2020年度版のデータです。あとで建った建物や、なくなった建物は反映していません。</p><p>土地は平らにしてあり、坂や崖はありません。坂は、山手通りが東武東上線を越える橋だけです。高さの数字は、平らにした地面からの高さです。</p><p>道は、建物のすき間と街区（番地）の位置から作りました。幅や行き止まりが実際と違う所があります。信号、標識、一方通行はありません。</p><p>首都高は、航空写真に合わせて線を引きました。首都高と都営三田線の高架の高さと柱、山手通りの橋の高さと長さは、おおよそです。踏切は、東京都の資料にある大山駅のまわりの8か所だけです。電車の形と走る間隔は本物と違います。</p><p>壁の色、窓、屋根の形、木、電柱は飾りです。</p></details>
 <details><summary>目印の見方</summary><p>白い札は、店や施設です。近い所は名前つき、そのほかは絵だけの丸い印で出ます。押すと、名前と説明が出ます。車で走っているときは、道から見える店はその店の前に、建物の裏にある所は屋根の高さに出ます。</p><p>緑の大きい札は、街の目印です。目印の建物は、屋上のふちを黄色で囲んでいます。数字は、自機からの直線距離です。</p><p>画面の上の帯は方位です。真ん中の赤い△が、進行方向です。帯の下に並ぶ白い札は、遠くの目印がある方角です（スマホでは、帯の中に絵で出ます）。右上の地図では、地図の外にある目印を、ふちに黄色い丸で出しています。</p><p>右上の地図では、国道をオレンジ、ほかの車線の多い通りを黄色、電車と地下鉄を路線ごとの色で太く描いています。細い緑の線は首都高、緑の点線は板橋区の境です。線路の点線は地下を走る所、白い丸は駅です。地図を押すと、見える範囲が変わります。地下鉄は大通りの真下を走るため、重ならないように少し横へずらして描いています。</p><p>空を飛んでいるときは、街の地面にも同じ色を付けています。建物に隠れた所は、うすく透けて見えます。</p></details>
 <details><summary>使ったデータ</summary><p>航空写真：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（全国最新写真 シームレス）</a>（国土地理院）を、建物の屋根、地面、首都高の路面に貼って表示</p><p>右上の地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a>（国土地理院）</p><p>建物：<a href="https://www.geospatial.jp/ckan/dataset/plateau-tokyo23ku-citygml-2020" target="_blank" rel="noopener">3D都市モデル（Project PLATEAU）東京都23区（CityGML 2020年度）</a>をインディゴ株式会社が変換した<a href="https://github.com/indigo-lab/plateau-tokyo23ku-building-mvt-2020" target="_blank" rel="noopener">データセット</a>（CC BY 4.0）を加工</p><p>線路と区の境：<a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">国土数値情報</a>（国土交通省）、街区：位置参照情報（国土交通省）を加工</p><p>大通りと首都高の位置：建物データのすき間と、上の航空写真を見て作成</p><p>踏切と山手通りの橋：<a href="https://www.kankyo.metro.tokyo.lg.jp/documents/d/kankyo/publishdetail-350_tobuoyama_sho-files-05201935000_04" target="_blank" rel="noopener">東武鉄道東上本線（大山駅付近）連続立体交差事業 環境影響評価書（概要編）</a>（東京都）</p><p>3Dの表示：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>（MIT License）</p></details>
