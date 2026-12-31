@@ -316,13 +316,14 @@ function routeNames(box) {
   }
 }
 
-function landmarks(box) { // 使った場所を box に足す
-  const W = innerWidth, st = car.mode && !car.roof && view !== 2, lim = 700 + car.h * 2.2, C = LS.filter((l) => { l.d = Math.hypot(l.x - car.x, l.y - car.y); if (l.d < lim) { return true; } if (l.on) { l.on = false; l.e.classList.remove('on'); } return false; }).sort((a, b) => a.d - b.d); let n = 0;
+let lmN = 0; // 出した目印の札の数
+function landmarks(box, part) { // 使った場所を box に足す。part：0 = 全部、1 = 駅と、選んだ大分類に入る目印だけ、2 = 残り
+  const W = innerWidth, st = car.mode && !car.roof && view !== 2, lim = 700 + car.h * 2.2, C = LS.filter((l) => { l.d = Math.hypot(l.x - car.x, l.y - car.y); if (l.d < lim) { return true; } if (l.on) { l.on = false; l.e.classList.remove('on'); } return false; }).filter((l) => !part || (part === 1) === inFL(l)).sort((a, b) => a.d - b.d); if (part !== 2) { lmN = 0; }
   for (const l of C) {
-    let ok = false; const f = (l.x - car.x) * Math.cos(car.a) + (l.y - car.y) * Math.sin(car.a); if (n < (st ? 3 : 6) && (!st || (f > 12 && l.d > 18 && l.d < 500))) { const q = proj({ x: l.x, y: l.y, h: l.h }); if (q && q[0] > 30 && q[0] < W - 30 && q[1] > -40 && q[1] < botY() - 10) { const y = clamp(q[1], topY(), botY()), x = clamp(q[0], l.w / 2 + 6, W - l.w / 2 - RM()), b = [x - l.w / 2, y - 42, l.w, 42]; if (!hit2(box, b)) { ok = true; box.push(b); n++; } } }
+    let ok = false; const f = (l.x - car.x) * Math.cos(car.a) + (l.y - car.y) * Math.sin(car.a); if (lmN < (st ? 3 : 6) && (!st || (f > 12 && l.d > 18 && l.d < 500))) { const q = proj({ x: l.x, y: l.y, h: l.h }); if (q && q[0] > 30 && q[0] < W - 30 && q[1] > -40 && q[1] < botY() - 10) { const y = clamp(q[1], topY(), botY()), x = clamp(q[0], l.w / 2 + 6, W - l.w / 2 - RM()), b = [x - l.w / 2, y - 42, l.w, 42]; if (!hit2(box, b)) { ok = true; box.push(b); lmN++; } } }
     if (ok !== l.on) { l.on = ok; l.e.classList.toggle('on', ok); } if (ok) { l.e.lastChild.textContent = far(l.d); }
   }
-  routeNames(box);
+  if (part === 1) { return; } routeNames(box);
   // 遠くの目印は、方位の帯の下に、帯と同じ目盛りで並べる。縦長のスマホは帯の中に絵だけ
   const used = [], [, half] = cpBox(), T = tall() || innerHeight < 480, ds = (l) => Math.hypot(l.x - car.x, l.y - car.y); FS = OUT.concat(BIGL.filter((l) => { const d = ds(l); return d > 750 && d < 4500; }).sort((a, b) => ds(a) - ds(b)).slice(0, 14));
   const now = []; if (!T) { for (const l of FS) { if (now.length >= FE.length) { break; } let t = car.a - Math.atan2(l.y - car.y, l.x - car.x); t = Math.atan2(Math.sin(t), Math.cos(t)); const w = tw(l.n, 13) + 76; if (Math.abs(t) < CR * 0.96) { const b = [W / 2 + t / CR * half - w / 2 - 4, 0, w + 8, 1]; if (!hit2(used, b)) { used.push(b); now.push(l); } } } }
@@ -353,8 +354,14 @@ function moveLM() { compass(); for (const r of RN) { if (r.at) { const q = proj(
 
 // ---------- 店と場所の名札。中身は、地図のほうから受け取る ----------
 const ITM = new Map(); let ITS = [], itL = null, itT = 0, foc = H.id || ''; // foc = 地図で選んでいた場所
- const FAR = /手続き|図書館|史跡|寺|神社|集会|児童館|商店街|銭湯|動物|ひろば|公園|学校|病院|名所|文化/, INL = new Set(LS.map((l) => l.id).filter(Boolean));
-function items() { if (!H.items) { return; } const L = H.items(); if (!L || L === itL) { return; } itL = L; ITS = []; for (const p of L) { let q = ITM.get(p.i); if (!q) { const [x, y] = toXY(p.la, p.lo); q = Object.assign({ x, y, far: FAR.test(p.k) ? 125 : 52, w: Math.min(190, p.n.length * 12.5 + 38), h: 4 }, p); ITM.set(p.i, q); } if (p.i === foc) { q.far = 400; } if (!INL.has(p.i)) { ITS.push(q); } } }
+ const FAR = /手続き|図書館|史跡|寺|神社|集会|児童館|商店街|銭湯|動物|ひろば|公園|学校|病院|名所|文化/, INL = new Map(LS.filter((l) => l.id).map((l) => [l.id, l])); let ITA = []; // INL = 街の目印になっている場所、ITA = 目印も入れた全部
+function items() { if (!H.items) { return; } const L = H.items(); if (!L || L === itL) { return; } itL = L; ITS = []; ITA = []; for (const p of L) { let q = ITM.get(p.i); if (!q) { const [x, y] = toXY(p.la, p.lo); q = Object.assign({ x, y, far: FAR.test(p.k) ? 125 : 52, w: Math.min(190, p.n.length * 12.5 + 38), h: 4 }, p); ITM.set(p.i, q); } if (p.i === foc) { q.far = 400; } q.lm = INL.get(p.i); ITA.push(q); if (!q.lm) { ITS.push(q); } } flt(); }
+// 出すピンの種類：全部か、地図の5つの大分類（公共施設・暮らす・食べる・出かける・目的別）のどれか1つ。大分類の一覧は地図から受け取る（H.purps）。場所の u = どの大分類に入るか（1ビットずつ）
+const PU = H.purps || []; let FL = PU.some((p) => p.k === H.pu) ? H.pu : '', ITF = []; // FL = 選んだ大分類（空なら全部）、ITF = 出す場所
+function flt() { const b = FL ? 1 << PU.findIndex((p) => p.k === FL) : 0; ITF = b ? ITA.filter((p) => p.u & b || (p.i === foc && !p.lm)) : ITS; }
+const inFL = (l) => { const p = l.id && ITM.get(l.id); return l.k === 'eki' || !!p && !!(p.u & 1 << PU.findIndex((q) => q.k === FL)); }; // 先に置く街の目印：駅と、選んだ大分類に入る所
+// ピンの絵と色。公共施設・出かけるでは、地図と同じに、大分類に合わせた絵にする
+const look = (p) => { if (!FL || !H.look) { return [p.svg, p.c]; } const m = p.lk || (p.lk = {}); return m[FL] || (m[FL] = H.look(p.i, FL) || [p.svg, p.c]); };
 // 道に面した壁の位置（車で走っているときに、名札を店の正面に出すため）
 function face(p) { if (p.fx !== undefined) { return; } const c = WD.at4(p.x, p.y, 60)[0]; if (!c) { return; } let b = null; const T = (l) => { for (let i = 1; i < l.length; i++) { const a = l[i - 1], dx = l[i][0] - a[0], dy = l[i][1] - a[1], t = clamp(((p.x - a[0]) * dx + (p.y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = a[0] + dx * t, y = a[1] + dy * t, d = Math.hypot(x - p.x, y - p.y); if (!b || d < b[0]) { b = [d, x, y]; } } }; for (const r of c.rd) { T(r.p); } for (const m of main) { if (inBox(m.bb, p.x, p.y, 40)) { T(m.p); } } if (!b || b[0] > 60) { p.fx = p.x; p.fy = p.y; return; } const k = Math.max(0, ray(b[1], b[2], p.x, p.y) - 0.7 / Math.max(b[0], 0.7)); p.fx = b[1] + (p.x - b[1]) * k; p.fy = b[2] + (p.y - b[2]) * k; }
 // 近い所は名前つきの札、そのほかは絵だけの小さい印にして、一度に多くの場所を出す。NAME・PIN = 一度に出す数
@@ -366,12 +373,15 @@ const FC = { x: 0, y: 0, h: 4.6 }, lbP = (p, st) => { if (st && p.vis) { FC.x = 
 // 屋根の高さ。街が組み上がったあとは、1回だけ調べて覚えておく
 function roofH(p) { if (p.rh === undefined) { const h = WD.hAt(p.x, p.y); if (!WD.ready(p.x, p.y)) { return h; } p.rh = h; } return p.rh; }
 let lbS = false, lbN = 0;
+// 1つの大分類だけのときに探す範囲：場所がまばらなら、前の方に十分な数が見つかるまで、4倍か2.4kmまで広げる
+let spr = false; // spr = 前の方の近くに、選んだ大分類の場所が少ない
+function reach(r0, ox, oy, ca, sa) { const S = [1, 1.6, 2.5, 4].map((q) => Math.min(2400, r0 * q)), n = [0, 0, 0, 0], M = S[3]; for (const p of ITF) { const dx = p.x - ox, dy = p.y - oy; if (Math.abs(dx) > M || Math.abs(dy) > M) { continue; } const d = Math.hypot(dx, dy); if (dx * ca + dy * sa < d * 0.6) { continue; } for (let i = 0; i < 4; i++) { if (d <= S[i]) { n[i]++; } } } const k = n.findIndex((q) => q >= (SMP ? 16 : 36)); spr = n[0] < (SMP ? 5 : 10); return S[k < 0 ? 3 : k]; }
 function pickLabels() {
   const st = lbS = !!(car.mode && !car.roof && view !== 2), up = view === 2, now = ++lbN, c = [], ca = Math.cos(car.a), sa = Math.sin(car.a), W = innerWidth, top = topY(), bot = botY();
   // 探す範囲：空からは、少し前を中心に、高いほど広く。道の高さでは、まわりの店と、前の方
-  const ah = st || up ? 0 : clamp(car.h * 2.2, 60, 330), ox = car.x + ca * ah, oy = car.y + sa * ah, RR = st ? 340 : up ? birdH() * 2.4 + car.h : clamp(200 + car.h * 2.2, 240, 640); let nf = 0, nr = 0;
-  const nx = st || up ? car.x : car.x + ca * clamp(car.h * 0.9, 25, 110), ny = st || up ? car.y : car.y + sa * clamp(car.h * 0.9, 25, 110); // 名前を出す順は、ここから近い順
-  for (const p of ITS) {
+  const ah = st || up ? 0 : clamp(car.h * 2.2, 60, 330), ox = car.x + ca * ah, oy = car.y + sa * ah, R0 = st ? 340 : up ? birdH() * 2.4 + car.h : clamp(200 + car.h * 2.2, 240, 640), RR = FL && !up ? reach(R0, ox, oy, ca, sa) : R0; let nf = 0, nr = 0;
+  const nx = st || up ? car.x : car.x + ca * clamp(car.h * 0.9, 25, 110), ny = st || up ? car.y : car.y + sa * clamp(car.h * 0.9, 25, 110), sp = !!FL && !up && spr; // 名前を出す順は、ここから近い順
+  for (const p of ITF) {
     const me = p.i === foc, lm = me ? Math.max(RR, 420) : RR; let dx = p.x - ox, dy = p.y - oy; if (Math.abs(dx) > lm || Math.abs(dy) > lm) { continue; } let d = Math.hypot(dx, dy); if (d > lm) { continue; }
     if (st) { // 道に面していて見える所は店の正面に、建物の裏にある所は屋根の高さに出す
       if (dx * ca + dy * sa < -12) { continue; } if (p.fx === undefined && nf < 24) { nf++; face(p); }
@@ -380,26 +390,40 @@ function pickLabels() {
     } else { p.h = Math.max(4, roofH(p)) + 1; d = Math.hypot(p.x - nx, p.y - ny); }
     p.d = d; c.push([me ? -1 : d, p]);
   }
-  c.sort((a, b) => a[0] - b[0]); const out = [], box = [];
-  if (view !== 1 && !st) { const q = proj({ x: car.x, y: car.y, h: car.h + 0.8 }); if (q) { const w = view ? 40 : SMP ? 36 : 52, h = view ? 34 : SMP ? 27 : 38; box.push([q[0] - w, q[1] - h, w * 2, h * 2]); } } { const m = mm.clientWidth || 112; box.push([W - m - 20, 0, m + 20, m + 22]); } landmarks(box);
+  c.sort((a, b) => a[0] - b[0]); const out = [], box = [], NM = sp ? Math.round(NAME * 1.7) : NAME; // まばらなときは、名前を多めに出す
+  if (view !== 1 && !st) { const q = proj({ x: car.x, y: car.y, h: car.h + 0.8 }); if (q) { const w = view ? 40 : SMP ? 36 : 52, h = view ? 34 : SMP ? 27 : 38; box.push([q[0] - w, q[1] - h, w * 2, h * 2]); } } { const m = mm.clientWidth || 112; box.push([W - m - 20, 0, m + 20, m + 22]); } if (ppB) { box.push(ppB); } landmarks(box, sp ? 1 : 0);
   // 重なるときは、柱を伸ばして上に出す（step 点ずつ、n 段まで）。前と同じ段が空いていれば、そこを使う。置けなければ -1
-  const lift = (p, old, y, step, n, lo, f) => { const t = (v) => { if (v && y - v < lo) { return false; } const b = f(v); if (hit2(box, b)) { return false; } box.push(b); return true; }; if (!step) { return t(0) ? 0 : -1; } if (old && old <= n && t(old * step)) { p.lv = old; return old * step; } for (let i = 0; i <= n; i++) { if (i !== old && t(i * step)) { p.lv = i; return i * step; } } return -1; };
+  const lift = (p, old, y, step, n, lo, f) => { const t = (v) => { if (v && y - v < lo) { return false; } const b = f(v); if (hit2(box, b)) { return false; } box.push(b); return true; }; if (!step) { return t(0) ? 0 : -1; } if (old && old <= n && t(old * step)) { p.lv = old; return old * step; } for (let i = 0; i <= n; i++) { if (i !== old && t(i * step)) { p.lv = i; return i * step; } } if (!old && t(0)) { p.lv = 0; return 0; } return -1; }; // 柱を伸ばす所がなければ、柱なしで置く
   // 前から出ているものを先に、同じ形のまま置く（止まっているときに、入れ替わりをくり返さないように）。そのあと、近い順に足す
   const was = now - 1, F0 = c.filter((e) => e[1].full === was), F1 = c.filter((e) => e[1].full !== was), S0 = c.filter((e) => e[1].on === was && e[1].full !== was), S1 = c.filter((e) => e[1].on !== was || e[1].full === was);
   // 名前つき
-  let nn = 0; const lo = top - (tall() ? 34 : 6), nm = (p, keep) => { if (st && !p.vis && p.i !== foc) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 20 || q[0] > W - 20 || (!st && q[1] > bot + 12)) { return; } const y = clamp(q[1], top, bot), x = clamp(q[0], p.w / 2 + 6, W - p.w / 2 - RM()) - p.w / 2, u = lift(p, keep ? p.lv : 0, y, y === q[1] ? 36 : 0, 2, lo + 30, (v) => [x, y - v - 34, p.w, 36]); if (u < 0) { return; } p.up = u; p.zy = y - u; p.on = p.full = now; out.push(p); nn++; };
-  for (const [, p] of F0) { if (nn < NAME) { nm(p, true); } } for (let k = 0; k < F1.length && k < NAME * 5 && nn < NAME; k++) { nm(F1[k][1], false); }
+  let nn = 0; const lo = top - (tall() ? 34 : 6), nm = (p, keep) => { if ((st && !p.vis && p.i !== foc && !sp) || (p.lm && p.lm.on)) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 20 || q[0] > W - 20 || (!st && q[1] > bot + 12)) { return; } const y = clamp(q[1], top, bot), x = clamp(q[0], p.w / 2 + 6, W - p.w / 2 - RM()) - p.w / 2, u = lift(p, keep ? p.lv : 0, y, y === q[1] ? 36 : 0, 2, lo + 30, (v) => [x, y - v - 34, p.w, 36]); if (u < 0) { return; } p.up = u; p.zy = y - u; p.on = p.full = now; out.push(p); nn++; };
+  for (const [, p] of F0) { if (nn < NM) { nm(p, true); } } for (let k = 0; k < F1.length && k < NM * 5 && nn < NM; k++) { nm(F1[k][1], false); }
   // 絵だけ：残りを、すき間に
-  let np = 0; const xr = W - RM() - 8, sm = (p, keep) => { if (p.full === now) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 14 || q[0] > xr || q[1] < lo || q[1] > bot + 12) { return; } const k = clamp(1.12 - Math.hypot(p.x - car.x, p.y - car.y) / (st ? 640 : 1100), SMP ? 0.8 : TOUCH ? 0.76 : 0.66, 1), w = PS * k, u = lift(p, keep ? p.lv : 0, q[1], 30 * k, SMP ? 7 : 4, lo, (v) => [q[0] - w / 2, q[1] - v - w - 6, w, w + 3]); if (u < 0) { return; } p.up = u; p.zy = q[1] - u; p.on = now; p.sc = k; out.push(p); np++; };
+  let np = 0; const xr = W - RM() - 8, sm = (p, keep) => { if (p.full === now || (p.lm && p.lm.on)) { return; } const q = proj(lbP(p, st)); if (!q || q[0] < 14 || q[0] > xr || q[1] < lo - (FL ? 70 : 0) || q[1] > bot + 12) { return; } q[1] = Math.max(q[1], lo); /* 1つの大分類だけのときは、地平線の近くの遠い場所を、上のふちにそろえて出す */ const k = clamp(1.12 - Math.hypot(p.x - car.x, p.y - car.y) / (st ? 640 : 1100), SMP ? 0.8 : TOUCH ? 0.76 : 0.66, 1), w = PS * k, u = lift(p, keep ? p.lv : 0, q[1], 30 * k, SMP ? 7 : 4, lo, (v) => [q[0] - w / 2, q[1] - v - w - 6, w, w + 3]); if (u < 0) { return; } p.up = u; p.zy = q[1] - u; p.on = now; p.sc = k; out.push(p); np++; };
   for (const [, p] of S0) { if (np < PIN) { sm(p, true); } } for (const [, p] of S1) { if (np >= PIN) { break; } sm(p, false); }
+  if (sp) { landmarks(box, 2); }
   shown = out;
   for (const b of pool) { if (b._p && b._p.on !== now) { b._p.el = null; b._p = null; b.classList.remove('on'); } }
   for (const p of out) {
-    let b = p.el; if (!b) { b = pool.find((e) => !e._p); if (!b) { p.on = 0; continue; } b._p = p; p.el = b; p.u = p.up; b.style.setProperty('--c', p.c); b.firstChild.innerHTML = p.svg; b.lastChild.textContent = p.n; b.setAttribute('aria-label', p.n + '（' + p.k + '）'); b.classList.add('on'); b.classList.toggle('fo', p.i === foc); }
+    let b = p.el; if (!b) { b = pool.find((e) => !e._p); if (!b) { p.on = 0; continue; } b._p = p; p.el = b; p.uy = p.up; const [sv, co] = look(p); b.style.setProperty('--c', co); b.firstChild.innerHTML = sv; b.lastChild.textContent = p.n; b.setAttribute('aria-label', p.n + '（' + p.k + '）'); b.classList.add('on'); b.classList.toggle('fo', p.i === foc); }
     const f = p.full === now; b.classList.toggle('s', !f); b.classList.toggle('bk', st && !p.vis); b.tabIndex = f ? 0 : -1; b.style.setProperty('--u', (p.up / (f ? 1 : p.sc)).toFixed(0) + 'px'); b.style.zIndex = p.i === foc ? 930 : Math.round(f ? 800 + clamp(p.zy / 14, 0, 120) : clamp(p.zy / 2, 1, 790)); // 画面の下にあるものほど手前（上の札の柱が、下の札の文字に重ならないように）
   }
 }
-function moveLabels() { moveLM(); const top = topY(), bot = botY(); for (const b of pool) { const p = b._p; if (!p) { continue; } const q = proj(lbP(p, lbS)); if (!q) { b.style.transform = 'translate(-999px,0)'; continue; } p.u += (p.up - p.u) * 0.25; q[1] -= p.u; if (p.full !== lbN) { b.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-100%) scale(' + p.sc.toFixed(2) + ')'; continue; } const w = p.w / 2; b.style.transform = 'translate(' + clamp(q[0], w + 6, innerWidth - w - RM()).toFixed(1) + 'px,' + clamp(q[1], top - p.u, bot).toFixed(1) + 'px) translate(-50%,-100%)'; } }
+function moveLabels() { moveLM(); const top = topY(), bot = botY(); for (const b of pool) { const p = b._p; if (!p) { continue; } const q = proj(lbP(p, lbS)); if (!q) { b.style.transform = 'translate(-999px,0)'; continue; } p.uy += (p.up - p.uy) * 0.25; if (FL && p.full !== lbN) { q[1] = Math.max(q[1], top - (tall() ? 34 : 6)); } q[1] -= p.uy; if (p.full !== lbN) { b.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px) translate(-50%,-100%) scale(' + p.sc.toFixed(2) + ')'; continue; } const w = p.w / 2; b.style.transform = 'translate(' + clamp(q[0], w + 6, innerWidth - w - RM()).toFixed(1) + 'px,' + clamp(q[1], top - p.uy, bot).toFixed(1) + 'px) translate(-50%,-100%)'; } }
+
+// ---------- 出すピンを選ぶ所。広い画面では左にいつも出し、せまい画面では右の「ピン全部」を押すと出す ----------
+const pp = $('#pp'), pb = $('#pb'), PIC = '<svg viewBox="0 0 24 24"><path d="M12 21s6.500-6.100 6.500-11.200a6.500 6.500 0 0 0-13 0C5.500 14.900 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.300"/></svg>', PL = [{ k: '', n: '全部', c: '#14523a', svg: PIC }].concat(PU); let ppB = null; // ppB = いつも出ているときの、選ぶ所の広さ（名札を重ねない）
+if (PU.length) { pp.innerHTML = '<p>出すピン</p>' + PL.map((p, i) => '<button type="button" data-u="' + i + '" style="--c:' + p.c + '"><span>' + p.svg + '</span><b>' + p.n + '</b></button>').join(''); }
+function ppShow(b) { pp.classList.toggle('on', b); pb.setAttribute('aria-expanded', b ? 'true' : 'false'); }
+function ppSize() { const w = !!PU.length && innerWidth >= 900 && innerHeight >= 480; document.documentElement.classList.toggle('pal', w); pb.hidden = !PU.length || w; ppShow(false); const r = w ? pp.getBoundingClientRect() : null; ppB = r && r.width ? [0, r.top - 6, r.right + 10, r.height + 14] : null; }
+function ppPaint() { const q = PL.find((p) => p.k === FL); for (const b of pp.querySelectorAll('button')) { b.setAttribute('aria-pressed', PL[b.dataset.u] === q ? 'true' : 'false'); } pb.innerHTML = q.svg + '<b>' + (FL ? q.n : 'ピン全部') + '</b>'; pb.style.color = FL ? q.c : ''; pb.setAttribute('aria-label', '出すピンを選ぶ（今は' + q.n + '）'); }
+function pins(k) { // k = 大分類。空なら全部
+  if (k !== FL) { FL = k; flt(); if (H.keep) { H.keep(k); } for (const b of pool) { if (b._p) { b._p.el = null; b._p = null; b.classList.remove('on'); } } ppPaint(); pickLabels(); moveLabels(); }
+  const n = PL.find((p) => p.k === k).n; tip(!k ? '全部のピンを出しています' : shown.length ? '「' + n + '」のピンだけを出しています' : '近くに「' + n + '」の場所はありません。移動すると出ます');
+}
+pp.addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (b) { ppShow(false); pins(PL[b.dataset.u].k); } }); pb.addEventListener('click', () => ppShow(!pp.classList.contains('on')));
+document.addEventListener('pointerdown', (e) => { if (pp.classList.contains('on') && !e.target.closest('#pp,#pb')) { ppShow(false); } }, true); addEventListener('resize', ppSize); ppPaint(); ppSize();
 
 // ---------- 小さい地図：地図のブログと同じ国土地理院の淡色地図。北が上 ----------
 const mm = $('#mm'), mg = mm.getContext('2d'), GT = new Map(), MP = mapper(base, main, DK.D); let mW = 0, gOk = 0, gz = 14; // gz = 地図の縮尺。14で直径約1.8km、15で約900m（パソコンの大きさのとき）
@@ -433,7 +457,7 @@ function address() { const v = block(car.x, car.y), n = v ? v.split('|') : null,
 
 // ---------- 操作 ----------
 const K = { ArrowUp: 'up', ArrowDown: 'dn', ArrowLeft: 'lf', ArrowRight: 'rt', KeyW: 'hi', KeyS: 'lo', KeyA: 'sl', KeyD: 'sr', Space: 'hi', ShiftLeft: 'lo', ShiftRight: 'lo' };
-addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || (e.target.id === 'fq' && e.code !== 'Escape')) { return; } if (K[e.code]) { if (!open) { key[K[e.code]] = 1; e.preventDefault(); } } else if (e.repeat) { return; } else if (e.code === 'KeyC') { setView((view + 1) % 3); } else if (!open && !go && e.code === 'KeyT') { e.preventDefault(); fv(); } else if (e.code === 'KeyR') { back(); } else if (!open && e.code === 'KeyP') { rePh(); setPhoto(phBad ? 0 : 1 - pm); phBad = false; } else if (view !== 1 && !open && (e.key === '+' || e.key === ';' || e.key === '=')) { zoom(1 / 1.25); } else if (view !== 1 && !open && e.key === '-') { zoom(1.25); } else if (e.code === 'KeyN') { night(!nightOn); } else if (!open && e.code === 'KeyL') { lines(!lnOn); } else if (e.code === 'Escape') { if (open) { close(); } else { quitAt(); } } });
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || (e.target.id === 'fq' && e.code !== 'Escape')) { return; } if (K[e.code]) { if (!open) { key[K[e.code]] = 1; e.preventDefault(); } } else if (e.repeat) { return; } else if (e.code === 'KeyC') { setView((view + 1) % 3); } else if (!open && !go && e.code === 'KeyT') { e.preventDefault(); fv(); } else if (e.code === 'KeyR') { back(); } else if (!open && e.code === 'KeyP') { rePh(); setPhoto(phBad ? 0 : 1 - pm); phBad = false; } else if (view !== 1 && !open && (e.key === '+' || e.key === ';' || e.key === '=')) { zoom(1 / 1.25); } else if (view !== 1 && !open && e.key === '-') { zoom(1.25); } else if (e.code === 'KeyN') { night(!nightOn); } else if (!open && e.code === 'KeyL') { lines(!lnOn); } else if (!open && !go && PU.length && /^(Digit|Numpad)[1-6]$/.test(e.code) && PL[e.code.slice(-1) - 1]) { ppShow(false); pins(PL[e.code.slice(-1) - 1].k); } else if (e.code === 'Escape') { if (pp.classList.contains('on')) { ppShow(false); } else if (open) { close(); } else { quitAt(); } } });
 addEventListener('keyup', (e) => { if (K[e.code]) { key[K[e.code]] = 0; } }); addEventListener('blur', () => { for (const k in key) { key[k] = 0; } inp.f = inp.s = inp.u = 0; });
 (function () {
   const w = $('#wh'), wi = $('#kn'); let id = null, x0 = 0, y0 = 0; const R1 = 46, cv = (t) => Math.sign(t) * Math.max(0, Math.abs(t) - 0.12) / 0.88;
@@ -496,7 +520,8 @@ for (const el of [$('#gl'), LB]) { el.addEventListener('wheel', (e) => { e.preve
 { const F = new Map(); let d0 = 0; for (const gl of [$('#gl'), LB]) { const len = () => { const [a, b] = [...F.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }; gl.addEventListener('pointerdown', (e) => { F.set(e.pointerId, [e.clientX, e.clientY]); if (F.size === 2) { d0 = len(); } }); gl.addEventListener('pointermove', (e) => { if (!F.has(e.pointerId)) { return; } F.set(e.pointerId, [e.clientX, e.clientY]); if (F.size === 2 && view !== 1) { const d = len(); if (d0 > 10 && d > 10) { zoom(d0 / d); } d0 = d; } }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) { gl.addEventListener(n, (e) => F.delete(e.pointerId)); } } }
 
 function card(p) {
-  $('#cd-b').innerHTML = '<div class="cd-h"><span class="cd-i" style="--c:' + esc(p.c || '#14523a') + '">' + p.svg + '</span><div><span class="cd-k">' + esc(p.k) + '</span><h2>' + esc(p.n) + '</h2></div></div>' + (p.t ? '<p>' + esc(p.t) + '</p>' : '') + (p.ad ? '<dl><dt>住所</dt><dd>' + esc(p.ad) + '</dd></dl>' : '') + (p.i && H.open ? '<button type="button" class="go">地図で詳しく見る</button>' : ''); const g = $('#cd-b .go'); if (g) { g.addEventListener('click', () => H.open(p.i)); } show($('#cd'));
+  const [sv, co] = p.i ? look(p) : [p.svg, p.c];
+  $('#cd-b').innerHTML = '<div class="cd-h"><span class="cd-i" style="--c:' + esc(co || '#14523a') + '">' + sv + '</span><div><span class="cd-k">' + esc(p.k) + '</span><h2>' + esc(p.n) + '</h2></div></div>' + (p.t ? '<p>' + esc(p.t) + '</p>' : '') + (p.ad ? '<dl><dt>住所</dt><dd>' + esc(p.ad) + '</dd></dl>' : '') + (p.i && H.open ? '<button type="button" class="go">地図で詳しく見る</button>' : ''); const g = $('#cd-b .go'); if (g) { g.addEventListener('click', () => H.open(p.i)); } show($('#cd'));
 }
 $('#cx').addEventListener('click', close); $('#cd').addEventListener('click', (e) => { if (e.target.id === 'cd') { close(); } }); $('#cd').addEventListener('touchend', (e) => { if (e.target.id === 'cd') { close(); } });
 
@@ -553,5 +578,5 @@ function ready() { // 飛び先のまわりが組み上がったら、飛び始�
 window.__quit = () => { dead = true; try { WD.end(); HG.end(); free(); R.dispose(); R.forceContextLoss(); } catch (e) { /* 閉じる途中 */ } };
 $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!dead) { fail('3Dの表示が止まりました。地図に戻って、開き直してください。'); } });
 side(); { const a = H.at, p = a ? toXY(a[0], a[1]) : null; if (p && !fence(p[0], p[1])) { const e = foc || H.z === undefined || H.z >= 15 ? null : LS.filter((l) => l.k === 'eki').sort((a1, b1) => Math.hypot(a1.x - p[0], a1.y - p[1]) - Math.hypot(b1.x - p[0], b1.y - p[1]))[0]; /* 広い地図から開いたときは、真ん中にいちばん近い駅から */ if (e) { facing(e.x, e.y, e.h); } else if (foc) { facing(p[0], p[1], 0); } else { jump(p[0], p[1], NORTH, 90); } } else { foc = ''; facing(SPOT[0].x, SPOT[0].y, SPOT[0].h); } } requestAnimationFrame(loop);
-window.__d = { HG, WO, alt, surfA, fv, travel, FV, goal, pick: pickLabels, mv: moveLabels, scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS };
+window.__d = { HG, WO, alt, surfA, fv, travel, FV, goal, pick: pickLabels, mv: moveLabels, scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS, pins, fl: () => FL, itf: () => ITF, ppB: () => ppB };
 }
