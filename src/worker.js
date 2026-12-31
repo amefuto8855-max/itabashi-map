@@ -14,11 +14,23 @@ function gable(r, rc, he, h, L, B, roof, wall, tile) {
   const face = (pts, nr) => { const v = pts.map((q) => { const t = T(q[0], q[1]); return r.v({ position: [t[0], q[2], -t[1]], normal: nr, c: tile, e: 0 }); }); for (let i = 1; i + 1 < v.length; i++) { r.tri(v[0], v[i], v[i + 1]); } };
   const N = (s, t) => { const q = [ux * s - uy * t, uy * s + ux * t], l = Math.hypot(1, sl); return [q[0] * sl / l, 1 / l, -q[1] * sl / l]; };
   face([[-rl, 0, h], [rl, 0, h], [l2, b2, lo], [-l2, b2, lo]], N(0, 1)); face([[-rl, 0, h], [rl, 0, h], [l2, -b2, lo], [-l2, -b2, lo]], N(0, -1));
+  const fas = (a, b, nr) => { const m = [ux * nr[0] - uy * nr[1], 0, -(uy * nr[0] + ux * nr[1])], c = tile.map((v) => v * 0.55 + 0.30), q = [a, b, [b[0], b[1], b[2] - 0.17], [a[0], a[1], a[2] - 0.17]].map((t) => { const e = T(t[0], t[1]); return r.v({ position: [e[0], t[2], -e[1]], normal: m, c, e: 0.003 }); }); r.quad(...q); };
+  fas([-l2, b2, lo], [l2, b2, lo], [0, 1]); fas([-l2, -b2, lo], [l2, -b2, lo], [0, -1]); for (const s of [1, -1]) { if (roof === 2) { fas([s * l2, -b2, lo], [s * l2, b2, lo], [s, 0]); } else { fas([s * l2, -b2, lo], [s * l2, 0, h], [s, 0]); fas([s * l2, 0, h], [s * l2, b2, lo], [s, 0]); } }
   if (roof === 2) { face([[rl, 0, h], [l2, b2, lo], [l2, -b2, lo]], N(1, 0)); face([[-rl, 0, h], [-l2, b2, lo], [-l2, -b2, lo]], N(-1, 0)); } else {
     for (const s of [1, -1]) { const q = [[s * L / 2, B / 2, he], [s * L / 2, -B / 2, he], [s * L / 2, 0, h]], nr = [ux * s, 0, -uy * s]; const v = q.map((t) => { const e = T(t[0], t[1]); return r.v({ position: [e[0], t[2], -e[1]], normal: nr, c: wall, e: 0 }); }); r.tri(v[0], v[1], v[2]); }
   }
 }
-function station(p, h, r, sh) { // 大山駅のホームの屋根
+// 屋上のふち。外側の線から 0.22m 内側へ、上の面と、内向きの低い壁。e = 0.003 は写真を貼らない印
+const parap = (kind, h) => (kind === 0 ? (h > 5 ? 0.3 : 0) : h > 6 ? 0.55 : 0.3); // 立ち上がりの高さ
+function rim(r, p, h, d, col) {
+  const n = p.length, w = 0.22, c = col.map((v) => v * 0.6 + 0.32), I = p.map((q, i) => { const a = p[(i + n - 1) % n], b = p[(i + 1) % n]; let ax = q[0] - a[0], ay = q[1] - a[1], bx = b[0] - q[0], by = b[1] - q[1]; const la = Math.hypot(ax, ay) || 1, lb = Math.hypot(bx, by) || 1; ax /= la; ay /= la; bx /= lb; by /= lb; let nx = -ay - by, ny = ax + bx; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; const k = w / Math.max(0.5, -ay * nx + ax * ny); return [q[0] + nx * k, q[1] + ny * k]; });
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, a = p[i], b = p[j], s = I[i], t = I[j], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.4) { continue; } const nr = [-(b[1] - a[1]) / l, 0, -(b[0] - a[0]) / l], V = (q, z, m, e) => r.v({ position: [q[0], z, -q[1]], normal: m, c, e });
+    const up = [0, 1, 0]; r.quad(V(a, h, up, 0.003), V(b, h, up, 0.003), V(t, h, up, 0.003), V(s, h, up, 0.003)); r.quad(V(s, h, nr, 0.003), V(t, h, nr, 0.003), V(t, h - d, nr, 0.003), V(s, h - d, nr, 0.003));
+    const kx = SX * d, ky = SY * d; if (nr[0] * kx - nr[2] * ky > 0.12 * d) { const z = h - d + 0.03; r.quad(V(s, z, up, 0.004), V(t, z, up, 0.004), V([t[0] + kx, t[1] + ky], z, up, 0.004), V([s[0] + kx, s[1] + ky], z, up, 0.004)); } // ふちが屋上に落とす影
+  }
+}
+function station(p, h, r) { // 大山駅のホームの屋根
   const c = hex('#8e979b'), z = 5.2, idx = capIdx(p), g = hex('#a9a7a0');
   for (const [zz, cc] of [[z + 0.35, c], [z, hex('#d9dcdc')], [1.05, g]]) { const b = p.map((t) => r.v({ position: [t[0], zz, -t[1]], normal: [0, zz === z ? -1 : 1, 0], c: cc, e: zz === z ? 0.8 : 0 })); for (const t of idx) { r.tri(b[t[0]], b[t[1]], b[t[2]]); } }
   for (let m = 0; m < p.length; m++) {
@@ -26,7 +38,6 @@ function station(p, h, r, sh) { // 大山駅のホームの屋根
     for (const [z0, z1, cc] of [[z, z + 0.35, hex('#6d7a80')], [0, 1.05, g]]) { r.quad(...[[a, z0], [b, z0], [b, z1], [a, z1]].map((q) => r.v({ position: [q[0][0], q[1], -q[0][1]], normal: nr, c: cc, e: 0 }))); }
     for (let s = 3; s < l; s += 9) { boxAt(r, a[0] + (b[0] - a[0]) * s / l - nr[0] * 0.9, a[1] + (b[1] - a[1]) * s / l + nr[2] * 0.9, 1, 0, 0.22, 0.22, z - 1, hex('#77868c')); }
   }
-  const b = p.map((t) => sh.v({ position: [t[0] + SX * z, 0, -(t[1] + SY * z)] })); for (const t of idx) { sh.tri(b[t[0]], b[t[1]], b[t[2]]); }
 }
 // 線を四角の中だけにする。[[点の列, 始点の長さ], …]
 function clipLine(p, B) {
@@ -41,7 +52,7 @@ function clipLine(p, B) {
 }
 function build(i, j, D) {
   const ox = i * CH, oy = j * CH, BX = [ox, oy, ox + CH, oy + CH], x0 = ox - MG, y0 = oy - MG; sd = ((i * 7919 + j * 104729) % 2147483646 + 2147483646) % 2147483646 + 1;
-  const W = new Buf({ position: 3, a: 2, w: 4, c: 3, n2: 2 }), R = new Buf({ position: 3, normal: 3, c: 3, e: 1 }), SH = new Buf({ position: 3 }), g = new Buf({ position: 3, c: 3, t: 1, k: 1 }), pr = new Buf({ position: 3, normal: 3, c: 3, e: 1 }), S = [];
+  const W = new Buf({ position: 3, a: 2, w: 4, c: 3, n2: 2 }), R = new Buf({ position: 3, normal: 3, c: 3, e: 1 }), g = new Buf({ position: 3, c: 3, t: 1, k: 1 }), pr = new Buf({ position: 3, normal: 3, c: 3, e: 1 }), S = [];
   const RD = (D.r || []).map((r) => ({ w: r[0] / 10, p: dec(r, 1, ox, oy) })), R2 = RD.concat((D.r2 || []).map((r) => ({ w: r[0] / 10, p: dec(r, 1, ox, oy) }))), MN = G.main.filter((m) => m.b[0] < BX[2] + 40 && m.b[2] > BX[0] - 40 && m.b[1] < BX[3] + 40 && m.b[3] > BX[1] - 40);
   // 道の線の升目（建物の正面を決めるため）
   const RG = new Map(); const put = (a, b, w) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 10); for (let q = 0; q <= n; q++) { const k = Math.floor((a[0] + (b[0] - a[0]) * q / n) / 20) * 4096 + Math.floor((a[1] + (b[1] - a[1]) * q / n) / 20); let l = RG.get(k); if (!l) { RG.set(k, l = []); } if (l[l.length - 1] === undefined || l[l.length - 1][0] !== a || l[l.length - 1][1] !== b) { l.push([a, b, w]); } } };
@@ -51,19 +62,21 @@ function build(i, j, D) {
   (D.b || []).forEach((b, bi) => {
     const h = b[0] / 10, kind = b[1] % 10, roof = Math.floor(b[1] / 10) % 10, shop = b[1] >= 100, p = dec(b, roof ? 7 : 2, ox, oy); const rc = roof ? [b[2] / 10 + ox, b[3] / 10 + oy, b[4], b[5] / 10, b[6] / 10] : null;
     // 高さの升目
-    { const n = p.length, H = Math.round(h * 10); let a = 1e9, e = -1e9; for (const q of p) { a = Math.min(a, q[1]); e = Math.max(e, q[1]); } for (let y = Math.max(0, Math.floor(a - y0)); y < Math.min(HN, e - y0); y++) { const c = y + 0.5 + y0, X = []; for (let q = 0; q < n; q++) { const s = p[q], t = p[(q + 1) % n]; if ((s[1] > c) !== (t[1] > c)) { X.push(s[0] + (c - s[1]) / (t[1] - s[1]) * (t[0] - s[0])); } } X.sort((s, t) => s - t); for (let q = 0; q + 1 < X.length; q += 2) { for (let x = Math.max(0, Math.round(X[q] - x0)); x < Math.min(HN, X[q + 1] - x0); x++) { const k = y * HN + x; if (HT[k] < H) { HT[k] = H; } } } } }
-    if (kind === 4) { station(p, h, R, SH); return; }
-    const col = pick(kind === 0 ? HOUSE : kind === 1 ? MID : kind === 2 ? TALL : BIG), seed = rnd(); let he = h, L, B, rise = 0; if (rc) { L = rc[3]; B = rc[4]; rise = Math.min(2.4, B * 0.27, h * 0.34); he = h - rise; } const hh = rc ? h - rise * 0.5 : h, sx = SX * hh, sy = SY * hh;
+    { const n = p.length, H = Math.round((h - (roof || kind === 4 ? 0 : parap(kind, h))) * 10); let a = 1e9, e = -1e9; for (const q of p) { a = Math.min(a, q[1]); e = Math.max(e, q[1]); } for (let y = Math.max(0, Math.floor(a - y0)); y < Math.min(HN, e - y0); y++) { const c = y + 0.5 + y0, X = []; for (let q = 0; q < n; q++) { const s = p[q], t = p[(q + 1) % n]; if ((s[1] > c) !== (t[1] > c)) { X.push(s[0] + (c - s[1]) / (t[1] - s[1]) * (t[0] - s[0])); } } X.sort((s, t) => s - t); for (let q = 0; q + 1 < X.length; q += 2) { for (let x = Math.max(0, Math.round(X[q] - x0)); x < Math.min(HN, X[q + 1] - x0); x++) { const k = y * HN + x; if (HT[k] < H) { HT[k] = H; } } } } }
+    if (kind === 4) { station(p, h, R); return; }
+    const col = pick(kind === 0 ? HOUSE : kind === 1 ? MID : kind === 2 ? TALL : BIG), seed = rnd(); let he = h, L, B, rise = 0; if (rc) { L = rc[3]; B = rc[4]; rise = Math.min(2.4, B * 0.27, h * 0.34); he = h - rise; }
+    // 集合住宅は、いちばん南を向いた長い壁をベランダ側、反対側を外廊下、残りを妻壁にする
+    const apt = kind === 2 ? seed > 0.22 : kind === 1 && h > 7.5 && seed > 0.40; let bx = 0, by = 0; if (apt) { let bs = 0; for (let m = 0; m < p.length; m++) { const a = p[m], c = p[(m + 1) % p.length], dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy); if (l < 3) { continue; } const s = Math.min(l, 34) * (0.35 + Math.max(-0.25, dx / l)); if (s > bs) { bs = s; bx = dy / l; by = -dx / l; } } }
     for (let m = 0; m < p.length; m++) {
       const a = p[m], c = p[(m + 1) % p.length], dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy); if (l < 0.05) { continue; }
       const nx = dy / l, ny = -dx / l, front = l > 2.2 && facing((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, nx, ny);
-      let k = kind === 0 ? (front ? 1 : 0) : kind === 1 ? (h > 14 && (front || seed > 0.45) ? (seed > 0.3 ? 2 : 3) : front ? 3 : 1) : kind === 2 ? (seed > 0.35 ? 2 : 3) : 4; if (front && (shop || (kind === 1 && h > 15 && seed < 0.5) || kind === 2) && l > 2.6) { k += 10; }
+      const dt = nx * bx + ny * by; let k = kind === 0 ? (front || (ny < -0.6 && l > 5 && seed > 0.35) ? 1 : 0) : apt ? (dt > 0.86 && l > 2.4 ? 2 : dt < -0.86 && l > 4.5 ? 5 : 6) : kind === 1 ? (front || l > 9 ? 3 : 6) : kind === 2 ? 3 : 4; if (front && (shop || (kind === 1 && h > 15 && seed < 0.30) || (kind === 2 && seed < 0.4)) && l > 2.6) { k += 10; } if (rc) { k += 20; }
       const q = [l, he, k, seed], n2 = [nx, -ny], V = (t, u, z) => W.v({ position: [t[0], z, -t[1]], a: [u, z], w: q, c: col, n2 }); W.quad(V(a, 0, 0), V(c, l, 0), V(c, l, he), V(a, 0, he)); S.push(a[0], a[1], c[0], c[1], 0);
-      if (nx * SX + ny * SY > 0) { SH.quad(...[[a[0], a[1]], [c[0], c[1]], [c[0] + sx, c[1] + sy], [a[0] + sx, a[1] + sy]].map((t) => SH.v({ position: [t[0], 0, -t[1]] }))); }
     }
-    const cap = capIdx(p), base = p.map((t) => SH.v({ position: [t[0] + sx, 0, -(t[1] + sy)] })); for (const t of cap) { SH.tri(base[t[0]], base[t[1]], base[t[2]]); }
+    const cap = capIdx(p);
     if (!rc) {
-      const fc = kind === 0 ? pick(rnd() < 0.55 ? KAWARA : FLAT) : pick(FLAT), v = p.map((t) => R.v({ position: [t[0], h, -t[1]], normal: [0, 1, 0], c: fc, e: 0 })); for (const t of cap) { R.tri(v[t[0]], v[t[1]], v[t[2]]); }
+      const pw = parap(kind, h), zr = h - pw; if (pw) { rim(R, p, h, pw, col); }
+      const fc = kind === 0 ? pick(rnd() < 0.55 ? KAWARA : FLAT) : pick(FLAT), v = p.map((t) => R.v({ position: [t[0], zr, -t[1]], normal: [0, 1, 0], c: fc, e: 0 })); for (const t of cap) { R.tri(v[t[0]], v[t[1]], v[t[2]]); }
       if (kind === 1 && h > 13 || kind === 2) { const mx = p.reduce((s, t) => s + t[0], 0) / p.length, my = p.reduce((s, t) => s + t[1], 0) / p.length; boxAt(R, mx, my, h, Math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0]), 3.4, 2.6, 2.5, col, 0.0002); }
     } else { gable(R, rc, he, h, L, B, roof, col, pick(KAWARA)); }
     if (LMB.has(bi)) { ED.push([LMB.get(bi), h + 0.5, p]); }
@@ -98,16 +111,15 @@ function build(i, j, D) {
   // 木と電柱（行列にして渡す）。電線
   const mat = (L, f) => { const m = new Float32Array(L.length * 16); L.forEach((q, n) => { const [x, y, rot, s, t] = f(q), c = Math.cos(rot), d = Math.sin(rot); m.set([c * s, 0, -d * s, 0, 0, t, 0, 0, d * s, 0, c * s, 0, x, 0, -y, 1], n * 16); }); return m; };
   const TR = D.t || [], PO = D.e || [], tm = mat(TR, (q) => [q[0] / 10 + ox, q[1] / 10 + oy, q[0], q[2] / 10 * 0.95, q[2] / 10]), pm = mat(PO, (q) => [q[0] / 10 + ox, q[1] / 10 + oy, q[2] * Math.PI / 180, 1, 1]), LP = [];
-  for (const q of TR) { const h = q[2] / 10, x = q[0] / 10 + ox + SX * h * 0.6, y = q[1] / 10 + oy + SY * h * 0.6, o = SH.v({ position: [x, 0, -y] }); let l = -1; for (let e = 0; e <= 8; e++) { const a = e / 8 * TAU, v = SH.v({ position: [x + Math.cos(a) * h * 0.32, 0, -(y + Math.sin(a) * h * 0.36)] }); if (l >= 0) { SH.tri(o, l, v); } l = v; } }
   for (const q of PO) { if (q[3] < 0) { continue; } const p = PO[q[3]]; for (const [o, z] of [[-0.75, 8.8], [0, 8.8], [0.75, 8.8], [0.5, 7.95], [0, 6.2]]) { const A = (t) => { const a = t[2] * Math.PI / 180; return [t[0] / 10 + ox - Math.sin(a) * o, t[1] / 10 + oy + Math.cos(a) * o]; }, a = A(p), b = A(q); let l = null; for (let e = 0; e <= 5; e++) { const t = e / 5, s = [a[0] + (b[0] - a[0]) * t, z - (z < 7 ? 0.55 : 0.4) * 4 * t * (1 - t), -(a[1] + (b[1] - a[1]) * t)]; if (l) { LP.push(...l, ...s); } l = s; } } }
   const tc = new Uint8Array(TR.length); TR.forEach((q, n) => { tc[n] = (Math.abs(q[0]) + Math.abs(q[1])) % 5; });
   const sg = new Float32Array(S), [gs, gi] = grid(sg, sg.length / 5, x0, y0, GN);
-  return { i, j, W: W.out(), R: R.out(), SH: SH.out(), g: g.out(), pr: pr.n ? pr.out() : null, seg: sg, gs, gi, HT, AG, an: D.an || [], tm, tc, pm, lp: new Float32Array(LP), rd: RD, ed: ED, nb: (D.b || []).length };
+  return { i, j, W: W.out(), R: R.out(), g: g.out(), pr: pr.n ? pr.out() : null, seg: sg, gs, gi, HT, AG, an: D.an || [], tm, tc, pm, lp: new Float32Array(LP), rd: RD, ed: ED, nb: (D.b || []).length };
 }
 function median(r, q, w) {
   const C = hex('#c8c6be'), E = hex('#5f7a4e'); let pv = null; q.forEach((a) => { const nx = -a[3], ny = a[2], f = (o, z, n, c) => r.v({ position: [a[0] + nx * o, z, -(a[1] + ny * o)], normal: n, c, e: 0 }); const cur = [f(-w, 0, [-nx, 0, ny], C), f(-w, 0.22, [-nx, 0, ny], C), f(-w, 0.22, [0, 1, 0], C), f(w, 0.22, [0, 1, 0], C), f(w, 0.22, [nx, 0, -ny], C), f(w, 0, [nx, 0, -ny], C)]; if (w > 1) { cur.push(f(-w * 0.72, 0.62, [0, 1, 0], E), f(w * 0.72, 0.62, [0, 1, 0], E), f(-w * 0.72, 0.2, [-nx, 0.3, ny], E), f(-w * 0.72, 0.62, [-nx, 0.3, ny], E), f(w * 0.72, 0.2, [nx, 0.3, -ny], E), f(w * 0.72, 0.62, [nx, 0.3, -ny], E)); } if (pv) { for (let k = 0; k < cur.length; k += 2) { r.quad(pv[k], pv[k + 1], cur[k + 1], cur[k]); } } pv = cur; });
 }
 self.onmessage = (e) => {
   const m = e.data; if (m.init) { G = m.init; G.main.forEach((q) => { q.b = bbox(q.p); q.L = lineLen(q.p); q.un = q.un || []; }); return; }
-  const go = (n) => fetch(m.url).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then((d) => { const o = build(m.i, m.j, d), T = [o.seg.buffer, o.gs.buffer, o.gi.buffer, o.HT.buffer, o.AG.buffer, o.tm.buffer, o.tc.buffer, o.pm.buffer, o.lp.buffer]; for (const k of ['W', 'R', 'SH', 'g', 'pr']) { if (o[k]) { T.push(o[k].ix.buffer); for (const a in o[k].at) { T.push(o[k].at[a][0].buffer); } } } self.postMessage(o, T); }).catch((x) => { if (n < 3) { setTimeout(() => go(n + 1), 700 * n); } else { self.postMessage({ i: m.i, j: m.j, err: String(x) }); } }); go(1);
+  const go = (n) => fetch(m.url).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then((d) => { const o = build(m.i, m.j, d), T = [o.seg.buffer, o.gs.buffer, o.gi.buffer, o.HT.buffer, o.AG.buffer, o.tm.buffer, o.tc.buffer, o.pm.buffer, o.lp.buffer]; for (const k of ['W', 'R', 'g', 'pr']) { if (o[k]) { T.push(o[k].ix.buffer); for (const a in o[k].at) { T.push(o[k].at[a][0].buffer); } } } self.postMessage(o, T); }).catch((x) => { if (n < 3) { setTimeout(() => go(n + 1), 700 * n); } else { self.postMessage({ i: m.i, j: m.j, err: String(x) }); } }); go(1);
 };

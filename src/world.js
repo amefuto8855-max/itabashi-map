@@ -1,7 +1,8 @@
 // 街の出し入れ：自機のまわりの500m四方を読み込み、離れた所は片づける。高さと壁の問い合わせもここで受ける
 import { BufferGeometry, BufferAttribute, InstancedBufferAttribute, InstancedMesh, Mesh, LineSegments, Color, Sphere, Vector3 } from 'three';
 import { CH, MG, CELL, GN, HN, clamp, dec, hex } from './geo.js';
-import { wallMat, groundMat, roofMat, shadowMat, litMat, lineMat } from './mat.js';
+import { groundMat, roofMat, litMat, lineMat } from './mat.js';
+import { wallMat } from './wall.js';
 import WK from './worker.txt';
 
 const NIL = new Float32Array(0); function up() { this.array = NIL; } // 画面側（GPU）へ送り終えたら、手元の写しを捨てて、メモリを空ける
@@ -32,16 +33,16 @@ export function world(scene, url, base, main, rail, br, T3, onChunk) {
     const o = c.o, p = c.p = (c.p || 0) + 1;
     if (p === 1) { Object.assign(c, { seg: o.seg, gs: o.gs, gi: o.gi, HT: o.HT, AG: o.AG, an: o.an, rd: o.rd, seen: new Int32Array(o.seg.length / 5), nb: o.nb, ed: o.ed }); if (o.g.n) { add(c, new Mesh(toGeo(o.g), groundMat), -9.6); } return true; }
     if (p === 2) { if (o.W.n) { add(c, new Mesh(toGeo(o.W), wallMat), 0); } return true; }
-    if (p === 3) { if (o.R.n) { add(c, new Mesh(toGeo(o.R), roofMat), 0); } return true; }
-    if (p === 4) { if (o.SH.n) { c.sh = add(c, new Mesh(toGeo(o.SH), shadowMat), -9); } if (o.pr) { add(c, new Mesh(toGeo(o.pr), lm), 0, 700); } return true; }
+    if (p === 3) { if (o.R.n) { add(c, new Mesh(toGeo(o.R), roofMat), 0).layers.enable(1); } return true; }
+    if (p === 4) { if (o.pr) { add(c, new Mesh(toGeo(o.pr), lm), 0, 700); } return true; }
     if (p === 5) {
-      if (o.tm.length) { const n = o.tm.length / 16, m = new InstancedMesh(T3.tree, lm, n); m.instanceMatrix = new InstancedBufferAttribute(o.tm, 16); for (let i = 0; i < n; i++) { m.setColorAt(i, TC[o.tc[i]]); } m.boundingSphere = sph(c); add(c, m, 0, 620); }
-      if (o.pm.length) { const m = new InstancedMesh(T3.pole, lm, o.pm.length / 16); m.instanceMatrix = new InstancedBufferAttribute(o.pm, 16); m.boundingSphere = sph(c); add(c, m, 0, 260); }
+      if (o.tm.length) { const n = o.tm.length / 16, m = new InstancedMesh(T3.tree, lm, n); m.instanceMatrix = new InstancedBufferAttribute(o.tm, 16); for (let i = 0; i < n; i++) { m.setColorAt(i, TC[o.tc[i]]); } m.boundingSphere = sph(c); add(c, m, 0, 620).layers.enable(1); }
+      if (o.pm.length) { const m = new InstancedMesh(T3.pole, lm, o.pm.length / 16); m.instanceMatrix = new InstancedBufferAttribute(o.pm, 16); m.boundingSphere = sph(c); add(c, m, 0, 260).layers.enable(1); }
       if (o.lp.length) { const g = new BufferGeometry(); g.setAttribute('position', att(o.lp, 3)); add(c, new LineSegments(g, lineMat), 5, 160); } return true;
     }
     return false;
   }
-  function show(x, y, h, shd) { for (const c of CK.values()) { const d = Math.hypot(far(c, x, y), h); for (const m of c.m) { m.visible = m === c.sh ? shd : !m.near || d < m.near; } } }
+  function show(x, y, h) { for (const c of CK.values()) { const d = Math.hypot(far(c, x, y), h); for (const m of c.m) { m.visible = !m.near || d < m.near; } } }
   // ---------- 高さと壁 ----------
   const nb = []; // 点のまわりの街（はみ出した建物も見るため、となりも）
   function at4(x, y, r) { nb.length = 0; const i0 = Math.floor((x - MG + r) / CH), i1 = Math.floor((x + MG - r) / CH), j0 = Math.floor((y - MG + r) / CH), j1 = Math.floor((y + MG - r) / CH); for (let i = i0; i <= i1; i++) { for (let j = j0; j <= j1; j++) { const c = CK.get(key(i, j)); if (c && c.HT) { nb.push(c); } } } return nb; }

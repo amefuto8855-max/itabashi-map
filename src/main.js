@@ -4,6 +4,9 @@ import { U, litMat, skyMat, baseMat } from './mat.js';
 import { paint, merge, tree, pole } from './parts.js';
 import { layer, tx, ty, lat, lng, toXY } from './photo.js';
 import { world } from './world.js';
+import { wallMat } from './wall.js';
+import { shade } from './shade.js';
+import { signs } from './signs.js';
 import { bridge, decks, overBridge, walls, track, trains, crossings } from './special.js';
 import { mapper, streets } from './lines.js';
 
@@ -38,7 +41,8 @@ const segs0 = DK.segs.slice(), brS = overBridge(scene, BR, DK, segs0), WS = wall
 { let x = 0, y = 0; base.wp = []; for (let i = 0; i < base.ward.length; i += 2) { x += base.ward[i]; y += base.ward[i + 1]; base.wp.push([x, y]); } }
 const roadH = (x, y) => (BR.in(x, y) ? BR.z(BR.uv(x, y)[0]) : 0), ST = streets(scene, main, RL, DK.MT, base.ug.map((u) => ({ n: u[0], c: u[1], off: u[2], p: dec(u, 3) })), base.se.map((q) => dec(q, 0)), roadH, DK.over); let lnOn = true; // 線路と大通りの色
 const LMK = base.lm, ED = new Map(); // 目印の建物のふち取り
-const WD = world(scene, (k) => url('w/' + k + '.json'), base, main.map((m) => ({ p: m.p, f: m.f, h: m.h, n: m.lanes, md: m.md, un: m.un })), [RL], { m: YM, s: BR.s, R: BR.R }, { tree: tree(), pole: pole() }, (c, on) => {
+if (TOUCH) { wallMat.defines.LITE = 1; } const SHD = shade(R, scene, TOUCH); // 影の絵
+const WD = world(scene, (k) => url('w/' + k + '.json'), base, main.map((m) => ({ p: m.p, f: m.f, h: m.h, n: m.lanes, md: m.md, un: m.un })), [RL], { m: YM, s: BR.s, R: BR.R }, { tree: tree(), pole: pole() }, (c, on) => { SHD.dirt();
   if (!on) { for (const m of ED.get(c.k) || []) { scene.remove(m); m.geometry.dispose(); } ED.delete(c.k); return; } const L = [];
   for (const [, h, p] of c.ed || []) { const V = [], n = p.length; let A = 0; for (let i = 0; i < n; i++) { const q = p[(i + 1) % n]; A += p[i][0] * q[1] - q[0] * p[i][1]; } const g = A > 0 ? 1 : -1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * g * 1.5, ny = (b[0] - a[0]) / l * g * 1.5, ux = (b[0] - a[0]) / l * 0.3, uy = (b[1] - a[1]) / l * 0.3, q = [[a[0] - ux, a[1] - uy], [b[0] + ux, b[1] + uy], [b[0] + ux + nx, b[1] + uy + ny], [a[0] - ux + nx, a[1] - uy + ny]].map((t) => [t[0], h, -t[1]]); V.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]); } const G = new BufferGeometry(); G.setAttribute('position', new BufferAttribute(new Float32Array(V), 3)); const m = new Mesh(G, EDM); m.matrixAutoUpdate = false; m.renderOrder = 2; scene.add(m); L.push(m); } if (L.length) { ED.set(c.k, L); }
 });
@@ -331,7 +335,10 @@ const ITM = new Map(); let ITS = [], itL = null, itT = 0, foc = H.id || ''; // f
  const FAR = /手続き|図書館|史跡|寺|神社|集会|児童館|商店街|銭湯|動物|ひろば|公園|学校|病院|名所|文化/, INL = new Set(LS.map((l) => l.id).filter(Boolean));
 function items() { if (!H.items) { return; } const L = H.items(); if (!L || L === itL) { return; } itL = L; ITS = []; for (const p of L) { let q = ITM.get(p.i); if (!q) { const [x, y] = toXY(p.la, p.lo); q = Object.assign({ x, y, far: FAR.test(p.k) ? 125 : 52, w: Math.min(190, p.n.length * 12.5 + 38), h: 4 }, p); ITM.set(p.i, q); } if (p.i === foc) { q.far = 400; } if (!INL.has(p.i)) { ITS.push(q); } } }
 // 道に面した壁の位置（車で走っているときに、名札を店の正面に出すため）
-function face(p) { if (p.fx !== undefined) { return; } const c = WD.at4(p.x, p.y, 60)[0]; if (!c) { return; } let b = null; const T = (l) => { for (let i = 1; i < l.length; i++) { const a = l[i - 1], dx = l[i][0] - a[0], dy = l[i][1] - a[1], t = clamp(((p.x - a[0]) * dx + (p.y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = a[0] + dx * t, y = a[1] + dy * t, d = Math.hypot(x - p.x, y - p.y); if (!b || d < b[0]) { b = [d, x, y]; } } }; for (const r of c.rd) { T(r.p); } for (const m of main) { if (inBox(m.bb, p.x, p.y, 40)) { T(m.p); } } if (!b || b[0] > 60) { p.fx = p.x; p.fy = p.y; return; } const k = Math.max(0, ray(b[1], b[2], p.x, p.y) - 0.7 / Math.max(b[0], 0.7)); p.fx = b[1] + (p.x - b[1]) * k; p.fy = b[2] + (p.y - b[2]) * k; }
+// いちばん近い道の点。[距離, x, y]
+function road1(p) { const c = WD.at4(p.x, p.y, 60)[0]; if (!c) { return undefined; } let b = null; const T = (l) => { for (let i = 1; i < l.length; i++) { const a = l[i - 1], dx = l[i][0] - a[0], dy = l[i][1] - a[1], t = clamp(((p.x - a[0]) * dx + (p.y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1), x = a[0] + dx * t, y = a[1] + dy * t, d = Math.hypot(x - p.x, y - p.y); if (!b || d < b[0]) { b = [d, x, y]; } } }; for (const r of c.rd) { T(r.p); } for (const m of main) { if (inBox(m.bb, p.x, p.y, 40)) { T(m.p); } } return b; }
+function face(p) { if (p.fx !== undefined) { return; } const b = road1(p); if (b === undefined) { return; } if (!b || b[0] > 60) { p.fx = p.x; p.fy = p.y; return; } const k = Math.max(0, ray(b[1], b[2], p.x, p.y) - 0.7 / Math.max(b[0], 0.7)); p.fx = b[1] + (p.x - b[1]) * k; p.fy = b[2] + (p.y - b[2]) * k; }
+const SG = signs(scene, TOUCH, WD, (x, y) => road1({ x, y })); let sgT = 0; // 店の看板
 const LB = $('#lb'), pool = [], MAXL = TOUCH ? 7 : 12; let shown = []; const pv = new Vector3();
 for (let i = 0; i < MAXL; i++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lb'; b.innerHTML = '<span class="lb-i"></span><b></b>'; b.addEventListener('click', () => { if (b._p) { card(b._p); } }); LB.appendChild(b); pool.push(b); }
 function proj(p) { pv.set(p.x, p.h, -p.y).project(cam); return pv.z > 1 || pv.z < -1 ? null : [(pv.x + 1) / 2 * innerWidth, (1 - pv.y) / 2 * innerHeight]; }
@@ -393,7 +400,7 @@ addEventListener('keyup', (e) => { if (K[e.code]) { key[K[e.code]] = 0; } }); ad
   document.addEventListener('touchend', (e) => { const b = e.target.closest('button,a,#mm'); if (b && b._t && !b.closest('.scr')) { b._t = 0; b.click(); } });
 })();
 const VN = ['後ろから', '操縦席', '上から']; function setView(v) { view = v; first = true; $('#vw b').textContent = VN[v]; side(); }
-let nightOn = false, nG = 0; const DAY = new Color('#dfe8ec'), NGT = new Color('#1b2433');
+let nightOn = false, nG = 0; const DAY = new Color('#cdd9e2'), NGT = new Color('#1b2433');
 function night(b) { nightOn = b; nG = b ? 1 : 0; $('#nt b').textContent = b ? '夜' : '昼'; $('#nt').classList.toggle('n', b); document.documentElement.classList.toggle('night', b); }
 function lines(b) { lnOn = b; $('#ln').checked = b; tip(b ? '線路と大通りに色を付けました' : '線路と大通りの色を消しました'); }
 function back() { if (car.mode) { toHeli(); tip('離陸します'); } else if (car.auto !== 1) { car.auto = 1; ld = null; } }
@@ -446,12 +453,13 @@ function draw(dt) {
   car.rot += ((fly || car.auto === 2 || car.vh > 0 ? 1 : 0.6) - car.rot) * Math.min(1, dt * 0.9); ROT.rotation.y += dt * 27 * car.rot; TR.rotation.z += dt * 40 * car.rot; RD1.opacity = 0.17 * car.rot;
   { const g = car.g, q = 1.5 + Math.min(3, (h - g) * 0.025); blob.position.set(car.x, car.mode ? h + 0.05 : g + 0.3, -car.y); blob.rotation.set(0, car.mode ? car.a : 0, 0); if (car.mode) { blob.scale.set(2.05, 1, 0.98); } else { blob.scale.set(q, 1, q); } blob.material.opacity = (0.40 - Math.min(0.2, (h - g) * 0.0016)) * (1 - U.uN.value * 0.6); }
   camera(dt); sky.position.copy(cam.position); gnd.position.set(Math.round(cam.position.x / 50) * 50, 0, Math.round(cam.position.z / 50) * 50); U.uCar.value.set(car.x, h, -car.y); U.uDir.value.set(Math.cos(car.a), -Math.sin(car.a)); U.uTime.value = T; { const d = 7 + h * 0.6; U.uSpot.value.set(car.x + Math.cos(car.a) * d, -(car.y + Math.sin(car.a) * d), 8 + h * 0.24, car.mode ? -1 : clamp(1.25 - h / 260, 0.3, 1)); U.uBrake.value = car.mode && (key.dn || inp.f < -0.2) ? 1 : 0; }
-  const n = U.uN.value + (nG - U.uN.value) * Math.min(1, dt * 2.5); U.uN.value = Math.abs(n - nG) < 0.004 ? nG : n; U.uFog.value.copy(DAY).lerp(NGT, U.uN.value); { const v = (U.uPho.value < 0.5 || lo > 0.4) && U.uN.value < 0.98; if ((shw++ & 7) === 0) { WD.show(cam.position.x, -cam.position.z, cam.position.y, v); DK.shadow(v); brS.visible = v; ST.show(cam.position.x, -cam.position.z); } }
+  const n = U.uN.value + (nG - U.uN.value) * Math.min(1, dt * 2.5); U.uN.value = Math.abs(n - nG) < 0.004 ? nG : n; U.uFog.value.copy(DAY).lerp(NGT, U.uN.value); { const v = (U.uPho.value < 0.5 || lo > 0.4) && U.uN.value < 0.98; if ((shw++ & 7) === 0) { WD.show(cam.position.x, -cam.position.z, cam.position.y); DK.shadow(v); brS.visible = v; ST.show(cam.position.x, -cam.position.z); } }
+  { const a = up ? 0 : Math.min(180, 40 + h * 0.6); SHD.run(car.x + Math.cos(camA) * a, -(car.y + Math.sin(camA) * a), performance.now()); }
   R.render(scene, cam);
 }
 function hud(now, dt) {
   $('#kmh').textContent = Math.round(Math.hypot(car.v, car.mode ? 0 : car.s) * 3.6); $('#alt').textContent = Math.round(car.h); if (now - lbT > 170) { lbT = now; pickLabels(); } moveLabels(); if (now - wT > 260) { wT = now; address(); }
-  if (now > itT) { itT = now + 2500; items(); } if (now > mT) { mT = now + (TOUCH ? 48 : 24); minimap(); } if (now > edgeT && car.edge) { edgeT = now + 6000; tip('3Dで見られるのは、板橋区の中です', 2600); } car.edge = false; if (!car.mode && now > wallT && car.wall && now - car.wall < 200 && (inp.f || key.up)) { wallT = now + 7000; tip(TOUCH ? '建物に当たっています。「上昇」で越えられます' : '建物に当たっています。Wキーで上昇すると越えられます', 3000); }
+  if (now > itT) { itT = now + 2500; items(); } if (now > sgT) { sgT = now + 400; SG.run([...ITM.values()], car.x + Math.cos(car.a) * Math.min(60, car.h), car.y + Math.sin(car.a) * Math.min(60, car.h), car.h < 130 ? 210 : 0); } if (now > mT) { mT = now + (TOUCH ? 48 : 24); minimap(); } if (now > edgeT && car.edge) { edgeT = now + 6000; tip('3Dで見られるのは、板橋区の中です', 2600); } car.edge = false; if (!car.mode && now > wallT && car.wall && now - car.wall < 200 && (inp.f || key.up)) { wallT = now + 7000; tip(TOUCH ? '建物に当たっています。「上昇」で越えられます' : '建物に当たっています。Wキーで上昇すると越えられます', 3000); }
 }
 function loop(now) {
   if (dead) { return; } requestAnimationFrame(loop); const ms = Math.max(0, now - last); last = now; const dt = Math.min(0.05, ms / 1000); T += dt;
@@ -472,5 +480,5 @@ function ready() { // 飛び先のまわりが組み上がったら、飛び始�
 window.__quit = () => { dead = true; try { WD.end(); R.dispose(); R.forceContextLoss(); } catch (e) { /* 閉じる途中 */ } };
 $('#gl').addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!dead) { fail('3Dの表示が止まりました。地図に戻って、開き直してください。'); } });
 side(); { const a = H.at, p = a ? toXY(a[0], a[1]) : null; if (p && !fence(p[0], p[1])) { const e = foc || H.z === undefined || H.z >= 15 ? null : LS.filter((l) => l.k === 'eki').sort((a1, b1) => Math.hypot(a1.x - p[0], a1.y - p[1]) - Math.hypot(b1.x - p[0], b1.y - p[1]))[0]; /* 広い地図から開いたときは、真ん中にいちばん近い駅から */ if (e) { facing(e.x, e.y, e.h); } else if (foc) { facing(p[0], p[1], 0); } else { jump(p[0], p[1], NORTH, 90); } } else { foc = ''; facing(SPOT[0].x, SPOT[0].y, SPOT[0].h); } } requestAnimationFrame(loop);
-window.__d = { scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS };
+window.__d = { SG, scene, car, inp, key, put, snap, setView, night, close, card, segs0, CROSS, TA, TB, U, cam, R, sim, draw, hud, stream, jump, step, back, shown: () => shown, ray, near2, BR, DK, WD, top, SPOT, P1, P2, toCar, toHeli, surf, inB, cross, spine, ST, RN, lines, gz: (v) => (v ? (gz = v) : gz), setPhoto, zoom, LS, FE, gOk: () => gOk, zset: (v) => { zt = zk = v; }, pm: () => pm, fps: () => fps, pr: () => PR, go: () => go, base, main, fence, open0, MT, TJ, minimap, items: () => ITS };
 }

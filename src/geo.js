@@ -1,6 +1,6 @@
 // 形の計算（three.js を使わない部分）。画面側と、裏で街を組み立てる側の両方で使う
 export const TAU = Math.PI * 2, CH = 500, MG = 60, CELL = 12, GN = Math.ceil((CH + MG * 2) / CELL), HN = CH + MG * 2;
-export const SUN = (() => { const l = Math.hypot(-0.5, 0.74, 0.58); return { x: -0.5 / l, y: 0.74 / l, z: 0.58 / l }; })(), SX = -SUN.x / SUN.y, SY = SUN.z / SUN.y;
+export const SUN = (() => { const l = Math.hypot(-0.08, 1, 0.98); return { x: -0.08 / l, y: 1 / l, z: 0.98 / l }; })(), SX = -SUN.x / SUN.y, SY = SUN.z / SUN.y;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const dec = (a, i, ox = 0, oy = 0) => { const o = []; let x = 0, y = 0; for (; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x / 10 + ox, y / 10 + oy]); } return o; };
 export const hex = (h) => { const v = parseInt(h.slice(1), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; };
