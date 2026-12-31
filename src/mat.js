@@ -34,10 +34,10 @@ float beam(vec3 w){ if(uSpot.w<0.) return beamC(w); float l=length(w.xz-uSpot.xy
 vec3 light(vec3 c, vec3 w){ vec3 n=c*vec3(.17,.20,.30); return mix(c,n,uN)+c*vec3(1.,.93,.78)*beam(w)*.95; }
 void cut(vec3 w){ if(uCut<.5) return; vec3 a=uCar+vec3(0.,1.,0.)-cameraPosition; float L=length(a); a/=L; vec3 v=w-cameraPosition; float t=dot(v,a); if(t>L-1.5) return; float d=length(v-a*t); float k=1.-smoothstep(4.,9.,d); if(k>.98||k>h21(floor(gl_FragCoord.xy))*.999+.001) discard; }
 // 仕上げ：遠くほど空の色へ。全体の明暗を少しだけ強める
-vec3 fog(vec3 c, vec3 w){ float d=distance(w,cameraPosition); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.10); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.16); float f=max(smoothstep(uFogR.x,uFogR.y,d),.16*(1.-exp(-d/700.))); return mix(c,uFog,f); }
+vec3 fog(vec3 c, vec3 w){ float d=distance(w,cameraPosition); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.14); c=clamp(c*1.03,0.,1.); c=mix(c,c*c*(3.-2.*c),.16); float f=max(smoothstep(uFogR.x,uFogR.y,d),.16*(1.-exp(-d/700.))); return mix(c,uFog,f); }
 // 影の絵を読む。b = 自分の面を影と数えないための余裕。1 = 日なた、0 = 日かげ
 vec2 sUV(vec2 q, vec4 c){ vec2 r=q-c.xy; return vec2(dot(r,vec2(-uSe.y,uSe.x)),dot(r,uSe.xy))*c.z+.5; }
-float sunAt(vec3 P, float b){
+float sunAt(vec3 P, float b){ P.xz+=uSe.xy*.42; b+=.42*uSe.z; // 太陽の側へ少しずらして読む（日の当たる壁のきわに、自分の形のぎざぎざが出ないように）
   vec2 u=sUV(P.xz,uSc), m=min(u,1.-u); float k=uSc.w*smoothstep(.0,.05,m.x)*smoothstep(.0,.05,u.y)*smoothstep(.10,.18,1.-u.y), a=1., f=1.;
   if(k<.99&&uSd.w>.5){ vec2 v=sUV(P.xz,uSd), e=min(v,1.-v); f=mix(1.,1.-smoothstep(-.4,1.4,texture2D(uS1,v).r-P.y-b-.5),step(0.,min(e.x,e.y))); }
   if(k>.01){ float z=P.y+b, o=uSe.w, x=u.x/o-.5, i=floor(x), c=x-i; // 太陽と平行に近い壁のきわや電柱の影が、ぎざぎざ・しま模様にならないように、横に並んだ列をなめらかに混ぜる
