@@ -185,9 +185,10 @@ export const roofMat = (d) => new ShaderMaterial({ uniforms: U, side: DoubleSide
     float a1=1.-smoothstep(.10,.34,px), a2=1.-smoothstep(.03,.10,px);
     // 屋根材：瓦・スレートの段と継ぎ目。平らな屋根は防水の継ぎ目
     float det=1.; if(!fl&&up){ float f1=fract(r/.27), rw=floor(r/.27); det=1.-.12*smoothstep(.72,.98,f1)*a1+.04*(1.-f1)*a1; det*=1.-.05*smoothstep(.40,.49,abs(fract(t/.30+.5*mod(rw,2.))-.5))*a2; det*=1.+(h21(vec2(floor(t/.30+.5*mod(rw,2.)),rw))-.5)*.10*a2; }
-    else if(fl){ det=1.-.07*a1*max(smoothstep(.485,.5,abs(fract(t/2.4)-.5)),smoothstep(.485,.5,abs(fract(r/2.4)-.5))); }
+    else if(fl){ det=1.-.16*a1*max(smoothstep(.480,.496,abs(fract(t/1.8)-.5)),smoothstep(.484,.497,abs(fract(r/3.6)-.5))); }
     bool rm=vE>.002&&vE<.0035; float s=sunAt(vP+N*.12,rm?.70:fl?.10:.75); if(rm) n.a=0.; else if(vE>.0035&&vE<.005) s=0.;
     vec3 g=vC*(.93+.10*vn(q*1.3)+.08*(vn(q*7.)-.5)*a2)*det*E(max(dot(N,uSun),0.)*s*day,.80+.20*N.y);
+    if(n.a>.01){ float k=smoothstep(85.,26.,d)*(fl?.78:.45); vec3 b=gr(phL(q,fl?2.6:1.6)); n.rgb=mix(n.rgb,b,k); if(fl){ float st=vn(q*.33+7.)*.6+vn(q*1.1+3.)*.4; n.rgb*=1.-.16*k*smoothstep(.50,.80,st)+.06*k*smoothstep(.45,.2,st); } } // 近い屋上：ぼけた写真のにじみを弱め、防水シートの汚れの模様を足す
     vec3 ph=fine(n.rgb,q,px)*mix(1.,det,.75); ph=sh2(ph,mix(1.,s,day*.92));
     vec3 c=light(up?mix(g,ph,n.a):g,vP); float e=vE>.01?min(vE,1.)*uN:0.; gl_FragColor=vec4(fog(mix(c,vC*1.12,e),vP),1.); }`
 });

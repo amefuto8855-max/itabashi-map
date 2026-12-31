@@ -4478,9 +4478,10 @@ vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothst
     float a1=1.-smoothstep(.10,.34,px), a2=1.-smoothstep(.03,.10,px);
     // \u5C4B\u6839\u6750\uFF1A\u74E6\u30FB\u30B9\u30EC\u30FC\u30C8\u306E\u6BB5\u3068\u7D99\u304E\u76EE\u3002\u5E73\u3089\u306A\u5C4B\u6839\u306F\u9632\u6C34\u306E\u7D99\u304E\u76EE
     float det=1.; if(!fl&&up){ float f1=fract(r/.27), rw=floor(r/.27); det=1.-.12*smoothstep(.72,.98,f1)*a1+.04*(1.-f1)*a1; det*=1.-.05*smoothstep(.40,.49,abs(fract(t/.30+.5*mod(rw,2.))-.5))*a2; det*=1.+(h21(vec2(floor(t/.30+.5*mod(rw,2.)),rw))-.5)*.10*a2; }
-    else if(fl){ det=1.-.07*a1*max(smoothstep(.485,.5,abs(fract(t/2.4)-.5)),smoothstep(.485,.5,abs(fract(r/2.4)-.5))); }
+    else if(fl){ det=1.-.16*a1*max(smoothstep(.480,.496,abs(fract(t/1.8)-.5)),smoothstep(.484,.497,abs(fract(r/3.6)-.5))); }
     bool rm=vE>.002&&vE<.0035; float s=sunAt(vP+N*.12,rm?.70:fl?.10:.75); if(rm) n.a=0.; else if(vE>.0035&&vE<.005) s=0.;
     vec3 g=vC*(.93+.10*vn(q*1.3)+.08*(vn(q*7.)-.5)*a2)*det*E(max(dot(N,uSun),0.)*s*day,.80+.20*N.y);
+    if(n.a>.01){ float k=smoothstep(85.,26.,d)*(fl?.78:.45); vec3 b=gr(phL(q,fl?2.6:1.6)); n.rgb=mix(n.rgb,b,k); if(fl){ float st=vn(q*.33+7.)*.6+vn(q*1.1+3.)*.4; n.rgb*=1.-.16*k*smoothstep(.50,.80,st)+.06*k*smoothstep(.45,.2,st); } } // \u8FD1\u3044\u5C4B\u4E0A\uFF1A\u307C\u3051\u305F\u5199\u771F\u306E\u306B\u3058\u307F\u3092\u5F31\u3081\u3001\u9632\u6C34\u30B7\u30FC\u30C8\u306E\u6C5A\u308C\u306E\u6A21\u69D8\u3092\u8DB3\u3059
     vec3 ph=fine(n.rgb,q,px)*mix(1.,det,.75); ph=sh2(ph,mix(1.,s,day*.92));
     vec3 c=light(up?mix(g,ph,n.a):g,vP); float e=vE>.01?min(vE,1.)*uN:0.; gl_FragColor=vec4(fog(mix(c,vC*1.12,e),vP),1.); }`}),du=new Hn({uniforms:oe,side:Xe,vertexShader:`attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; varying vec3 vN;
   void main(){ vC=c; vE=e; vN=normal; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,fragmentShader:Wn+gc+`varying vec3 vC; varying float vE; varying vec3 vP; varying vec3 vN;
