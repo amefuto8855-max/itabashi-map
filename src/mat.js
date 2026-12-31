@@ -46,7 +46,7 @@ vec3 EW(float s, float a){ return sqrt(vec3(.93,.895,.84)*s+vec3(.445,.448,.450)
 `;
 // 航空写真。近く（細かい）と遠く（粗い）の2枚。a = 貼れる度合い
 export const PHO = `uniform sampler2D uPh; uniform sampler2D uPf; uniform vec4 uPm; uniform vec4 uPn; uniform vec4 uPc; uniform float uPho; uniform float uLow;
-vec3 gr(vec3 c){ c=max((c-vec3(.045,.055,.070))*1.075,0.); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l)*vec3(.985,1.,1.025),c,mix(.40,1.05,smoothstep(.12,.45,l))); } // うすい白さ（もや）を引き、日かげの青みを弱める
+vec3 gr(vec3 c){ c=max((c-vec3(.045,.055,.070))*1.075,0.); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l)*vec3(.99,1.,1.015),c,mix(.28,1.05,smoothstep(.20,.52,l))); } // うすい白さ（もや）を引き、日かげの青みを弱める
 vec4 phN(vec2 q){ vec4 t=texture2D(uPh,vec2(q.x*uPm.x+uPm.y,q.y*uPm.z+uPm.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.z*.84,uPc.z*.97,distance(q,uPc.xy)))); }
 vec4 phF(vec2 q){ vec4 t=texture2D(uPf,vec2(q.x*uPn.x+uPn.y,q.y*uPn.z+uPn.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.w*.86,uPc.w*.98,distance(q,uPc.xy)))); }
 // 近くの写真。色は少しならした絵から、明るさはもとの絵から取る（圧縮による色のにじみを消す）。輪郭は軽く立てる。1点は約0.48m
@@ -57,7 +57,7 @@ vec4 phS(vec2 q, float d, float px){ vec4 c=phN(q); if(c.a>.01){ vec3 b=phL(q,lo
 vec4 phB(vec2 q, float d, float px){ vec4 s=phS(q,d,px); float k=smoothstep(34.,10.,d); if(k>.01&&s.a>.01){ vec3 b=gr(phL(q,2.7)); float l=dot(b,vec3(.3,.59,.11)); s.rgb=mix(s.rgb,mix(vec3(l),b,.75),k); } return s; }
 vec4 phG(vec2 q){ vec4 c=phF(q); c.rgb=gr(c.rgb); return c; }
 // 計算した影を写真に重ねる。写真にもう写っている影は、二重に暗くしない
-vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01))*vec3(.96,1.,1.06),vec3(1.),s); }
+vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01)),vec3(1.),s); }
 // 写真の1点より細かい模様。色から、舗装・緑・そのほかを見分ける。px = 画面の1点が何mか
 vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothstep(.015,.06,c.g-max(c.r,c.b)), n1=vn(q*2.1)-.5, n2=vn(q*9.)-.5, n3=h21(floor(q*42.))-.5; float a1=1.-smoothstep(.12,.45,px), a2=1.-smoothstep(.03,.11,px), a3=1.-smoothstep(.006,.024,px);
   float r=n1*.10*a1+n2*.10*a2+n3*.13*a3; float v=(n1*.55*a1+n2*.75*a2+n3*.35*a3); return c*(1.+mix(r,v,g)); }

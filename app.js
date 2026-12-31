@@ -4394,7 +4394,7 @@ float aoAt(vec3 P){ vec2 u=sUV(P.xz,uSc), m=min(u,1.-u); float k=uSc.w*smoothste
 vec3 E(float s, float a){ return sqrt(vec3(.95,.91,.85)*s+vec3(.300,.312,.332)*a); }
 vec3 EW(float s, float a){ return sqrt(vec3(.93,.895,.84)*s+vec3(.445,.448,.450)*a); }
 `,pc=`uniform sampler2D uPh; uniform sampler2D uPf; uniform vec4 uPm; uniform vec4 uPn; uniform vec4 uPc; uniform float uPho; uniform float uLow;
-vec3 gr(vec3 c){ c=max((c-vec3(.045,.055,.070))*1.075,0.); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l)*vec3(.985,1.,1.025),c,mix(.40,1.05,smoothstep(.12,.45,l))); } // \u3046\u3059\u3044\u767D\u3055\uFF08\u3082\u3084\uFF09\u3092\u5F15\u304D\u3001\u65E5\u304B\u3052\u306E\u9752\u307F\u3092\u5F31\u3081\u308B
+vec3 gr(vec3 c){ c=max((c-vec3(.045,.055,.070))*1.075,0.); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l)*vec3(.99,1.,1.015),c,mix(.28,1.05,smoothstep(.20,.52,l))); } // \u3046\u3059\u3044\u767D\u3055\uFF08\u3082\u3084\uFF09\u3092\u5F15\u304D\u3001\u65E5\u304B\u3052\u306E\u9752\u307F\u3092\u5F31\u3081\u308B
 vec4 phN(vec2 q){ vec4 t=texture2D(uPh,vec2(q.x*uPm.x+uPm.y,q.y*uPm.z+uPm.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.z*.84,uPc.z*.97,distance(q,uPc.xy)))); }
 vec4 phF(vec2 q){ vec4 t=texture2D(uPf,vec2(q.x*uPn.x+uPn.y,q.y*uPn.z+uPn.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.w*.86,uPc.w*.98,distance(q,uPc.xy)))); }
 // \u8FD1\u304F\u306E\u5199\u771F\u3002\u8272\u306F\u5C11\u3057\u306A\u3089\u3057\u305F\u7D75\u304B\u3089\u3001\u660E\u308B\u3055\u306F\u3082\u3068\u306E\u7D75\u304B\u3089\u53D6\u308B\uFF08\u5727\u7E2E\u306B\u3088\u308B\u8272\u306E\u306B\u3058\u307F\u3092\u6D88\u3059\uFF09\u3002\u8F2A\u90ED\u306F\u8EFD\u304F\u7ACB\u3066\u308B\u30021\u70B9\u306F\u7D040.48m
@@ -4405,7 +4405,7 @@ vec4 phS(vec2 q, float d, float px){ vec4 c=phN(q); if(c.a>.01){ vec3 b=phL(q,lo
 vec4 phB(vec2 q, float d, float px){ vec4 s=phS(q,d,px); float k=smoothstep(34.,10.,d); if(k>.01&&s.a>.01){ vec3 b=gr(phL(q,2.7)); float l=dot(b,vec3(.3,.59,.11)); s.rgb=mix(s.rgb,mix(vec3(l),b,.75),k); } return s; }
 vec4 phG(vec2 q){ vec4 c=phF(q); c.rgb=gr(c.rgb); return c; }
 // \u8A08\u7B97\u3057\u305F\u5F71\u3092\u5199\u771F\u306B\u91CD\u306D\u308B\u3002\u5199\u771F\u306B\u3082\u3046\u5199\u3063\u3066\u3044\u308B\u5F71\u306F\u3001\u4E8C\u91CD\u306B\u6697\u304F\u3057\u306A\u3044
-vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01))*vec3(.96,1.,1.06),vec3(1.),s); }
+vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01)),vec3(1.),s); }
 // \u5199\u771F\u306E1\u70B9\u3088\u308A\u7D30\u304B\u3044\u6A21\u69D8\u3002\u8272\u304B\u3089\u3001\u8217\u88C5\u30FB\u7DD1\u30FB\u305D\u306E\u307B\u304B\u3092\u898B\u5206\u3051\u308B\u3002px = \u753B\u9762\u306E1\u70B9\u304C\u4F55m\u304B
 vec3 fine(vec3 c, vec2 q, float px){ float l=dot(c,vec3(.3,.59,.11)), g=smoothstep(.015,.06,c.g-max(c.r,c.b)), n1=vn(q*2.1)-.5, n2=vn(q*9.)-.5, n3=h21(floor(q*42.))-.5; float a1=1.-smoothstep(.12,.45,px), a2=1.-smoothstep(.03,.11,px), a3=1.-smoothstep(.006,.024,px);
   float r=n1*.10*a1+n2*.10*a2+n3*.13*a3; float v=(n1*.55*a1+n2*.75*a2+n3*.35*a3); return c*(1.+mix(r,v,g)); }
