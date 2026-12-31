@@ -11,6 +11,7 @@ export function toGeo(o) { const g = new BufferGeometry(); for (const k in o.at)
 const TC = ['#5f8a4a', '#6c9450', '#517a45', '#7d9a55', '#a59a4e'].map((h) => new Color(...hex(h)));
 
 export function world(scene, url, base, main, rail, br, T3, onChunk) {
+  const MW = [wallMat({}), wallMat({ CUT: 1 })], MR = [roofMat({}), roofMat({ CUT: 1 })]; // 0 = ふつう、1 = 自機を隠す建物をくり抜く
   const CK = new Map(), HAS = new Set(), key = (i, j) => i + '_' + j, lm = litMat(); for (let i = 0; i < base.keys.length; i += 2) { HAS.add(key(base.keys[i], base.keys[i + 1])); }
   const nw = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1)), blob = URL.createObjectURL(new Blob([WK], { type: 'text/javascript' })), W = []; let busy = 0; const fresh = [], bin = [];
   for (let i = 0; i < nw; i++) { const w = new Worker(blob); w.postMessage({ init: { main, rail, riv: base.riv.map((q) => [q[0], dec(q, 1).map((p) => [p[0] * 10, p[1] * 10])]), br } }); w.onmessage = (e) => { w.n--; busy--; const o = e.data, c = CK.get(key(o.i, o.j)); if (!c) { return; } if (o.err) { c.st = 0; c.bad = (c.bad || 0) + 1; c.t = performance.now(); return; } c.o = o; c.st = 2; fresh.push(c); }; w.n = 0; W.push(w); }
@@ -32,8 +33,8 @@ export function world(scene, url, base, main, rail, br, T3, onChunk) {
   function part(c) { // 次の部品がなければ false
     const o = c.o, p = c.p = (c.p || 0) + 1;
     if (p === 1) { Object.assign(c, { seg: o.seg, gs: o.gs, gi: o.gi, HT: o.HT, AG: o.AG, an: o.an, rd: o.rd, seen: new Int32Array(o.seg.length / 5), nb: o.nb, ed: o.ed }); if (o.g.n) { add(c, new Mesh(toGeo(o.g), groundMat), -9.6); } return true; }
-    if (p === 2) { if (o.W.n) { add(c, new Mesh(toGeo(o.W), wallMat), 0); } return true; }
-    if (p === 3) { if (o.R.n) { add(c, new Mesh(toGeo(o.R), roofMat), 0).layers.enable(1); } return true; }
+    if (p === 2) { if (o.W.n) { add(c, new Mesh(toGeo(o.W), MW[0]), 0).mt = MW; } return true; }
+    if (p === 3) { if (o.R.n) { const m = add(c, new Mesh(toGeo(o.R), MR[0]), 0); m.mt = MR; m.layers.enable(1); } return true; }
     if (p === 4) { if (o.pr) { add(c, new Mesh(toGeo(o.pr), lm), 0, 700); } return true; }
     if (p === 5) {
       if (o.tm.length) { const n = o.tm.length / 16, m = new InstancedMesh(T3.tree, lm, n); m.instanceMatrix = new InstancedBufferAttribute(o.tm, 16); for (let i = 0; i < n; i++) { m.setColorAt(i, TC[o.tc[i]]); } m.boundingSphere = sph(c); add(c, m, 0, 620).layers.enable(1); }
@@ -42,7 +43,8 @@ export function world(scene, url, base, main, rail, br, T3, onChunk) {
     }
     return false;
   }
-  function show(x, y, h) { for (const c of CK.values()) { const d = Math.hypot(far(c, x, y), h); for (const m of c.m) { m.visible = !m.near || d < m.near; } } }
+  function show(x, y, h, cx, cy, cut) { // cut = 自機のまわりの街だけ、くり抜く版にする
+    for (const c of CK.values()) { const d = Math.hypot(far(c, x, y), h), k = cut && Math.min(far(c, x, y), far(c, cx, cy)) < 30 ? 1 : 0; for (const m of c.m) { m.visible = !m.near || d < m.near; if (m.mt) { m.material = m.mt[k]; } } } }
   // ---------- 高さと壁 ----------
   const nb = []; // 点のまわりの街（はみ出した建物も見るため、となりも）
   function at4(x, y, r) { nb.length = 0; const i0 = Math.floor((x - MG + r) / CH), i1 = Math.floor((x + MG - r) / CH), j0 = Math.floor((y - MG + r) / CH), j1 = Math.floor((y + MG - r) / CH); for (let i = i0; i <= i1; i++) { for (let j = j0; j <= j1; j++) { const c = CK.get(key(i, j)); if (c && c.HT) { nb.push(c); } } } return nb; }

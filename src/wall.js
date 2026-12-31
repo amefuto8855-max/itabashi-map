@@ -41,14 +41,18 @@ vec3 sash(vec2 q, vec2 s, vec2 f, float id, float g, float sn, float am, vec3 rd
   float lit=step(h11(id*31.),.46); em+=vec3(1.,.80,.50)*lit*(1.-fr)*(.42+.42*h11(id*13.))*(c1<.40?.9:1.);
   vec3 fc=vec3(g)*EW(sn,am); return mix(c,fc,fr); }
 `;
-export const wallMat = new ShaderMaterial({
-  uniforms: U, side: FrontSide, defines: {},
+export const WDEF = {}; // スマホでは LITE（洗濯物・室外機などを省く）
+export const wallMat = (d) => new ShaderMaterial({
+  uniforms: U, side: FrontSide, defines: Object.assign(d, WDEF),
   vertexShader: `
   attribute vec2 a; attribute vec4 w; attribute vec3 c; attribute vec2 n2;
   varying vec2 vA; flat varying vec4 vW; flat varying vec3 vNN; varying vec3 vC; varying vec3 vP;
   void main(){ vA=a; vW=w; vC=c; vNN=vec3(n2.x,0.,n2.y); vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
   fragmentShader: HEAD + FN + `
-  void main(){ cut(vP);
+  void main(){
+    #ifdef CUT
+    cut(vP);
+    #endif
     float L=vW.x, H=vW.y, k=floor(vW.z+.5), sd=vW.w, bb=0.; if(k>19.5){ k-=20.; bb=1.; } bool shop=k>9.5; if(shop) k-=10.; // bb = 庇のある家
     vec3 N=vNN, T=vec3(N.z,0.,-N.x), rv=vP-cameraPosition; float dist=length(rv); vec3 rd=rv/dist, v=vec3(dot(rd,T),rd.y,max(-dot(rd,N),.04)), l=vec3(dot(uSun,T),uSun.y,dot(uSun,N));
     vec2 f=fwidth(vA)*.55+1e-4;

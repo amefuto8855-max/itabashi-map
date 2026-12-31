@@ -131,9 +131,12 @@ export function litMat(opt) {
       #else
         vec3 P=vP+n*.25;
       #endif
+      #ifdef USE_INSTANCING_COLOR
       if(vT>.5){ float fp=fwidth(vP.x)+fwidth(vP.y)+fwidth(vP.z), q=1.-smoothstep(.12,.40,fp), q2=1.-smoothstep(.05,.18,fp), q3=1.-smoothstep(.02,.07,fp); // 葉のかたまり：3つの細かさの立体の模様で、明るい葉先と暗いすき間を作り、ふちを欠けさせる
         float t=.5+(vn3(vP*1.7)-.5)*.9*q+(vn3(vP*4.6+9.)-.5)*.75*q2+(vn3(vP*13.+3.)-.5)*.55*q3, rim=1.-abs(dot(n,normalize(vP-cameraPosition))); if(q2>.15&&t<.62*smoothstep(.42,1.,rim)-.02) discard;
-        t=clamp(t,0.,1.); a*=mix(vec3(.92),mix(vec3(.30,.36,.34),vec3(1.32,1.24,1.02),t),q); g=g*.62+.50*(t-.30); am*=.50+.62*smoothstep(-.7,.9,n.y); } // 葉のかたまり
+        t=clamp(t,0.,1.); a*=mix(vec3(.92),mix(vec3(.30,.36,.34),vec3(1.32,1.24,1.02),t),q); g=g*.62+.50*(t-.30); am*=.50+.62*smoothstep(-.7,.9,n.y); }
+      #endif
+// 葉のかたまり
       float s=max(g,0.)*sunAt(P,.15)*(1.-uN); vec3 b=a*EW(s,am), c=light(b,vP);
       #ifdef CAR
         { vec3 v=normalize(vP-cameraPosition), r=reflect(v,n); float F=.05+.55*pow(1.-max(-dot(v,n),0.),4.); vec3 k=mix(vec3(.45,.46,.47),mix(vec3(.80,.86,.91),vec3(.40,.58,.80),smoothstep(.0,.8,r.y)),smoothstep(-.05,.10,r.y)); b=mix(b,k,F*(1.-uN)); b+=vec3(1.,.95,.85)*pow(max(dot(r,uSun),0.),60.)*.7*sunAt(P,.15)*(1.-uN); c=mix(b,b*vec3(.46,.48,.58),uN); }
@@ -159,11 +162,15 @@ export const skyMat = new ShaderMaterial({
 });
 
 // 屋根。写真を貼るときは、上を向いた面だけ写真にする。e = 0.0002 は飾りの塔屋なので、写真のときは描かない
-export const roofMat = new ShaderMaterial({ uniforms: U, side: DoubleSide,
-  vertexShader: `attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; flat varying vec3 vN;
-  void main(){ vC=c; vE=e; vN=normal; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
+export const roofMat = (d) => new ShaderMaterial({ uniforms: U, side: DoubleSide, defines: d,
+  vertexShader: `attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; flat varying vec3 vN; uniform float uPho;
+  void main(){ vC=c; vE=e; vN=normal; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=e>.0001&&e<.001&&uPho>.5?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*p; }`,
   fragmentShader: HEAD + PHO + `varying vec3 vC; varying float vE; varying vec3 vP; flat varying vec3 vN;
-  void main(){ vec2 q=vP.xz; float d=distance(vP,cameraPosition), px=max(fwidth(q.x),fwidth(q.y)); vec4 n=uPho>.01?phS(q,d,px):vec4(0.); if(vE>.0001&&vE<.001&&n.a>.5) discard; cut(vP); vec3 N=normalize(vN); if(N.y<0.) N=-N; bool fl=N.y>.985, up=N.y>.3;
+  void main(){ vec2 q=vP.xz; float d=distance(vP,cameraPosition), px=max(fwidth(q.x),fwidth(q.y)); vec4 n=uPho>.01?phS(q,d,px):vec4(0.); 
+    #ifdef CUT
+    cut(vP);
+    #endif
+    vec3 N=normalize(vN); if(N.y<0.) N=-N; bool fl=N.y>.985, up=N.y>.3;
     vec2 sd=normalize(N.xz+vec2(1e-5,0.)); float r=dot(q,sd)/max(N.y,.3), t=dot(q,vec2(-sd.y,sd.x)); float day=1.-uN;
     float a1=1.-smoothstep(.10,.34,px), a2=1.-smoothstep(.03,.10,px);
     // 屋根材：瓦・スレートの段と継ぎ目。平らな屋根は防水の継ぎ目
