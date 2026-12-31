@@ -42,17 +42,19 @@ float sunAt(vec3 P, float b){
 float aoAt(vec3 P){ vec2 u=sUV(P.xz,uSc), m=min(u,1.-u); float k=uSc.w*smoothstep(0.,.05,min(m.x,m.y)); if(k<.01) return 1.; float h=texture2D(uA0,u).r-P.y; return 1.-k*.50*smoothstep(-.5,7.5,h); }
 // 面に当たる光。s = 太陽（面の傾きと影をかけたもの）、a = 空と照り返し。もとの色に掛ける
 vec3 E(float s, float a){ return sqrt(vec3(.95,.91,.85)*s+vec3(.300,.312,.332)*a); }
-vec3 EW(float s, float a){ return sqrt(vec3(.95,.91,.85)*s+vec3(.400,.405,.412)*a); }
+vec3 EW(float s, float a){ return sqrt(vec3(.93,.895,.84)*s+vec3(.445,.448,.450)*a); }
 `;
 // 航空写真。近く（細かい）と遠く（粗い）の2枚。a = 貼れる度合い
 export const PHO = `uniform sampler2D uPh; uniform sampler2D uPf; uniform vec4 uPm; uniform vec4 uPn; uniform vec4 uPc; uniform float uPho; uniform float uLow;
-vec3 gr(vec3 c){ c=(c-vec3(.055,.075,.105))*1.115; float l=dot(c,vec3(.3,.59,.11)); return max(mix(vec3(l),c,1.12),0.); } // うすい白さ（もや）を引き、色を少し戻す
+vec3 gr(vec3 c){ c=max((c-vec3(.045,.055,.070))*1.075,0.); float l=dot(c,vec3(.3,.59,.11)); return mix(vec3(l)*vec3(.985,1.,1.025),c,mix(.40,1.05,smoothstep(.12,.45,l))); } // うすい白さ（もや）を引き、日かげの青みを弱める
 vec4 phN(vec2 q){ vec4 t=texture2D(uPh,vec2(q.x*uPm.x+uPm.y,q.y*uPm.z+uPm.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.z*.84,uPc.z*.97,distance(q,uPc.xy)))); }
 vec4 phF(vec2 q){ vec4 t=texture2D(uPf,vec2(q.x*uPn.x+uPn.y,q.y*uPn.z+uPn.w)); return vec4(t.rgb/max(t.a,.004),t.a*uPho*(1.-smoothstep(uPc.w*.86,uPc.w*.98,distance(q,uPc.xy)))); }
-// 近くの写真を、輪郭を立てて読む。1点は約0.48m
-vec4 phS(vec2 q, float d){ vec4 c=phN(q); float k=smoothstep(230.,90.,d); if(k>.01&&c.a>.5){ const float r=.62; vec3 m=phN(q+vec2(r,0.)).rgb+phN(q-vec2(r,0.)).rgb+phN(q+vec2(0.,r)).rgb+phN(q-vec2(0.,r)).rgb; c.rgb=clamp(c.rgb+(c.rgb-m*.25)*1.15*k,0.,1.); } c.rgb=gr(c.rgb); return c; }
+// 近くの写真。色は少しならした絵から、明るさはもとの絵から取る（圧縮による色のにじみを消す）。輪郭は軽く立てる。1点は約0.48m
+float lodN(float px){ return max(log2(px*2.064),0.); }
+vec3 phL(vec2 q, float lod){ vec4 t=textureLod(uPh,vec2(q.x*uPm.x+uPm.y,q.y*uPm.z+uPm.w),lod); return t.rgb/max(t.a,.004); }
+vec4 phS(vec2 q, float d, float px){ vec4 c=phN(q); if(c.a>.01){ vec3 b=phL(q,lodN(px)+1.5); float l=dot(c.rgb-b,vec3(.3,.59,.11)), k=smoothstep(260.,120.,d); c.rgb=mix(c.rgb,b+l*(1.+.45*k),.8); } c.rgb=gr(c.rgb); return c; }
 // 足もと：写真の1点（約0.5m）が大きく見える近さでは、ならした色だけを使い、模様は計算で足す
-vec4 phB(vec2 q, float d){ vec4 s=phS(q,d); float k=smoothstep(34.,10.,d); if(k>.01){ vec4 t=texture2D(uPh,vec2(q.x*uPm.x+uPm.y,q.y*uPm.z+uPm.w),2.6); vec3 b=gr(t.rgb/max(t.a,.004)); float l=dot(b,vec3(.3,.59,.11)); b=mix(vec3(l),b,.72); s.rgb=mix(s.rgb,b,k); } return s; }
+vec4 phB(vec2 q, float d, float px){ vec4 s=phS(q,d,px); float k=smoothstep(34.,10.,d); if(k>.01&&s.a>.01){ vec3 b=gr(phL(q,2.7)); float l=dot(b,vec3(.3,.59,.11)); s.rgb=mix(s.rgb,mix(vec3(l),b,.75),k); } return s; }
 vec4 phG(vec2 q){ vec4 c=phF(q); c.rgb=gr(c.rgb); return c; }
 // 計算した影を写真に重ねる。写真にもう写っている影は、二重に暗くしない
 vec3 sh2(vec3 c, float s){ float l=dot(c,vec3(.3,.59,.11)), t=min(l,.30+.30*max(l-.30,0.)); return c*mix(vec3(t/max(l,.01))*vec3(.96,1.,1.06),vec3(1.),s); }
@@ -67,7 +69,7 @@ export const baseMat = new ShaderMaterial({
   vertexShader: `varying vec3 vP; void main(){ vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
   fragmentShader: HEAD + PHO + `varying vec3 vP;
   void main(){ vec2 q=vP.xz; float d=distance(vP,cameraPosition), px=max(fwidth(q.x),fwidth(q.y)); vec3 c=vec3(.66,.65,.61); c*=.92+.16*vn(q*.35); float s=sunAt(vP,0.); c*=E(.714*s*(1.-uN),1.);
-    vec4 f=phG(q), n=phB(q,d); vec3 h=f.rgb; h=mix(h,n.rgb,n.a); h=fine(h,q,px); h=sh2(h,mix(1.,s,(1.-uN)*.92)); c=mix(c,h,max(f.a,n.a)); gl_FragColor=vec4(fog(light(c,vP),vP),1.); }`
+    vec4 f=phG(q), n=phB(q,d,px); vec3 h=f.rgb; h=mix(h,n.rgb,n.a); h=fine(h,q,px); h=sh2(h,mix(1.,s,(1.-uN)*.92)); c=mix(c,h,max(f.a,n.a)); gl_FragColor=vec4(fog(light(c,vP),vP),1.); }`
 });
 // 道・歩道・空き地。重ね塗りの順に1つのまとまりで描く。t = 種類、k = 0：写真のときは近くだけ、1：いつも、2：絵のときだけ
 export const groundMat = new ShaderMaterial({
@@ -158,7 +160,7 @@ export const roofMat = new ShaderMaterial({ uniforms: U, side: DoubleSide,
   vertexShader: `attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; flat varying vec3 vN;
   void main(){ vC=c; vE=e; vN=normal; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
   fragmentShader: HEAD + PHO + `varying vec3 vC; varying float vE; varying vec3 vP; flat varying vec3 vN;
-  void main(){ vec2 q=vP.xz; float d=distance(vP,cameraPosition), px=max(fwidth(q.x),fwidth(q.y)); vec4 n=uPho>.01?phS(q,d):vec4(0.); if(vE>.0001&&vE<.001&&n.a>.5) discard; cut(vP); vec3 N=normalize(vN); if(N.y<0.) N=-N; bool fl=N.y>.985, up=N.y>.3;
+  void main(){ vec2 q=vP.xz; float d=distance(vP,cameraPosition), px=max(fwidth(q.x),fwidth(q.y)); vec4 n=uPho>.01?phS(q,d,px):vec4(0.); if(vE>.0001&&vE<.001&&n.a>.5) discard; cut(vP); vec3 N=normalize(vN); if(N.y<0.) N=-N; bool fl=N.y>.985, up=N.y>.3;
     vec2 sd=normalize(N.xz+vec2(1e-5,0.)); float r=dot(q,sd)/max(N.y,.3), t=dot(q,vec2(-sd.y,sd.x)); float day=1.-uN;
     float a1=1.-smoothstep(.10,.34,px), a2=1.-smoothstep(.03,.10,px);
     // 屋根材：瓦・スレートの段と継ぎ目。平らな屋根は防水の継ぎ目
@@ -175,5 +177,5 @@ export const dkMat = new ShaderMaterial({ uniforms: U, side: DoubleSide,
   vertexShader: `attribute vec3 c; attribute float e; varying vec3 vC; varying float vE; varying vec3 vP; varying vec3 vN;
   void main(){ vC=c; vE=e; vN=normal; vec4 p=modelMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
   fragmentShader: HEAD + PHO + `varying vec3 vC; varying float vE; varying vec3 vP; varying vec3 vN;
-  void main(){ cut(vP); vec3 N=normalize(vN); float d=distance(vP,cameraPosition), s=sunAt(vP+N*.3,.4); vec3 b=vC*E(max(dot(N,uSun),0.)*s*(1.-uN),.78+.22*N.y); if(vE>.5&&uPho>.01){ vec4 f=phG(vP.xz), n=phS(vP.xz,d); float w=1.-uLow*(1.-smoothstep(28.,72.,d)); if(vE>1.5){ if(max(f.a,n.a)*w>.5) discard; } else { b=mix(b,f.rgb,f.a*w); b=mix(b,n.rgb,n.a*w); } } gl_FragColor=vec4(fog(light(b,vP),vP),1.); }`
+  void main(){ cut(vP); vec3 N=normalize(vN); float d=distance(vP,cameraPosition), s=sunAt(vP+N*.3,.4); vec3 b=vC*E(max(dot(N,uSun),0.)*s*(1.-uN),.78+.22*N.y); if(vE>.5&&uPho>.01){ vec4 f=phG(vP.xz), n=phS(vP.xz,d,max(fwidth(vP.x),fwidth(vP.z))); float w=1.-uLow*(1.-smoothstep(28.,72.,d)); if(vE>1.5){ if(max(f.a,n.a)*w>.5) discard; } else { b=mix(b,f.rgb,f.a*w); b=mix(b,n.rgb,n.a*w); } } gl_FragColor=vec4(fog(light(b,vP),vP),1.); }`
 });
