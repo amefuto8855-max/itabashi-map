@@ -14,6 +14,8 @@
   var FONT = '-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif';
   var PAL = ['#ff8a3d', '#3ee0a1', '#ff6fb5', '#ffd23f', '#3fd4ff', '#b18cff', '#ff6b6b', '#a3e635'];
   var REC_COLOR = '#ffb020';
+  /* a record of 戸建て・アパート only (r.lim = 1): slanted stripes of two colors no other line has */
+  var LIM_A = '#00a000', LIM_B = '#d500f9', LIM_NAME = '戸建て・アパートだけ';
   var TOP = 50, BOTTOM = 80;
   var GSI_URL = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/';
   var TZ_MIN = 12, TZ_MAX = 18, TZ_BASE = 13, TILE_CACHE = 260, TILE_LOADS = 12;
@@ -695,6 +697,7 @@
   }
   function drawRoute(c, r, color, map, k, isRec) {
     if (r.hand) { drawHand(c, handPieces(r), color, map, k); return; }
+    if (r.lim) { drawStriped(c, r, map, k, isRec); return; }
     var segs = routeW(r), dx = S.corr.dx, dy = S.corr.dy, i, j, sg, pt;
     c.lineJoin = 'round'; c.lineCap = 'round';
     for (var pass = 0; pass < 2; pass++) {
@@ -716,6 +719,57 @@
     for (i = segs.length - 1; i >= 0; i--) if (segs[i].length) { last = segs[i][segs[i].length - 1]; break; }
     if (first) marker(c, map(first[0] + dx, first[1] + dy), color, k, true);
     if (last && !isRec && last !== first) marker(c, map(last[0] + dx, last[1] + dy), color, k, false);
+  }
+  /* the stripes are slanted against the way the line runs, so they show on a line of any direction */
+  function drawStriped(c, r, map, k, isRec) {
+    var dx = S.corr.dx, dy = S.corr.dy, hw = 3.4 * k, per = 13 * k, len = per / 2, sl = 3.4 * k, mx = c.canvas.width + 20, my = c.canvas.height + 20;
+    var lines = routeW(r).filter(function (sg) { return sg.length; }).map(function (sg) {
+      var o = [], n = sg.length;
+      for (var i = 0; i < n; i++) {
+        var p = map(sg[i][0] + dx, sg[i][1] + dy), q = o[o.length - 1];
+        if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) >= 5 * k) o.push(p);
+        else if (i === n - 1) { if (o.length > 1) o[o.length - 1] = p; else o.push(p); }
+      }
+      return o;
+    });
+    if (!lines.length) return;
+    function sharp(p, q, n) {   // turns by more than about 35° at q
+      if (!p || !n) return false;
+      var ax = q[0] - p[0], ay = q[1] - p[1], bx = n[0] - q[0], by = n[1] - q[1];
+      return ax * bx + ay * by < 0.82 * Math.hypot(ax, ay) * Math.hypot(bx, by);
+    }
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath();
+    lines.forEach(function (o) { if (o.length > 1) o.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); });
+    c.lineWidth = 2 * hw + 3.5 * k; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+    c.lineWidth = 2 * hw; c.strokeStyle = LIM_A; c.stroke();
+    c.beginPath();
+    lines.forEach(function (o) {
+      var next = per / 2, acc = 0;
+      for (var j = 1; j < o.length; j++) {
+        var a = o[j - 1], b = o[j], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (!L) continue;
+        var ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
+        // a stripe does not stick out past a sharp corner
+        var lo = sharp(o[j - 2], a, b) ? -hw / 2 : -1e9, hi = sharp(a, b, o[j + 1]) ? L + hw / 2 : 1e9;
+        var off = Math.max(a[0], b[0]) < -20 || Math.max(a[1], b[1]) < -20 || Math.min(a[0], b[0]) > mx || Math.min(a[1], b[1]) > my;
+        if (off) { if (next < acc + L) next += Math.ceil((acc + L - next) / per) * per; acc += L; continue; }
+        for (; next < acc + L; next += per) {
+          var t = next - acc, x = a[0] + ux * t, y = a[1] + uy * t, h = len / 2;
+          if (x < -20 || y < -20 || x > mx || y > my) continue;
+          [[sl - h, 1], [sl + h, 1], [h - sl, -1], [-h - sl, -1]].forEach(function (q, i) {
+            var d = Math.max(lo, Math.min(hi, t + q[0])), px = a[0] + ux * d - uy * hw * q[1], py = a[1] + uy * d + ux * hw * q[1];
+            if (i) c.lineTo(px, py); else c.moveTo(px, py);
+          });
+          c.closePath();
+        }
+        acc += L;
+      }
+    });
+    c.fillStyle = LIM_B; c.fill();
+    var l = lines[lines.length - 1], e = l[l.length - 1];
+    marker(c, lines[0][0], LIM_A, k, true);
+    if (!isRec && e !== lines[0][0]) marker(c, e, LIM_B, k, false);
   }
   /* a record typed by hand: each road piece is in it once per time it was walked (the second time the other way round).
      Drawn as one line on the right of the way it was walked, or two lines (both sides) */
@@ -2130,11 +2184,22 @@
     for (var i = r.segs.length - 1; i >= 0; i--) if (r.segs[i].length) return r.start + r.segs[i][r.segs[i].length - 1][2] * 1000;
     return r.start;
   }
-  function startRec() {
+  /* 記録開始: every kind of home, or 戸建て・アパート only */
+  function askRec() {
+    elDialog.innerHTML =
+      '<div class="izm-card"><p><b>記録を開始</b><br><span class="izm-sub">どちらの記録にしますか</span></p>' +
+      '<div class="izm-row"><button type="button" class="izm-btn izm-pri" data-act="recall">ふつうの記録</button>' +
+      '<button type="button" class="izm-btn" data-act="reclim"><span class="izm-sw" style="display:inline-block;vertical-align:-2px;margin-right:6px;background:' + LIM_CSS + '"></span>' + LIM_NAME + '</button>' +
+      '<button type="button" class="izm-btn" data-act="recno">やめる</button></div></div>';
+    elDialog.hidden = false;
+  }
+  var LIM_CSS = 'repeating-linear-gradient(135deg,' + LIM_A + ' 0 4px,' + LIM_B + ' 4px 8px)';
+  function startRec(lim) {
     if (!startGPS()) return;
     enableOrientation();
     var now = Date.now();
     S.rec = { v: 1, id: 'r' + now, start: now, end: null, dist: 0, segs: [[]] };
+    if (lim) S.rec.lim = 1;
     S.newSeg = false;
     pastStart();
     if (S.fix && now - S.lastFixAt < 15000) addPoint({ lat: S.fix.lat, lon: S.fix.lon, acc: S.fix.acc, t: now }, 0);
@@ -2144,7 +2209,7 @@
     touched(); blackArm();
     followStart(true);
     updateButtons();
-    toast('記録を開始しました');
+    toast((lim ? LIM_NAME + 'の' : '') + '記録を開始しました');
     draw();
   }
   function stopRec(endAt) {
@@ -2162,9 +2227,11 @@
     delete r._w; delete r._b;
     updateButtons();
     if (countPts(r) < 2) { toast('移動が記録されなかったため、保存しませんでした'); draw(); return; }
-    var ci = sget('cidx', 0);
-    r.c = ci % PAL.length;
-    sset('cidx', ci + 1);
+    if (!r.lim) {
+      var ci = sget('cidx', 0);
+      r.c = ci % PAL.length;
+      sset('cidx', ci + 1);
+    }
     S.routes.unshift(r);
     S.shown[r.id] = true;
     if (sset('routes', S.routes)) toast('記録を保存しました（' + fmtDist(r.dist) + '）');
@@ -2180,7 +2247,7 @@
     if (!cur || !Array.isArray(cur.segs) || typeof cur.start !== 'number') return;
     elDialog.innerHTML =
       '<div class="izm-card"><p><b>前回の記録が終わっていません</b><br>' +
-      '<span class="izm-sub">開始：' + fmtDay(cur.start) + ' ' + hhmm(cur.start) + '　距離：' + fmtDist(cur.dist || 0) + '</span></p>' +
+      '<span class="izm-sub">開始：' + fmtDay(cur.start) + ' ' + hhmm(cur.start) + '　距離：' + fmtDist(cur.dist || 0) + (cur.lim ? '<br>' + LIM_NAME + 'の記録' : '') + '</span></p>' +
       '<div class="izm-row"><button type="button" class="izm-btn" data-act="resave">保存して終わる</button>' +
       '<button type="button" class="izm-btn izm-pri" data-act="resume">続きを記録</button></div></div>';
     elDialog.hidden = false;
@@ -6078,10 +6145,10 @@
     if (!S.routes.length) { elList.innerHTML = add + '<div class="izm-empty">保存した記録はありません<br>書き出したGPXファイルがあれば、「GPXから復元」で記録とメモを戻せます</div>'; return; }
     var yr = new Date().getFullYear(), h = add;
     S.routes.forEach(function (r) {
-      var on = !!S.shown[r.id], col = PAL[(r.c || 0) % PAL.length];
+      var on = !!S.shown[r.id], col = r.lim ? LIM_CSS : PAL[(r.c || 0) % PAL.length];
       var day = fmtDay(r.start, new Date(r.start).getFullYear() !== yr);
       var title = r.hand ? day + '（手で入力）' : day + ' ' + hhmm(r.start) + '〜' + hhmm(r.end || r.start);
-      var sub = r.hand ? 'なぞった道 ' + fmtDist(r.dist || 0) : fmtDist(r.dist || 0) + '・' + fmtDurJa((r.end || r.start) - r.start);
+      var sub = r.hand ? 'なぞった道 ' + fmtDist(r.dist || 0) : fmtDist(r.dist || 0) + '・' + fmtDurJa((r.end || r.start) - r.start) + (r.lim ? '・' + LIM_NAME : '');
       h += '<div class="izm-item" data-id="' + esc(r.id) + '">' +
         '<button type="button" class="izm-item-head" data-act="view"><span class="izm-sw" style="background:' + col + '"></span>' +
         '<span><span class="izm-ttl">' + esc(title) + '</span><br><span class="izm-sub">' + sub + '</span></span>' +
@@ -6156,7 +6223,7 @@
     x.fillStyle = '#f3f6fb'; x.font = '700 40px ' + FONT;
     x.fillText(AREA_NAME + '　' + fmtDay(r.start, true), 36, 58);
     x.fillStyle = '#a9b4c8'; x.font = '500 30px ' + FONT;
-    x.fillText(r.hand ? '手で入力　なぞった道 ' + fmtDist(r.dist || 0) : hhmm(r.start) + '〜' + hhmm(r.end || r.start) + '　' + fmtDist(r.dist || 0) + '　' + fmtDurJa((r.end || r.start) - r.start), 36, 102);
+    x.fillText(r.hand ? '手で入力　なぞった道 ' + fmtDist(r.dist || 0) : hhmm(r.start) + '〜' + hhmm(r.end || r.start) + '　' + fmtDist(r.dist || 0) + '　' + fmtDurJa((r.end || r.start) - r.start) + (r.lim ? '　' + LIM_NAME : ''), 36, 102);
     return c;
   }
   function dataUrlToBlob(u) {
@@ -6166,10 +6233,10 @@
   }
   function iso(ms) { return new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z'); }
   var GPX_NS = 'https://amefuto8855-max.github.io/itabashi-map/gpx/1';
-  function routeName(r) { return AREA_NAME + ' ' + fmtDay(r.start, true) + ' ' + (r.hand ? '手で入力' : hhmm(r.start)); }
+  function routeName(r) { return AREA_NAME + ' ' + fmtDay(r.start, true) + ' ' + (r.hand ? '手で入力' : hhmm(r.start)) + (r.lim ? ' ' + LIM_NAME : ''); }
   function trkXml(r, out) {
     out.push('<trk><name>' + esc(routeName(r)) + '</name>');
-    out.push('<extensions><izm:start>' + iso(r.start) + '</izm:start><izm:end>' + iso(r.end || r.start) + '</izm:end>' + (r.hand ? '<izm:kind>hand</izm:kind>' : '') + '</extensions>');
+    out.push('<extensions><izm:start>' + iso(r.start) + '</izm:start><izm:end>' + iso(r.end || r.start) + '</izm:end>' + (r.hand ? '<izm:kind>hand</izm:kind>' : r.lim ? '<izm:kind>house</izm:kind>' : '') + '</extensions>');
     r.segs.forEach(function (sg) {
       if (!sg.length) return;
       out.push('<trkseg>');
@@ -6289,6 +6356,7 @@
       });
       var kind = extEl(g.el, 'kind'), rec = { v: 1, id: 'r' + start, start: start, end: Math.max(end, start), dist: dist, segs: segs };
       if (kind && String(kind.textContent || '').trim() === 'hand') { rec.hand = 1; rec.id = 'h' + start; rec.dist = Math.round(dist); }
+      if (kind && String(kind.textContent || '').trim() === 'house') rec.lim = 1;
       out.push(rec);
     });
     return { routes: out, memos: parseWpts(doc), dates: parsePinDates(doc) };
@@ -6341,9 +6409,11 @@
       res.routes.forEach(function (r) {
         for (var i = 0; i < S.routes.length; i++) if (sameRoute(S.routes[i], r)) { dup++; return; }
         while (findRoute(r.id)) r.id += 'x';
-        var ci = sget('cidx', 0);
-        r.c = ci % PAL.length;
-        sset('cidx', ci + 1);
+        if (!r.lim) {
+          var ci = sget('cidx', 0);
+          r.c = ci % PAL.length;
+          sset('cidx', ci + 1);
+        }
         S.routes.push(r);
         S.shown[r.id] = true;
         added++;
@@ -6505,7 +6575,9 @@
       case 'pddel': pdDel(b.getAttribute('data-day')); break;
       case 'pdclose': pdClose(); break;
       case 'locate': onLocate(); break;
-      case 'rec': if (S.rec) stopRec(); else startRec(); break;
+      case 'rec': if (S.rec) stopRec(); else askRec(); break;
+      case 'recall': case 'reclim': elDialog.hidden = true; elDialog.innerHTML = ''; startRec(act === 'reclim'); break;
+      case 'recno': elDialog.hidden = true; elDialog.innerHTML = ''; break;
       case 'fix': if (S.corrMode) closeCorr(); else openCorr(); break;
       case 'list': if (S.sheet) closeSheet(); else openSheet(); break;
       case 'closelist': closeSheet(); break;
