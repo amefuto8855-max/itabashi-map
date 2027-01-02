@@ -90,7 +90,8 @@ def mark_name(o, names):
 
 def run(J, M, items, get, idx, maps, order, stations):
     ai, areas, ti, tags, li, labels = maps
-    here = [o for o in items if areas[o["a"]] == WARD]
+    # 自動の説明文を付けるのは、板橋区の場所と、まとめて増やした場所（more.json の mo-。ほかの区もふくむ）
+    here = [o for o in items if areas[o["a"]] == WARD or o["i"].startswith("mo-")]
     rank = {li[lab]: n for n, lab in enumerate(order) if lab in li}
     mid = rank.get(li.get("運営"), 90) - 0.5
     n = {"住所": 0, "いつから": 0, "名物": 0, "説明": 0, "紹介": 0, "項目": 0, "電話": 0, "ページ": 0, "自動の説明": 0, "大通り": 0, "目印": 0, "方角": 0}
@@ -177,7 +178,7 @@ def run(J, M, items, get, idx, maps, order, stations):
     for o in here:
         if (o.get("ld") or "").strip() or o["i"] in skip or o.get("st") in ("旧名", "閉館", "閉店"):
             continue
-        w = J.get("noun", {}).get(o["i"]) or noun.noun(o, [tags[t] for t in o["tg"]])
+        w = J.get("noun", {}).get(o["i"]) or o.pop("nw", "") or noun.noun(o, [tags[t] for t in o["tg"]])
         if not w:
             continue
         if w not in nname:
@@ -208,13 +209,14 @@ def run(J, M, items, get, idx, maps, order, stations):
             o["rd"] = best[1] + 1
             n["大通り"] += 1
         # 近くの目印（直線で230mまで）
-        cand = []
+        cand, late = [], []  # late：まとめて増やした場所。前からある場所では、ほかに目印がないときだけ使う（公開中の文を変えない）
         for y, x, nm, wt, iid in marks:
             if iid == o["i"] or abs(y - o["y"]) > 0.0022 or abs(x - o["x"]) > 0.0027:
                 continue
             d = _dist(y, x, o["y"], o["x"])
             if 12 <= d <= 230 and nm not in o["n"]:
-                cand.append((d * wt, d, nm))
+                (late if iid.startswith("mo-") and not o["i"].startswith("mo-") else cand).append((d * wt, d, nm))
+        cand = cand or late
         if cand:
             _, d, nm = min(cand)
             if nm not in lnum:
@@ -222,5 +224,7 @@ def run(J, M, items, get, idx, maps, order, stations):
                 lname.append(nm)
             o["lk"] = [lnum[nm], max(20, int(round(d / 10.0) * 10))]
             n["目印"] += 1
+    for o in items:
+        o.pop("nw", None)
     M["nn"], M["lk"], M["rd"] = nouns, lname, ROADS
     print("板橋区の情報を足した数", n)

@@ -342,12 +342,14 @@ def main():
     #      区・市・町・村を代表する図書館（libs.json、tools/libs/build.py）と、
     #      いたばしPayの加盟店のうち地図の分類に入る店（pay.json、tools/pay/build.py）と、
     #      22区のオープンデータの公園・児童館・図書館・スポーツ施設・集会施設など（ku.json、tools/ku/build.py）と、
-    #      板橋区の個人経営の店（shop.json、tools/shop/build.py）と、孤独のグルメ出演店（kodoku.json、tools/kodoku/build.py） ----
+    #      板橋区の個人経営の店（shop.json、tools/shop/build.py）と、孤独のグルメ出演店（kodoku.json、tools/kodoku/build.py）と、
+    #      まとめて増やした公園・スーパー・薬局・郵便局・病院・お出かけ先など（more.json、tools/more/build.py） ----
     subs = dict(M.get("subs", {}))
     src_all, ext_codes, ext_picks = [], {}, []
     for fn, label in (("life.json", "美容・マッサージと銭湯・サウナ"), ("libs.json", "区・市・町・村を代表する図書館"),
                       ("pay.json", "いたばしPayの加盟店から足した店"), ("ku.json", "22区のオープンデータの施設"),
-                      ("wifi.json", "Wi-Fi・電源が使えるチェーン店"), ("shop.json", "板橋区の個人経営の店"), ("kodoku.json", "孤独のグルメ出演店")):
+                      ("wifi.json", "Wi-Fi・電源が使えるチェーン店"), ("shop.json", "板橋区の個人経営の店"), ("kodoku.json", "孤独のグルメ出演店"),
+                      ("more.json", "まとめて増やした場所")):
         ep = os.path.join(os.path.dirname(os.path.abspath(DATA)), fn)
         E = load(ep) if os.path.exists(ep) else {}
         a_map = [idx(ai, areas, v) for v in E.get("areas", [])]
@@ -402,7 +404,7 @@ def main():
                     if t not in o.get("tg", []):
                         o["tg"] = list(o.get("tg", [])) + [t]
                 n_on += 1
-            print("  Wi-Fi・電源のタグを足した地図の店", n_on, "／", len(E["tagon"]))
+            print("  タグを足した、もうある場所", n_on, "／", len(E["tagon"]))
         # kodoku.json の put：地図にすでにある店に足す、タグ（tg）と、ほかの項目（kg＝登場した回など）
         for iid, e in E.get("put", {}).items():
             o = get(iid)
@@ -1046,7 +1048,7 @@ def main():
     def closed_in(o):
         """窓口・貸室・高齢者向けの施設・相談の窓口（行っても、そのまま過ごせない所）"""
         s = o.get("s") or ""
-        return s in ("4-2", "8-1", "8-2", "8-4", "8-5") or str(o["c"]) == "12"
+        return s in ("4-2", "8-1", "8-2", "8-4", "8-5") or str(o["c"]) == "12" or (o["i"].startswith("mo-") and str(o["c"]) in ("4", "15", "16", "17"))
     fit.fit(items, tags, labels, ti, idx, get, closed_in)
     fit.check(items, tags, labels)
     # ---- 公共施設（いちばん左の大分類）の印。項目の並べ替えと、そろっていない項目もここで書く ----
@@ -1116,7 +1118,7 @@ def main():
                                           ("観光:名所", "meisho"), ("観光:動物園・水族館・植物園", "zoo"), ("観光:展望・タワー", "tower"), ("観光:遊園地・テーマパーク", "amuse"))]
     ok_sub = {"7-1": "tower", "7-2": "amuse", "7-3": "jisha", "7-4": "shiseki"}
     ok_cat = {"5": "museum", "6": "zoo", "21": "jisha", "22": "shiseki", "23": "museum", "24": "zoo", "25": "garden", "26": "tower", "27": "amuse", "28": "meisho", "29": "shopx", "30": "hotel"}
-    live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14", "15", "16"}
+    live_cats = {"1", "2", "3", "4", "8", "11", "12", "13", "14", "15", "16", "17"}
     x_wifi = re.compile(r"^(公衆電話|観光案内標識)のWi-Fi")
 
     def out_kind(o):

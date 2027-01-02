@@ -52,6 +52,10 @@ def note(s):
 def main():
     R = json.load(open(sys.argv[1], encoding="utf-8"))
     M = json.load(open(os.path.join(HERE, "map.json"), encoding="utf-8"))
+    # まとめて増やした場所（tools/more/build.py が作る bf.json）：場所の id → データの行
+    mp = os.path.join(os.path.dirname(HERE), "more", "bf.json")
+    for iid, rs in (json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}).items():
+        M["items"].setdefault(iid, {"r": rs})
     at = {}
     for r in R["rows"]:
         at.setdefault((r["k"], r["n"]), r)
@@ -94,7 +98,7 @@ def main():
         if stairs and not have & {"n", "p"}:
             no.append("p")
         o = {"c": "".join(c for c in ORDER if c in have)}
-        if no:
+        if no and not iid.startswith("mo-"):  # まとめて増やした場所には、「ないもの」は書かない（ある設備だけを書く）
             o["n"] = "".join(no)
         if e.get("s"):
             o["s"] = e["s"]
