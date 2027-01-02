@@ -509,6 +509,8 @@
       });
       return r;
     }
+    function ipName(k) { var r = (M.ips || {})[k]; return r ? r[0] : "板橋のいっぴん"; }
+    function ymText(n) { return Math.floor(n / 100) + "年" + (n % 100) + "月"; }
     function mkItem(o, i) {
       var tags = o.tg.map(function (k) { return TAGS[k]; });
       var set = {}, wh = whNow(o.wh);
@@ -558,6 +560,18 @@
       it.rp = !!o.rp;
       it.ckd = !!o.ck;
       it.k2 = o.k2 || ""; // 公共施設の項目（電話・時間・休み・料金など）を、公式ページなどで確かめた日
+      // 板橋区の場所に足した情報（tools/split/itb.py）：hi 紹介の文、ip 区の認定品、yr いつから（年月）、at 住所は地図の位置から、xs 足した項目の出典、
+      // nn 種類の呼び名・rd 大通り・lk 近くの目印（説明のない場所の、自動の説明文のもと）
+      it.hi = o.hi || "";
+      it.ip = o.ip || null;
+      it.yr = o.yr || 0;
+      it.at = !!o.at;
+      it.xs = o.xs || null;
+      it.nn = typeof o.nn === "number" && M.nn ? M.nn[o.nn] : "";
+      it.rd = o.rd && M.rd ? M.rd[o.rd - 1] : "";
+      it.lk = o.lk && M.lk ? [M.lk[o.lk[0]], o.lk[1]] : null;
+      if (it.ip) { it.specs.unshift(["区の認定品", it.ip.map(function (r) { return "「" + r[1] + "」（" + ipName(r[0]) + "）"; }).join("\n")]); }
+      if (it.yr) { it.specs.push(["いつから", ymText(it.yr) + "から（区の一覧にある、営業の許可の日付）"]); }
       return it;
     }
     var items = D.items.map(mkItem);
@@ -597,8 +611,9 @@
         return f === "駐車場" || f === "駐輪場" ? f + v : f === "最寄り駅" ? v + "駅" : v;
       }).join("\u0001");
     }
+    function ipWords(it) { return it.ip ? "板橋のいっぴん\u0001" + it.ip.map(function (r) { return r[1]; }).join("\u0001") : ""; }
     function addText(it) {
-      it.text = norm([it.name, it.official, it.aka, it.addr, it.area, it.town, it.lead, spec(it, ["できること", "補足"]), spec(it, ["文化財"]), tagWords(it),
+      it.text = norm([it.name, it.official, it.aka, it.addr, it.area, it.town, it.lead, it.hi, ipWords(it), spec(it, ["できること", "補足"]), spec(it, ["文化財"]), tagWords(it),
         kindWords(it)].join("\u0001").replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1"));
       it.near = it.sk ? norm(it.sk) : ""; // 近くの老舗などの名前。店の名前を入れたときだけ当てる（「ラーメン」で神社が出ないように）
     }
@@ -680,7 +695,7 @@
     }
     function oneHit(it, a) {
       if (it._one === undefined) {
-        it._one = norm([it.name, it.official, it.aka, it.lead, spec(it, ["できること", "補足"]), spec(it, ["文化財"]), it.tags.filter(function (t) { return /^(施設の種類|できること|季節|目的)$/.test(facet(t)); }).map(label).join("\u0001")].join("\u0001"));
+        it._one = norm([it.name, it.official, it.aka, it.lead, it.hi, ipWords(it), spec(it, ["できること", "補足"]), spec(it, ["文化財"]), it.tags.filter(function (t) { return /^(施設の種類|できること|季節|目的)$/.test(facet(t)); }).map(label).join("\u0001")].join("\u0001"));
       }
       if (it._one.indexOf(a) === -1) { return false; }
       var re = placeRe(a);
@@ -1001,7 +1016,7 @@
     function usual(it) {
       if (newYear()) { return true; }
       if (!it) { return false; }
-      if (it._ir === undefined) { it._ir = it.specs.some(function (s) { return /休み/.test(s[0]) && /不定休/.test(s[1] || "") && !/のみ不定休/.test(s[1]); }); }
+      if (it._ir === undefined) { it._ir = it.specs.some(function (s) { return /休み/.test(s[0]) && /不定休|隔週/.test(s[1] || "") && !/のみ不定休/.test(s[1]); }); }
       return it._ir;
     }
     function openNow(it) {
@@ -3458,7 +3473,26 @@
     // 買い物の店・サービスの店と、一緒に足した店：どんな店を選んだか
     var SHOP_NOTE = "チェーン店や大きな会社の店を除いて載せています（個人の経営かどうかは、一覧には書かれていません）。";
     // 公共施設：電話・時間・休みなどを、どこで確かめたか（公式ページを確かめた日と、区が公開しているデータ）を、出典の段落の最後に添える
-    function srcHTML(it) {
+    function srcPlus(h, a) {
+      if (!a) { return h; }
+      return /<\/p><\/div>$/.test(h) ? h.replace(/<\/p><\/div>$/, function () { return a + "</p></div>"; }) : '<div class="c-src">' + icon("info") + "<p>" + a + "</p></div>";
+    }
+    // 板橋区の場所に足した情報の出典
+    function srcAdd(it) {
+      var a = [], lk = function (n, u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(n) + "</a>"; }, h = "";
+      if (it.xs) { a = it.xs.map(function (k) { var r = (M.xs || [])[k]; return r ? esc(r[0]) + "は、" + lk(r[1], r[2]) + (r[3] ? "（" + esc(r[3]) + "）" : "") : ""; }).filter(Boolean); }
+      if (it.ip) {
+        var seen = {};
+        a.push("区の認定品は、" + it.ip.filter(function (r) { var z = !seen[r[0]] && M.ips && M.ips[r[0]]; seen[r[0]] = 1; return z; }).map(function (r) { return lk(M.ips[r[0]][0], M.ips[r[0]][1]); }).join("と"));
+      }
+      if (a.length) { h += a.join("、") + "によります。"; }
+      if (it.yr) { h += "「いつから」は、板橋区「環境衛生営業施設一覧」の許可開始年月日です。店が始まった日と違うことがあります。"; }
+      if (it.at) { h += "住所は、地図の位置から国土交通省「位置参照情報」で調べた町名と丁目です。"; }
+      if (autoLead(it)) { h += "説明の方角と目印は、地図のデータから自動で作っています。"; }
+      return h;
+    }
+    function srcHTML(it) { return srcPlus(srcBase(it), srcAdd(it)); }
+    function srcBase(it) {
       var h = srcMain(it), a = "", Q = (X && X.kq) || [];
       if (!it.kb) { return h; }
       if (it.k2) { a += "時間・休み・料金などの一部は、" + jdate(it.k2) + "に公式ページなどで確かめました。"; }
@@ -3469,8 +3503,7 @@
           return q ? esc(q[3]) + '「<a href="' + esc(q[1]) + '" target="_blank" rel="noopener">' + esc(q[0]) + "</a>」（" + jdate(q[2]) + "更新）" : "";
         }).filter(Boolean).join("、") + "のデータ（東京都オープンデータカタログ、" + CCBY + "）を加工して作成しました。";
       }
-      if (!a) { return h; }
-      return /<\/p><\/div>$/.test(h) ? h.replace(/<\/p><\/div>$/, function () { return a + "</p></div>"; }) : '<div class="c-src">' + icon("info") + "<p>" + a + "</p></div>";
+      return srcPlus(h, a);
     }
     function srcMain(it) {
       if (it.kk) { return kkSrcHTML(it); }
@@ -3514,7 +3547,7 @@
       if (it.lq >= 0 && LF && LF.src && LF.src[it.lq]) {
         var lz = LF.src[it.lq];
         return '<div class="c-src">' + icon("info") + "<p>板橋区の「" + esc(lz[0]) + "」（" + jdate(lz[2]) + "現在）に載っている" + esc(LF_KIND[it.sub] || "施設") + "です。" +
-          "営業時間・休み・料金は載っていないので、行く前に確かめてください。" +
+          (it.specs.some(function (s) { return s[0] === "時間"; }) ? "営業時間・休み・料金は変わることがあるので、行く前に確かめてください。" : "営業時間・休み・料金は載っていないので、行く前に確かめてください。") +
           posGsi(it) +
           '出典：<a href="' + esc(lz[1]) + '" target="_blank" rel="noopener">板橋区公式ホームページ</a>。</p></div>';
       }
@@ -3830,6 +3863,39 @@
       var q = firstTel(it);
       return '<p class="c-un">' + icon("info") + "<span><b>確かめられていないこと</b>" + it.unknown.map(esc).join("、") + (q ? "<br>行く前に、" + (it.rp ? esc(q[0]) + " " : "") + esc(q[1]) + " に電話で確かめてください。" : "") + "</span></p>";
     }
+    // 説明のない板橋区の場所：種類・駅から見た方角・大通り・近くの目印と、紹介の文・区の認定品・いつからから、説明の文を作る
+    var DIR8 = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"];
+    function yearsOf(it) {
+      if (!it.yr) { return 0; }
+      var n = Number(TODAY.slice(0, 4)) - Math.floor(it.yr / 100) - (Number(TODAY.slice(5, 7)) < it.yr % 100 ? 1 : 0);
+      return n >= 10 ? Math.floor(n / 5) * 5 : 0;
+    }
+    function hiLate(it) { return !!it.ip && /も扱います。$/.test(it.hi); } // 何の店かの紹介ではない文は、認定品のあとに書く
+    function autoLead(it) {
+      if (it._al !== undefined) { return it._al; }
+      if (!it.nn || it.lead) { return (it._al = ""); }
+      var st = it.st, y = yearsOf(it), s = [], p, w, e;
+      p = st && st.length > 2 ? st[0] + "駅" + (st[2] === 8 ? "のすぐそば" : "の" + DIR8[st[2]]) : "";
+      if (it.rd) { p = p ? (st[2] === 8 ? st[0] + "駅と" + it.rd + "のすぐそば" : p + "、" + it.rd + "のすぐそば") : it.rd + "のすぐそば"; }
+      p = (p || it.area + it.town) + "にある";
+      if (it.hi && !hiLate(it)) { s.push(it.hi); }
+      if (it.ip) { s.push("「" + it.ip[0][1] + "」が、板橋区の認定品「" + ipName(it.ip[0][0]) + "」に選ばれ" + (it.ip[0][0] === "25" ? "ています。" : "た店です。")); }
+      if (it.hi && hiLate(it)) { s.push(it.hi); }
+      w = y ? "、" + y + "年以上続く" + it.nn : it.nn;
+      e = it.lk ? "近くの目印は" + it.lk[0] + "（約" + it.lk[1] + "m）です。" : "";
+      if (it.hi) { s.push(p.replace(/にある$/, "") + "にあ" + (e ? "り、" + e : "ります。")); } else if (it.ip) { s.push(p + w + (e ? "で、" + e : "です。")); } else { s.push(p + w + "です。" + e); }
+      return (it._al = s.join(""));
+    }
+    // スマホの最初の画面に出す、ひとこと：紹介の文か区の認定品。なければ、何年続くかと近くの目印
+    function autoWhy(it) {
+      if (!it.nn || it.lead) { return ""; }
+      if (it.hi && !hiLate(it)) { return it.hi.split("。")[0]; }
+      if (it.ip) { return "「" + it.ip[0][1] + "」が、区の認定品「" + ipName(it.ip[0][0]) + "」"; }
+      var y = yearsOf(it), a = [];
+      if (y) { a.push(y + "年以上続く" + it.nn); }
+      if (it.lk) { a.push("目印は" + it.lk[0] + "（約" + it.lk[1] + "m）"); } else if (it.rd) { a.push(it.rd + "のすぐそば"); }
+      return a.join("・");
+    }
     function detailHTML(it, ctx) {
       var h = kkPart(it, "photo"), flags = "";
       if (ctx === "sheet") {
@@ -3847,7 +3913,7 @@
       h += kkPart(it, "about");
       if (it.official) { h += '<p class="c-official">公式の名前：' + esc(it.official) + "</p>"; }
       if (!it.pin && !it.sameAs) { h += '<p class="c-item-nomap">地図に載せる位置の情報がありません。「経路」は名前と住所で探します。</p>'; }
-      if (it.lead && !kkHasAbout(it)) { h += '<p class="c-lead">' + rich(it.lead) + "</p>"; }
+      if (it.lead && !kkHasAbout(it)) { h += '<p class="c-lead">' + rich(it.lead) + "</p>"; } else if (!it.lead && autoLead(it)) { h += '<p class="c-lead">' + esc(autoLead(it)) + "</p>"; }
       if (it.sameAs && byId[it.sameAs]) {
         h += '<p class="c-notice"><b>お知らせ</b>今の名前は<a href="#' + P + "-" + it.sameAs + '" data-act="rel" data-id="' + it.sameAs + '">' + esc(byId[it.sameAs].name) + "</a>です。詳しくはそちらの項目を見てください。</p>";
       }
@@ -7141,7 +7207,7 @@
       R.nyx = R.rg.some(function (r) { return r[0] >= 1220 && r[1] <= 115; });
       s = s.replace(/\d{1,2}[\/月]\d{1,2}日?と\d{1,2}[\/月]\d{1,2}日?は開[館園室]/g, "").replace(/(^|[・、。 ])(\d{1,2})[\/月](\d{1,2})日?(?=$|[・、。 ])/g, function (a, b, m0, d) { R.rg.push([+m0 * 100 + +d, +m0 * 100 + +d]); return b; })
         .replace(/(^|[・、。 ])(\d{1,2})月(?=休)/g, function (a, b, m0) { R.rg.push([+m0 * 100 + 1, +m0 * 100 + 31]); return b; });
-      s = s.replace(/曜日/g, "曜").replace(/毎週|毎月|原則|日曜に当たらない/g, "").replace(/(^|[^月火水木金土日曜祝])([月火水木金土日]{3,6})(?=$|[ （。])/g, function (a, b, c) { return b + c.split("").join("曜・") + "曜"; })
+      s = s.replace(/曜日/g, "曜").replace(/隔週の?[月火水木金土日]曜?/g, "").replace(/毎週|毎月|原則|日曜に当たらない/g, "").replace(/(^|[^月火水木金土日曜祝])([月火水木金土日]{3,6})(?=$|[ （。])/g, function (a, b, c) { return b + c.split("").join("曜・") + "曜"; })
         .replace(/土日祝日?/g, "土曜・日曜・祝日").replace(/日月祝/g, "日曜・月曜・祝日").replace(/日祝日?|日・祝日?(?!も)/g, "日曜・祝日").replace(/土日(?!祝)/g, "土曜・日曜").replace(/祝・?休日|国民の祝日|祝祭日/g, "祝日")
         .replace(/(第\d+[月火水木金土日])曜から([月火水木金土日])曜(?:まで)?/g, "$1〜$2曜");
       // 「8月は休みなし」「7・8月は毎日開館」
@@ -10686,6 +10752,7 @@
     function smWhy(it, k) {
       var t = k ? k.w || "" : "";
       if (!t && it.lead) { t = it.lead.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, "$1").split("。")[0]; if (/確かめてください|載っている(店|施設)/.test(t)) { t = ""; } }
+      if (!t) { t = autoWhy(it); }
       return t.length > 64 ? t.slice(0, 63) + "…" : t;
     }
     function smPhoto(it) {
@@ -10711,7 +10778,7 @@
     }
     function smHTML(it) {
       var j = osuDate(), J = dayAt(Date.now()), k = OS.d === 2 ? nrKnow(j)[it.id] : null, x = nowOf(it, J, k ? k.cl : null, j), fd = isFd(it), sss = SSS.by[it.id], L = [], st = dkSt(it), p = smPhoto(it), t, a, m, q;
-      function add(ic, html, cls) { if (html && L.length < (it.kb ? 8 : 5)) { L.push("<li" + (cls ? ' class="' + cls + '"' : "") + ">" + icon(ic) + "<span>" + html + "</span></li>"); } }
+      function add(ic, html, cls) { if (html && L.length < (it.kb ? 8 : 6)) { L.push("<li" + (cls ? ' class="' + cls + '"' : "") + ">" + icon(ic) + "<span>" + html + "</span></li>"); } }
       if (it.notices.length) { add("info", statusHTML(it) + rich(it.notices[0]), "is-warn"); } else if (statusHTML(it)) { add("info", statusHTML(it)); }
       if (sss) { L.push('<li class="is-sss">' + SSS_B + "<span><b>" + esc(sss.h) + "</b></span></li>"); }
       if (it.kg) { add("tv", "<b>「孤独のグルメ」</b>" + esc(it.kg)); }
@@ -10740,6 +10807,7 @@
         a = ["togo", "wkend", "morning", "late", "kidsmenu", "wifi", "park", "drink", "smoke"].filter(function (r) { return PRESET[r] && PRESET[r].test(it); }).map(function (r) { return esc(PRESET[r].label); });
         if (it.has("支払い:いたばしPay")) { a.unshift("いたばしPay"); }
         add("check", a.slice(0, 6).join("・"));
+        add("bulb", esc(smWhy(it, k)));
       } else if (sss) { add("check", esc(sss.how.split("。")[0])); } else if (!it.kb) { add("bulb", esc(smWhy(it, k))); }
       if (it.kb) {
         t = sss && sss.who ? "" : smCut(it, /^利用条件/, 36);

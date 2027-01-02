@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import clean  # noqa: E402  住所と町名の書き方をそろえる
 import fit  # noqa: E402  目的別と条件の印を、場所の記載に合わせる
 import pub as kousetsu  # noqa: E402  公共施設の表を重ねる
+import itb as itabashi  # noqa: E402  板橋区の場所に情報を足す
 import near as nst  # noqa: E402  最寄り駅
 import words  # noqa: E402  説明の言葉の目次
 
@@ -1096,6 +1097,10 @@ def main():
         elif (o.get("f") or 0) & 256:
             o["f"] &= ~256
     print("勉強・PC作業ができる場所", n_st)
+    # ---- 板橋区の場所に情報を足す（itb.json）。説明・電話・営業時間・名物・住所など。もうある文は書きかえない ----
+    JB = itabashi.load()
+    if JB:
+        itabashi.run(JB, M, items, get, idx, (ai, areas, ti, tags, li, labels), kousetsu.ORDER, ST if os.path.exists(net_p) and os.path.exists(area_p) else None)
 
     def n_of(test):
         return sum(1 for o in items if test(o))

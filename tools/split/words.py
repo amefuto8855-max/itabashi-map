@@ -30,7 +30,7 @@ def build(by_code, labels, vocab, names):
         own = "\n".join(names.get(o["i"], "") for o in lst)
         got = set()
         for o in lst:
-            txt = [o.get("ld") or ""] + [str(r[1]) for r in o.get("sp", []) if labels[r[0]] in ("できること", "補足", "文化財")]
+            txt = [o.get("ld") or "", o.get("hi") or ""] + [r[1] for r in o.get("ip", [])] + [str(r[1]) for r in o.get("sp", []) if labels[r[0]] in ("できること", "補足", "文化財")]
             # 住所の、番地のあとの建物の名前（「〇〇保育園内」「イオンスタイル〇〇」など）
             m = re.match(r"^\D{2,16}?\d[\d\-]*(?:番地?)?[\d\-]*号?\s*(.+)$", o.get("ad") or "")
             if m:
